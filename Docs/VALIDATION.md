@@ -4,6 +4,14 @@ Harbor IPTV is an independent iPhone app, bundle ID `com.erhan.harboriptv`. Curr
 
 The latest signed build was installed and launched on the cable-connected **iPhone 12 Pro, iOS 27.2.1** (updated by the user from iOS 26.5.2). Its existing saved connection was not removed by device tests. No provider credentials were copied from NextGen. Initial automated checks used synthetic fixtures; subsequent opt-in verification of a user-supplied source is recorded below.
 
+## Light/dark appearance and iPad support — 29 November 2026
+
+The app and UI-test targets now support iPhone and iPad in every build configuration; the project generator preserves this setting. Both app plists declare all four iPad orientations. Library navigation uses native adaptive tabs/sidebar, and the connection form and its bottom action have bounded, centered widths that shrink with the available window. Existing semantic colors and persistent System/Light/Dark settings remain in use.
+
+The extended Settings scenario passed on iPhone 18 Pro simulator, including dark appearance persistence after relaunch, light appearance, refresh, and opening the connection form. Direct iPad (A16) simulator snapshots were inspected for light/dark connection forms and library content. The iPad automated run was canceled after repeated 60-second XCTest animation-idle waits during import and rotation; its landscape capture contains a clipped simulator framebuffer, so full rotation validation remains pending. The combined result bundle records that cancellation, not an all-device pass. Evidence: `/tmp/harbor-adaptive-layout.xcresult`, `/tmp/harbor-adaptive-qa`, `/tmp/harbor-adaptive-layout-tests.log`.
+
+A clean signed HarborCarPlay build succeeded, passed strict code-signature validation and the signed/profile CarPlay Video entitlement check, and was installed over the existing app on the wired iPhone 12 Pro. It launched normally and remained running on a later process check. No uninstall or device-data reset was performed. Setup localization and all four billing-configuration checks passed. Evidence: `/tmp/harbor-adaptive-device-build.log`, `/tmp/harbor-adaptive-device-launch.json`.
+
 ## Device startup crash and launcher label — 29 November 2026
 
 Physical-device crash reports identified a RevenueCat assertion in `checkForSimulatedStoreAPIKeyInRelease`: the app's custom CarPlay configuration defined DEBUG and selected a Test Store key, while Xcode compiled the SwiftPM SDK as Release. CarPlay now selects the Apple key; standard Debug retains Test Store behavior. No SDK production guard is disabled. The new billing-configuration check compiles all four app flag combinations and validates default/test/appstore environments (12 checks). The signed CarPlay artifact contains the Apple key and excludes this project's Test Store key.

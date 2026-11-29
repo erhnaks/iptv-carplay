@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 
 final class HarborUITests: XCTestCase {
     @MainActor
@@ -249,6 +250,12 @@ final class HarborUITests: XCTestCase {
         app.buttons["connectPlaylist"].tap()
         finishImport(app)
         XCTAssertFalse(app.buttons["Playlist options"].exists)
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            XCUIDevice.shared.orientation = .landscapeLeft
+            XCTAssertTrue(app.buttons["chooseCategory"].isHittable)
+            capture(app, "iPadLandscapeLibrary")
+            XCUIDevice.shared.orientation = .portrait
+        }
         app.tabBars.buttons["Settings"].tap()
         let refresh = app.buttons["refreshPlaylist"]
         XCTAssertTrue(refresh.waitForExistence(timeout: 5))
@@ -276,6 +283,11 @@ final class HarborUITests: XCTestCase {
             app.swipeUp()
         }
         XCTAssertTrue(appearance.label.contains("Dark") || (appearance.value as? String) == "Dark")
+        appearance.tap()
+        app.buttons["Light"].tap()
+        if app.navigationBars.buttons["Settings"].exists { app.navigationBars.buttons["Settings"].tap() }
+        XCTAssertTrue(appearance.label.contains("Light") || (appearance.value as? String) == "Light")
+        capture(app, "settingsLightAppearance")
         appearance.tap()
         app.buttons["System"].tap()
         if app.navigationBars.buttons["Settings"].exists { app.navigationBars.buttons["Settings"].tap() }

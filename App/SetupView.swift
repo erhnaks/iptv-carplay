@@ -177,11 +177,16 @@ private struct PlaylistSetupForm: View {
                 }
             }
         }
-        .scrollContentBackground(.hidden).background(HarborStyle.canvas)
+        .scrollContentBackground(.hidden)
+        .frame(maxWidth: 680)
+        .frame(maxWidth: .infinity)
+        .background(HarborStyle.canvas)
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) {
             primaryButton("Add playlist", identifier: "connectPlaylist", action: submit)
                 .disabled(input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .frame(maxWidth: 640)
+                .frame(maxWidth: .infinity)
                 .padding(.horizontal, 20).padding(.vertical, 12).background(HarborStyle.canvas)
         }
     }

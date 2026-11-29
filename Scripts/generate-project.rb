@@ -30,7 +30,7 @@ app.build_configurations.each do |config|
     'INFOPLIST_FILE' => 'App/Info.plist',
     'CODE_SIGN_STYLE' => 'Automatic',
     'CODE_SIGN_ENTITLEMENTS' => 'App/Harbor.entitlements',
-    'TARGETED_DEVICE_FAMILY' => '1',
+    'TARGETED_DEVICE_FAMILY' => '1,2',
     'MARKETING_VERSION' => '0.1.0',
     'CURRENT_PROJECT_VERSION' => '1',
     'SWIFT_EMIT_LOC_STRINGS' => 'NO',
@@ -61,7 +61,7 @@ tests.build_configurations.each do |config|
     'PRODUCT_BUNDLE_IDENTIFIER' => 'com.erhan.harboriptv.uitests',
     'GENERATE_INFOPLIST_FILE' => 'YES',
     'CODE_SIGN_STYLE' => 'Automatic',
-    'TARGETED_DEVICE_FAMILY' => '1',
+    'TARGETED_DEVICE_FAMILY' => '1,2',
     'TEST_TARGET_NAME' => 'Harbor',
     'SWIFT_VERSION' => '5.0'
   })

@@ -34,6 +34,13 @@
 	<array>
 		<string>audio</string>
 	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>EAZY IPTV connects to the playlist and stream servers you choose on your network.</string>
 	<key>NSAppTransportSecurity</key>

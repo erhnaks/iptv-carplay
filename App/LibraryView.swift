@@ -65,18 +65,18 @@ struct LibraryView: View {
             } else {
                 TabView(selection: $tab) {
                     ForEach(LibraryTab.allCases, id: \.self) { item in
-                        NavigationStack {
-                            if item == .settings {
-                                SettingsView(model: model, adding: $adding, diagnostics: $diagnostics)
-                            } else if item == tab {
-                                LibraryBrowser(model: model)
-
+                        Tab(item.title, systemImage: item.symbol, value: item) {
+                            NavigationStack {
+                                if item == .settings {
+                                    SettingsView(model: model, adding: $adding, diagnostics: $diagnostics)
+                                } else if item == tab {
+                                    LibraryBrowser(model: model)
+                                }
                             }
                         }
-                        .tabItem { Label(item.title, systemImage: item.symbol) }
-                        .tag(item)
                     }
                 }
+                .tabViewStyle(.sidebarAdaptable)
                 .onChange(of: tab) { _, value in
                     if let kind = value.kind { model.selectKind(kind) }
                 }
