@@ -62,4 +62,33 @@ final class PlaybackPreparationTests: XCTestCase {
         XCTAssertNil(plan.inspect(.init(video: "vp09", audio: ["mp4a"])))
         XCTAssertEqual(plan.attempts, [.native])
     }
+
+    func testEarlyExternalPlayingSignalStillAllowsFallback() {
+        var progress = PlaybackStartupProgress()
+        var plan = AutomaticPlaybackPlan(nativeAvailable: true)
+        progress.observe(isPlaying: true, itemReady: false, position: 0)
+        progress.observe(isPlaying: true, itemReady: true, position: 0)
+        progress.observe(isPlaying: true, itemReady: true, position: 0)
+        if progress.hasAdvanced { plan.markPlaying() }
+        XCTAssertFalse(progress.hasAdvanced)
+        XCTAssertEqual(plan.failed(), .repackage)
+    }
+
+    func testOnlyReadyPlayingClockAdvanceCommitsPlayback() {
+        var progress = PlaybackStartupProgress()
+        var plan = AutomaticPlaybackPlan(nativeAvailable: true)
+        progress.observe(isPlaying: true, itemReady: false, position: 8_000)
+        progress.observe(isPlaying: false, itemReady: true, position: 8_001)
+        progress.observe(isPlaying: true, itemReady: true, position: .nan)
+        progress.observe(isPlaying: true, itemReady: true, position: .infinity)
+        progress.observe(isPlaying: true, itemReady: true, position: -1)
+        progress.observe(isPlaying: true, itemReady: true, position: 8_002)
+        XCTAssertFalse(progress.hasAdvanced)
+        progress.observe(isPlaying: true, itemReady: true, position: 8_002.01)
+        XCTAssertFalse(progress.hasAdvanced)
+        progress.observe(isPlaying: true, itemReady: true, position: 8_002.5)
+        XCTAssertTrue(progress.hasAdvanced)
+        if progress.hasAdvanced { plan.markPlaying() }
+        XCTAssertNil(plan.failed())
+    }
 }

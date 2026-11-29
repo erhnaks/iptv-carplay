@@ -52,6 +52,21 @@ struct StreamCodecProfile: Sendable {
     }
 }
 
+/// External playback can report Playing before media actually starts advancing.
+struct PlaybackStartupProgress {
+    private var initialPosition: TimeInterval?
+    private(set) var hasAdvanced = false
+
+    mutating func observe(isPlaying: Bool, itemReady: Bool, position: TimeInterval) {
+        guard !hasAdvanced, isPlaying, itemReady, position.isFinite, position >= 0 else { return }
+        if let initialPosition {
+            hasAdvanced = position > initialPosition + 0.05
+        } else {
+            initialPosition = position
+        }
+    }
+}
+
 /// Bounded, forward-only startup choices. Never restart an already playing VOD.
 struct AutomaticPlaybackPlan: Sendable {
     private(set) var attempts: [PlaybackPreparation]

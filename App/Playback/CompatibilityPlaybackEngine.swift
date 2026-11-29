@@ -65,6 +65,7 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
     private var deliveryURL: URL?
     private var candidateURLs: [URL] = []
     private var startedOutput = false
+    private var outputProgress = PlaybackStartupProgress()
     private var sourceEnded = false
     private var paused = false
     private var shuttingDown = false
@@ -289,14 +290,23 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
             if state == .playing {
                 markTiming(.playerPlaying)
                 startupTimings?.observePlaybackPosition(output.elapsed, at: ProcessInfo.processInfo.systemUptime)
-                automaticPlan?.markPlaying()
-                endPreparationTask()
-                switch activePreparation {
-                case .native: message = String(localized: "Playing directly with native playback")
-                case .audioOnly: message = String(localized: "Audio converted to AAC. Original video preserved.")
-                case .repackage: message = String(localized: "Playing original video and audio")
-                case .convert: message = String(localized: "Playing video prepared on iPhone")
+                if !paused {
+                    outputProgress.observe(isPlaying: true, itemReady: output.itemReadyForPlayback, position: output.elapsed)
                 }
+                if outputProgress.hasAdvanced {
+                    automaticPlan?.markPlaying()
+                    endPreparationTask()
+                    switch activePreparation {
+                    case .native: message = String(localized: "Playing directly with native playback")
+                    case .audioOnly: message = String(localized: "Audio converted to AAC. Original video preserved.")
+                    case .repackage: message = String(localized: "Playing original video and audio")
+                    case .convert: message = String(localized: "Playing video prepared on iPhone")
+                    }
+                }
+            }
+            if !outputProgress.hasAdvanced, !paused,
+               state == .playing || state == .paused {
+                state = .opening
             }
             if state == .ended { startupTimings?.finish(.ended, at: ProcessInfo.processInfo.systemUptime) }
             changed()
@@ -432,9 +442,12 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
                 try? await Task.sleep(for: .seconds(1))
                 guard let self, self.generation == id else { return }
                 if self.paused { continue }
-                if self.output.state == .playing { waiting = 0 }
-                else if self.output.state == .opening { waiting += 1 }
-                else { return }
+                switch self.output.state {
+                case .playing where self.outputProgress.hasAdvanced: waiting = 0
+                case .playing, .opening: waiting += 1
+                case .paused where !self.outputProgress.hasAdvanced: waiting += 1
+                default: return
+                }
             }
             guard !Task.isCancelled, let self, self.generation == id else { return }
             if self.fallback() { return }
@@ -460,6 +473,7 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
     private func releaseResources() {
         endPreparationTask()
         shuttingDown = true; startedOutput = false; paused = false; sourceEnded = false
+        outputProgress = PlaybackStartupProgress()
         startup?.cancel(); startup = nil; deadline?.cancel(); deadline = nil
         sourceProbe?.cancel(); sourceProbe = nil
         let oldWorker = worker; worker = nil; oldWorker?.cancel()

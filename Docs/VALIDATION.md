@@ -4,6 +4,12 @@ Harbor IPTV is an independent iPhone app, bundle ID `com.erhan.harboriptv`. Curr
 
 The latest signed build was installed and launched on the cable-connected **iPhone 12 Pro, iOS 27.2.1** (updated by the user from iOS 26.5.2). Its existing saved connection was not removed by device tests. No provider credentials were copied from NextGen. Initial automated checks used synthetic fixtures; subsequent opt-in verification of a user-supplied source is recorded below.
 
+## Device startup crash and launcher label — 29 November 2026
+
+Physical-device crash reports identified a RevenueCat assertion in `checkForSimulatedStoreAPIKeyInRelease`: the app's custom CarPlay configuration defined DEBUG and selected a Test Store key, while Xcode compiled the SwiftPM SDK as Release. CarPlay now selects the Apple key; standard Debug retains Test Store behavior. No SDK production guard is disabled. The new billing-configuration check compiles all four app flag combinations and validates default/test/appstore environments (12 checks). The signed CarPlay artifact contains the Apple key and excludes this project's Test Store key.
+
+Both app configurations and all localized launcher labels use **EAZY IPTV**. The bundle identifier is unchanged. The fixed app was rebuilt, installed and launched on iPhone 12 Pro; the device's installed-app list reports EAZY IPTV. The same process survived two checks over more than 30 seconds, with no new app crash reports. Existing Keychain connection data was retained. Evidence: `/tmp/eazy-crash-fix-summary.json`, `/tmp/eazy-fixed-launch.json`, `/tmp/eazy-crash-fixed-final-build.log`; private raw crash reports remain outside the checkout.
+
 ## Current iPhone setup — direct form
 
 Latest form/settings checks passed across focused simulator runs: direct first-install form with retained Keychain data; M3U detection and Keep M3U; detected-Xtream failure/original-M3U fallback; French/Arabic forms; Settings Add/Refresh and theme persistence; explicit Xtream username/password login, password reveal, categories/episodes and restart persistence. The form no longer publishes redundant cleared errors on every keystroke, and password reveal uses one persistent native text field with explicit focus ownership. Layout screenshots were inspected in light/dark appearance. The translation check verifies 71 form/settings/error keys and format arguments across 10 languages. Subscription tests use the other integration's deterministic active-access fixture; no real billing result is claimed here.
