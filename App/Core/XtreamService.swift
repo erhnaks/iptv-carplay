@@ -138,7 +138,8 @@ struct XtreamService: Sendable {
                                                             extension: value(stream, "container_extension", "containerExtension") ?? (kind == .live ? output : nil))
             }
             channels.append(Channel(id: channels.count, name: name, group: group, url: url, kind: kind,
-                                    categoryID: categoryID, seriesID: kind == .series ? rawID : nil))
+                                    categoryID: categoryID, seriesID: kind == .series ? rawID : nil,
+                                    artworkURL: value(stream, "stream_icon", "cover", "cover_big").flatMap(httpURL)))
         }
         if !streams.isEmpty && channels.isEmpty { throw PlaylistError.providerResponse }
         return PlaylistImport(channels: channels, warningCount: issues,

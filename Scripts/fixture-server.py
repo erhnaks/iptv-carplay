@@ -35,12 +35,15 @@ def api(query):
 class Fixture(BaseHTTPRequestHandler):
     def do_GET(self):
         parsed = urlparse(self.path)
-        if parsed.path == "/playlist.m3u":
+        if parsed.path in ("/playlist.m3u", "/panel/get.php", "/large.m3u"):
+            payload = PLAYLIST
+            if parsed.path == "/large.m3u":
+                payload = ("#EXTM3U\n" + "".join(f'#EXTINF:-1 group-title="Group {i % 100}",Large channel {i}\n{SAMPLE}\n' for i in range(20_000))).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/x-mpegURL; charset=utf-8")
-            self.send_header("Content-Length", str(len(PLAYLIST)))
+            self.send_header("Content-Length", str(len(payload)))
             self.end_headers()
-            self.wfile.write(PLAYLIST)
+            self.wfile.write(payload)
         elif parsed.path == "/panel/player_api.php":
             payload = json.dumps(api(parse_qs(parsed.query))).encode()
             self.send_response(200)

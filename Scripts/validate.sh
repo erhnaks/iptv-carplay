@@ -33,4 +33,8 @@ xcodebuild -project Harbor.xcodeproj -scheme Harbor -configuration Debug \
     -resultBundlePath "$build_root/Tests-$test_stamp.xcresult" \
     -only-testing:HarborUITests/HarborUITests/testM3UImportCategoriesAndPersistence \
     -only-testing:HarborUITests/HarborUITests/testXtreamLoginCategoriesAndPersistence \
+    -only-testing:HarborUITests/HarborUITests/testDetectedXtreamChoiceAndOriginalM3U \
+    -only-testing:HarborUITests/HarborUITests/testDetectedXtreamAndFailureFallback \
+    -only-testing:HarborUITests/HarborUITests/testLargeLibraryCategoryAndSearch \
+    -only-testing:HarborUITests/HarborUITests/testEnglishFallbackScreens \
     -parallel-testing-enabled NO test

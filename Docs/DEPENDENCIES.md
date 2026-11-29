@@ -13,3 +13,5 @@ App-owned adaptations use read-only reference branch commit `05c4239f0aab540008c
 The reference's private KSPlayer/FFmpeg dependencies and localhost HLS bridge are not included. No provider accounts, signing profiles, cloud containers, App Groups, purchase services, or existing app data are bundled.
 
 Apple's [BipBop HLS example](https://developer.apple.com/streaming/examples/) is referenced remotely as diagnostic media; its content is not copied into the app.
+
+The 29 November iOS UI update inspected `Apps/iOS/FirstLaunchViews.swift`, `PlaylistManagementViews.swift` (including `playlistXtreamChoice`), and `TouchLibraryCategoryPanel.swift` using `git show` on the same read-only branch. Harbor's `PlaylistInput.swift` adapts the small syntactic detection/explicit-choice behavior from `PlaylistInputClassifier.swift`, `XtreamURLBuilder.extractCredentials`, and `PlaylistImportService.offersXtreamChoice`. The UI itself, immutable category index, and cancellable search are independent Harbor implementations. No reference design tokens, branding, assets, architecture, credentials, or user data were copied.

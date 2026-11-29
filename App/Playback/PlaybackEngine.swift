@@ -5,12 +5,12 @@ enum PlaybackState {
     case idle, opening, playing, paused, ended, failed
     var text: String {
         switch self {
-        case .idle: String(localized: "player.idle")
-        case .opening: String(localized: "player.opening")
-        case .playing: String(localized: "player.playing")
-        case .paused: String(localized: "player.paused")
-        case .ended: String(localized: "player.ended")
-        case .failed: String(localized: "player.failed")
+        case .idle: String(localized: "Stopped")
+        case .opening: String(localized: "Opening stream…")
+        case .playing: String(localized: "Playing")
+        case .paused: String(localized: "Paused")
+        case .ended: String(localized: "Ended")
+        case .failed: String(localized: "Playback failed")
         }
     }
 }
@@ -29,5 +29,13 @@ protocol PlaybackEngine: AnyObject {
 }
 
 enum DiagnosticSample {
-    static let url = URL(string: "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8")!
+    // Current control published on Apple's HTTP Live Streaming examples page.
+    static let url = URL(string: "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_adv_example_hevc/master.m3u8")!
+}
+
+// Development diagnostics intentionally omit URLs, titles, credentials, and metadata.
+func playbackTrace(_ message: @autoclosure () -> String) {
+    #if DEBUG
+    print("[HarborPlayback] " + message())
+    #endif
 }

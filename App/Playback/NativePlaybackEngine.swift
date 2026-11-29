@@ -10,6 +10,7 @@ final class NativePlaybackEngine: PlaybackEngine {
     private var endObserver: NSObjectProtocol?
     private var tick: Any?
     private var generation = UUID()
+    private var tracedExternalPlayback: Bool?
     var elapsed: TimeInterval { player.currentTime().seconds.finiteOrZero }
     var duration: TimeInterval { (player.currentItem?.duration.seconds ?? 0).finiteOrZero }
     var externalPlaybackActive: Bool { player.isExternalPlaybackActive }
@@ -65,6 +66,7 @@ final class NativePlaybackEngine: PlaybackEngine {
     func pause() { player.pause() }
     func stop() {
         generation = UUID()
+        tracedExternalPlayback = nil
         observations.removeAll()
         if let tick { player.removeTimeObserver(tick); self.tick = nil }
         if let endObserver { NotificationCenter.default.removeObserver(endObserver); self.endObserver = nil }
@@ -76,7 +78,19 @@ final class NativePlaybackEngine: PlaybackEngine {
 
     private func update(_ id: UUID) {
         guard generation == id else { return }
-        if player.currentItem?.status == .failed { state = .failed }
+        if tracedExternalPlayback != player.isExternalPlaybackActive {
+            tracedExternalPlayback = player.isExternalPlaybackActive
+            playbackTrace("native externalPlayback=\(player.isExternalPlaybackActive)")
+        }
+        if player.currentItem?.status == .failed {
+            if state != .failed, let error = player.currentItem?.error as NSError? {
+                playbackTrace("native failure domain=\(error.domain) code=\(error.code)")
+                if let underlying = error.userInfo[NSUnderlyingErrorKey] as? NSError {
+                    playbackTrace("native underlying domain=\(underlying.domain) code=\(underlying.code)")
+                }
+            }
+            state = .failed
+        }
         else {
             switch player.timeControlStatus {
             case .playing: state = .playing

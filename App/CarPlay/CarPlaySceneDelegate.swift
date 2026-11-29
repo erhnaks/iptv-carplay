@@ -17,6 +17,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
 
     func templateApplicationScene(_ scene: CPTemplateApplicationScene,
                                   didConnect interfaceController: CPInterfaceController) {
+        playbackTrace("CarPlay scene connected")
         controller = interfaceController
         let config = CPSessionConfiguration(delegate: self)
         configuration = config
@@ -41,9 +42,10 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
 
     func templateApplicationScene(_ scene: CPTemplateApplicationScene,
                                   didDisconnectInterfaceController interfaceController: CPInterfaceController) {
+        playbackTrace("CarPlay scene disconnected")
         observation = nil
         model.playback.onChange = nil
-        if model.playback.destination == .car { model.playback.stop() }
+        if model.playback.destination == .car { model.playback.stop(reason: "carDisconnected") }
         model.playback.carConnected = false
         model.playback.carSupportsVideo = false
         configuration = nil
@@ -63,19 +65,19 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         guard let root, controller != nil else { return }
         playingRows.removeAll()
         guard configuration?.supportsVideoPlayback == true else {
-            root.emptyViewTitleVariants = [String(localized: "carplay.unavailable")]
+            root.emptyViewTitleVariants = [String(localized: "Video isn't supported in this session.")]
             root.showsSpinnerWhileEmpty = false
             root.updateSections([])
             channelList?.updateSections([])
             return
         }
-        let native = playable(String(localized: "diagnostics.nativeSample"),
-                              detail: String(localized: "carplay.nativeDetail"),
+        let native = playable(String(localized: "Play native HLS sample"),
+                              detail: String(localized: "Routing control · Apple HTTPS HLS"),
                               url: DiagnosticSample.url, engine: .native)
-        let vlc = playable(String(localized: "carplay.vlcProbe"),
-                           detail: String(localized: "carplay.vlcDetail"),
+        let vlc = playable(String(localized: "VLC receiver probe · unproven"),
+                           detail: String(localized: "Physical picture and sound verification required"),
                            url: DiagnosticSample.url, engine: .vlc)
-        let browse = CPListItem(text: String(localized: "library.title"), detailText: String(localized: "carplay.nativePlaylist"))
+        let browse = CPListItem(text: String(localized: "Channels"), detailText: String(localized: "Native playback · format support varies"))
         browse.accessoryType = .disclosureIndicator
         browse.handler = { [weak self] _, completion in
             defer { completion() }
@@ -87,7 +89,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
 
     private func openChannels() {
         guard let controller else { return }
-        let list = CPListTemplate(title: String(localized: "library.title"), sections: [])
+        let list = CPListTemplate(title: String(localized: "Channels"), sections: [])
         channelList = list
         page = 0
         rebuildChannels()
@@ -105,10 +107,10 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
             guard let url = channel.url else { return nil }
             return playable(channel.name, detail: channel.group, url: url, engine: .native)
         }
-        if page > 0 { rows.insert(pageItem("carplay.previous", delta: -1), at: 0) }
-        if end < model.channels.count { rows.append(pageItem("carplay.next", delta: 1)) }
+        if page > 0 { rows.insert(pageItem("Previous channels", delta: -1), at: 0) }
+        if end < model.channels.count { rows.append(pageItem("More channels", delta: 1)) }
         list.showsSpinnerWhileEmpty = model.loading
-        list.emptyViewTitleVariants = [String(localized: model.loading ? "playlist.loading" : "carplay.setup")]
+        list.emptyViewTitleVariants = [String(localized: model.loading ? "Loading playlist…" : "Add or reload a playlist on your iPhone.")]
         list.updateSections(rows.isEmpty ? [] : [CPListSection(items: rows)])
     }
 

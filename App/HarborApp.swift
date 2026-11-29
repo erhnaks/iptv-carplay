@@ -6,7 +6,6 @@ struct HarborApp: App {
     var body: some Scene {
         WindowGroup {
             LibraryView(model: model)
-                .tint(.teal)
                 .task { model.start() }
         }
     }

@@ -10,8 +10,10 @@
 		10269455E4DF5BBA86FD253C /* PlaybackEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 635AF662943FFD78D0453A45 /* PlaybackEngine.swift */; };
 		30888AA25D725842FDAE6C21 /* VLCPlaybackEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66330571E149EA0AD49B74C8 /* VLCPlaybackEngine.swift */; };
 		3E5AAAEE21AD296914F65D7C /* HarborApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D281697F7F4D45CF58DD93 /* HarborApp.swift */; };
+		461DC5BF749514E264C0FF67 /* PlaylistInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB56F40BDFA9BF68100C7844 /* PlaylistInput.swift */; };
 		59CBF0DAA4D937AF800C79B0 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = E60A0B5E59C49D5EB071070C /* Localizable.strings */; };
 		61E95C18F8422A6A3545A2AC /* VLCKit-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 2FBAAB2BCCD9B9C14151C9E4 /* VLCKit-LICENSE.txt */; };
+		628D177D95523BE97E272956 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2AB162AE992CDE79C289E7 /* SetupView.swift */; };
 		67F0B085D905541A44566702 /* ConnectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DA02D2A3177A86C983DF64E /* ConnectionStore.swift */; };
 		79E6C98BF2F69E9C89E70D1B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 29A3F3B03FCF2169F13F12D4 /* Foundation.framework */; };
 		7D0CA8AA9DFE0A34C2B54A16 /* HarborUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2850C45AE1ED6DF3C2FB666 /* HarborUITests.swift */; };
@@ -28,6 +30,7 @@
 		B43124BAE440224C488CCF53 /* CarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6386A4D396B463AC1F9C1DA8 /* CarPlaySceneDelegate.swift */; };
 		C4BC7225A4C5BC9DCBDB5106 /* PlaybackCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FE1F2031DAC3A01DEA0054D /* PlaybackCoordinator.swift */; };
 		CCBBAC0C804D734654537617 /* ThirdPartyNotices.txt in Resources */ = {isa = PBXBuildFile; fileRef = CD1635E490D3E29B3992CE5E /* ThirdPartyNotices.txt */; };
+		E30FC57BAB83B73C596E86F2 /* LibraryCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BD3393F9EAC4E06304D12FE /* LibraryCatalog.swift */; };
 		E4661A8D34AD4609C3867BDD /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = CA6F818F7717BFB11FF83229 /* InfoPlist.strings */; };
 		EDFC8CE3B83EEC56CF6201A0 /* CategoryOrganizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44F6C4803635E8668E78A320 /* CategoryOrganizer.swift */; };
 		FD2EC3D83C3942B5A5678136 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79E404504AB69A808057C3ED /* LibraryView.swift */; };
@@ -48,7 +51,9 @@
 		08D281697F7F4D45CF58DD93 /* HarborApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HarborApp.swift; sourceTree = "<group>"; };
 		0FD7053C5EBFCFDE77BA2BCE /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		110439C97E3D21C0D1CF2EFD /* NativePlaybackEngine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NativePlaybackEngine.swift; path = Playback/NativePlaybackEngine.swift; sourceTree = "<group>"; };
+		1A2AB162AE992CDE79C289E7 /* SetupView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
 		29A3F3B03FCF2169F13F12D4 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		2BD3393F9EAC4E06304D12FE /* LibraryCatalog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LibraryCatalog.swift; path = Core/LibraryCatalog.swift; sourceTree = "<group>"; };
 		2FBAAB2BCCD9B9C14151C9E4 /* VLCKit-LICENSE.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = "VLCKit-LICENSE.txt"; sourceTree = "<group>"; };
 		32AA9F12005CBFA28D0982F2 /* DiagnosticsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DiagnosticsView.swift; sourceTree = "<group>"; };
 		3AEF194256DBE070CAA88753 /* XtreamService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = XtreamService.swift; path = Core/XtreamService.swift; sourceTree = "<group>"; };
@@ -72,6 +77,7 @@
 		D2850C45AE1ED6DF3C2FB666 /* HarborUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HarborUITests.swift; sourceTree = "<group>"; };
 		F4407A6AED3142AD76EB7435 /* tr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		F9E1BB134646EF4A7C22E2B5 /* HarborUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HarborUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FB56F40BDFA9BF68100C7844 /* PlaylistInput.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PlaylistInput.swift; path = Core/PlaylistInput.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -172,6 +178,9 @@
 				66330571E149EA0AD49B74C8 /* VLCPlaybackEngine.swift */,
 				995776866C785089B7961818 /* Resources */,
 				90E3AE7C000C0E66391FBF46 /* Assets.xcassets */,
+				2BD3393F9EAC4E06304D12FE /* LibraryCatalog.swift */,
+				FB56F40BDFA9BF68100C7844 /* PlaylistInput.swift */,
+				1A2AB162AE992CDE79C289E7 /* SetupView.swift */,
 			);
 			name = App;
 			path = App;
@@ -303,6 +312,9 @@
 				10269455E4DF5BBA86FD253C /* PlaybackEngine.swift in Sources */,
 				85D2B70C4D7069C0058C9708 /* PlayerView.swift in Sources */,
 				30888AA25D725842FDAE6C21 /* VLCPlaybackEngine.swift in Sources */,
+				E30FC57BAB83B73C596E86F2 /* LibraryCatalog.swift in Sources */,
+				461DC5BF749514E264C0FF67 /* PlaylistInput.swift in Sources */,
+				628D177D95523BE97E272956 /* SetupView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

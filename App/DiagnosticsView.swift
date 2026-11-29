@@ -8,53 +8,53 @@ struct DiagnosticsView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("diagnostics.controls") {
-                    Button("diagnostics.nativeSample", systemImage: "play.rectangle") {
+                Section("Playback controls") {
+                    Button("Play native HLS sample", systemImage: "play.rectangle") {
                         dismiss()
                         // Let the diagnostic sheet close before presenting the player.
                         Task { @MainActor in
                             try? await Task.sleep(for: .milliseconds(400))
-                            playback.play(url: DiagnosticSample.url, title: String(localized: "diagnostics.sampleTitle"), using: .native)
+                            playback.play(url: DiagnosticSample.url, title: String(localized: "BipBop · Apple HLS sample"), using: .native)
                         }
                     }.accessibilityIdentifier("nativeSample")
-                    Button("diagnostics.vlcSample", systemImage: "play.tv") {
+                    Button("Play sample with VLC", systemImage: "play.tv") {
                         dismiss()
                         Task { @MainActor in
                             try? await Task.sleep(for: .milliseconds(400))
-                            playback.play(url: DiagnosticSample.url, title: String(localized: "diagnostics.sampleTitle"), using: .vlc)
+                            playback.play(url: DiagnosticSample.url, title: String(localized: "BipBop · Apple HLS sample"), using: .vlc)
                         }
                     }.accessibilityIdentifier("vlcSample")
-                    Text("diagnostics.sampleSource").font(.caption).foregroundStyle(.secondary)
+                    Text("Both controls use the same public HTTPS HLS sample from Apple.").font(.caption).foregroundStyle(.secondary)
                 }
                 #if HARBOR_CARPLAY
-                Section("diagnostics.session") {
-                    LabeledContent("diagnostics.connected", value: yesNo(playback.carConnected))
-                    LabeledContent("diagnostics.videoCapability", value: yesNo(playback.carSupportsVideo))
-                    LabeledContent("diagnostics.external", value: yesNo(playback.externalPlaybackActive))
-                    LabeledContent("diagnostics.localVideo", value: yesNo(playback.localVideo))
-                    LabeledContent("diagnostics.audioRoute", value: playback.routeSummary.isEmpty ? String(localized: "diagnostics.none") : playback.routeSummary)
+                Section("Current signals") {
+                    LabeledContent("CarPlay connected", value: yesNo(playback.carConnected))
+                    LabeledContent("Vehicle video capability", value: yesNo(playback.carSupportsVideo))
+                    LabeledContent("Native external playback", value: yesNo(playback.externalPlaybackActive))
+                    LabeledContent("VLC local video output", value: yesNo(playback.localVideo))
+                    LabeledContent("Audio port types", value: playback.routeSummary.isEmpty ? String(localized: "No active playback") : playback.routeSummary)
                 }
                 Section {
-                    Text("diagnostics.nativeScope")
-                    Text("diagnostics.vlcUnproven")
-                    Text("diagnostics.vehicleSupport")
+                    Text("The native HLS control diagnoses routing on supported hardware. It doesn't establish general IPTV format support. External playback status alone doesn't prove picture and sound.")
+                    Text("VLC-to-CarPlay video is unproven. Phone video, an audio route, AirPlay audio, and screen mirroring do not establish receiver video delivery. Confirm picture and sound on supported physical hardware.")
+                    Text("Video needs a compatible vehicle and the system's permission while parked. Ordinary CarPlay support, including in a Honda, doesn't establish video support.")
                 }
                 #endif
                 Section {
-                    Button("licenses.title") { notices = true }
+                    Button("Open-source licenses") { notices = true }
                     #if HARBOR_CARPLAY
-                    Link("diagnostics.appleGuide", destination: URL(string: "https://developer.apple.com/carplay/")!)
+                    Link("CarPlay developer information", destination: URL(string: "https://developer.apple.com/carplay/")!)
                     #endif
                 }
             }
-            .navigationTitle("diagnostics.title")
+            .navigationTitle("Playback checks")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { Button("action.done") { dismiss() } }
+            .toolbar { Button("Done") { dismiss() } }
             .sheet(isPresented: $notices) { LicensesView() }
         }
     }
 
-    private func yesNo(_ value: Bool) -> String { String(localized: value ? "diagnostics.yes" : "diagnostics.no") }
+    private func yesNo(_ value: Bool) -> String { String(localized: value ? "Yes" : "No") }
 }
 
 private struct LicensesView: View {
@@ -67,8 +67,8 @@ private struct LicensesView: View {
                     Text(verbatim: read("VLCKit-LICENSE"))
                 }.font(.caption).textSelection(.enabled).padding()
             }
-            .navigationTitle("licenses.title")
-            .toolbar { Button("action.done") { dismiss() } }
+            .navigationTitle("Open-source licenses")
+            .toolbar { Button("Done") { dismiss() } }
         }
     }
     private func read(_ name: String) -> String {
