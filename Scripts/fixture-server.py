@@ -4,6 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 import json
 import time
+import threading
 
 SAMPLE = "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8"
 PLAYLIST = f'\ufeff#EXTM3U\n#EXTINF:-1 group-title="Test, channels",Harbor test channel\n{SAMPLE}\n#EXTINF:-1 group-title="Test, channels",Second test channel\n{SAMPLE}\n#EXTINF:-1 group-title="Sports",Sports test channel\n{SAMPLE}\n#EXTINF:-1,No group test channel\n{SAMPLE}\n#EXTINF:-1 tvg-type="movie" group-title="Movies",M3U test movie\n{SAMPLE}\n#EXTINF:-1 tvg-type="series" group-title="Series",M3U test episode\n{SAMPLE}\n'.encode()
@@ -34,6 +35,8 @@ def api(query):
     return []
 
 class Fixture(BaseHTTPRequestHandler):
+    integrity_counts = {}
+    integrity_lock = threading.Lock()
     def do_GET(self):
         parsed = urlparse(self.path)
         if parsed.path in ("/playlist.m3u", "/panel/get.php", "/large.m3u", "/slow.m3u"):
@@ -54,8 +57,26 @@ class Fixture(BaseHTTPRequestHandler):
                     pass
             else:
                 self.wfile.write(payload)
-        elif parsed.path == "/panel/player_api.php":
-            payload = json.dumps(api(parse_qs(parsed.query))).encode()
+        elif parsed.path in ("/panel/player_api.php", "/integrity-refresh/player_api.php", "/vod-only/player_api.php"):
+            query = parse_qs(parsed.query)
+            result = api(query)
+            if parsed.path == "/vod-only/player_api.php" and query.get("action", [None])[0] in ("get_live_categories", "get_live_streams"):
+                result = []
+            if parsed.path == "/integrity-refresh/player_api.php":
+                action = query.get("action", ["auth"])[0]
+                with self.integrity_lock:
+                    count = self.integrity_counts.get(action, 0) + 1
+                    self.integrity_counts[action] = count
+                if action == "get_live_streams":
+                    if count == 2:
+                        result = [result[0], None]
+                    elif count == 3:
+                        result = []
+                elif action == "get_live_categories" and count == 4:
+                    self.send_response(503)
+                    self.end_headers()
+                    return
+            payload = json.dumps(result).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(payload)))

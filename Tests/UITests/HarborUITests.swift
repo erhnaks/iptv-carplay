@@ -41,7 +41,7 @@ final class HarborUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(row.waitForExistence(timeout: 30), "Connection must survive process restart")
         app.buttons["chooseCategory"].tap()
-        app.buttons["category-m3u:sports"].tap()
+        app.buttons["category-m3u:Sports"].tap()
         XCTAssertTrue(app.buttons["channel-2"].waitForExistence(timeout: 5))
         XCTAssertFalse(row.exists)
         app.buttons["chooseCategory"].tap()
@@ -92,7 +92,9 @@ final class HarborUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Xtream series"].waitForExistence(timeout: 20))
         app.staticTexts["Xtream series"].tap()
         XCTAssertTrue(app.buttons["episode-0"].waitForExistence(timeout: 20))
-        XCTAssertTrue(app.staticTexts["S01E01 · Pilot"].exists)
+        XCTAssertTrue(app.staticTexts["Pilot"].exists)
+        XCTAssertLessThan(app.buttons["episode-0"].frame.minY, app.buttons["episode-1"].frame.minY)
+        XCTAssertTrue(app.buttons["episode-0"].label.contains("Second season"))
         let episodesShot = XCTAttachment(screenshot: app.screenshot())
         episodesShot.name = "xtreamEpisodes"; episodesShot.lifetime = .keepAlways; add(episodesShot)
         app.terminate(); app.launch()
@@ -162,7 +164,7 @@ final class HarborUITests: XCTestCase {
         let categorySearch = app.searchFields.firstMatch
         categorySearch.tap()
         categorySearch.typeText("Group 99")
-        app.buttons["category-m3u:group 99"].tap()
+        app.buttons["category-m3u:Group%2099"].tap()
         XCTAssertTrue(app.buttons["channel-99"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["channel-0"].exists)
         let search = app.searchFields.firstMatch
@@ -298,6 +300,50 @@ final class HarborUITests: XCTestCase {
         app.buttons["settingsAddPlaylist"].tap()
         XCTAssertTrue(app.textFields["playlistName"].waitForExistence(timeout: 5))
         app.buttons["Cancel"].firstMatch.tap()
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testIncompleteEmptyAndCategoryFailureRefreshKeepExistingLibrary() {
+        continueAfterFailure = false
+        let app = cleanApp()
+        openSetup(app, url: "http://127.0.0.1:18761/integrity-refresh/get.php?username=demo&password=demo")
+        app.buttons["connectPlaylist"].tap()
+        let prompt = app.alerts["Use Xtream instead?"]
+        XCTAssertTrue(prompt.waitForExistence(timeout: 5))
+        prompt.buttons["Use Xtream"].firstMatch.tap()
+        finishImport(app)
+        for _ in 0..<3 {
+            XCTAssertTrue(app.staticTexts["Xtream news"].waitForExistence(timeout: 10))
+            XCTAssertTrue(app.staticTexts["Xtream sports"].exists)
+            app.tabBars.buttons["Settings"].tap()
+            app.buttons["refreshPlaylist"].tap()
+            let error = app.alerts["Couldn't continue"]
+            XCTAssertTrue(error.waitForExistence(timeout: 20))
+            error.buttons["OK"].tap()
+            app.tabBars.buttons["Live TV"].tap()
+        }
+        XCTAssertTrue(app.staticTexts["Xtream news"].exists)
+        XCTAssertTrue(app.staticTexts["Xtream sports"].exists)
+        app.buttons["chooseCategory"].tap()
+        XCTAssertTrue(app.buttons["category-provider:2"].exists)
+        XCTAssertTrue(app.buttons["category-provider:1"].exists)
+        app.buttons["Done"].tap()
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testAuthenticatedVODOnlyAccountCanImportAndBrowseMovies() {
+        continueAfterFailure = false
+        let app = cleanApp()
+        openSetup(app, url: "http://127.0.0.1:18761/vod-only/get.php?username=demo&password=demo")
+        app.buttons["connectPlaylist"].tap()
+        let prompt = app.alerts["Use Xtream instead?"]
+        XCTAssertTrue(prompt.waitForExistence(timeout: 5))
+        prompt.buttons["Use Xtream"].firstMatch.tap()
+        finishImport(app)
+        app.tabBars.buttons["Movies"].tap()
+        XCTAssertTrue(app.staticTexts["Xtream movie"].waitForExistence(timeout: 20))
         removeConnection(app)
     }
 

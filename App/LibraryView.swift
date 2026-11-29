@@ -23,6 +23,10 @@ enum HarborStyle {
     static let card = Color(uiColor: .secondarySystemGroupedBackground)
 }
 
+extension Channel {
+    var displayTitle: String { name.isEmpty ? String(localized: "Untitled item") : name }
+}
+
 private enum AppAppearance: String, CaseIterable {
     case system, light, dark
     var title: String {
@@ -166,7 +170,7 @@ private struct LibraryBrowser: View {
                         } else {
                             Button {
                                 guard let url = channel.url else { return }
-                                model.playback.play(url: url, title: channel.name, using: .vlc)
+                                model.playback.play(url: url, title: channel.displayTitle, using: .vlc)
                             } label: { LibraryRow(channel: channel) }
                                 .buttonStyle(.plain).disabled(channel.url == nil)
                                 .accessibilityIdentifier("channel-\(channel.id)")
@@ -229,7 +233,7 @@ private struct LibraryRow: View {
         HStack(spacing: 14) {
             ChannelArtwork(channel: channel).frame(width: 58, height: 58)
             VStack(alignment: .leading, spacing: 5) {
-                Text(verbatim: channel.name).font(.body.weight(.medium)).foregroundStyle(.primary).lineLimit(2)
+                Text(verbatim: channel.displayTitle).font(.body.weight(.medium)).foregroundStyle(.primary).lineLimit(2)
                 if let group = channel.group {
                     Text(verbatim: group).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
@@ -395,14 +399,14 @@ private struct SeriesView: View {
                 ForEach(episodes.prefix(displayed)) { episode in
                     Button {
                         guard let url = episode.url else { return }
-                        model.playback.play(url: url, title: episode.name, using: .vlc)
+                        model.playback.play(url: url, title: episode.displayTitle, using: .vlc)
                     } label: { LibraryRow(channel: episode) }
                         .buttonStyle(.plain).accessibilityIdentifier("episode-\(episode.id)")
                 }
                 if displayed < episodes.count { Button("Show more") { displayed += 100 } }
             }
         }
-        .navigationTitle(series.name).navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(series.displayTitle).navigationBarTitleDisplayMode(.inline)
         .overlay {
             if loading { ProgressView("Loading episodes…") }
             else if episodes.isEmpty {

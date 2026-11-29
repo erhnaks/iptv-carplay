@@ -11,12 +11,17 @@ struct Channel: Identifiable, Equatable, Sendable {
     let artworkURL: URL?
     /// An explicitly advertised provider HLS alternative, never guessed from a suffix.
     let carPlayURL: URL?
+    let provider: ProviderRecord?
+    let categoryIDs: [String]
 
     init(id: Int, name: String, group: String?, url: URL?, kind: ContentKind = .live,
-         categoryID: String? = nil, seriesID: String? = nil, artworkURL: URL? = nil, carPlayURL: URL? = nil) {
+         categoryID: String? = nil, seriesID: String? = nil, artworkURL: URL? = nil, carPlayURL: URL? = nil,
+         provider: ProviderRecord? = nil, categoryIDs: [String]? = nil) {
         self.id = id; self.name = name; self.group = group; self.url = url
         self.kind = kind; self.categoryID = categoryID; self.seriesID = seriesID; self.artworkURL = artworkURL
         self.carPlayURL = carPlayURL
+        self.provider = provider
+        self.categoryIDs = categoryIDs ?? categoryID.map { [$0] } ?? []
     }
 }
 
@@ -49,6 +54,19 @@ struct PlaylistImport: Sendable {
     let channels: [Channel]
     let warningCount: Int
     var categories: [LibraryCategory] = []
+    var complete = true
+    var headerAttributes: [String: String] = [:]
+    var authenticatedAccount = false
+
+    /// Until staged persistence arrives, never promote a partial/empty response
+    /// over a populated section. An empty new connection needs explicit account
+    /// validation so legitimate VOD-only accounts can reach Movies/Series.
+    func validateReplacement(previousCount: Int, savingConnection: Bool, replacingSavedConnection: Bool = false) throws {
+        if (!complete && (previousCount > 0 || replacingSavedConnection)) ||
+            (channels.isEmpty && (previousCount > 0 || (savingConnection && (!complete || !authenticatedAccount)))) {
+            throw PlaylistError.providerResponse
+        }
+    }
 }
 
 actor PlaylistService {
@@ -82,13 +100,16 @@ actor PlaylistService {
         var channels: [Channel] = [], skipped = 0
         do {
             let result = try M3UParser.parse(contentsOf: file, baseURL: baseURL) { entry in
-                if let channel = channel(entry, id: channels.count) { channels.append(channel) }
-                else { skipped += 1 }
+                let channel = channel(entry, id: channels.count)
+                if channel.url == nil { skipped += 1 }
+                channels.append(channel)
             }
             guard !result.isHLSManifest else { throw PlaylistError.hlsManifest }
             guard !channels.isEmpty else { throw PlaylistError.noChannels }
             return PlaylistImport(channels: channels, warningCount: result.warningCounts.values.reduce(0, +) + skipped,
-                                  categories: CategoryOrganizer.organize(channels))
+                                  categories: CategoryOrganizer.organize(channels),
+                                  complete: complete(result.warningCounts, unannotated: result.unannotatedEntryCount),
+                                  headerAttributes: result.headerAttributes)
         } catch M3UFileParseError.invalidUTF8 { throw PlaylistError.invalidEncoding }
     }
 
@@ -99,21 +120,35 @@ actor PlaylistService {
         guard !result.isHLSManifest else { throw PlaylistError.hlsManifest }
         var channels: [Channel] = [], skipped = 0
         for entry in result.entries {
-            if let channel = channel(entry, id: channels.count) { channels.append(channel) }
-            else { skipped += 1 }
+            let channel = channel(entry, id: channels.count)
+            if channel.url == nil { skipped += 1 }
+            channels.append(channel)
         }
         guard !channels.isEmpty else { throw PlaylistError.noChannels }
         return PlaylistImport(channels: channels, warningCount: result.warningCounts.values.reduce(0, +) + skipped,
-                              categories: CategoryOrganizer.organize(channels))
+                              categories: CategoryOrganizer.organize(channels),
+                              complete: complete(result.warningCounts, unannotated: result.unannotatedEntryCount),
+                              headerAttributes: result.headerAttributes)
     }
 
-    private static func channel(_ entry: M3UEntry, id: Int) -> Channel? {
-        guard ["http", "https", "rtsp", "rtmp", "rtp", "udp"].contains(entry.streamURL.scheme?.lowercased() ?? ""),
-              entry.streamURL.host != nil else { return nil }
-        return Channel(id: id, name: entry.title.isEmpty ? (entry.tvgName ?? entry.streamURL.host ?? "") : entry.title,
-                       group: CategoryOrganizer.clean(entry.groupTitle), url: entry.streamURL,
+    private static func complete(_ counts: [M3UParseWarningReason: Int], unannotated: Int) -> Bool {
+        counts.allSatisfy { reason, count in
+            // Malformed optional EXTINF does not invalidate retained absolute
+            // URLs. Only discarded URL records make the response incomplete.
+            reason != .invalidURL && (reason != .orphanURL || count == unannotated)
+        }
+    }
+
+    private static func channel(_ entry: M3UEntry, id: Int) -> Channel {
+        var metadata: [String: Any] = ["title": entry.title, "attributes": entry.attributes]
+        if let duration = entry.duration, duration.isFinite { metadata["duration"] = duration }
+        return Channel(id: id, name: entry.title.isEmpty ? (entry.tvgName ?? "") : entry.title,
+                       group: entry.groupTitle, url: ProviderFields.mediaURL(entry.streamURL.absoluteString),
                        kind: ContentKind.classify(entry), categoryID: CategoryOrganizer.m3uID(entry.groupTitle),
-                       artworkURL: entry.tvgLogo.flatMap { URL(string: $0, relativeTo: entry.streamURL)?.absoluteURL }.flatMap(httpArtworkURL))
+                       artworkURL: entry.tvgLogo.flatMap { URL(string: $0, relativeTo: entry.streamURL)?.absoluteURL }.flatMap(httpArtworkURL),
+                       provider: ProviderRecord(id: entry.tvgID, categoryIDs: entry.groupTitle.map { [$0] } ?? [],
+                                                originalURL: entry.originalURL, order: id,
+                                                metadata: ProviderFields.metadata(metadata)))
     }
 }
 

@@ -5,16 +5,24 @@ struct LibrarySection: Sendable {
     let channels: [Channel]
     let categories: [LibraryCategory]
     let warningCount: Int
+    let headerAttributes: [String: String]
     private let categoryOffsets: [String: [Int]]
+    private let categorySources: [String: String]
 
-    init(channels: [Channel], categories: [LibraryCategory], warningCount: Int = 0) throws {
+    init(channels: [Channel], categories: [LibraryCategory], warningCount: Int = 0, headerAttributes: [String: String] = [:]) throws {
         self.channels = channels
         self.categories = categories
         self.warningCount = warningCount
+        self.headerAttributes = headerAttributes
+        var sources: [String: String] = [:]
+        for category in categories { sources[category.id] = category.contentID }
+        categorySources = sources
         var offsets: [String: [Int]] = [:]
         for (offset, channel) in channels.enumerated() {
             if offset.isMultiple(of: 256) { try Task.checkCancellation() }
-            offsets[channel.categoryID ?? CategoryOrganizer.uncategorized, default: []].append(offset)
+            for id in Set(channel.categoryIDs.isEmpty ? [CategoryOrganizer.uncategorized] : channel.categoryIDs) {
+                offsets[id, default: []].append(offset)
+            }
         }
         categoryOffsets = offsets
     }
@@ -22,7 +30,8 @@ struct LibrarySection: Sendable {
     func matching(categoryID: String?, query: String) throws -> [Channel] {
         let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
         if categoryID == nil && query.isEmpty { return channels }
-        let offsets = categoryID.map { categoryOffsets[$0] ?? [] }
+        let contentID = categoryID.map { categorySources[$0] ?? $0 }
+        let offsets = contentID.map { categoryOffsets[$0] ?? [] }
         var result: [Channel] = []
         // Filtering runs on a detached task; never on SwiftUI's rendering path.
         for position in 0..<(offsets?.count ?? channels.count) {
@@ -47,7 +56,8 @@ enum LibraryCatalog {
         for kind in ContentKind.allCases {
             let channels = grouped[kind] ?? []
             result[kind] = try LibrarySection(channels: channels,
-                categories: xtream ? snapshot.categories : CategoryOrganizer.organize(channels), warningCount: snapshot.warningCount)
+                categories: xtream ? snapshot.categories : CategoryOrganizer.organize(channels), warningCount: snapshot.warningCount,
+                headerAttributes: snapshot.headerAttributes)
         }
         return result
     }

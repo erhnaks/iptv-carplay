@@ -20,6 +20,7 @@ source += library[library.index('private enum AppAppearance:'):library.index('st
 source += library[library.index('private struct SettingsView:'):library.index('private struct SeriesView:')]
 literals = set(re.findall(r'"((?:[^"\\]|\\.)*)"', source))
 required = literals.intersection(english)
+required.add('Untitled item')
 format_pattern = re.compile(r'%(?:\d+\$)?(?:\.\d+)?[@dfu]')
 for language in LANGUAGES:
     translated = catalog(language)

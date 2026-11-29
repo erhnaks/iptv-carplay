@@ -116,7 +116,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         var rows = model.channels[start..<end].compactMap { channel -> CPListItem? in
             guard let url = channel.url else { return nil }
             let engine: PlaybackCoordinator.Engine = preparation == .native ? .native : .compatibility
-            return playable(channel.name, detail: channel.group,
+            return playable(channel.displayTitle, detail: channel.group,
                             url: preparation == .native ? (channel.carPlayURL ?? url) : url, engine: engine,
                             preferredNativeURL: channel.carPlayURL)
         }

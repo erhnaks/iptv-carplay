@@ -26,6 +26,7 @@
 		82ACDAA9D98FE9BED2EB36A9 /* TransportStreamSegmenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E399C0BF14C88028F4513F7 /* TransportStreamSegmenter.swift */; };
 		85D2B70C4D7069C0058C9708 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50429FBC88A46EA44DEA8939 /* PlayerView.swift */; };
 		874F991F6D5AEC4069D1CF25 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 90E3AE7C000C0E66391FBF46 /* Assets.xcassets */; };
+		8A2BFC41C3E1CCC773073CBD /* ProviderRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2300DDCA723642672568BF2C /* ProviderRecord.swift */; };
 		8BA6B437B9846803F598CCCD /* SubscriptionViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9AC44A09716FC7B4AB312D /* SubscriptionViews.swift */; };
 		8DFAECA50369B8EAF60C9835 /* VLCKitSPM in Frameworks */ = {isa = PBXBuildFile; productRef = D44A8B9461DA941FEFBD14DA /* VLCKitSPM */; };
 		8E3B93607322CDF04B4DA40C /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB12D1A7B99CAE5A6A0ECAE /* AppModel.swift */; };
@@ -44,6 +45,7 @@
 		C4BC7225A4C5BC9DCBDB5106 /* PlaybackCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FE1F2031DAC3A01DEA0054D /* PlaybackCoordinator.swift */; };
 		CCBBAC0C804D734654537617 /* ThirdPartyNotices.txt in Resources */ = {isa = PBXBuildFile; fileRef = CD1635E490D3E29B3992CE5E /* ThirdPartyNotices.txt */; };
 		D1DB666B9A62D472407601B8 /* Subscriptions.strings in Resources */ = {isa = PBXBuildFile; fileRef = 0236AA553449B6E39EDC2DEE /* Subscriptions.strings */; };
+		D81001B97CFFB0AEB740A3D1 /* ProviderPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = E50A8C85A63654C495DB0CD6 /* ProviderPayload.swift */; };
 		DF4FE3C2615F02B8673223FC /* SubscriptionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA1561210D14AA560667CBDF /* SubscriptionStore.swift */; };
 		E30FC57BAB83B73C596E86F2 /* LibraryCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BD3393F9EAC4E06304D12FE /* LibraryCatalog.swift */; };
 		E4661A8D34AD4609C3867BDD /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = CA6F818F7717BFB11FF83229 /* InfoPlist.strings */; };
@@ -74,6 +76,7 @@
 		126F23F148F88FFC53057B63 /* pt */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = pt; path = pt.lproj/Subscriptions.strings; sourceTree = "<group>"; };
 		1A2AB162AE992CDE79C289E7 /* SetupView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
 		1F68760CBA7ED3FAFC2F1818 /* it */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
+		2300DDCA723642672568BF2C /* ProviderRecord.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ProviderRecord.swift; path = Core/ProviderRecord.swift; sourceTree = "<group>"; };
 		293108E6278979C7B5065973 /* BridgeSourceResolver.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BridgeSourceResolver.swift; path = Core/BridgeSourceResolver.swift; sourceTree = "<group>"; };
 		296D41038727B8AB0D9C84EE /* tr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Subscriptions.strings; sourceTree = "<group>"; };
 		29A3F3B03FCF2169F13F12D4 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
@@ -133,6 +136,7 @@
 		D50EEB278487C97A1E8DA936 /* sv */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = sv; path = sv.lproj/Subscriptions.strings; sourceTree = "<group>"; };
 		D767D5D161623F0F19870F17 /* pl */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/Localizable.strings; sourceTree = "<group>"; };
 		DFB2718C47B5480FC732AFA1 /* BridgeHTTPServer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BridgeHTTPServer.swift; path = Playback/BridgeHTTPServer.swift; sourceTree = "<group>"; };
+		E50A8C85A63654C495DB0CD6 /* ProviderPayload.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ProviderPayload.swift; path = Core/ProviderPayload.swift; sourceTree = "<group>"; };
 		EA1561210D14AA560667CBDF /* SubscriptionStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SubscriptionStore.swift; path = Subscriptions/SubscriptionStore.swift; sourceTree = "<group>"; };
 		F4407A6AED3142AD76EB7435 /* tr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		F5600559343303982DD82966 /* CompatibilityPlaybackEngine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CompatibilityPlaybackEngine.swift; path = Playback/CompatibilityPlaybackEngine.swift; sourceTree = "<group>"; };
@@ -263,6 +267,8 @@
 				EA1561210D14AA560667CBDF /* SubscriptionStore.swift */,
 				5A9AC44A09716FC7B4AB312D /* SubscriptionViews.swift */,
 				9A396990CDA202D16F9870CD /* PlaybackAccess.swift */,
+				2300DDCA723642672568BF2C /* ProviderRecord.swift */,
+				E50A8C85A63654C495DB0CD6 /* ProviderPayload.swift */,
 			);
 			name = App;
 			path = App;
@@ -434,6 +440,8 @@
 				DF4FE3C2615F02B8673223FC /* SubscriptionStore.swift in Sources */,
 				8BA6B437B9846803F598CCCD /* SubscriptionViews.swift in Sources */,
 				FD50C55DCAE240DFAA3B1716 /* PlaybackAccess.swift in Sources */,
+				8A2BFC41C3E1CCC773073CBD /* ProviderRecord.swift in Sources */,
+				D81001B97CFFB0AEB740A3D1 /* ProviderPayload.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

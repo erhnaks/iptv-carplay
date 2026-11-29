@@ -116,6 +116,11 @@ final class AppModel: ObservableObject {
                         self.importProgress = update
                     }
                 }
+                let previousCount = candidate != connection ? 0 : candidate.isXtream
+                    ? cache[kind]?.channels.count ?? 0
+                    : m3uCatalog.values.reduce(0) { $0 + $1.channels.count }
+                try result.validateReplacement(previousCount: previousCount, savingConnection: persist,
+                                               replacingSavedConnection: persist && connection != nil)
                 importProgress = ImportProgress(stage: .organizing)
                 let preparation = Task.detached(priority: .userInitiated) {
                     try LibraryCatalog.prepare(result, xtream: candidate.isXtream)

@@ -4,6 +4,42 @@ Harbor IPTV is an independent iPhone app, bundle ID `com.erhan.harboriptv`. Curr
 
 The latest signed build was installed and launched on the cable-connected **iPhone 12 Pro, iOS 27.2.1** (updated by the user from iOS 26.5.2). Its existing saved connection was not removed by device tests. No provider credentials were copied from NextGen. Initial automated checks used synthetic fixtures; subsequent opt-in verification of a user-supplied source is recorded below.
 
+## Provider integrity, Phase 1 — 29 November 2026
+
+The owner approved the audit's first implementation phase. No database, persistent catalogue cache, category-on-demand networking, shelf redesign or detail-screen implementation is included in this slice.
+
+Provider provenance is separate from UI identity. Immutable provenance records are shared between catalogue projections; encoded metadata is copied into compact buffers, and per-record/line autorelease pools bound Foundation temporaries during import. `Channel.id` remains an internal response position; `ProviderRecord` retains raw provider IDs, category memberships, declared containers, supplied source URLs, source positions and opaque row metadata. Keyed-response map keys are retained separately, without guessing that they are stream IDs. M3U header attributes survive catalogue preparation, and item attributes, duration and original relative/absolute URL text are retained. Opaque provider metadata is untrusted, potentially sensitive and never automatically rendered or logged. Missing names use a translated interface placeholder rather than a fabricated provider title.
+
+Large numeric IDs no longer pass through Double. Declared extensions keep their case, and supplied URLs retain their original path/query/fragment. A present invalid or unsupported source string remains unplayable; it is not replaced with a generated endpoint. Null/non-string source flags remain metadata rather than invented URL strings. Documented Xtream endpoint construction applies only when no source URL was supplied; no default extension is invented. Explicit output selection and provider output-list order are respected. A separately advertised CarPlay HLS alternative remains separate from the original source.
+
+Duplicate stream records are retained, including exact duplicates. Empty and duplicate category records retain provider order. Conflicting duplicate categories share their provider-ID membership because the response does not identify a distinct owner. M3U groups keep distinct source spelling, whitespace and Unicode bytes. Multiple category memberships do not duplicate catalogue records. Episodes keep source order; an explicit seasons array is authoritative, with unmatched groups retained afterward in encounter order. Without an explicit seasons array, map encounter order is retained without claiming that JSON object keys imply numeric ordering. Missing season/episode numbers remain missing.
+
+Recognized plain/wrapped arrays, single records and keyed maps tolerate individual malformed rows, null/empty aliases and inconsistent scalar types. Catalogue families select their own response envelopes. The order scanner delegates JSON value decoding to Foundation and normalizes UTF-8/16/32 encodings, including BOMs. Malformed optional M3U EXTINF does not hide valid absolute stream URLs; HTML/error text is not invented into a relative stream.
+
+Until staged persistence is implemented, a populated section rejects empty/incomplete replacement responses and retains its previous snapshot. Replacing an existing saved connection also rejects incomplete results. A partial nonempty first import may display valid records with warnings. Empty first-time content sections remain supported, while an empty new connection requires positive account validation. A positively authenticated Xtream account with a complete empty Live TV response can import and browse its VOD sections without fetching every family during setup. M3U replacement validation considers the complete catalogue across all content kinds. Explicit playlist removal remains available; there is no silent clearing or new confirmation flow.
+
+Validation: **88 core tests passed**, including 100,000 catalogue rows, 5,001 categories, 4,000 episodes, large numeric IDs, original URL/container values, duplicate records, malformed optional values, UTF-8 BOM/UTF-16/UTF-32 JSON, metadata lifetime and refresh policy. **13 distinct UI scenarios passed** across the full importer/settings/subscription suite and the focused final acceptance run. The final four checks cover M3U persistence, Xtream order/persistence, authenticated VOD-only import, and partial/empty/category-failed refresh retention. Initial test-selector and missing-subscription-fixture failures were corrected and rerun successfully.
+
+Debug, CarPlay, Release and CarPlayRelease builds passed. The three signed device artifacts passed strict signature validation; both CarPlay artifacts passed actual signed/profile Video entitlement checks. No new app-owned compiler warnings were observed. Existing MobileVLCKit header and AppIntents metadata warnings remain, also present in pre-phase build logs. Physical receiver playback and iPad rotation were not revalidated in this slice.
+
+The verified CarPlay build was installed over the existing app on the wired iPhone 12 Pro and launched normally. A later process check still found the same running process. No uninstall or user-data reset was performed. Device evidence: `device-install.json`, `device-launch.json`, `device-processes.json` in the evidence directory below.
+
+Final serial synthetic desktop measurements (`swiftc -O`, Mac16,10 / 16 GiB; one import run, three lookup/search repetitions):
+
+| Workload | Before | After |
+| --- | ---: | ---: |
+| 200,000-item file-backed M3U parse | 1,124 ms | 2,349 ms |
+| M3U harness peak RSS | 212 MiB | 304 MiB |
+| 100,000-item Xtream transform | 1,013 ms | 3,094 ms |
+| Xtream harness peak RSS | 210 MiB | 251 MiB |
+| Prepare 300,000 items / 5,000 categories | 79 ms | 133 ms |
+| Indexed category lookup, 60 results (median) | 0.018 ms | 0.019 ms |
+| Global title search, 300,000 items (median) | 404 ms | 394 ms |
+
+Raw metadata/provenance retention adds CPU and memory cost. These are not performance gains; small search differences do not establish improvement. Peak RSS includes fixture construction and full in-memory catalogue projections, not iOS app residency. No phone frame-rate/device-memory claim is made. Compact metadata buffers and shared immutable provenance avoid excessive backing-buffer retention; persistent caching and bounded database queries remain Phase 2 work.
+
+Evidence: `/tmp/harbor-integrity-phase1.l3nhzs/summary.json`, `production-manifest.json`, `core-tests-final-result.log`, `UIRegressionVerified.xcresult`, `Acceptance.xcresult`, `*-build-result.log`, `signing-*.json` and `final-*-*-resources.log`. The manifest confirms production sources stayed unchanged through final verification. Benchmark harness: `/tmp/harbor-architecture-audit.2EQmMq/main.swift`.
+
 ## Light/dark appearance and iPad support — 29 November 2026
 
 The app and UI-test targets now support iPhone and iPad in every build configuration; the project generator preserves this setting. Both app plists declare all four iPad orientations. Library navigation uses native adaptive tabs/sidebar, and the connection form and its bottom action have bounded, centered widths that shrink with the available window. Existing semantic colors and persistent System/Light/Dark settings remain in use.

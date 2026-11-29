@@ -42,4 +42,6 @@ xcodebuild -project Harbor.xcodeproj -scheme Harbor -configuration Debug \
     -only-testing:HarborUITests/HarborUITests/testImportProgressCancelRetryAndRestart \
     -only-testing:HarborUITests/HarborUITests/testFreshInstallShowsFormAndKeepsSavedConnection \
     -only-testing:HarborUITests/HarborUITests/testSettingsManagementAndAppearancePersistence \
+    -only-testing:HarborUITests/HarborUITests/testIncompleteEmptyAndCategoryFailureRefreshKeepExistingLibrary \
+    -only-testing:HarborUITests/HarborUITests/testAuthenticatedVODOnlyAccountCanImportAndBrowseMovies \
     -parallel-testing-enabled NO test
