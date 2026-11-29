@@ -173,3 +173,82 @@
 "Convert audio only · preserve video" = "Convert audio only · preserve video";
 
 "Active preparation" = "Active preparation";
+
+"Startup timing" = "Startup timing";
+
+"Timing status" = "Timing status";
+
+"Elapsed startup" = "Elapsed startup";
+
+"Paused time" = "Paused time";
+
+"Attempts" = "Attempts";
+
+"Waiting for" = "Waiting for";
+
+"Preparation" = "Preparation";
+
+"Earlier attempts" = "Earlier attempts";
+
+"Attempt elapsed" = "Attempt elapsed";
+
+"Timings can overlap and include pauses. Player and network signals do not confirm visible picture or sound." = "Timings can overlap and include pauses. Player and network signals do not confirm visible picture or sound.";
+
+"Play a title to measure startup." = "Play a title to measure startup.";
+
+"%.2f s" = "%.2f s";
+
+"Timing in progress" = "Timing in progress";
+
+"Playback signals observed" = "Playback signals observed";
+
+"Previous stream cleanup" = "Previous stream cleanup";
+
+"Source opening / preparation" = "Source opening / preparation";
+
+"Waiting for keyframe" = "Waiting for keyframe";
+
+"Preparing first chunk" = "Preparing first chunk";
+
+"Filling startup buffer" = "Filling startup buffer";
+
+"Player loading" = "Player loading";
+
+"Waiting for segment request" = "Waiting for segment request";
+
+"Sending segment response" = "Sending segment response";
+
+"Playback clock advance" = "Playback clock advance";
+
+"Source address recovery" = "Source address recovery";
+
+"Local delivery listener" = "Local delivery listener";
+
+"Source open request" = "Source open request";
+
+"Input data observed" = "Input data observed";
+
+"First prepared stream bytes" = "First prepared stream bytes";
+
+"Video track discovery" = "Video track discovery";
+
+"First independent video frame" = "First independent video frame";
+
+"First video chunk" = "First video chunk";
+
+"Startup buffer" = "Startup buffer";
+
+"Native player handoff" = "Native player handoff";
+
+"Player ready" = "Player ready";
+
+"Player reports playing" = "Player reports playing";
+
+"First playlist request" = "First playlist request";
+
+"First segment request" = "First segment request";
+
+"First segment response" = "First segment response";
+"External playback signal" = "External playback signal";
+"Backend preparation check" = "Backend preparation check";
+"Playback ended" = "Playback ended";

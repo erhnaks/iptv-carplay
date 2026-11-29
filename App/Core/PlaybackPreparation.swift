@@ -1,6 +1,6 @@
 import Foundation
 
-enum PlaybackPreparation: String, CaseIterable, Sendable {
+enum PlaybackPreparation: String, CaseIterable, Codable, Sendable {
     case native, repackage, audioOnly, convert
 
     var displayName: String {

@@ -4,10 +4,17 @@ import Darwin
 enum BridgeWorker {
     enum Failure: Error { case pipe, incompatibleVideo, stalled }
     struct Clock: Sendable { let position: Double; let ended: Bool; let paused: Bool }
+    struct Observations: Sendable {
+        var firstBytesAt: TimeInterval?
+        var videoIdentifiedAt: TimeInterval?
+        var firstKeyframeAt: TimeInterval?
+        var firstSegmentAt: TimeInterval?
+    }
     struct Progress: Sendable {
         let segments: Int; let duration: Double; let ended: Bool
         let bytes: Int; let videoType: UInt8?
         let streamTypes: [UInt8]
+        let observations: Observations
     }
 
     static func run(fifo: URL, directory: URL, remuxOnly: Bool,
@@ -21,6 +28,7 @@ enum BridgeWorker {
         var entries: [BridgePlaylist.Entry] = []
         var target = 2, total = 0, duration: Double = 0, lastData = Date()
         var bytesRead = 0, lastReport = Date.distantPast
+        var observations = Observations()
         var obsolete: [String] = []
         func save(_ segment: TransportStreamSegmenter.Segment, ended: Bool) throws {
             try segment.data.write(to: directory.appendingPathComponent(segment.filename), options: .atomic)
@@ -36,19 +44,29 @@ enum BridgeWorker {
         while !Task.isCancelled {
             let count = read(fd, &buffer, buffer.count)
             if count > 0 {
+                if observations.firstBytesAt == nil { observations.firstBytesAt = ProcessInfo.processInfo.systemUptime }
                 lastData = Date()
                 bytesRead += count
                 let segments = try segmenter.append(Data(buffer.prefix(count)))
+                if observations.videoIdentifiedAt == nil, segmenter.videoStreamType != nil {
+                    observations.videoIdentifiedAt = ProcessInfo.processInfo.systemUptime
+                }
+                if observations.firstKeyframeAt == nil, segmenter.independentStartObserved {
+                    observations.firstKeyframeAt = ProcessInfo.processInfo.systemUptime
+                }
                 if remuxOnly, let type = segmenter.videoStreamType, ![UInt8(0x1b), 0x24].contains(type) { throw Failure.incompatibleVideo }
                 for segment in segments {
                     try save(segment, ended: false)
+                    if observations.firstSegmentAt == nil { observations.firstSegmentAt = ProcessInfo.processInfo.systemUptime }
                     await progress(.init(segments: total, duration: duration, ended: false,
-                                         bytes: bytesRead, videoType: segmenter.videoStreamType, streamTypes: segmenter.streamTypes))
+                                         bytes: bytesRead, videoType: segmenter.videoStreamType, streamTypes: segmenter.streamTypes,
+                                         observations: observations))
                 }
                 if Date().timeIntervalSince(lastReport) >= 1 {
                     lastReport = Date()
                     await progress(.init(segments: total, duration: duration, ended: false,
-                                         bytes: bytesRead, videoType: segmenter.videoStreamType, streamTypes: segmenter.streamTypes))
+                                         bytes: bytesRead, videoType: segmenter.videoStreamType, streamTypes: segmenter.streamTypes,
+                                         observations: observations))
                 }
                 // Backpressure bounds both VOD conversion lead and storage. libVLC's
                 // file output blocks on the FIFO instead of accumulating a whole movie.
@@ -64,13 +82,18 @@ enum BridgeWorker {
                 let playback = await clock()
                 if playback.ended {
                     let final = segmenter.finish()
+                    if observations.firstKeyframeAt == nil, segmenter.independentStartObserved {
+                        observations.firstKeyframeAt = ProcessInfo.processInfo.systemUptime
+                    }
                     for (index, segment) in final.enumerated() { try save(segment, ended: index == final.count - 1) }
+                    if observations.firstSegmentAt == nil, total > 0 { observations.firstSegmentAt = ProcessInfo.processInfo.systemUptime }
                     if final.isEmpty, !entries.isEmpty {
                         try Data(BridgePlaylist.render(entries, targetDuration: target, ended: true).utf8)
                             .write(to: directory.appendingPathComponent("index.m3u8"), options: .atomic)
                     }
                     await progress(.init(segments: total, duration: duration, ended: true,
-                                         bytes: bytesRead, videoType: segmenter.videoStreamType, streamTypes: segmenter.streamTypes))
+                                         bytes: bytesRead, videoType: segmenter.videoStreamType, streamTypes: segmenter.streamTypes,
+                                         observations: observations))
                     return
                 }
                 if !playback.paused, Date().timeIntervalSince(lastData) > 60 { throw Failure.stalled }

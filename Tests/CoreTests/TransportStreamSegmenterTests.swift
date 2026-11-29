@@ -91,7 +91,7 @@ final class TransportStreamSegmenterTests: XCTestCase {
         let reader = Task.detached {
             try await BridgeWorker.run(fifo: fifo, directory: folder, remuxOnly: true,
                 clock: { .init(position: 0, ended: false, paused: false) },
-                progress: { await observed.record($0.segments) })
+                progress: { await observed.record($0) })
         }
         defer { reader.cancel() }
         let chunks = [tables] + stride(from: 0, through: 40, by: 10).map {
@@ -127,10 +127,22 @@ final class TransportStreamSegmenterTests: XCTestCase {
         reader.cancel()
         try? await reader.value
         XCTAssertEqual(count, 3, "Preparation must not wait for playback before its third startup segment exists")
+        let observations = await observed.observations
+        let bytesAt = try XCTUnwrap(observations.firstBytesAt)
+        let videoAt = try XCTUnwrap(observations.videoIdentifiedAt)
+        let keyframeAt = try XCTUnwrap(observations.firstKeyframeAt)
+        let segmentAt = try XCTUnwrap(observations.firstSegmentAt)
+        XCTAssertLessThanOrEqual(bytesAt, videoAt)
+        XCTAssertLessThanOrEqual(videoAt, keyframeAt)
+        XCTAssertLessThanOrEqual(keyframeAt, segmentAt)
     }
 }
 
 private actor SegmentProgress {
     var count = 0
-    func record(_ value: Int) { count = max(count, value) }
+    var observations = BridgeWorker.Observations()
+    func record(_ value: BridgeWorker.Progress) {
+        count = max(count, value.segments)
+        observations = value.observations
+    }
 }

@@ -173,3 +173,82 @@
 "Convert audio only · preserve video" = "Yalnızca sesi dönüştür · videoyu koru";
 
 "Active preparation" = "Etkin hazırlama yöntemi";
+
+"Startup timing" = "Başlangıç zamanlaması";
+
+"Timing status" = "Zamanlama durumu";
+
+"Elapsed startup" = "Geçen başlangıç süresi";
+
+"Paused time" = "Duraklatılan süre";
+
+"Attempts" = "Denemeler";
+
+"Waiting for" = "Beklenen aşama";
+
+"Preparation" = "Hazırlama yöntemi";
+
+"Earlier attempts" = "Önceki denemeler";
+
+"Attempt elapsed" = "Deneme süresi";
+
+"Timings can overlap and include pauses. Player and network signals do not confirm visible picture or sound." = "Zamanlamalar örtüşebilir ve duraklamaları içerebilir. Oynatıcı ve ağ sinyalleri, görünür görüntüyü veya duyulur sesi doğrulamaz.";
+
+"Play a title to measure startup." = "Başlangıç süresini ölçmek için bir içerik oynatın.";
+
+"%.2f s" = "%.2f sn";
+
+"Timing in progress" = "Zamanlama sürüyor";
+
+"Playback signals observed" = "Oynatma sinyalleri gözlendi";
+
+"Previous stream cleanup" = "Önceki yayının kapatılması";
+
+"Source opening / preparation" = "Kaynağı açma / hazırlama";
+
+"Waiting for keyframe" = "Anahtar kare bekleme";
+
+"Preparing first chunk" = "İlk parçanın hazırlanması";
+
+"Filling startup buffer" = "Başlangıç arabelleğinin dolması";
+
+"Player loading" = "Oynatıcının yüklenmesi";
+
+"Waiting for segment request" = "Parça isteğini bekleme";
+
+"Sending segment response" = "Parça yanıtının gönderilmesi";
+
+"Playback clock advance" = "Oynatma saatinin ilerlemesi";
+
+"Source address recovery" = "Kaynak adresinin yeniden çözümlenmesi";
+
+"Local delivery listener" = "Yerel yayın sunucusu";
+
+"Source open request" = "Kaynak açma isteği";
+
+"Input data observed" = "Giriş verisi gözlendi";
+
+"First prepared stream bytes" = "İlk hazırlanan yayın verisi";
+
+"Video track discovery" = "Video izinin bulunması";
+
+"First independent video frame" = "İlk bağımsız video karesi";
+
+"First video chunk" = "İlk video parçası";
+
+"Startup buffer" = "Başlangıç arabelleği";
+
+"Native player handoff" = "Yerel oynatıcıya aktarım";
+
+"Player ready" = "Oynatıcı hazır";
+
+"Player reports playing" = "Oynatıcı oynatma bildiriyor";
+
+"First playlist request" = "İlk oynatma listesi isteği";
+
+"First segment request" = "İlk parça isteği";
+
+"First segment response" = "İlk parça yanıtı";
+"External playback signal" = "Harici oynatma sinyali";
+"Backend preparation check" = "Arka uç hazırlama kontrolü";
+"Playback ended" = "Oynatma sona erdi";

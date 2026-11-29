@@ -10,6 +10,7 @@ final class BridgeHTTPServer: @unchecked Sendable {
         var id: String { interface + host }
     }
     enum Failure: Error { case noLocalNetwork, listenerFailed }
+    enum TimingEvent: Hashable, Sendable { case playlistRequested, segmentRequested, segmentResponseSent }
     private let queue = DispatchQueue(label: "Harbor.HLSDelivery")
     private var listener: NWListener?
     private var connections: [UUID: NWConnection] = [:]
@@ -18,6 +19,8 @@ final class BridgeHTTPServer: @unchecked Sendable {
     private let token: String
     private let localHosts: Set<String>
     var onRequest: (@Sendable (Bool, Bool) -> Void)?
+    var onTimingEvent: (@Sendable (TimingEvent, TimeInterval) -> Void)?
+    private var observedTimingEvents: Set<TimingEvent> = []
 
     init(directory: URL, token: String, addresses: [Address]) {
         self.directory = directory; self.token = token
@@ -114,6 +117,17 @@ final class BridgeHTTPServer: @unchecked Sendable {
         if case .hostPort(let host, _) = connection.endpoint { remote = "\(host)" }
         onRequest?(filename == "index.m3u8", !localHosts.contains(remote))
         let mime = filename.hasSuffix(".m3u8") ? "application/vnd.apple.mpegurl" : "video/mp2t"
+        let isGET = fields[0] == "GET", isPlaylist = filename == "index.m3u8"
+        func noteRequest() {
+            guard isGET else { return }
+            noteTiming(isPlaylist ? .playlistRequested : .segmentRequested)
+        }
+        let sent: (@Sendable () -> Void)?
+        if isGET && !isPlaylist {
+            sent = { [weak self] in
+                self?.noteTiming(.segmentResponseSent)
+            }
+        } else { sent = nil }
         let ranges = text.components(separatedBy: "\r\n").filter { $0.lowercased().hasPrefix("range:") }
         guard ranges.count <= 1 else { respond(connection, status: 416); return }
         if let range = ranges.first {
@@ -130,17 +144,31 @@ final class BridgeHTTPServer: @unchecked Sendable {
                 else if let last = Int(pair[1]), last >= first { end = min(last, data.count - 1) }
                 else { respond(connection, status: 416); return }
             } else { respond(connection, status: 416); return }
+            noteRequest()
             respond(connection, status: 206, mime: mime, body: data.subdata(in: start..<(end + 1)), head: fields[0] == "HEAD",
-                    extra: "Content-Range: bytes \(start)-\(end)/\(data.count)\r\n")
-        } else { respond(connection, status: 200, mime: mime, body: data, head: fields[0] == "HEAD") }
+                    extra: "Content-Range: bytes \(start)-\(end)/\(data.count)\r\n", sent: sent)
+        } else {
+            noteRequest()
+            respond(connection, status: 200, mime: mime, body: data, head: fields[0] == "HEAD", sent: sent)
+        }
     }
 
-    private func respond(_ connection: NWConnection, status: Int, mime: String = "text/plain", body: Data = Data(), head: Bool = false, extra: String = "") {
+    private func noteTiming(_ event: TimingEvent) {
+        // Startup needs only the first occurrence. Avoid extra main-actor work
+        // and report writes on every segment during a long playback session.
+        guard observedTimingEvents.insert(event).inserted else { return }
+        onTimingEvent?(event, ProcessInfo.processInfo.systemUptime)
+    }
+
+    private func respond(_ connection: NWConnection, status: Int, mime: String = "text/plain", body: Data = Data(), head: Bool = false, extra: String = "", sent: (@Sendable () -> Void)? = nil) {
         let reason = [200: "OK", 206: "Partial Content", 400: "Bad Request", 404: "Not Found", 405: "Method Not Allowed", 416: "Range Not Satisfiable", 431: "Request Header Fields Too Large", 503: "Service Unavailable"][status] ?? "Error"
         let header = "HTTP/1.1 \(status) \(reason)\r\nContent-Type: \(mime)\r\nContent-Length: \(body.count)\r\nAccept-Ranges: bytes\r\nCache-Control: no-store\r\nConnection: close\r\n\(extra)\r\n"
         connection.send(content: Data(header.utf8), completion: .contentProcessed { error in
             guard error == nil, !head, !body.isEmpty else { connection.cancel(); return }
-            connection.send(content: body, completion: .contentProcessed { _ in connection.cancel() })
+            connection.send(content: body, completion: .contentProcessed { error in
+                if error == nil { sent?() }
+                connection.cancel()
+            })
         })
     }
 

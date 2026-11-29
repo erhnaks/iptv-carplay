@@ -55,6 +55,7 @@ final class PlaybackCoordinator: ObservableObject {
     func play(url: URL, title: String, using kind: Engine, destination: Destination = .phone,
               preferredNativeURL: URL? = nil) {
         guard destination != .car || (carConnected && carSupportsVideo) else { return }
+        let requestedAt = ProcessInfo.processInfo.systemUptime
         playbackTrace("play engine=\(kind) destination=\(destination) connected=\(carConnected) video=\(carSupportsVideo) publicSample=\(url == DiagnosticSample.url)")
         stop(reason: "replacePlayback")
         self.title = title
@@ -78,6 +79,7 @@ final class PlaybackCoordinator: ObservableObject {
         }
         installRemoteCommands()
         compatibility.preferredNativeURL = preferredNativeURL
+        compatibility.startupRequestedAt = kind == .compatibility ? requestedAt : nil
         engine?.play(url)
         presented = true
     }

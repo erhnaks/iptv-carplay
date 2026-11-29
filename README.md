@@ -22,6 +22,8 @@ The CarPlay development build includes **Auto · choose compatible playback**, *
 
 A Swift MPEG-TS segmenter feeds AVPlayer through a temporary, token-scoped iPhone HLS endpoint. No separate conversion server is used. The receiver must be able to reach that endpoint; the current Mac/simulator setup's network reachability has been checked, while physical-car transport remains unverified. VOD seeking through the bridge is limited to the prepared rolling window; native playback retains its own seeking behavior. Full video conversion can increase battery use and heat. Original URLs and phone VLC playback remain available. Choose the content section on iPhone, then start playback from its matching CarPlay list. See the manual test procedure in `Docs/CARPLAY.md`.
 
+Phone **Connection → Playback checks → Startup timing** now shows the most recent Auto/compatibility startup, its preparation attempts, current waiting stage, pause time, and observed stage durations. Timings include source-data observation, stream preparation, independent-frame wait, chunk buffering, native-player loading, and local HLS delivery signals. They can overlap and do not establish visible receiver picture or sound. Debug builds retain the latest 20 finished timing records without source URLs or credentials. Buffering and codec-selection policy are unchanged by this instrumentation.
+
 Run core tests and provider/category simulator checks with:
 
 ```sh

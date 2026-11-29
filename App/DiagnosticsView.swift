@@ -48,6 +48,7 @@ struct DiagnosticsView: View {
                         }
                     }
                 }
+                StartupTimingSection(snapshot: playback.compatibility.startupSnapshot)
                 Section {
                     Text("The native HLS control diagnoses routing on supported hardware. It doesn't establish general IPTV format support. External playback status alone doesn't prove picture and sound.")
                     Text("VLC-to-CarPlay video is unproven. Phone video, an audio route, AirPlay audio, and screen mirroring do not establish receiver video delivery. Confirm picture and sound on supported physical hardware.")
@@ -69,6 +70,107 @@ struct DiagnosticsView: View {
     }
 
     private func yesNo(_ value: Bool) -> String { String(localized: value ? "Yes" : "No") }
+}
+
+private struct StartupTimingSection: View {
+    let snapshot: PlaybackStartupTiming.Snapshot?
+
+    var body: some View {
+        Section("Startup timing") {
+            if let snapshot {
+                if snapshot.context == .backendPreparation { Text("Backend preparation check") }
+                LabeledContent("Timing status", value: statusTitle(snapshot.status))
+                LabeledContent("Elapsed startup", value: seconds(snapshot.elapsedMilliseconds))
+                if snapshot.pausedMilliseconds > 0 {
+                    LabeledContent("Paused time", value: seconds(snapshot.pausedMilliseconds))
+                }
+                LabeledContent("Attempts", value: String(snapshot.attempts.count))
+                if let waiting = snapshot.waitingFor {
+                    LabeledContent("Waiting for", value: eventTitle(waiting))
+                }
+                if let latest = snapshot.attempts.last {
+                    LabeledContent("Preparation", value: latest.preparation.displayName)
+                    timingRows(latest)
+                }
+                if snapshot.attempts.count > 1 {
+                    DisclosureGroup("Earlier attempts") {
+                        ForEach(Array(snapshot.attempts.dropLast())) { attempt in
+                            Text(verbatim: attempt.preparation.displayName).font(.headline)
+                            LabeledContent("Attempt elapsed", value: seconds(attempt.elapsedMilliseconds))
+                            timingRows(attempt)
+                        }
+                    }
+                }
+                Text("Timings can overlap and include pauses. Player and network signals do not confirm visible picture or sound.")
+                    .font(.caption).foregroundStyle(.secondary)
+            } else {
+                Text("Play a title to measure startup.")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func timingRows(_ attempt: PlaybackStartupTiming.AttemptSnapshot) -> some View {
+        ForEach(PlaybackStartupTiming.Phase.allCases, id: \.rawValue) { phase in
+            if let value = attempt.phasesMilliseconds[phase.rawValue] {
+                LabeledContent(phaseTitle(phase), value: seconds(value))
+            }
+        }
+    }
+
+    private func seconds(_ milliseconds: Int) -> String {
+        String(format: String(localized: "%.2f s"), Double(milliseconds) / 1_000)
+    }
+
+    private func statusTitle(_ status: PlaybackStartupTiming.Status) -> String {
+        switch status {
+        case .recording: String(localized: "Timing in progress")
+        case .complete: String(localized: "Playback signals observed")
+        case .failed: String(localized: "Playback failed")
+        case .stopped: String(localized: "Stopped")
+        case .ended: String(localized: "Playback ended")
+        }
+    }
+
+    private func phaseTitle(_ phase: PlaybackStartupTiming.Phase) -> String {
+        switch phase {
+        case .previousStreamCleanup: String(localized: "Previous stream cleanup")
+        case .inputObservation: String(localized: "Input data observed")
+        case .sourceOpening: String(localized: "Source opening / preparation")
+        case .keyframeWait: String(localized: "Waiting for keyframe")
+        case .firstChunk: String(localized: "Preparing first chunk")
+        case .startupBuffer: String(localized: "Filling startup buffer")
+        case .playerLoading: String(localized: "Player loading")
+        case .externalPlayback: String(localized: "External playback signal")
+        case .segmentRequest: String(localized: "Waiting for segment request")
+        case .segmentResponse: String(localized: "Sending segment response")
+        case .playbackClock: String(localized: "Playback clock advance")
+        case .sourceResolution: String(localized: "Source address recovery")
+        }
+    }
+
+    private func eventTitle(_ event: PlaybackStartupTiming.Event) -> String {
+        switch event {
+        case .teardownFinished: String(localized: "Previous stream cleanup")
+        case .deliveryReady: String(localized: "Local delivery listener")
+        case .sourceOpenRequested: String(localized: "Source open request")
+        case .inputDataObserved: String(localized: "Input data observed")
+        case .firstMuxedBytes: String(localized: "First prepared stream bytes")
+        case .videoIdentified: String(localized: "Video track discovery")
+        case .firstKeyframe: String(localized: "First independent video frame")
+        case .firstSegment: String(localized: "First video chunk")
+        case .playlistReady: String(localized: "Startup buffer")
+        case .playerOpenRequested: String(localized: "Native player handoff")
+        case .playerReady: String(localized: "Player ready")
+        case .playerPlaying: String(localized: "Player reports playing")
+        case .externalPlaybackActive: String(localized: "External playback signal")
+        case .firstPlaylistRequested: String(localized: "First playlist request")
+        case .firstSegmentRequested: String(localized: "First segment request")
+        case .firstSegmentSent: String(localized: "First segment response")
+        case .clockAdvanced: String(localized: "Playback clock advance")
+        case .sourceResolutionStarted, .sourceResolutionFinished: String(localized: "Source address recovery")
+        }
+    }
 }
 
 private struct LicensesView: View {

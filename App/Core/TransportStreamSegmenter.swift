@@ -48,6 +48,7 @@ struct TransportStreamSegmenter {
     private var index = 0
     private(set) var videoStreamType: UInt8?
     private(set) var streamTypes: [UInt8] = []
+    private(set) var independentStartObserved = false
 
     init(targetDuration: Double = 2) { self.targetDuration = targetDuration }
 
@@ -146,6 +147,7 @@ struct TransportStreamSegmenter {
         var completed: Segment?
         let independent = unitRandomAccess || Self.containsIndependentPicture(unitPayload, streamType: videoStreamType)
         if independent, !patPackets.isEmpty, !pmtPackets.isEmpty {
+            independentStartObserved = true
             if let startTime, timestamp - startTime >= targetDuration {
                 completed = Segment(index: index, duration: timestamp - startTime, data: segment)
                 index += 1; segment = Data(); self.startTime = nil

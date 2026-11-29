@@ -11,6 +11,14 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
     private let output: NativePlaybackEngine
     var mode: Mode = .automatic
     var preferredNativeURL: URL?
+    var startupRequestedAt: TimeInterval?
+    private(set) var startupTimings: PlaybackStartupTiming?
+    var startupSnapshot: PlaybackStartupTiming.Snapshot? {
+        startupTimings?.snapshot(at: ProcessInfo.processInfo.systemUptime)
+    }
+    #if DEBUG
+    private var persistedStartupData: Data?
+    #endif
     private(set) var activePreparation: PlaybackPreparation = .repackage
     private var sessionMode: Mode = .automatic
     private var automaticPlan: AutomaticPlaybackPlan?
@@ -68,6 +76,23 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
     }
 
     func play(_ url: URL) {
+        if startupTimings?.finish(.stopped, at: ProcessInfo.processInfo.systemUptime) == true {
+            #if DEBUG
+            if let snapshot = startupSnapshot, let data = timingData(snapshot) {
+                persistStartupHistory(snapshot, data: data)
+            }
+            #endif
+        }
+        var context = PlaybackStartupTiming.Context.playback
+        #if DEBUG
+        if deliveryProbeOnly { context = .backendPreparation }
+        #endif
+        startupTimings = PlaybackStartupTiming(requestedAt: startupRequestedAt ?? ProcessInfo.processInfo.systemUptime,
+                                               context: context)
+        startupRequestedAt = nil
+        #if DEBUG
+        persistedStartupData = nil
+        #endif
         var native = preferredNativeURL ?? (url.pathExtension.lowercased() == "m3u8" ? url : nil)
         #if DEBUG
         if deliveryProbeOnly { native = nil }
@@ -81,7 +106,9 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
     private func start(_ url: URL, original: URL, resolved: Bool, preparation: PlaybackPreparation,
                        plan: AutomaticPlaybackPlan?, requestedMode: Mode, nativeURL: URL? = nil,
                        initiallyPaused: Bool = false) {
-        stop()
+        resetPlayback()
+        startupTimings?.beginAttempt(preparation, at: ProcessInfo.processInfo.systemUptime)
+        startupTimings?.setPaused(initiallyPaused, at: ProcessInfo.processInfo.systemUptime)
         sessionMode = requestedMode; automaticPlan = plan; activePreparation = preparation
         effectiveSourceURL = url; paused = initiallyPaused
         sourceURL = original
@@ -106,10 +133,12 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
                 await previousTeardown?.value
                 try Task.checkCancellation()
                 guard generation == id else { return }
+                markTiming(.teardownFinished)
                 if selectedPreparation == .native, let nativeURL {
                     startedOutput = true
                     message = String(localized: "Opening native stream…")
                     output.controller.requiresLinearPlayback = false
+                    markTiming(.playerOpenRequested)
                     output.play(nativeURL)
                     if paused { output.pause() }
                     watchOutput(generation: id, timeout: 15)
@@ -135,8 +164,20 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
                         self.changed()
                     }
                 }
+                server.onTimingEvent = { [weak self] event, at in
+                    Task { @MainActor in
+                        guard let self, self.generation == id else { return }
+                        switch event {
+                        case .playlistRequested: self.markTiming(.firstPlaylistRequested, at: at)
+                        case .segmentRequested: self.markTiming(.firstSegmentRequested, at: at)
+                        case .segmentResponseSent: self.markTiming(.firstSegmentSent, at: at)
+                        }
+                        self.changed()
+                    }
+                }
                 let port = try await server.start()
                 guard generation == id, !Task.isCancelled else { return }
+                markTiming(.deliveryReady)
                 candidateURLs = addresses.compactMap { URL(string: "http://\($0.host):\(port)/\(token)/index.m3u8") }
                 let preferred = UserDefaults.standard.string(forKey: "HarborBridgePreferredHost")
                 deliveryURL = candidateURLs.first { $0.host == preferred } ?? candidateURLs.first
@@ -169,6 +210,7 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
                 session.player.delegate = self
                 session.player.drawable = nil
                 session.player.media = media
+                markTiming(.sourceOpenRequested)
                 session.player.play()
                 if paused { session.player.pause() }
                 playbackTrace("compatibility producer started preparation=\(selectedPreparation.rawValue)")
@@ -202,17 +244,24 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
     }
 
     func resume() {
+        startupTimings?.setPaused(false, at: ProcessInfo.processInfo.systemUptime)
         paused = false
         if !sourceEnded { producer?.play() }
         if startedOutput { output.resume() } else { state = .opening; changed() }
     }
     func pause() {
+        startupTimings?.setPaused(true, at: ProcessInfo.processInfo.systemUptime)
         paused = true
         producer?.pause()
         if startedOutput { output.pause() }
         state = .paused; changed()
     }
     func stop() {
+        startupTimings?.finish(.stopped, at: ProcessInfo.processInfo.systemUptime)
+        resetPlayback()
+    }
+
+    private func resetPlayback() {
         generation = UUID()
         releaseResources()
         state = .idle; message = ""; preparedSegments = 0; generatedSeconds = 0
@@ -229,6 +278,8 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
 
     func outputChanged() {
         guard startedOutput, !shuttingDown else { return }
+        if output.itemReadyForPlayback { markTiming(.playerReady) }
+        if output.externalPlaybackActive { markTiming(.externalPlaybackActive) }
         if output.state == .failed {
             nativeFailure = output.failureDetails
             if fallback() { return }
@@ -236,6 +287,8 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
         } else {
             state = output.state
             if state == .playing {
+                markTiming(.playerPlaying)
+                startupTimings?.observePlaybackPosition(output.elapsed, at: ProcessInfo.processInfo.systemUptime)
                 automaticPlan?.markPlaying()
                 endPreparationTask()
                 switch activePreparation {
@@ -245,6 +298,7 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
                 case .convert: message = String(localized: "Playing video prepared on iPhone")
                 }
             }
+            if state == .ended { startupTimings?.finish(.ended, at: ProcessInfo.processInfo.systemUptime) }
             changed()
         }
     }
@@ -286,6 +340,12 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
         packagedBytes = progress.bytes
         packagedVideoType = progress.videoType
         packagedStreamTypes = progress.streamTypes
+        let observations = progress.observations
+        if let at = observations.firstBytesAt { markTiming(.firstMuxedBytes, at: at) }
+        if let at = observations.videoIdentifiedAt { markTiming(.videoIdentified, at: at) }
+        if let at = observations.firstKeyframeAt { markTiming(.firstKeyframe, at: at) }
+        if let at = observations.firstSegmentAt { markTiming(.firstSegment, at: at) }
+        if progress.segments >= 3 || progress.ended && progress.segments > 0 { markTiming(.playlistReady) }
         sampleProducer()
         if let profile = StreamCodecProfile.transport(video: progress.videoType, streams: progress.streamTypes),
            let next = automaticPlan?.inspect(profile) {
@@ -311,6 +371,7 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
             deadline?.cancel(); deadline = nil
             message = String(localized: "Video prepared. Connecting to receiver…")
             output.controller.requiresLinearPlayback = true
+            markTiming(.playerOpenRequested)
             output.play(deliveryURL)
             if paused { output.pause() }
             playbackTrace("compatibility HLS ready segments=\(progress.segments)")
@@ -383,6 +444,7 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
 
     private func fail(_ reason: String) {
         sampleProducer()
+        startupTimings?.finish(.failed, at: ProcessInfo.processInfo.systemUptime)
         #if DEBUG
         if let directory {
             preparedPlaylist = (try? String(contentsOf: directory.appendingPathComponent("index.m3u8"), encoding: .utf8)) ?? ""
@@ -437,7 +499,7 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
         #if DEBUG
         // A private, app-container-only report lets development check network delivery
         // without capturing the protected simulator window. No source URL or title.
-        let report: [String: Any] = ["state": state.text, "mode": sessionMode.rawValue, "message": message,
+        var report: [String: Any] = ["state": state.text, "mode": sessionMode.rawValue, "message": message,
             "activePreparation": activePreparation.rawValue, "automaticAttempts": automaticPlan?.attempts.map(\.rawValue) ?? [],
             "preparedSegments": preparedSegments, "generatedSeconds": generatedSeconds,
             "playlistRequests": playlistRequests, "segmentRequests": segmentRequests,
@@ -451,6 +513,10 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
             "sourceProbeMetadata": sourceProbeMetadata,
             "resolvedSourceAttempt": resolvedSourceAttempt,
             "deliveryURLs": candidateURLs.map(\.absoluteString)]
+        if let snapshot = startupSnapshot, let data = timingData(snapshot) {
+            report["startupTiming"] = try? JSONSerialization.jsonObject(with: data)
+            persistStartupHistory(snapshot, data: data)
+        }
         if let data = try? JSONSerialization.data(withJSONObject: report, options: [.sortedKeys]),
            let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
             try? data.write(to: documents.appendingPathComponent("CarPlayCompatibility.json"), options: .atomic)
@@ -461,6 +527,7 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
 
     private func sampleProducer() {
         sourceReadBytes = max(sourceReadBytes, Int(producer?.media?.statistics.readBytes ?? 0))
+        if sourceReadBytes > 0 { markTiming(.inputDataObserved) }
         decodedVideoBlocks = max(decodedVideoBlocks, Int(producer?.media?.statistics.decodedVideo ?? 0))
         decodedAudioBlocks = max(decodedAudioBlocks, Int(producer?.media?.statistics.decodedAudio ?? 0))
         if let producer { producerState = String(describing: producer.state) }
@@ -471,6 +538,7 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
     }
 
     private func recoverSource(_ original: URL) {
+        markTiming(.sourceResolutionStarted)
         // A single recovery, only before playable output exists. Complete the
         // failed player's teardown before opening either probe or replacement.
         let selectedMode = sessionMode
@@ -495,6 +563,7 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
             do {
                 let result = try await BridgeSourceResolver.resolve(original)
                 guard !Task.isCancelled, self.generation == id else { return }
+                self.markTiming(.sourceResolutionFinished)
                 self.sourceProbe = nil
                 self.start(result.url, original: original, resolved: true,
                            preparation: selectedPreparation, plan: plan, requestedMode: selectedMode,
@@ -512,6 +581,25 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
     }
 
     #if DEBUG
+    private func timingData(_ snapshot: PlaybackStartupTiming.Snapshot) -> Data? {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        return try? encoder.encode(snapshot)
+    }
+
+    private func persistStartupHistory(_ snapshot: PlaybackStartupTiming.Snapshot, data: Data) {
+        guard snapshot.status != .recording, data != persistedStartupData,
+              let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
+        let file = documents.appendingPathComponent("CarPlayStartupTimings.json")
+        var history = (try? JSONDecoder().decode([PlaybackStartupTiming.Snapshot].self, from: Data(contentsOf: file))) ?? []
+        history.removeAll { $0.id == snapshot.id }
+        history.append(snapshot)
+        if let saved = try? JSONEncoder().encode(Array(history.suffix(20))) {
+            try? saved.write(to: file, options: .atomic)
+            persistedStartupData = data
+        }
+    }
+
     private func probeSource(_ url: URL) {
         guard ["http", "https"].contains(url.scheme?.lowercased() ?? "") else { return }
         let id = generation
@@ -554,6 +642,10 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
         }
     }
     #endif
+
+    private func markTiming(_ event: PlaybackStartupTiming.Event, at time: TimeInterval? = nil) {
+        startupTimings?.mark(event, at: time ?? ProcessInfo.processInfo.systemUptime)
+    }
 }
 
 #if DEBUG

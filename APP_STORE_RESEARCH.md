@@ -2,9 +2,11 @@
 
 Research date: **29 November 2026**, Europe/London. Internal decision document. App Store metadata unchanged.
 
-**Recommended new brand: Vistuno.** English title: **Vistuno: IPTV Player**. Once CarPlay playback is validated on the release build and supported receiver, use subtitle **M3U & Xtream Video for CarPlay**. Title uses 20/30 characters; subtitle 30/30. Keep current Harbor name until naming checks and product decision complete.
+**Selected name: EAZY CarPlay - IPTV Player** — **26/30 characters**, preserving owner's spelling and hyphen. Owner's proposed English subtitle **Live TV, Xtream & M3U** uses **21/30 characters**. Recommended expansion: **Live TV, Xtream, M3U & Video** — **28/30 characters**. Keep selected title identical across localizations; localize subtitle and supporting keywords.
 
-Vistuno offers clearer brand discovery than crowded CarTV/APTV names. No exact-name match appeared in the first 50 Apple Search API results requested for each of 12 storefronts. This is preliminary collision screening; name reservation, trademarks and domains remain unchecked. No name can ensure immediate indexing or first place: Apple also considers downloads, ratings, reviews and relevance. [Apple search guidance](https://developer.apple.com/app-store/search/)
+Adding `Video` complements `CarPlay` already in title and targets the measured US `carplay video` phrase (volume 39, difficulty 18). This is a keyword-coverage recommendation, not proof of a ranking increase. Keep `m3u8` in keyword field. English subtitle contains Live TV, Xtream, M3U and Video; avoid repeating them in English keyword field. [Measured phrase](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=carplay%20video&store=ios)
+
+Exact name availability and App Review acceptance remain unverified. Selected title includes Apple's CarPlay mark; previously identified naming-guideline concern remains documented below. Earlier Tivzo and Vistuno collision checks do not establish availability of this selected name. No name guarantees immediate indexing or first place: Apple also considers downloads, ratings, reviews and relevance. [Apple search guidance](https://developer.apple.com/app-store/search/)
 
 ## Evidence and scope
 
@@ -14,24 +16,26 @@ Vistuno offers clearer brand discovery than crowded CarTV/APTV names. No exact-n
 - Competitor facts come from live Apple listing pages and Apple iTunes Lookup API. Apple Search API order is a discovery sample, not a verified on-device App Store rank. MobileAction organic ranks are identified separately below.
 - Volume is relative popularity, **not monthly searches**. Higher volume indicates more interest within a storefront; difficulty is a separate competitive signal. **5 is a floor/low-score observation, not proof of zero demand. N/A means unavailable, not zero.** MobileAction may estimate scores; captured UI did not identify which were estimated. [Volume methodology](https://helpcenter.mobileaction.co/en/how-mobileaction-determines-keyword-volume-data), [API metric definitions](https://docs.mobileaction.co/app-store/keyword-services)
 
-Full observations and source URLs: [MobileAction keywords](Docs/Research/2026-11-29/mobileaction-keywords.json). Competitor facts: [Apple lookup evidence](Docs/Research/2026-11-29/app-store-competitors.json). Name screening: [12 storefront checks](Docs/Research/2026-11-29/name-screen.json), [US search samples](Docs/Research/2026-11-29/apple-search-us.json).
+Full observations and source URLs: [MobileAction keywords](Docs/Research/2026-11-29/mobileaction-keywords.json). Competitor facts: [Apple lookup evidence](Docs/Research/2026-11-29/app-store-competitors.json). Name screening: [short-name checks](Docs/Research/2026-11-29/short-name-screen.json), [earlier Vistuno screening](Docs/Research/2026-11-29/name-screen.json), [US search samples](Docs/Research/2026-11-29/apple-search-us.json).
 
 ## Naming decision
 
 | Name | Finding | Decision |
 | --- | --- | --- |
-| **Vistuno** | Seven Latin letters; suggested pronunciation “vis-TOO-no.” No exact-name match in checked Apple results. Arabic display aid: فيستونو. | **Lead candidate.** Distinct brand plus IPTV descriptor. Pronunciation and Arabic spelling are proposals. |
+| **EAZY CarPlay - IPTV Player** | Explicit car-platform and IPTV purpose; 26 characters. Owner selected EAZY spelling and separator. | **Selected.** Name availability and review acceptance unverified. |
+| **Tivzo** | Five letters, two syllables. Earlier four-storefront screening found no exact-name match; unrelated retail use exists. | Earlier proposal; superseded by owner selection. |
+| **Vistuno** | Seven letters and three syllables. Earlier screening found no exact-name app match in 12 storefronts. | Rejected for this brief: distinct, but too long and no obvious meaning. |
 | **Harbor** | Already project identity and registered draft, per [README](README.md). Another [Harbor media player](https://github.com/Harborofficial/Harbor) supports IPTV, and [IPTV Harbor](https://iptvharbor.com/) sells subscriptions. | Retain only if avoiding rename matters more than category confusion. “Harbor Player” alone hides IPTV purpose. |
 | **CarTV / Car TV / APTV** | Multiple unrelated sellers use these names; see competitor IDs below. | Avoid. Easy category recognition, weak brand separation. |
 | **Tivelo** | Existing [IPTV media player](https://tivelo.app/). | Reject category conflict. |
 | **Parkora** | Existing [parking product](https://parkora.net/en); US search also returned Parkora parkour game. | Reject for this car-focused product. |
 | **Veylio / Rovela** | Existing [Veylio reading app](https://veylioapp.com/) and [Rovela app](https://apps.apple.com/us/app/rovela-life/id6838621551). | Reject avoidable app-name collisions. |
 
-Suggested public identity: **Vistuno**, home-screen label **Vistuno**, App Store title **Vistuno: IPTV Player**. Keep brand spelling stable across languages. Localize functional descriptor, subtitle and screenshots. This report does not rename project, bundle ID or App Store Connect record.
+Selected public title: **EAZY CarPlay - IPTV Player**. **EAZY** is selected brand spelling, pronounced “easy.” Preserve exact title across languages and localize subtitles and screenshots. Research documentation records this decision; app and store renaming are separate implementation tasks.
 
-For users searching remembered brand, distinct spelling reduces ambiguity. For new users searching category, retain `IPTV` in every title and relevant format/CarPlay terms elsewhere. Both routes matter; a unique brand initially has little existing search demand.
+For new users searching category, selected title contains `IPTV`, `Player` and `CarPlay`. English subtitle adds Live TV, Xtream, M3U and Video without repeating title words. Memorability and search rank have not been measured for this title.
 
-Before choosing permanently, check exact localized names in App Store Connect, similar software brands and suitable domain. Current name is recorded as **Harbor Player**, app ID `6840588035`, in repository README; this research did not independently inspect that private record.
+Check exact selected name in App Store Connect before submission. Existing registered name is recorded as **Harbor Player**, app ID `6840588035`, in repository README; this research did not independently inspect private record.
 
 ## App Store players advertising CarPlay
 
@@ -131,27 +135,25 @@ All phrases above appear in [observations with individual source links](Docs/Res
 
 ## Localized titles and subtitles
 
-Drafts below assume validated CarPlay release. **Current standard Harbor build has no CarPlay scene; experimental HarborCarPlay receiver delivery remains unproven**, per [README](README.md) and [receiver procedure](Docs/CARPLAY.md). Do not publish these CarPlay subtitles for standard phone-only build.
-
-For current English phone-only scope, use title **Vistuno: IPTV Player** and subtitle **M3U, Xtream & Live TV** (21 characters), subject to choosing/reserving Vistuno. Replace CarPlay wording in other languages with verified playlist/live-TV wording if shipping phone-only.
+Title below records owner's selection exactly. CarPlay positioning assumes validated release. **Current standard Harbor build has no CarPlay scene; experimental HarborCarPlay receiver delivery remains unproven**, per [README](README.md) and [receiver procedure](Docs/CARPLAY.md). CarPlay wording should describe the actual release build.
 
 Counts include spaces and punctuation. Each title/subtitle is within Apple's 30-character limit. Native-language editorial review, especially Arabic mixed-direction rendering, remains before submission. App UI language support and App Store metadata localization are separate. [Apple metadata limits](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/)
 
 | Localization | Title | Characters | Subtitle | Characters |
 | --- | --- | --- | --- | --- |
-| US English (`en-US`) | `Vistuno: IPTV Player` | 20 | `M3U & Xtream Video for CarPlay` | 30 |
-| UK English (`en-GB`) | `Vistuno: IPTV Player` | 20 | `M3U & Xtream Video for CarPlay` | 30 |
-| US Spanish (`es-MX`) | `Vistuno: Reproductor IPTV` | 25 | `M3U y Xtream para CarPlay` | 25 |
-| German (`de-DE`) | `Vistuno: IPTV Player` | 20 | `M3U & Xtream für CarPlay` | 24 |
-| French (`fr-FR`) | `Vistuno : Lecteur IPTV` | 22 | `M3U et Xtream pour CarPlay` | 26 |
-| Spain Spanish (`es-ES`) | `Vistuno: Reproductor IPTV` | 25 | `M3U y Xtream para CarPlay` | 25 |
-| Italian (`it`) | `Vistuno: Lettore IPTV` | 21 | `M3U e Xtream per CarPlay` | 24 |
-| Portugal Portuguese (`pt-PT`) | `Vistuno: Leitor IPTV` | 20 | `M3U e Xtream para CarPlay` | 25 |
-| Dutch (`nl-NL`) | `Vistuno: IPTV Speler` | 20 | `M3U & Xtream voor CarPlay` | 25 |
-| Polish (`pl`) | `Vistuno: Odtwarzacz IPTV` | 24 | `M3U i Xtream dla CarPlay` | 24 |
-| Swedish (`sv`) | `Vistuno: IPTV Spelare` | 21 | `M3U & Xtream för CarPlay` | 24 |
-| Arabic (`ar-SA`) | `Vistuno: مشغل IPTV` | 18 | `بث مباشر مع CarPlay` | 19 |
-| Turkish bonus (`tr`) | `Vistuno: IPTV Oynatıcı` | 22 | `M3U ve Xtream ile CarPlay` | 25 |
+| US English (`en-US`) | `EAZY CarPlay - IPTV Player` | 26 | `Live TV, Xtream, M3U & Video` | 28 |
+| UK English (`en-GB`) | `EAZY CarPlay - IPTV Player` | 26 | `Live TV, Xtream, M3U & Video` | 28 |
+| US Spanish (`es-MX`) | `EAZY CarPlay - IPTV Player` | 26 | `M3U, Xtream y TV en vivo` | 24 |
+| German (`de-DE`) | `EAZY CarPlay - IPTV Player` | 26 | `M3U, Xtream & Live-TV` | 21 |
+| French (`fr-FR`) | `EAZY CarPlay - IPTV Player` | 26 | `M3U, Xtream et TV en direct` | 27 |
+| Spain Spanish (`es-ES`) | `EAZY CarPlay - IPTV Player` | 26 | `M3U, Xtream y TV en directo` | 27 |
+| Italian (`it`) | `EAZY CarPlay - IPTV Player` | 26 | `M3U, Xtream e TV in diretta` | 27 |
+| Portugal Portuguese (`pt-PT`) | `EAZY CarPlay - IPTV Player` | 26 | `M3U, Xtream e TV em direto` | 26 |
+| Dutch (`nl-NL`) | `EAZY CarPlay - IPTV Player` | 26 | `M3U, Xtream & live-tv` | 21 |
+| Polish (`pl`) | `EAZY CarPlay - IPTV Player` | 26 | `M3U, Xtream i telewizja` | 23 |
+| Swedish (`sv`) | `EAZY CarPlay - IPTV Player` | 26 | `M3U, Xtream & direktsänd TV` | 27 |
+| Arabic (`ar-SA`) | `EAZY CarPlay - IPTV Player` | 26 | `بث مباشر، M3U وXtream` | 21 |
+| Turkish bonus (`tr`) | `EAZY CarPlay - IPTV Player` | 26 | `M3U, Xtream ve Canlı TV` | 23 |
 
 US Spanish uses App Store Connect **Spanish (Mexico)** (`es-MX`), while Spain uses `es-ES`. Arabic uses one Arabic metadata localization (`ar-SA`) for these drafts; Saudi and UAE keyword measurements remain separate. UK English also serves markets where Apple lists it as default/fallback. Additional localization display depends on storefront, device language and supplied metadata. This does not establish an undocumented cross-indexing guarantee. [Apple localization reference](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations)
 
@@ -165,21 +167,21 @@ Natural phrases retain internal spaces; commas have no surrounding spaces. No ne
 
 | Locale | Keyword field | UTF-8 bytes |
 | --- | --- | --- |
-| `en-US` | `m3u8,live tv,playlist,stream,channels,movies,series,hls` | 55 |
-| `en-GB` | `m3u8,live tv,playlist,stream,channels,films,series,hls` | 54 |
-| `es-MX` | `m3u8,tv en vivo,vídeo,listas,canales,películas,series,hls` | 59 |
+| `en-US` | `m3u8,playlist,stream,channels,movies,series,hls` | 47 |
+| `en-GB` | `m3u8,playlist,stream,channels,films,series,hls` | 46 |
+| `es-MX` | `m3u8,vídeo,listas,canales,películas,series,hls` | 48 |
 | `de-DE` | `m3u8,fernsehen,video,sender,playlist,filme,serien,hls` | 53 |
-| `fr-FR` | `m3u8,tv en direct,vidéo,chaînes,liste,films,séries,hls` | 57 |
-| `es-ES` | `m3u8,tv en directo,vídeo,listas,canales,películas,series,hls` | 62 |
-| `it` | `m3u8,tv diretta,video,canali,playlist,film,serie,hls` | 52 |
-| `pt-PT` | `m3u8,tv em direto,vídeo,canais,listas,filmes,séries,hls` | 57 |
-| `nl-NL` | `m3u8,live tv,video,zenders,afspeellijst,films,series,hls` | 56 |
-| `pl` | `m3u8,telewizja,wideo,kanały,lista,filmy,seriale,hls` | 52 |
-| `sv` | `m3u8,live tv,video,kanaler,spellista,filmer,serier,hls` | 54 |
-| `ar-SA` | `m3u,m3u8,xtream,كار بلاي,فيستونو,قنوات,فيديو` | 68 |
-| `tr` | `m3u8,canlı tv,video,kanal,liste,film,dizi,hls` | 46 |
+| `fr-FR` | `m3u8,vidéo,chaînes,liste,films,séries,hls` | 44 |
+| `es-ES` | `m3u8,vídeo,listas,canales,películas,series,hls` | 48 |
+| `it` | `m3u8,video,canali,playlist,film,serie,hls` | 41 |
+| `pt-PT` | `m3u8,vídeo,canais,listas,filmes,séries,hls` | 44 |
+| `nl-NL` | `m3u8,video,zenders,afspeellijst,films,series,hls` | 48 |
+| `pl` | `m3u8,wideo,kanały,lista,filmy,seriale,hls` | 42 |
+| `sv` | `m3u8,video,kanaler,spellista,filmer,serier,hls` | 46 |
+| `ar-SA` | `m3u8,مشغل,كار بلاي,إيزي,قنوات,فيديو` | 60 |
+| `tr` | `m3u8,video,kanal,liste,film,dizi,hls` | 36 |
 
-Arabic field includes **فيستونو** as proposed brand transliteration, **كار بلاي** for Saudi search interest, and M3U/Xtream omitted from Arabic subtitle. Preview right-to-left layout before publishing. Metadata does not imply Arabic channels are included.
+Arabic field includes **إيزي** as proposed EAZY pronunciation, **مشغل** for player intent and **كار بلاي** for Saudi search interest. M3U and Xtream appear in Arabic subtitle. Preview right-to-left layout before publishing. Metadata does not imply Arabic channels are included.
 
 Do not add `smarters`, `iptvx`, `tivimate`, `gse`, `uhf`, competing app names or unrelated TV services to capture their traffic. Do not claim EPG, downloads, mirroring, Plex, Jellyfin, 4K or broad casting because competitors do; current MVP does not establish those features. Apple requires relevant metadata and excludes competing names from keywords. [Search keyword rules](https://developer.apple.com/app-store/search/), [Review metadata rules](https://developer.apple.com/app-store/review/guidelines/)
 
@@ -187,7 +189,7 @@ Do not add `smarters`, `iptvx`, `tivimate`, `gse`, `uhf`, competing app names or
 
 Apple's current WWDC26 guidance distinguishes AirPlay video to supported cars from native CarPlay video browsing introduced with iOS 27. Video requires a vehicle supporting that feature and parked availability; a video-only app may not appear on unsupported car home screens. Current developer guide lists CarPlay video app minimum as iOS 27. Repository deployment target of iOS 26.4 and signed entitlement alone do not establish receiver compatibility. [Apple session](https://developer.apple.com/videos/play/wwdc2026/212/), [CarPlay developer guide](https://developer.apple.com/download/files/CarPlay-Developer-Guide.pdf)
 
-Use compatibility wording only after confirming exact behavior on release build and supported car. Keep **CarPlay** as compatibility reference, outside brand name. Apple trademark guidance permits qualifying compatibility references and distinguishes them from product names. Competitors' naming does not establish approval for our metadata. [Apple trademark guidance](https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html)
+Selected title places **CarPlay** within app name. Apple trademark guidance distinguishes qualifying compatibility references from product names; this remains an unresolved acceptance issue for selected wording. Owner preference records naming decision, not Apple authorization or approval. Competitors' names do not establish approval. Verify actual release compatibility before publishing claims. [Apple trademark guidance](https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html)
 
 Suggested English description opening after validation:
 
@@ -201,7 +203,7 @@ Never promise every CarPlay car, every stream format, video while driving or gua
 
 ## Launch measurement plan
 
-1. Select brand, check exact names and complete supported-receiver validation before applying CarPlay metadata. Use exact app ID and seller when tracking competitors.
+1. Check selected name in App Store Connect and complete supported-receiver validation before applying CarPlay metadata. Use exact app ID and seller when tracking competitors.
 2. Start with US/UK English, German, French, Spanish and Arabic; add remaining drafts as language review and product support allow. Publish only accurate screenshots and an explicit bring-your-own-playlist statement.
 3. After release, verify full brand and full title in each priority storefront. Track brand discovery separately from generic keyword discovery; no fixed indexing time promised.
 4. Establish baseline, then review after 7, 14 and 28 days: keyword ranks, search impressions, product-page conversion, downloads, successful imports, playback failures and ratings. These are proposed review intervals, not ranking guarantees.

@@ -15,6 +15,7 @@ final class NativePlaybackEngine: PlaybackEngine {
     var elapsed: TimeInterval { player.currentTime().seconds.finiteOrZero }
     var duration: TimeInterval { (player.currentItem?.duration.seconds ?? 0).finiteOrZero }
     var externalPlaybackActive: Bool { player.isExternalPlaybackActive }
+    var itemReadyForPlayback: Bool { player.currentItem?.status == .readyToPlay }
 
     init() {
         player.allowsExternalPlayback = true
