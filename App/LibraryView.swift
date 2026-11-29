@@ -73,8 +73,8 @@ struct LibraryView: View {
                             NavigationStack {
                                 if item == .settings {
                                     SettingsView(model: model, adding: $adding, diagnostics: $diagnostics)
-                                } else if item == tab {
-                                    LibraryBrowser(model: model)
+                                } else if item == tab, let kind = item.kind {
+                                    LibraryBrowser(model: model, kind: kind)
                                 }
                             }
                         }
@@ -111,22 +111,42 @@ private struct BrowseRequest: Equatable {
 
 private struct LibraryBrowser: View {
     @ObservedObject var model: AppModel
+    let kind: ContentKind
     @State private var categoryID: String?
     @State private var search = ""
     @State private var choosingCategory = false
+    @State private var categoryTitle = String(localized: "All categories")
     @State private var matches: [Channel] = []
-    @State private var displayed = 100
+    @State private var nextOffset: Int?
+    @State private var total = 0
+    @State private var pageTask: Task<Void, Never>?
+    @State private var paging = false
     @State private var filtering = true
+    @State private var restored = false
+    @State private var restoration: BrowseState?
+    @State private var loadedRequest: BrowseRequest?
+    @State private var loadedConnection: PlaylistConnection?
+    @State private var loadedGeneration: String?
+    @State private var windowStart = 0
+    @State private var visibleIDs = Set<Int>()
+    @State private var viewport = CGRect.zero
+    @State private var bookmarkTask: Task<Void, Never>?
+    @State private var lastAnchor: Int?
+    @State private var scrollTarget: ScrollTarget?
+    @State private var restoredBookmark: BrowseState?
+    @State private var restoringScroll = false
+
+    private struct ScrollTarget: Equatable {
+        let id: Int
+        let revision = UUID()
+    }
 
     private var request: BrowseRequest {
-        BrowseRequest(revision: model.libraryRevision, kind: model.selectedKind, category: categoryID, search: search)
-    }
-    private var categoryName: String {
-        guard let categoryID else { return String(localized: "All categories") }
-        return model.categories.first { $0.id == categoryID }?.name ?? String(localized: "Uncategorized")
+        BrowseRequest(revision: model.libraryRevision, kind: kind, category: categoryID, search: search)
     }
 
     var body: some View {
+        ScrollViewReader { proxy in
         List {
             Section {
                 VStack(alignment: .leading, spacing: 15) {
@@ -142,17 +162,8 @@ private struct LibraryBrowser: View {
                     HStack(alignment: .firstTextBaseline) {
                         Text("Ready when you are.").font(.title2.bold())
                         Spacer()
-                        Text(matches.count, format: .number).monospacedDigit().font(.subheadline).foregroundStyle(.secondary)
+                        Text(total, format: .number).monospacedDigit().font(.subheadline).foregroundStyle(.secondary)
                     }
-                    Button { choosingCategory = true } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: "line.3.horizontal.decrease")
-                            Text(verbatim: categoryName).lineLimit(1)
-                            Spacer()
-                            Image(systemName: "chevron.down").font(.caption.weight(.bold))
-                        }.font(.subheadline.weight(.semibold)).padding(14)
-                            .background(HarborStyle.card, in: RoundedRectangle(cornerRadius: 16))
-                    }.buttonStyle(.plain).accessibilityIdentifier("chooseCategory")
                 }.padding(.vertical, 6)
             }.listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
 
@@ -161,7 +172,12 @@ private struct LibraryBrowser: View {
             }
             if !filtering && !matches.isEmpty {
                 Section {
-                    ForEach(matches.prefix(displayed)) { channel in
+                    if windowStart > 0 {
+                        Button("Show previous") { loadMore(previous: true) }
+                            .disabled(paging).accessibilityIdentifier("loadPrevious")
+                    }
+                    ForEach(matches) { channel in
+                        Group {
                         if channel.seriesID != nil, let connection = model.connection {
                             NavigationLink {
                                 SeriesView(model: model, series: channel, connection: connection)
@@ -175,19 +191,33 @@ private struct LibraryBrowser: View {
                                 .buttonStyle(.plain).disabled(channel.url == nil)
                                 .accessibilityIdentifier("channel-\(channel.id)")
                         }
+                        }
+                        .id(channel.id)
+                        .onAppear {
+                            if scrollTarget?.id == channel.id { scrollTarget = nil }
+                            else { restoreScroll(using: proxy) }
+                        }
+                        .onGeometryChange(for: Bool.self) { geometry in
+                            let row = geometry.frame(in: .global)
+                            return viewport.height > 0 && row.minY <= viewport.midY && row.maxY > viewport.midY
+                        } action: { visible in
+                            if visible { visibleIDs.insert(channel.id) }
+                            else { visibleIDs.remove(channel.id) }
+                        }
                     }
-                    if displayed < matches.count {
-                        Button("Show more") { displayed += 100 }
+                    if nextOffset != nil {
+                        Button("Show more") { loadMore() }
+                            .disabled(paging)
                             .frame(maxWidth: .infinity, minHeight: 44).accessibilityIdentifier("loadMore")
                     }
-                } header: { Text(verbatim: categoryName) }
+                } header: { Text(verbatim: categoryTitle) }
             } else if !model.loading {
                 Section {
                     if filtering { ProgressView().frame(maxWidth: .infinity, minHeight: 140) }
                     else if !search.isEmpty { ContentUnavailableView.search(text: search) }
                     else {
                         ContentUnavailableView {
-                            Label("Nothing here yet", systemImage: model.selectedKind.symbol)
+                            Label("Nothing here yet", systemImage: kind.symbol)
                         } description: { Text("Choose another category or section, or reload your source.") }
                         actions: {
                             if categoryID != nil { Button("All categories") { categoryID = nil } }
@@ -200,29 +230,165 @@ private struct LibraryBrowser: View {
                 Section { Text("\(model.warningCount) import issues found. Some entries or metadata were skipped. Custom playback directives are ignored; some streams may not play.").font(.footnote).foregroundStyle(.secondary) }
             }
         }
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { viewport = $0 }
         .listStyle(.insetGrouped).scrollContentBackground(.hidden).background(HarborStyle.canvas)
-        .navigationTitle(model.selectedKind.title)
+        .safeAreaInset(edge: .bottom) {
+            HStack {
+                Spacer(minLength: 0)
+                CategorySelectorButton(title: categoryTitle) { choosingCategory = true }
+                    .frame(maxWidth: 420)
+            }.padding(.horizontal, 16).padding(.vertical, 8).background(.regularMaterial)
+        }
+        .navigationTitle(kind.title)
         .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search titles or categories")
         .refreshable { await model.refreshAndWait() }
-        .onChange(of: model.categories) { _, categories in
-            if let categoryID, !categories.contains(where: { $0.id == categoryID }) { self.categoryID = nil }
-        }
         .sheet(isPresented: $choosingCategory) {
-            CategoryPicker(categories: model.categories, total: model.channels.count, selected: $categoryID)
+            CategorySelector(categories: model.categories, total: model.channelCount, revision: model.libraryRevision,
+                             selected: Binding(get: { categoryID }, set: { value in
+                remember()
+                categoryID = value
+                categoryTitle = value.flatMap { id in model.categories.first { $0.id == id }?.name }
+                    ?? String(localized: value == nil ? "All categories" : "Uncategorized")
+                restoration = BrowseState(categoryID: value, query: search, generation: model.source?.generation)
+            }))
         }
         .task(id: request) {
             let current = request
+            pageTask?.cancel(); paging = false
             filtering = true
             do {
                 if !current.search.isEmpty { try await Task.sleep(for: .milliseconds(180)) }
-                guard let section = model.section else { matches = []; filtering = false; return }
-                let work = Task.detached(priority: .userInitiated) {
-                    try section.matching(categoryID: current.category, query: current.search)
+                // A departing tab still owns its rows/bookmark until onDisappear.
+                // A newer tab's loading revision must not erase that state.
+                guard model.selectedKind == kind, let source = model.source, let connection = model.connection else {
+                    filtering = false; return
                 }
-                let values = try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
+                if !restored {
+                    let saved = await model.browseState(connection: connection, kind: kind)
+                    guard !Task.isCancelled, current == request else { return }
+                    let state = saved.reconciled(categories: source.categories, generation: source.generation)
+                    restoration = state; restored = true
+                    categoryID = state.categoryID; search = state.query
+                    if current != request { return }
+                }
+                if let categoryID, !source.categories.contains(where: { $0.id == categoryID }) {
+                    self.categoryID = nil
+                    restoration = BrowseState(query: search, generation: source.generation)
+                    return
+                }
+                if let loadedGeneration, loadedGeneration != source.generation {
+                    restoration = BrowseState(categoryID: categoryID, query: search, generation: source.generation)
+                }
+                if loadedRequest == current, loadedGeneration == source.generation, !matches.isEmpty {
+                    filtering = false; return
+                }
+                categoryTitle = categoryID.flatMap { id in source.categories.first { $0.id == id }?.name }
+                    ?? String(localized: categoryID == nil ? "All categories" : "Uncategorized")
+                var offset = restoration?.pageOffset ?? 0
+                var values = try await model.page(source, categoryID: current.category, query: current.search, offset: offset)
+                if values.channels.isEmpty, offset > 0 {
+                    offset = 0
+                    values = try await model.page(source, categoryID: current.category, query: current.search)
+                }
                 guard !Task.isCancelled, current == request else { return }
-                matches = values; displayed = 100; filtering = false
-            } catch { /* A newer selection owns the next result. */ }
+                let anchor = restoration?.anchorID
+                restoredBookmark = anchor.flatMap { id in values.channels.contains(where: { $0.id == id }) ? restoration : nil }
+                matches = values.channels; total = values.total; nextOffset = values.nextOffset
+                windowStart = offset; loadedRequest = current; loadedConnection = connection
+                loadedGeneration = source.generation; visibleIDs = []; filtering = false; restoration = nil
+                lastAnchor = anchor
+                if let anchor, matches.contains(where: { $0.id == anchor }) { scrollTarget = ScrollTarget(id: anchor) }
+                remember()
+
+            } catch is CancellationError {
+            } catch {
+                guard !Task.isCancelled, current == request else { return }
+                filtering = false
+                model.errorMessage = AppModel.message(for: error)
+            }
+        }
+        .onScrollPhaseChange { _, phase in
+            if phase == .interacting { restoredBookmark = nil; scrollTarget = nil }
+            if phase == .idle { remember() }
+        }
+        .onChange(of: visibleIDs) { _, _ in
+            if let target = scrollTarget, visibleIDs.contains(target.id) { scrollTarget = nil }
+            else { restoreScroll(using: proxy) }
+            bookmarkTask?.cancel()
+            bookmarkTask = Task {
+                do {
+                    try await Task.sleep(for: .milliseconds(300))
+                    remember()
+                } catch {}
+            }
+        }
+        .onDisappear { remember(); bookmarkTask?.cancel(); pageTask?.cancel() }
+        .onChange(of: scrollTarget) { _, _ in
+            if !visibleIDs.isEmpty { restoreScroll(using: proxy) }
+        }
+        }
+    }
+
+    private func restoreScroll(using proxy: ScrollViewProxy) {
+        guard let target = scrollTarget, !restoringScroll else { return }
+        let current = request
+        restoringScroll = true
+        DispatchQueue.main.async {
+            restoringScroll = false
+            guard target == scrollTarget, current == request, matches.contains(where: { $0.id == target.id }) else { return }
+            proxy.scrollTo(target.id, anchor: .center)
+        }
+    }
+
+    private func remember() {
+        guard let connection = loadedConnection, let generation = loadedGeneration else { return }
+        var state = BrowseState(categoryID: categoryID, query: search, generation: generation)
+        if loadedRequest?.category == categoryID, loadedRequest?.search == search {
+            if let restoredBookmark {
+                // List's initial layout must not overwrite a restored bookmark
+                // before the user scrolls, including during a cold launch.
+                state.anchorID = restoredBookmark.anchorID
+                state.pageOffset = restoredBookmark.pageOffset
+                model.rememberBrowseState(state, connection: connection, kind: kind)
+                return
+            }
+            state.pageOffset = windowStart
+            let anchor = matches.first(where: { visibleIDs.contains($0.id) })?.id ?? lastAnchor
+            if let anchor, let index = matches.firstIndex(where: { $0.id == anchor }) {
+                state.anchorID = anchor
+                state.pageOffset = (windowStart + index) / 100 * 100
+                lastAnchor = anchor
+            }
+        }
+        model.rememberBrowseState(state, connection: connection, kind: kind)
+    }
+
+    private func loadMore(previous: Bool = false) {
+        guard !paging, let source = model.source else { return }
+        let offset: Int
+        if previous { guard windowStart > 0 else { return }; offset = max(0, windowStart - 100) }
+        else { guard let nextOffset else { return }; offset = nextOffset }
+        let current = request
+        let anchor = matches.first(where: { visibleIDs.contains($0.id) })?.id
+        paging = true
+        pageTask = Task {
+            defer { if current == request { paging = false } }
+            do {
+                let page = try await model.page(source, categoryID: current.category, query: current.search, offset: offset)
+                guard !Task.isCancelled, current == request else { return }
+                if previous {
+                    matches = page.channels + matches; windowStart = offset
+                    if let anchor { scrollTarget = ScrollTarget(id: anchor) }
+                } else {
+                    matches += page.channels; nextOffset = page.nextOffset
+                }
+                total = page.total
+                remember()
+            } catch is CancellationError {
+            } catch {
+                guard !Task.isCancelled, current == request else { return }
+                model.errorMessage = AppModel.message(for: error)
+            }
         }
     }
 }
@@ -258,42 +424,6 @@ private struct ChannelArtwork: View {
                 }.padding(6)
             } else { Image(systemName: channel.kind.symbol).font(.title3).foregroundStyle(.secondary) }
         }.clipShape(RoundedRectangle(cornerRadius: 14)).accessibilityHidden(true)
-    }
-}
-
-private struct CategoryPicker: View {
-    let categories: [LibraryCategory]
-    let total: Int
-    @Binding var selected: String?
-    @Environment(\.dismiss) private var dismiss
-    @State private var search = ""
-    var body: some View {
-        NavigationStack {
-            List {
-                if search.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    categoryButton(id: nil, name: String(localized: "All categories"), count: total)
-                        .accessibilityIdentifier("category-all")
-                }
-                ForEach(categories.filter { search.isEmpty || ($0.name ?? String(localized: "Uncategorized")).localizedStandardContains(search) }) { category in
-                    categoryButton(id: category.id, name: category.name ?? String(localized: "Uncategorized"), count: category.count)
-                        .accessibilityIdentifier("category-\(category.id)")
-                }
-            }
-            .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search categories")
-            .navigationTitle("Categories").navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
-        }.presentationDragIndicator(.visible)
-    }
-    private func categoryButton(id: String?, name: String, count: Int) -> some View {
-        Button { selected = id; dismiss() } label: {
-            HStack(spacing: 12) {
-                Image(systemName: selected == id ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(selected == id ? HarborStyle.accent : Color.secondary)
-                Text(verbatim: name).foregroundStyle(.primary)
-                Spacer()
-                Text(count, format: .number).font(.subheadline).monospacedDigit().foregroundStyle(.secondary)
-            }.padding(.vertical, 6)
-        }.accessibilityAddTraits(selected == id ? .isSelected : [])
     }
 }
 
@@ -388,7 +518,10 @@ private struct SeriesView: View {
     @State private var loading = true
     @State private var error: String?
     @State private var retry = 0
-    @State private var displayed = 100
+    @State private var source: LibrarySource?
+    @State private var nextOffset: Int?
+    @State private var pageTask: Task<Void, Never>?
+    @State private var paging = false
     var body: some View {
         List {
             Section {
@@ -396,14 +529,17 @@ private struct SeriesView: View {
                     .font(.subheadline).foregroundStyle(.secondary)
             }
             Section {
-                ForEach(episodes.prefix(displayed)) { episode in
+                ForEach(episodes) { episode in
                     Button {
                         guard let url = episode.url else { return }
                         model.playback.play(url: url, title: episode.displayTitle, using: .vlc)
                     } label: { LibraryRow(channel: episode) }
                         .buttonStyle(.plain).accessibilityIdentifier("episode-\(episode.id)")
                 }
-                if displayed < episodes.count { Button("Show more") { displayed += 100 } }
+                if nextOffset != nil { Button("Show more") { loadMore() }.disabled(paging) }
+            }
+            if let error, !episodes.isEmpty {
+                Section { Text(verbatim: error).font(.footnote).foregroundStyle(.secondary) }
             }
         }
         .navigationTitle(series.displayTitle).navigationBarTitleDisplayMode(.inline)
@@ -417,16 +553,45 @@ private struct SeriesView: View {
             }
         }
         .task(id: retry) {
+            pageTask?.cancel(); paging = false
             loading = true; error = nil
             do {
-                let result = try await model.episodes(for: series, connection: connection)
-                guard !Task.isCancelled else { return }
-                episodes = result; loading = false
+                if retry == 0, let cached = try? await model.cachedEpisodes(for: series, connection: connection) {
+                    try await show(cached)
+                    loading = false
+                    if cached.isFresh { return }
+                }
+                let result = try await model.episodeSource(for: series, connection: connection, refresh: retry > 0)
+                try await show(result)
+                loading = false
             } catch is CancellationError {
             } catch {
                 guard !Task.isCancelled else { return }
                 self.error = AppModel.message(for: error); loading = false
             }
+        }
+        .onDisappear { pageTask?.cancel() }
+    }
+
+    @MainActor
+    private func show(_ result: LibrarySource) async throws {
+        let page = try await model.page(result)
+        try Task.checkCancellation()
+        pageTask?.cancel(); paging = false
+        source = result; episodes = page.channels; nextOffset = page.nextOffset
+    }
+
+    private func loadMore() {
+        guard !paging, let source, let offset = nextOffset else { return }
+        paging = true
+        pageTask = Task {
+            defer { paging = false }
+            do {
+                let page = try await model.page(source, offset: offset)
+                guard !Task.isCancelled else { return }
+                episodes += page.channels; nextOffset = page.nextOffset
+            } catch is CancellationError {
+            } catch { self.error = AppModel.message(for: error) }
         }
     }
 }

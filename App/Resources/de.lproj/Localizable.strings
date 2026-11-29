@@ -117,3 +117,13 @@
 "Remove this saved connection?" = "Gespeicherte Verbindung entfernen?";
 
 "Untitled item" = "Eintrag ohne Titel";
+
+"Your library couldn't be saved on this device. You can keep browsing, but reopening may need an internet connection." = "Deine Mediathek konnte auf diesem Gerät nicht gespeichert werden. Du kannst weiter stöbern, benötigst beim erneuten Öffnen aber möglicherweise eine Internetverbindung.";
+
+"Show previous" = "Vorherige anzeigen";
+"Categories" = "Kategorien";
+"All categories" = "Alle Kategorien";
+"Search categories" = "Kategorien suchen";
+"Show more" = "Mehr anzeigen";
+"Done" = "Fertig";
+"Uncategorized" = "Ohne Kategorie";

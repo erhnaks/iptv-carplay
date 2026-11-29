@@ -31,7 +31,7 @@ enum ContentKind: String, CaseIterable, Codable, Sendable {
     }
 }
 
-struct LibraryCategory: Identifiable, Equatable, Sendable {
+struct LibraryCategory: Identifiable, Equatable, Codable, Sendable {
     let id: String
     let name: String?
     let count: Int

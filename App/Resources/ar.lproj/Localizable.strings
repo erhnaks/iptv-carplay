@@ -117,3 +117,13 @@
 "Remove this saved connection?" = "هل تريد إزالة هذا الاتصال المحفوظ؟";
 
 "Untitled item" = "عنصر بلا عنوان";
+
+"Your library couldn't be saved on this device. You can keep browsing, but reopening may need an internet connection." = "تعذّر حفظ مكتبتك على هذا الجهاز. يمكنك متابعة التصفح، لكن قد تحتاج إلى اتصال بالإنترنت عند إعادة فتحها.";
+
+"Show previous" = "عرض السابق";
+"Categories" = "الفئات";
+"All categories" = "جميع الفئات";
+"Search categories" = "البحث في الفئات";
+"Show more" = "عرض المزيد";
+"Done" = "تم";
+"Uncategorized" = "غير مصنّف";

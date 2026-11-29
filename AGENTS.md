@@ -41,6 +41,11 @@ presentation must preserve the provider's content and ordering.
   rules and performing read-only investigation/baseline measurements are allowed.
 - The owner approved Phase 1 (provider integrity) on 29 November 2026. Validate
   this slice before starting Phase 2; persistence work is outside this slice.
+- The owner subsequently approved Phase 2 (database and caching). Its provider
+  catalogue/episode cache must remain separate from Keychain connections and
+  user preferences. See `Docs/PERSISTENCE.md` for schema, policy and limitations.
+- The owner approved Phase 3: shared category selection and scoped browsing-state restoration.
+  Shelf/detail redesign remains outside this slice.
 - Keep phases small and controlled. Complete and validate each phase before the
   next. Identify changed files, regression risks and acceptance evidence.
 - Follow SOLID and DRY where useful; maintain clear boundaries between network,

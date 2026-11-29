@@ -3,7 +3,7 @@ import Foundation
 
 /// Source provenance, separate from positional UI identity and display fallbacks.
 /// Metadata is untrusted and may contain secrets. Never render or log it wholesale.
-final class ProviderRecord: Equatable, Sendable, CustomStringConvertible, CustomDebugStringConvertible {
+final class ProviderRecord: Equatable, Codable, Sendable, CustomStringConvertible, CustomDebugStringConvertible {
     let id: String?
     let categoryIDs: [String]
     let container: String?

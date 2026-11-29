@@ -14,13 +14,13 @@ def catalog(language):
     return json.loads(subprocess.check_output(['plutil', '-convert', 'json', '-o', '-', str(path)]))
 
 english = catalog('en')
-source = '\n'.join((ROOT / path).read_text() for path in ('App/SetupView.swift', 'App/AppModel.swift'))
+source = '\n'.join((ROOT / path).read_text() for path in ('App/SetupView.swift', 'App/AppModel.swift', 'App/CategorySelector.swift'))
 library = (ROOT / 'App/LibraryView.swift').read_text()
 source += library[library.index('private enum AppAppearance:'):library.index('struct LibraryView:')]
 source += library[library.index('private struct SettingsView:'):library.index('private struct SeriesView:')]
 literals = set(re.findall(r'"((?:[^"\\]|\\.)*)"', source))
 required = literals.intersection(english)
-required.add('Untitled item')
+required.update(('Untitled item', 'Show previous'))
 format_pattern = re.compile(r'%(?:\d+\$)?(?:\.\d+)?[@dfu]')
 for language in LANGUAGES:
     translated = catalog(language)

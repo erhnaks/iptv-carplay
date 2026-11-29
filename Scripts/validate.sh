@@ -24,8 +24,11 @@ cp Tests/CoreTests/*.swift "$build_root/CorePackage/Tests/HarborCoreTests/"
 swift test --package-path "$build_root/CorePackage" --scratch-path "$build_root/CoreTests"
 python3 Scripts/fixture-server.py &
 fixture_pid=$!
-trap 'kill "$fixture_pid" 2>/dev/null || true' EXIT
+python3 Scripts/fixture-server.py --port 18762 &
+subscription_fixture_pid=$!
+trap 'kill "$fixture_pid" "$subscription_fixture_pid" 2>/dev/null || true' EXIT
 sleep 0.2
+kill -0 "$subscription_fixture_pid" 2>/dev/null || { echo 'Subscription fixture server could not start; port 18762 may be in use.' >&2; exit 1; }
 kill -0 "$fixture_pid" 2>/dev/null || { echo 'Fixture server could not start; port 18761 may be in use.' >&2; exit 1; }
 test_stamp="$(date +%Y%m%d-%H%M%S)"
 xcodebuild -project Harbor.xcodeproj -scheme Harbor -configuration Debug \
@@ -44,4 +47,11 @@ xcodebuild -project Harbor.xcodeproj -scheme Harbor -configuration Debug \
     -only-testing:HarborUITests/HarborUITests/testSettingsManagementAndAppearancePersistence \
     -only-testing:HarborUITests/HarborUITests/testIncompleteEmptyAndCategoryFailureRefreshKeepExistingLibrary \
     -only-testing:HarborUITests/HarborUITests/testAuthenticatedVODOnlyAccountCanImportAndBrowseMovies \
+    -only-testing:HarborUITests/HarborUITests/testCachedXtreamSectionsAndEpisodesSurviveOfflineRestartWithoutRequests \
+    -only-testing:HarborUITests/HarborUITests/testCachedM3UAllKindsSurviveOfflineRestartWithoutRequests \
+    -only-testing:HarborUITests/SubscriptionUITests/testLockedPlaybackAndEmptyRestoreRemainLocked \
+    -only-testing:HarborUITests/SubscriptionUITests/testActiveProAllowsPlayback \
+    -only-testing:HarborUITests/HarborUITests/testSharedCategorySelectionRestoresPerKindAcrossRestart \
+    -only-testing:HarborUITests/HarborUITests/testTenThousandCategorySearchAndSelectedRowRestoration \
+    -only-testing:HarborUITests/HarborUITests/testScrollAnchorRestoresBeyondFirstPageWithoutLoadingPrefix \
     -parallel-testing-enabled NO test

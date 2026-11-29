@@ -2,6 +2,7 @@ import Foundation
 
 /// A prepared, immutable section. Category selection does not scan the catalogue.
 struct LibrarySection: Sendable {
+    let generation = UUID().uuidString
     let channels: [Channel]
     let categories: [LibraryCategory]
     let warningCount: Int

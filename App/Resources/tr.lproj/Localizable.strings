@@ -329,3 +329,7 @@
 "Playlist" = "Oynatma listesi";
 
 "Untitled item" = "Başlıksız öğe";
+
+"Your library couldn't be saved on this device. You can keep browsing, but reopening may need an internet connection." = "Kitaplığınız bu aygıta kaydedilemedi. Göz atmaya devam edebilirsiniz ancak yeniden açarken internet bağlantısı gerekebilir.";
+
+"Show previous" = "Öncekileri göster";

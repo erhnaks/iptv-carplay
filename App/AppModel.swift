@@ -4,7 +4,7 @@ import SwiftUI
 final class AppModel: ObservableObject {
     static let shared = AppModel()
     @Published private(set) var connection: PlaylistConnection?
-    @Published private(set) var channels: [Channel] = []
+    @Published private(set) var channelCount = 0
     @Published private(set) var categories: [LibraryCategory] = []
     @Published private(set) var selectedKind: ContentKind = .live
     @Published private(set) var loading = false
@@ -14,16 +14,19 @@ final class AppModel: ObservableObject {
     @Published private(set) var warningCount = 0
     @Published private(set) var libraryRevision = 0
     @Published private(set) var connectionRevision = 0
-    private(set) var section: LibrarySection?
+    private(set) var source: LibrarySource?
     @Published var errorMessage: String?
     let playback = PlaybackCoordinator()
     private let store = ConnectionStore()
     private let service = PlaylistService()
+    private let repository = LibraryRepository()
+    private var browseMemory: [Data: [ContentKind: BrowseState]] = [:]
+    private var browseSequence: UInt64 = 0
     private var started = false
     private var requestID = UUID()
     private var task: Task<Void, Never>?
-    private var cache: [ContentKind: LibrarySection] = [:]
-    private var m3uCatalog: [ContentKind: LibrarySection] = [:]
+    private var cache: [ContentKind: LibrarySource] = [:]
+    private var activeFetch: (connection: PlaylistConnection, kind: ContentKind, persist: Bool)?
 
     func start() {
         guard !started else { return }
@@ -31,7 +34,7 @@ final class AppModel: ObservableObject {
         do {
             connection = try store.load()
             needsPlaylistSetup = connection == nil || !UserDefaults.standard.bool(forKey: "playlistSetup.completed")
-            if let connection { fetch(connection, persist: false) }
+            if let connection { fetch(connection, persist: false, useCache: true) }
         } catch { errorMessage = String(localized: "The saved connection couldn't be read or updated on this device.") }
         startupResolved = true
     }
@@ -54,13 +57,41 @@ final class AppModel: ObservableObject {
         guard selectedKind != kind, let connection else { return }
         cancelImport()
         selectedKind = kind
-        channels = []; categories = []; section = nil; libraryRevision += 1; errorMessage = nil
-        if let snapshot = connection.isXtream ? cache[kind] : m3uCatalog[kind] { apply(snapshot) }
-        else { fetch(connection, persist: false, kind: kind) }
+        channelCount = 0; categories = []; source = nil; libraryRevision += 1; errorMessage = nil
+        if let snapshot = cache[kind] {
+            apply(snapshot)
+            if snapshot.isFresh { return }
+        }
+        fetch(connection, persist: false, kind: kind, useCache: true)
     }
 
-    func episodes(for series: Channel, connection: PlaylistConnection) async throws -> [Channel] {
-        try await service.episodes(series, connection: connection)
+    func episodeSource(for series: Channel, connection: PlaylistConnection, refresh: Bool = false) async throws -> LibrarySource {
+        try await repository.episodeSource(series, connection: connection, refresh: refresh)
+    }
+
+    func cachedEpisodes(for series: Channel, connection: PlaylistConnection) async throws -> LibrarySource? {
+        try await repository.cachedEpisodes(series, connection: connection)
+    }
+
+    func page(_ source: LibrarySource, categoryID: String? = nil, query: String = "", offset: Int = 0, limit: Int = 100) async throws -> CatalogPage {
+        try await repository.page(source, categoryID: categoryID, query: query, offset: offset, limit: limit)
+    }
+
+    func browseState(connection: PlaylistConnection, kind: ContentKind) async -> BrowseState {
+        guard let identity = try? PlaylistIdentity.data(for: connection) else { return BrowseState() }
+        if let state = browseMemory[identity]?[kind] { return state }
+        let stored = (try? await repository.browseState(connection: connection, kind: kind)) ?? BrowseState()
+        if let newer = browseMemory[identity]?[kind] { return newer }
+        if !Task.isCancelled, self.connection == connection { browseMemory[identity, default: [:]][kind] = stored }
+        return stored
+    }
+
+    func rememberBrowseState(_ state: BrowseState, connection: PlaylistConnection, kind: ContentKind) {
+        guard self.connection == connection, let identity = try? PlaylistIdentity.data(for: connection) else { return }
+        browseMemory[identity, default: [:]][kind] = state
+        browseSequence += 1
+        let sequence = browseSequence
+        Task { try? await repository.saveBrowseState(state, connection: connection, kind: kind, sequence: sequence) }
     }
 
     func refresh() {
@@ -76,6 +107,7 @@ final class AppModel: ObservableObject {
         requestID = UUID()
         task?.cancel()
         task = nil
+        activeFetch = nil
         loading = false
     }
 
@@ -87,17 +119,28 @@ final class AppModel: ObservableObject {
         catch { errorMessage = String(localized: "The saved connection couldn't be read or updated on this device."); return }
         cancelImport()
         playback.stop()
+        if let connection {
+            if let identity = try? PlaylistIdentity.data(for: connection) { browseMemory[identity] = nil }
+            browseSequence += 1
+            let sequence = browseSequence
+            Task {
+                try? await repository.removeBrowseState(connection: connection, sequence: sequence)
+                try? await repository.removeCached(connection)
+            }
+        }
         connection = nil
-        channels = []
+        channelCount = 0
         categories = []
         selectedKind = .live
-        cache = [:]; m3uCatalog = [:]; section = nil; libraryRevision += 1
+        cache = [:]; source = nil; libraryRevision += 1
         warningCount = 0
         needsPlaylistSetup = true
     }
 
-    private func fetch(_ candidate: PlaylistConnection, persist: Bool, kind: ContentKind = .live) {
+    private func fetch(_ candidate: PlaylistConnection, persist: Bool, kind: ContentKind = .live, useCache: Bool = false) {
+        if let activeFetch, loading, activeFetch.connection == candidate, activeFetch.kind == kind, activeFetch.persist == persist { return }
         cancelImport()
+        activeFetch = (candidate, kind, persist)
         let id = UUID()
         requestID = id
         loading = true
@@ -105,8 +148,14 @@ final class AppModel: ObservableObject {
         errorMessage = nil
         task = Task { [weak self] in
             guard let self else { return }
-            defer { if requestID == id { loading = false; task = nil } }
+            defer { if requestID == id { loading = false; task = nil; activeFetch = nil } }
             do {
+                if useCache, let cached = try? await repository.cached(candidate, kind: kind) {
+                    guard !Task.isCancelled, requestID == id else { return }
+                    cache[kind] = cached
+                    apply(cached)
+                    if cached.isFresh { importProgress = ImportProgress(stage: .complete); return }
+                }
                 let result = try await service.load(candidate, kind: kind) { [weak self] update in
                     Task { @MainActor [weak self] in
                         guard let self, self.requestID == id, self.loading,
@@ -116,32 +165,30 @@ final class AppModel: ObservableObject {
                         self.importProgress = update
                     }
                 }
-                let previousCount = candidate != connection ? 0 : candidate.isXtream
-                    ? cache[kind]?.channels.count ?? 0
-                    : m3uCatalog.values.reduce(0) { $0 + $1.channels.count }
+                let previousCount = candidate == connection ? (candidate.isXtream
+                    ? cache[kind]?.count ?? 0 : cache.values.reduce(0) { $0 + $1.count }) : 0
                 try result.validateReplacement(previousCount: previousCount, savingConnection: persist,
                                                replacingSavedConnection: persist && connection != nil)
-                importProgress = ImportProgress(stage: .organizing)
-                let preparation = Task.detached(priority: .userInitiated) {
-                    try LibraryCatalog.prepare(result, xtream: candidate.isXtream)
-                }
-                let prepared = try await withTaskCancellationHandler {
-                    try await preparation.value
-                } onCancel: { preparation.cancel() }
                 guard !Task.isCancelled, requestID == id else { return }
                 importProgress = ImportProgress(stage: .saving)
+                let saved = try await repository.save(result, connection: candidate, kind: kind,
+                    savingConnection: persist, replacingSavedConnection: persist && connection != nil,
+                    preservingConnection: connection)
+                guard !Task.isCancelled, requestID == id else { return }
                 if persist {
                     try store.save(candidate)
                     UserDefaults.standard.set(true, forKey: "playlistSetup.completed")
                     connectionRevision += 1
                 }
-                playback.stop(reason: "catalogLoaded")
-                if candidate != connection { cache = [:]; m3uCatalog = [:] }
+                // Browsing cached content can start playback before a stale refresh finishes.
+                if !useCache || candidate != connection { playback.stop(reason: "catalogLoaded") }
+                if candidate != connection || !candidate.isXtream { cache = [:] }
                 connection = candidate
                 selectedKind = kind
-                if candidate.isXtream { cache[kind] = prepared[kind] } else { m3uCatalog = prepared }
+                cache[kind] = saved.source
                 warningCount = result.warningCount
-                if let section = prepared[kind] { apply(section) }
+                apply(saved.source)
+                if !saved.persisted { errorMessage = String(localized: "Your library couldn't be saved on this device. You can keep browsing, but reopening may need an internet connection.") }
                 importProgress = ImportProgress(stage: .complete)
                 if persist { needsPlaylistSetup = false }
             } catch is CancellationError {
@@ -152,9 +199,9 @@ final class AppModel: ObservableObject {
         }
     }
 
-    private func apply(_ snapshot: LibrarySection) {
-        section = snapshot
-        channels = snapshot.channels
+    private func apply(_ snapshot: LibrarySource) {
+        source = snapshot
+        channelCount = snapshot.count
         categories = snapshot.categories
         warningCount = snapshot.warningCount
         libraryRevision += 1

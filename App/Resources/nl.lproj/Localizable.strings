@@ -117,3 +117,13 @@
 "Remove this saved connection?" = "Deze opgeslagen verbinding verwijderen?";
 
 "Untitled item" = "Item zonder titel";
+
+"Your library couldn't be saved on this device. You can keep browsing, but reopening may need an internet connection." = "Je bibliotheek kon niet op dit apparaat worden opgeslagen. Je kunt blijven bladeren, maar bij opnieuw openen is mogelijk een internetverbinding nodig.";
+
+"Show previous" = "Vorige tonen";
+"Categories" = "Categorieën";
+"All categories" = "Alle categorieën";
+"Search categories" = "Categorieën zoeken";
+"Show more" = "Meer tonen";
+"Done" = "Gereed";
+"Uncategorized" = "Zonder categorie";

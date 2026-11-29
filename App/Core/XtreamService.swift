@@ -231,9 +231,13 @@ struct XtreamService: Sendable {
     }
 
     func episodes(_ series: Channel, connection: PlaylistConnection) async throws -> [Channel] {
+        try await episodeSnapshot(series, connection: connection).channels
+    }
+
+    func episodeSnapshot(_ series: Channel, connection: PlaylistConnection) async throws -> PlaylistImport {
         guard let id = series.seriesID else { throw PlaylistError.providerResponse }
         let (data, _) = try await RemoteLoader.fetch(XtreamURLBuilder.api(connection, action: "get_series_info", parameters: ["series_id": id]))
-        return try Self.decodeEpisodes(data, series: series, connection: connection)
+        return try Self.decodeEpisodeSnapshot(data, series: series, connection: connection)
     }
 
     static func decodeEpisodes(_ data: Data, series: Channel, connection: PlaylistConnection) throws -> [Channel] {

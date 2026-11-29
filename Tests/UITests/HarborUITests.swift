@@ -46,9 +46,9 @@ final class HarborUITests: XCTestCase {
         XCTAssertFalse(row.exists)
         app.buttons["chooseCategory"].tap()
         app.buttons["category-all"].tap()
-        app.tabBars.buttons["Movies"].tap()
+        tab("Movies", in: app).tap()
         XCTAssertTrue(app.staticTexts["M3U test movie"].waitForExistence(timeout: 5))
-        app.tabBars.buttons["Live TV"].tap()
+        tab("Live TV", in: app).tap()
         let libraryShot = XCTAttachment(screenshot: app.screenshot())
         libraryShot.name = "channelLibrary"
         libraryShot.lifetime = .keepAlways
@@ -86,9 +86,9 @@ final class HarborUITests: XCTestCase {
         app.buttons["category-provider:2"].tap()
         XCTAssertTrue(app.staticTexts["Xtream sports"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["Xtream news"].exists)
-        app.tabBars.buttons["Movies"].tap()
+        tab("Movies", in: app).tap()
         XCTAssertTrue(app.staticTexts["Xtream movie"].waitForExistence(timeout: 20))
-        app.tabBars.buttons["Series"].tap()
+        tab("Series", in: app).tap()
         XCTAssertTrue(app.staticTexts["Xtream series"].waitForExistence(timeout: 20))
         app.staticTexts["Xtream series"].tap()
         XCTAssertTrue(app.buttons["episode-0"].waitForExistence(timeout: 20))
@@ -98,7 +98,7 @@ final class HarborUITests: XCTestCase {
         let episodesShot = XCTAttachment(screenshot: app.screenshot())
         episodesShot.name = "xtreamEpisodes"; episodesShot.lifetime = .keepAlways; add(episodesShot)
         app.terminate(); app.launch()
-        XCTAssertTrue(app.staticTexts["Xtream news"].waitForExistence(timeout: 20), "Xtream credentials must survive process restart")
+        XCTAssertTrue(app.staticTexts["Xtream sports"].waitForExistence(timeout: 20), "Xtream credentials and selected Live category must survive process restart")
         let libraryShot = XCTAttachment(screenshot: app.screenshot())
         libraryShot.name = "xtreamLibrary"; libraryShot.lifetime = .keepAlways; add(libraryShot)
         removeConnection(app)
@@ -134,7 +134,7 @@ final class HarborUITests: XCTestCase {
         finishImport(app)
         XCTAssertTrue(app.staticTexts["Xtream news"].waitForExistence(timeout: 20))
         capture(app, "detectedXtreamLibrary")
-        app.tabBars.buttons["Settings"].tap()
+        tab("Settings", in: app).tap()
         app.buttons["settingsAddPlaylist"].tap()
         app.segmentedControls["sourceType"].buttons["M3U"].tap()
         fillPlaylistName(app)
@@ -212,7 +212,7 @@ final class HarborUITests: XCTestCase {
         finishImport(app)
         app.terminate(); app.launch()
         XCTAssertTrue(app.buttons["chooseCategory"].waitForExistence(timeout: 20))
-        app.tabBars.buttons["Settings"].tap()
+        tab("Settings", in: app).tap()
         XCTAssertTrue(app.staticTexts["My test playlist"].exists)
         removeConnection(app)
     }
@@ -240,7 +240,7 @@ final class HarborUITests: XCTestCase {
         app.launchArguments.removeLast(2)
         app.launch()
         XCTAssertTrue(app.buttons["chooseCategory"].waitForExistence(timeout: 20))
-        app.tabBars.buttons["Settings"].tap()
+        tab("Settings", in: app).tap()
         XCTAssertTrue(app.staticTexts["My test playlist"].exists)
         removeConnection(app)
     }
@@ -254,11 +254,21 @@ final class HarborUITests: XCTestCase {
         XCTAssertFalse(app.buttons["Playlist options"].exists)
         if UIDevice.current.userInterfaceIdiom == .pad {
             XCUIDevice.shared.orientation = .landscapeLeft
+            let landscape = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                let size = XCUIScreen.main.screenshot().image.size
+                return size.width > size.height
+            }, object: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [landscape], timeout: 10), .completed)
             XCTAssertTrue(app.buttons["chooseCategory"].isHittable)
             capture(app, "iPadLandscapeLibrary")
             XCUIDevice.shared.orientation = .portrait
+            let portrait = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                let size = XCUIScreen.main.screenshot().image.size
+                return size.width < size.height
+            }, object: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [portrait], timeout: 10), .completed)
         }
-        app.tabBars.buttons["Settings"].tap()
+        tab("Settings", in: app).tap()
         let refresh = app.buttons["refreshPlaylist"]
         XCTAssertTrue(refresh.waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["settingsAddPlaylist"].exists)
@@ -279,7 +289,7 @@ final class HarborUITests: XCTestCase {
         XCTAssertTrue(appearance.label.contains("Dark") || (appearance.value as? String) == "Dark")
         capture(app, "settingsDarkAppearance")
         app.terminate(); app.launch()
-        app.tabBars.buttons["Settings"].tap()
+        tab("Settings", in: app).tap()
         for _ in 0..<5 {
             if appearance.exists && appearance.isHittable { break }
             app.swipeUp()
@@ -316,12 +326,12 @@ final class HarborUITests: XCTestCase {
         for _ in 0..<3 {
             XCTAssertTrue(app.staticTexts["Xtream news"].waitForExistence(timeout: 10))
             XCTAssertTrue(app.staticTexts["Xtream sports"].exists)
-            app.tabBars.buttons["Settings"].tap()
+            tab("Settings", in: app).tap()
             app.buttons["refreshPlaylist"].tap()
             let error = app.alerts["Couldn't continue"]
             XCTAssertTrue(error.waitForExistence(timeout: 20))
             error.buttons["OK"].tap()
-            app.tabBars.buttons["Live TV"].tap()
+            tab("Live TV", in: app).tap()
         }
         XCTAssertTrue(app.staticTexts["Xtream news"].exists)
         XCTAssertTrue(app.staticTexts["Xtream sports"].exists)
@@ -342,8 +352,192 @@ final class HarborUITests: XCTestCase {
         XCTAssertTrue(prompt.waitForExistence(timeout: 5))
         prompt.buttons["Use Xtream"].firstMatch.tap()
         finishImport(app)
-        app.tabBars.buttons["Movies"].tap()
+        tab("Movies", in: app).tap()
         XCTAssertTrue(app.staticTexts["Xtream movie"].waitForExistence(timeout: 20))
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testCachedXtreamSectionsAndEpisodesSurviveOfflineRestartWithoutRequests() async throws {
+        continueAfterFailure = false
+        let app = cleanApp()
+        let caseID = UUID().uuidString
+        openSetup(app, url: "http://127.0.0.1:18761/cache-panel/\(caseID)/get.php?username=demo&password=demo")
+        app.buttons["connectPlaylist"].tap()
+        let prompt = app.alerts["Use Xtream instead?"]
+        XCTAssertTrue(prompt.waitForExistence(timeout: 5))
+        prompt.buttons["Use Xtream"].firstMatch.tap()
+        finishImport(app)
+        XCTAssertTrue(app.staticTexts["Xtream news"].waitForExistence(timeout: 20))
+        tab("Movies", in: app).tap()
+        XCTAssertTrue(app.staticTexts["Xtream movie"].waitForExistence(timeout: 20))
+        tab("Series", in: app).tap()
+        XCTAssertTrue(app.staticTexts["Xtream series"].waitForExistence(timeout: 20))
+        app.staticTexts["Xtream series"].tap()
+        XCTAssertTrue(app.buttons["episode-0"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.staticTexts["Pilot"].exists)
+        let control = URL(string: "http://127.0.0.1:18761/cache-control?case=\(caseID)&offline=1")!
+        let (beforeData, _) = try await URLSession.shared.data(from: control)
+        let before = try XCTUnwrap(try JSONSerialization.jsonObject(with: beforeData) as? [String: Any])
+        let previousRequests = try XCTUnwrap(before["requests"] as? Int)
+        app.terminate(); app.launch()
+        XCTAssertTrue(app.staticTexts["Xtream news"].waitForExistence(timeout: 10), "Cached Live TV must open offline")
+        tab("Movies", in: app).tap()
+        XCTAssertTrue(app.staticTexts["Xtream movie"].waitForExistence(timeout: 5))
+        tab("Series", in: app).tap()
+        XCTAssertTrue(app.staticTexts["Xtream series"].waitForExistence(timeout: 5))
+        app.staticTexts["Xtream series"].tap()
+        XCTAssertTrue(app.buttons["episode-0"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Pilot"].exists)
+        let (afterData, _) = try await URLSession.shared.data(from: control)
+        let after = try XCTUnwrap(try JSONSerialization.jsonObject(with: afterData) as? [String: Any])
+        XCTAssertEqual(after["requests"] as? Int, previousRequests, "Fresh persisted catalogues/episodes must not re-request provider content")
+        app.terminate(); app.launch()
+        tab("Settings", in: app).tap()
+        app.buttons["refreshPlaylist"].tap()
+        let error = app.alerts["Couldn't continue"]
+        XCTAssertTrue(error.waitForExistence(timeout: 20))
+        error.buttons["OK"].tap()
+        tab("Live TV", in: app).tap()
+        XCTAssertTrue(app.staticTexts["Xtream news"].waitForExistence(timeout: 5))
+        app.terminate(); app.launch()
+        XCTAssertTrue(app.staticTexts["Xtream news"].waitForExistence(timeout: 5), "Failed refresh must preserve disk cache too")
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testCachedM3UAllKindsSurviveOfflineRestartWithoutRequests() async throws {
+        continueAfterFailure = false
+        let app = cleanApp()
+        let caseID = UUID().uuidString
+        openSetup(app, url: "http://127.0.0.1:18761/cache-panel/\(caseID)/get.php?username=demo&password=demo")
+        app.buttons["connectPlaylist"].tap()
+        let prompt = app.alerts["Use Xtream instead?"]
+        XCTAssertTrue(prompt.waitForExistence(timeout: 5))
+        prompt.buttons["Keep M3U"].firstMatch.tap()
+        finishImport(app)
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 20))
+        let control = URL(string: "http://127.0.0.1:18761/cache-control?case=\(caseID)&offline=1")!
+        let (beforeData, _) = try await URLSession.shared.data(from: control)
+        let before = try XCTUnwrap(try JSONSerialization.jsonObject(with: beforeData) as? [String: Any])
+        let previousRequests = try XCTUnwrap(before["requests"] as? Int)
+        app.terminate(); app.launch()
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 5))
+        tab("Movies", in: app).tap()
+        XCTAssertTrue(app.staticTexts["M3U test movie"].waitForExistence(timeout: 5))
+        tab("Series", in: app).tap()
+        XCTAssertTrue(app.staticTexts["M3U test episode"].waitForExistence(timeout: 5))
+        let (afterData, _) = try await URLSession.shared.data(from: control)
+        let after = try XCTUnwrap(try JSONSerialization.jsonObject(with: afterData) as? [String: Any])
+        XCTAssertEqual(after["requests"] as? Int, previousRequests)
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testSharedCategorySelectionRestoresPerKindAcrossRestart() {
+        continueAfterFailure = false
+        let app = cleanApp()
+        openSetup(app, url: "http://127.0.0.1:18761/panel/get.php?username=demo&password=demo")
+        app.buttons["connectPlaylist"].tap()
+        let prompt = app.alerts["Use Xtream instead?"]
+        XCTAssertTrue(prompt.waitForExistence(timeout: 5))
+        prompt.buttons["Use Xtream"].firstMatch.tap()
+        finishImport(app)
+        app.buttons["chooseCategory"].tap()
+        app.buttons["category-provider:2"].tap()
+        XCTAssertTrue(app.staticTexts["Xtream sports"].waitForExistence(timeout: 10))
+        tab("Movies", in: app).tap()
+        XCTAssertTrue(app.staticTexts["Xtream movie"].waitForExistence(timeout: 10))
+        app.buttons["chooseCategory"].tap()
+        app.buttons["category-provider:1"].tap()
+        tab("Series", in: app).tap()
+        XCTAssertTrue(app.staticTexts["Xtream series"].waitForExistence(timeout: 10))
+        app.buttons["chooseCategory"].tap()
+        app.buttons["category-provider:1"].tap()
+        tab("Live TV", in: app).tap()
+        XCTAssertTrue(app.staticTexts["Xtream sports"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["Xtream news"].exists)
+        XCTAssertEqual(app.buttons["chooseCategory"].value as? String, "Sports")
+        app.buttons["chooseCategory"].tap()
+        XCTAssertTrue(app.buttons["category-provider:2"].isSelected)
+        app.buttons["Done"].tap()
+        app.terminate(); app.launch()
+        XCTAssertTrue(app.staticTexts["Xtream sports"].waitForExistence(timeout: 5))
+        tab("Movies", in: app).tap()
+        XCTAssertTrue(app.staticTexts["Xtream movie"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons["chooseCategory"].value as? String, "Cinema")
+        tab("Series", in: app).tap()
+        XCTAssertTrue(app.staticTexts["Xtream series"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons["chooseCategory"].value as? String, "Drama")
+        capture(app, "sharedCategorySeries")
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testTenThousandCategorySearchAndSelectedRowRestoration() {
+        continueAfterFailure = false
+        let app = cleanApp()
+        openSetup(app, url: "http://127.0.0.1:18761/categories.m3u")
+        app.buttons["connectPlaylist"].tap()
+        finishImport(app)
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 30))
+        app.buttons["chooseCategory"].tap()
+        let search = app.searchFields.firstMatch
+        search.tap(); search.typeText("Group 1001")
+        app.buttons["category-m3u:Group%201001"].tap()
+        XCTAssertTrue(app.buttons["channel-8999"].waitForExistence(timeout: 10))
+        app.buttons["chooseCategory"].tap()
+        XCTAssertTrue(app.buttons["category-m3u:Group%201001"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["category-m3u:Group%201001"].isSelected)
+        let previous = app.buttons["categoriesPrevious"]
+        for _ in 0..<20 {
+            if previous.exists && previous.isHittable { break }
+            app.swipeDown()
+        }
+        XCTAssertTrue(previous.isHittable)
+        capture(app, "tenThousandCategorySelected")
+        app.buttons["category-all"].tap()
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 5))
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testScrollAnchorRestoresBeyondFirstPageWithoutLoadingPrefix() {
+        continueAfterFailure = false
+        let app = cleanApp()
+        openSetup(app, url: "http://127.0.0.1:18761/large.m3u")
+        app.buttons["connectPlaylist"].tap()
+        finishImport(app)
+        let more = app.buttons["loadMore"]
+        for _ in 0..<24 {
+            if more.exists && more.isHittable { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(more.isHittable)
+        more.tap()
+        for _ in 0..<4 { app.swipeUp() }
+        let visible = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "channel-")).allElementsBoundByIndex.filter { $0.isHittable }
+        XCTAssertGreaterThan(visible.count, 1)
+        let anchor = visible[visible.count / 2].identifier
+        let number = Int(anchor.replacingOccurrences(of: "channel-", with: "")) ?? 0
+        XCTAssertGreaterThanOrEqual(number, 100)
+        tab("Movies", in: app).tap()
+        tab("Live TV", in: app).tap()
+        let restored = app.buttons[anchor]
+        let hit = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: restored)
+        XCTAssertEqual(XCTWaiter.wait(for: [hit], timeout: 10), .completed)
+        app.terminate(); app.launch()
+        let restarted = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: app.buttons[anchor])
+        XCTAssertEqual(XCTWaiter.wait(for: [restarted], timeout: 10), .completed)
+        capture(app, "restoredDeepScrollAnchor")
+        let previous = app.buttons["loadPrevious"]
+        for _ in 0..<20 {
+            if previous.exists && previous.isHittable { break }
+            app.swipeDown()
+        }
+        XCTAssertTrue(previous.isHittable)
+        previous.tap()
+        XCTAssertTrue(app.buttons["channel-99"].waitForExistence(timeout: 5))
         removeConnection(app)
     }
 
@@ -368,11 +562,19 @@ final class HarborUITests: XCTestCase {
             app.buttons["chooseCategory"].tap()
             XCTAssertTrue(app.buttons["category-all"].waitForExistence(timeout: 5))
             app.buttons["Done"].firstMatch.tap()
-            app.tabBars.buttons["Settings"].tap()
+            tab("Settings", in: app).tap()
             let expected = choice == "Keep M3U" ? "M3U playlist · stored on this iPhone" : "Xtream account · stored on this iPhone"
             XCTAssertTrue(app.staticTexts[expected].waitForExistence(timeout: 5))
             removeConnection(app)
         }
+    }
+
+    @MainActor
+    private func tab(_ title: String, in app: XCUIApplication) -> XCUIElement {
+        let phoneTab = app.tabBars.buttons[title]
+        if phoneTab.exists { return phoneTab }
+        // Native iPad floating tabs expose buttons outside XCUIElementTypeTabBar.
+        return app.buttons[title].firstMatch
     }
 
     @MainActor
@@ -381,14 +583,14 @@ final class HarborUITests: XCTestCase {
         app.launchEnvironment["HARBOR_SUBSCRIPTIONS_TEST_STATE"] = "active"
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]
         app.launch()
-        if app.tabBars.buttons["Settings"].exists { removeConnection(app) }
+        if tab("Settings", in: app).exists { removeConnection(app) }
         return app
     }
 
     @MainActor
     private func beginSetup(_ app: XCUIApplication) {
         if !app.textFields["playlistName"].exists {
-            app.tabBars.buttons["Settings"].tap()
+            tab("Settings", in: app).tap()
             app.buttons["settingsAddPlaylist"].tap()
         }
         XCTAssertTrue(app.segmentedControls["sourceType"].waitForExistence(timeout: 5))
@@ -427,7 +629,7 @@ final class HarborUITests: XCTestCase {
             let exitSearch = app.navigationBars.buttons[title].firstMatch
             if exitSearch.exists && exitSearch.isHittable { exitSearch.tap(); break }
         }
-        app.tabBars.buttons["Settings"].tap()
+        tab("Settings", in: app).tap()
         let remove = app.buttons["Remove playlist"].firstMatch
         for _ in 0..<5 {
             if remove.exists && remove.isHittable { break }
@@ -440,7 +642,7 @@ final class HarborUITests: XCTestCase {
 
     @MainActor
     private func capture(_ app: XCUIApplication, _ name: String) {
-        let attachment = XCTAttachment(screenshot: app.screenshot())
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
     }
 

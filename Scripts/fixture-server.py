@@ -37,12 +37,39 @@ def api(query):
 class Fixture(BaseHTTPRequestHandler):
     integrity_counts = {}
     integrity_lock = threading.Lock()
+    cache_cases = {}
     def do_GET(self):
         parsed = urlparse(self.path)
-        if parsed.path in ("/playlist.m3u", "/panel/get.php", "/large.m3u", "/slow.m3u"):
+        if parsed.path == "/cache-control":
+            query = parse_qs(parsed.query)
+            case = query.get("case", [""])[0]
+            with self.integrity_lock:
+                state = self.cache_cases.setdefault(case, {"offline": False, "requests": 0})
+                if query.get("offline") == ["1"]:
+                    state["offline"] = True
+                payload = json.dumps(state).encode()
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+            return
+        cache_parts = parsed.path.split("/")
+        is_cache = len(cache_parts) == 4 and cache_parts[1] == "cache-panel"
+        if is_cache:
+            with self.integrity_lock:
+                state = self.cache_cases.setdefault(cache_parts[2], {"offline": False, "requests": 0})
+                state["requests"] += 1
+                offline = state["offline"]
+            if offline:
+                self.send_response(503)
+                self.end_headers()
+                return
+        if parsed.path in ("/playlist.m3u", "/panel/get.php", "/large.m3u", "/categories.m3u", "/slow.m3u") or (is_cache and cache_parts[3] == "get.php"):
             payload = PLAYLIST
             if parsed.path == "/large.m3u":
                 payload = ("#EXTM3U\n" + "".join(f'#EXTINF:-1 group-title="Group {i % 100}",Large channel {i}\n{SAMPLE}\n' for i in range(20_000))).encode()
+            if parsed.path == "/categories.m3u":
+                payload = ("#EXTM3U\n" + "".join(f'#EXTINF:-1 group-title="Group {10000 - i}",Category channel {i}\n{SAMPLE}\n' for i in range(10000))).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/x-mpegURL; charset=utf-8")
             self.send_header("Content-Length", str(len(payload)))
@@ -57,7 +84,7 @@ class Fixture(BaseHTTPRequestHandler):
                     pass
             else:
                 self.wfile.write(payload)
-        elif parsed.path in ("/panel/player_api.php", "/integrity-refresh/player_api.php", "/vod-only/player_api.php"):
+        elif parsed.path in ("/panel/player_api.php", "/integrity-refresh/player_api.php", "/vod-only/player_api.php") or (is_cache and cache_parts[3] == "player_api.php"):
             query = parse_qs(parsed.query)
             result = api(query)
             if parsed.path == "/vod-only/player_api.php" and query.get("action", [None])[0] in ("get_live_categories", "get_live_streams"):
@@ -93,4 +120,8 @@ class Fixture(BaseHTTPRequestHandler):
         pass
 
 if __name__ == "__main__":
-    ThreadingHTTPServer(("127.0.0.1", 18761), Fixture).serve_forever()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--port", type=int, default=18761)
+    args = parser.parse_args()
+    ThreadingHTTPServer(("127.0.0.1", args.port), Fixture).serve_forever()

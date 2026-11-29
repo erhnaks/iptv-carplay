@@ -117,3 +117,13 @@
 "Remove this saved connection?" = "¿Eliminar esta conexión guardada?";
 
 "Untitled item" = "Elemento sin título";
+
+"Your library couldn't be saved on this device. You can keep browsing, but reopening may need an internet connection." = "No se pudo guardar tu biblioteca en este dispositivo. Puedes seguir explorándola, pero quizá necesites conexión a internet al volver a abrirla.";
+
+"Show previous" = "Mostrar anteriores";
+"Categories" = "Categorías";
+"All categories" = "Todas las categorías";
+"Search categories" = "Buscar categorías";
+"Show more" = "Mostrar más";
+"Done" = "Listo";
+"Uncategorized" = "Sin categoría";

@@ -1,6 +1,6 @@
 import Foundation
 
-struct Channel: Identifiable, Equatable, Sendable {
+struct Channel: Identifiable, Equatable, Codable, Sendable {
     let id: Int
     let name: String
     let group: String?
@@ -58,8 +58,8 @@ struct PlaylistImport: Sendable {
     var headerAttributes: [String: String] = [:]
     var authenticatedAccount = false
 
-    /// Until staged persistence arrives, never promote a partial/empty response
-    /// over a populated section. An empty new connection needs explicit account
+    /// Never promote a partial/empty response over a populated section, in
+    /// memory or persistent storage. An empty new connection needs explicit account
     /// validation so legitimate VOD-only accounts can reach Movies/Series.
     func validateReplacement(previousCount: Int, savingConnection: Bool, replacingSavedConnection: Bool = false) throws {
         if (!complete && (previousCount > 0 || replacingSavedConnection)) ||

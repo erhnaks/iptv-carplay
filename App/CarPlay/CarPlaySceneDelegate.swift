@@ -12,6 +12,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     private var observation: AnyCancellable?
     private var root: CPListTemplate?
     private var page = 0
+    private var channelTask: Task<Void, Never>?
     private var channelList: CPListTemplate?
     private var playingRows: [(CPListItem, String)] = []
     private enum Preparation: String { case automatic, native, repackage, audioOnly, convert }
@@ -32,7 +33,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
                 if !success { self?.model.playback.carSupportsVideo = false }
             }
         }
-        observation = model.$channels.combineLatest(model.$loading).sink { [weak self] _, _ in
+        observation = model.$libraryRevision.combineLatest(model.$loading).sink { [weak self] _, _ in
             Task { @MainActor in
                 self?.page = 0
                 self?.rebuild()
@@ -51,6 +52,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
                                   didDisconnectInterfaceController interfaceController: CPInterfaceController) {
         playbackTrace("CarPlay scene disconnected")
         observation = nil
+        channelTask?.cancel(); channelTask = nil
         model.playback.onChange = nil
         if model.playback.destination == .car { model.playback.stop(reason: "carDisconnected") }
         model.playback.carConnected = false
@@ -72,6 +74,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         guard let root, controller != nil else { return }
         playingRows.removeAll()
         guard configuration?.supportsVideoPlayback == true else {
+            channelTask?.cancel()
             root.emptyViewTitleVariants = [String(localized: "Video isn't supported in this session.")]
             root.showsSpinnerWhileEmpty = false
             root.updateSections([])
@@ -109,22 +112,42 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     private func rebuildChannels() {
         guard let list = channelList else { return }
         let limit = max(1, min(40, CPListTemplate.maximumItemCount - 2))
-        let start = min(page * limit, model.channels.count)
-        let end = min(start + limit, model.channels.count)
-        // Discard old paginated rows while preserving the root probes.
-        playingRows = Array(playingRows.prefix(2))
-        var rows = model.channels[start..<end].compactMap { channel -> CPListItem? in
-            guard let url = channel.url else { return nil }
-            let engine: PlaybackCoordinator.Engine = preparation == .native ? .native : .compatibility
-            return playable(channel.displayTitle, detail: channel.group,
-                            url: preparation == .native ? (channel.carPlayURL ?? url) : url, engine: engine,
-                            preferredNativeURL: channel.carPlayURL)
+        channelTask?.cancel()
+        guard let source = model.source else {
+            list.showsSpinnerWhileEmpty = model.loading
+            list.emptyViewTitleVariants = [String(localized: model.loading ? "Loading playlist…" : "Add or reload a playlist on your iPhone.")]
+            list.updateSections([])
+            return
         }
-        if page > 0 { rows.insert(pageItem("Previous channels", delta: -1), at: 0) }
-        if end < model.channels.count { rows.append(pageItem("More channels", delta: 1)) }
-        list.showsSpinnerWhileEmpty = model.loading
-        list.emptyViewTitleVariants = [String(localized: model.loading ? "Loading playlist…" : "Add or reload a playlist on your iPhone.")]
-        list.updateSections(rows.isEmpty ? [] : [CPListSection(items: rows)])
+        let selectedPage = page
+        let revision = model.libraryRevision
+        channelTask = Task { [weak self, weak list] in
+            guard let self, let list else { return }
+            do {
+                let result = try await model.page(source, offset: selectedPage * limit, limit: limit)
+                guard !Task.isCancelled, selectedPage == page, revision == model.libraryRevision,
+                      channelList === list, controller != nil, configuration?.supportsVideoPlayback == true else { return }
+                // Discard old paginated rows while preserving the root probes.
+                playingRows = Array(playingRows.prefix(2))
+                var rows = result.channels.compactMap { channel -> CPListItem? in
+                    guard let url = channel.url else { return nil }
+                    let engine: PlaybackCoordinator.Engine = self.preparation == .native ? .native : .compatibility
+                    return self.playable(channel.displayTitle, detail: channel.group,
+                        url: self.preparation == .native ? (channel.carPlayURL ?? url) : url, engine: engine,
+                        preferredNativeURL: channel.carPlayURL)
+                }
+                if selectedPage > 0 { rows.insert(pageItem("Previous channels", delta: -1), at: 0) }
+                if result.nextOffset != nil { rows.append(pageItem("More channels", delta: 1)) }
+                list.showsSpinnerWhileEmpty = model.loading
+                list.emptyViewTitleVariants = [String(localized: "Add or reload a playlist on your iPhone.")]
+                list.updateSections(rows.isEmpty ? [] : [CPListSection(items: rows)])
+            } catch is CancellationError {
+            } catch {
+                guard !Task.isCancelled else { return }
+                list.showsSpinnerWhileEmpty = false
+                list.emptyViewTitleVariants = [String(localized: "Add or reload a playlist on your iPhone.")]
+            }
+        }
     }
 
     private func pageItem(_ key: String.LocalizationValue, delta: Int) -> CPListItem {
