@@ -126,3 +126,34 @@
 "Change connection" = "Bağlantıyı değiştir";
 "Your current connection stays saved until a new one connects successfully." = "Yeni bağlantı başarıyla kurulana kadar mevcut bağlantınız korunur.";
 "Choose an episode to watch" = "İzlemek için bölüm seçin";
+
+/* On-iPhone CarPlay preparation */
+"Video preparation was interrupted. Open Harbor on iPhone and try again." = "Video hazırlığı kesintiye uğradı. iPhone üzerinde Harbor'u açıp yeniden deneyin.";
+"Connect iPhone and receiver to a reachable local network, then try again." = "iPhone'u ve alıcıyı erişilebilir bir yerel ağa bağlayıp yeniden deneyin.";
+"Convert to H.264 on iPhone" = "iPhone üzerinde H.264'e dönüştür";
+"Converted playback seeks within the prepared portion of the stream." = "Dönüştürülmüş oynatmada yayının hazırlanan bölümü içinde ileri veya geri gidilebilir.";
+"Delivery address for next stream" = "Sonraki yayın için dağıtım adresi";
+"Native playback could not open this stream. Try an on-iPhone playback mode or another stream." = "Yerel oynatıcı bu yayını açamadı. iPhone üzerinde hazırlama modunu veya başka bir yayını deneyin.";
+"Native · prefer provider HLS" = "Yerel · sağlayıcının HLS yayınına öncelik ver";
+"Playback mode" = "Oynatma modu";
+"Playing video prepared on iPhone" = "iPhone üzerinde hazırlanan video oynatılıyor";
+"Playlist requests" = "Oynatma listesi istekleri";
+"Prepared on iPhone" = "iPhone üzerinde hazırlandı";
+"Prepared segments" = "Hazırlanan parçalar";
+"Preparing video on iPhone…" = "Video iPhone üzerinde hazırlanıyor…";
+"Repackage on iPhone" = "iPhone üzerinde yeniden paketle";
+"Repackage preserves codecs. Convert prepares H.264 video and AAC audio on iPhone." = "Yeniden paketleme kodekleri korur. Dönüştürme, iPhone üzerinde H.264 video ve AAC ses hazırlar.";
+"Segment requests" = "Parça istekleri";
+"This video needs conversion. Choose Convert to H.264, then select it again." = "Bu videonun dönüştürülmesi gerekiyor. H.264'e dönüştür seçeneğini seçip videoyu yeniden açın.";
+"Unable to package this stream. Try Convert to H.264 or another stream." = "Bu yayın paketlenemedi. H.264'e dönüştür seçeneğini veya başka bir yayını deneyin.";
+"Unable to prepare video on iPhone. Try another playback mode." = "Video iPhone üzerinde hazırlanamadı. Başka bir oynatma modu deneyin.";
+"Video preparation timed out. Try another playback mode or stream." = "Video hazırlığı zaman aşımına uğradı. Başka bir oynatma modu veya yayın deneyin.";
+"Video prepared. Connecting to receiver…" = "Video hazır. Alıcıya bağlanılıyor…";
+"Video was prepared, but native playback failed. Check receiver connectivity or try Convert to H.264." = "Video hazırlandı ancak yerel oynatma başarısız oldu. Alıcı bağlantısını kontrol edin veya H.264'e dönüştürmeyi deneyin.";
+"Video was prepared, but the receiver is not loading it. Check the delivery address and local network." = "Video hazırlandı ancak alıcı yüklemiyor. Dağıtım adresini ve yerel ağı kontrol edin.";
+"iPhone conversion failed. Try Repackage or Native mode." = "iPhone üzerinde dönüştürme başarısız oldu. Yeniden paketleme veya Yerel modu deneyin.";
+"No stream data arrived. Check that this title plays on iPhone, then try again." = "Yayın verisi alınamadı. Bu içeriğin iPhone'da oynatıldığını kontrol edip tekrar deneyin.";
+"Source returned HTTP %d. Try this title on iPhone." = "Kaynak HTTP %d hatası döndürdü. Bu içeriği iPhone'da deneyin.";
+"Stream preparation failed. Try this title on iPhone or another playback mode." = "Yayın hazırlanamadı. Bu içeriği iPhone'da veya başka bir oynatma modunda deneyin.";
+"Resolving stream address on iPhone…" = "Yayın adresi iPhone'da çözümleniyor…";
+"The stream address could not be resolved. Check your connection or try another title." = "Yayın adresi çözümlenemedi. Bağlantınızı kontrol edin veya başka bir içerik deneyin.";

@@ -5,6 +5,7 @@ final class NativePlaybackEngine: PlaybackEngine {
     let player = AVPlayer()
     let controller = AVPlayerViewController()
     private(set) var state: PlaybackState = .idle
+    private(set) var failureDetails: [String: String] = [:]
     var onChange: (() -> Void)?
     private var observations: [NSKeyValueObservation] = []
     private var endObserver: NSObjectProtocol?
@@ -25,6 +26,7 @@ final class NativePlaybackEngine: PlaybackEngine {
 
     func play(_ url: URL) {
         stop()
+        failureDetails = [:]
         let id = generation
         let item = AVPlayerItem(url: url)
         player.replaceCurrentItem(with: item)
@@ -84,9 +86,16 @@ final class NativePlaybackEngine: PlaybackEngine {
         }
         if player.currentItem?.status == .failed {
             if state != .failed, let error = player.currentItem?.error as NSError? {
+                failureDetails = ["domain": error.domain, "code": String(error.code)]
                 playbackTrace("native failure domain=\(error.domain) code=\(error.code)")
                 if let underlying = error.userInfo[NSUnderlyingErrorKey] as? NSError {
+                    failureDetails["underlyingDomain"] = underlying.domain
+                    failureDetails["underlyingCode"] = String(underlying.code)
                     playbackTrace("native underlying domain=\(underlying.domain) code=\(underlying.code)")
+                }
+                if let event = player.currentItem?.errorLog()?.events.last {
+                    failureDetails["logStatus"] = String(event.errorStatusCode)
+                    failureDetails["logDomain"] = event.errorDomain
                 }
             }
             state = .failed

@@ -18,6 +18,8 @@ The default app focuses on the iPhone: add a playlist, browse channels, and play
 
 The native CarPlay list starts with the HLS control, followed by paginated playlist browsing using AVPlayer and an explicitly unproven VLC receiver probe. Video capability is checked before starting from CarPlay. iOS and the vehicle enforce video availability. VLC phone video and audio routing do not establish VLC CarPlay video delivery. Native HLS routing does not establish general IPTV format support. Ordinary CarPlay support does not establish Honda video compatibility.
 
+The CarPlay development build now includes an experimental **Playback mode** selector: **Native · prefer provider HLS**, **Repackage on iPhone**, and **Convert to H.264 on iPhone**. Repackage retains the source codecs; Convert uses the existing VLC library to encode H.264/AAC on iPhone. A Swift MPEG-TS segmenter feeds AVPlayer through a temporary, token-scoped iPhone HLS endpoint. No separate conversion server is used. The receiver must be able to reach that endpoint; the current Mac/simulator setup's network reachability has been checked, while physical-car transport remains unverified. VOD seeking is limited to the prepared rolling window. Conversion can increase battery use and heat. Native mode uses an alternate live HLS URL only when the Xtream provider advertises it; original URLs and phone VLC playback remain available. Choose the content section on iPhone, then start playback from its matching CarPlay list. See the manual test procedure in `Docs/CARPLAY.md`.
+
 Run core tests and provider/category simulator checks with:
 
 ```sh

@@ -2,7 +2,8 @@ import Foundation
 import Security
 
 struct ConnectionStore {
-    private let service = "com.erhan.harboriptv.playlist"
+    private let service: String
+    init(service: String = "com.erhan.harboriptv.playlist") { self.service = service }
     private var query: [String: Any] {
         [kSecClass as String: kSecClassGenericPassword,
          kSecAttrService as String: service, kSecAttrAccount as String: "connection"]

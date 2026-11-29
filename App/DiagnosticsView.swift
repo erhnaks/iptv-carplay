@@ -33,6 +33,19 @@ struct DiagnosticsView: View {
                     LabeledContent("Native external playback", value: yesNo(playback.externalPlaybackActive))
                     LabeledContent("VLC local video output", value: yesNo(playback.localVideo))
                     LabeledContent("Audio port types", value: playback.routeSummary.isEmpty ? String(localized: "No active playback") : playback.routeSummary)
+                    LabeledContent("Prepared segments", value: "\(playback.compatibility.preparedSegments)")
+                    LabeledContent("Playlist requests", value: "\(playback.compatibility.playlistRequests)")
+                    LabeledContent("Segment requests", value: "\(playback.compatibility.segmentRequests)")
+                    if !playback.compatibility.message.isEmpty { Text(verbatim: playback.compatibility.message) }
+                    if !playback.compatibility.addresses.isEmpty {
+                        Menu("Delivery address for next stream") {
+                            ForEach(playback.compatibility.addresses) { address in
+                                Button("\(address.interface) · \(address.host)") {
+                                    UserDefaults.standard.set(address.host, forKey: "HarborBridgePreferredHost")
+                                }
+                            }
+                        }
+                    }
                 }
                 Section {
                     Text("The native HLS control diagnoses routing on supported hardware. It doesn't establish general IPTV format support. External playback status alone doesn't prove picture and sound.")

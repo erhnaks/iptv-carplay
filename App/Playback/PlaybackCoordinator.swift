@@ -4,7 +4,7 @@ import SwiftUI
 
 @MainActor
 final class PlaybackCoordinator: ObservableObject {
-    enum Engine { case vlc, native }
+    enum Engine { case vlc, native, compatibility }
     enum Destination { case phone, car }
     @Published private(set) var title = ""
     @Published private(set) var state: PlaybackState = .idle
@@ -18,6 +18,7 @@ final class PlaybackCoordinator: ObservableObject {
     @Published var carSupportsVideo = false
     let vlc = VLCPlaybackEngine()
     let native = NativePlaybackEngine()
+    let compatibility: CompatibilityPlaybackEngine
     private var lastTraceState: PlaybackState?
     private var engine: (any PlaybackEngine)?
     private var remoteTargets: [(MPRemoteCommand, Any)] = []
@@ -25,8 +26,13 @@ final class PlaybackCoordinator: ObservableObject {
     var onChange: (() -> Void)?
 
     init() {
+        compatibility = CompatibilityPlaybackEngine(output: native)
         vlc.onChange = { [weak self] in self?.update() }
-        native.onChange = { [weak self] in self?.update() }
+        compatibility.onChange = { [weak self] in self?.update() }
+        native.onChange = { [weak self] in
+            self?.compatibility.outputChanged()
+            self?.update()
+        }
         let center = NotificationCenter.default
         notifications.append(center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] note in
             let raw = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt
@@ -53,7 +59,11 @@ final class PlaybackCoordinator: ObservableObject {
         self.title = title
         self.engineKind = kind
         self.destination = destination
-        engine = kind == .vlc ? vlc : native
+        switch kind {
+        case .vlc: engine = vlc
+        case .native: engine = native
+        case .compatibility: engine = compatibility
+        }
         do {
             let audio = AVAudioSession.sharedInstance()
             try audio.setCategory(.playback, mode: .moviePlayback, policy: .longFormVideo)
@@ -99,6 +109,14 @@ final class PlaybackCoordinator: ObservableObject {
         if destination == .phone { engine?.pause() }
     }
 
+    var failureMessage: String {
+        if engineKind == .compatibility, !compatibility.message.isEmpty { return compatibility.message }
+        if engineKind == .vlc {
+            return String(localized: "Close the player and try again. Check your connection, provider access, and stream format.")
+        }
+        return String(localized: "Native playback could not open this stream. Try an on-iPhone playback mode or another stream.")
+    }
+
     private func installRemoteCommands() {
         let commands = MPRemoteCommandCenter.shared()
         for command in [commands.playCommand, commands.pauseCommand, commands.togglePlayPauseCommand, commands.stopCommand] {
@@ -123,7 +141,7 @@ final class PlaybackCoordinator: ObservableObject {
             playbackTrace("state=\(state) engine=\(engineKind) destination=\(destination)")
             lastTraceState = state
         }
-        externalPlaybackActive = engineKind == .native && native.externalPlaybackActive
+        externalPlaybackActive = engineKind != .vlc && native.externalPlaybackActive
         localVideo = engineKind == .vlc && vlc.hasLocalVideo
         // Port types are diagnostic signals only, never proof of receiver picture or sound.
         routeSummary = AVAudioSession.sharedInstance().currentRoute.outputs.map { $0.portType.rawValue }.joined(separator: ", ")

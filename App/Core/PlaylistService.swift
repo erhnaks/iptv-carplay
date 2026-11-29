@@ -9,11 +9,14 @@ struct Channel: Identifiable, Equatable, Sendable {
     let categoryID: String?
     let seriesID: String?
     let artworkURL: URL?
+    /// An explicitly advertised provider HLS alternative, never guessed from a suffix.
+    let carPlayURL: URL?
 
     init(id: Int, name: String, group: String?, url: URL?, kind: ContentKind = .live,
-         categoryID: String? = nil, seriesID: String? = nil, artworkURL: URL? = nil) {
+         categoryID: String? = nil, seriesID: String? = nil, artworkURL: URL? = nil, carPlayURL: URL? = nil) {
         self.id = id; self.name = name; self.group = group; self.url = url
         self.kind = kind; self.categoryID = categoryID; self.seriesID = seriesID; self.artworkURL = artworkURL
+        self.carPlayURL = carPlayURL
     }
 }
 

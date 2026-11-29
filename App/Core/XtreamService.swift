@@ -89,7 +89,8 @@ struct XtreamService: Sendable {
         catch { rawCategories = []; warnings += 1 }
         try Task.checkCancellation()
         return try Self.catalog(streams: streams, categories: rawCategories, connection: connection,
-                                kind: kind, output: output, warnings: warnings)
+                                kind: kind, output: output, warnings: warnings,
+                                carPlayHLS: Self.advertisesHLS(connection: connection, auth: auth))
     }
 
     static func validateAuthentication(_ auth: [String: Any]) throws {
@@ -112,8 +113,17 @@ struct XtreamService: Sendable {
         return ["ts", "m3u8"].first(where: formats.contains) ?? formats.first
     }
 
+    static func advertisesHLS(connection: PlaylistConnection, auth: [String: Any]) -> Bool {
+        if XtreamURLBuilder.normalizeExtension(connection.xtream?.output) == "m3u8" { return true }
+        let user = auth["user_info"] as? [String: Any] ?? [:]
+        let server = auth["server_info"] as? [String: Any] ?? [:]
+        let declared = stringList(user["allowed_output_formats"] ?? user["allowed_formats"])
+            + stringList(server["live_container"] ?? server["live_containers"])
+        return declared.compactMap(XtreamURLBuilder.normalizeExtension).contains("m3u8")
+    }
+
     static func catalog(streams: [[String: Any]], categories: [[String: Any]], connection: PlaylistConnection,
-                        kind: ContentKind, output: String?, warnings: Int = 0) throws -> PlaylistImport {
+                        kind: ContentKind, output: String?, warnings: Int = 0, carPlayHLS: Bool = false) throws -> PlaylistImport {
         var issues = warnings, seenCategories = Set<String>(), seenStreams = Set<String>()
         var provider: [(id: String, name: String)] = [], names: [String: String] = [:]
         for category in categories {
@@ -131,15 +141,19 @@ struct XtreamService: Sendable {
             let group = categoryID.map { names[$0] ?? String($0.dropFirst("provider:".count)) }
             let name = value(stream, "name", "title") ?? rawID
             let url: URL?
+            var carPlayURL: URL?
             if kind == .series { url = nil }
             else {
                 let direct = value(stream, "direct_source", "directSource").flatMap(httpURL)
                 url = try direct ?? XtreamURLBuilder.stream(connection, kind: kind, id: rawID,
                                                             extension: value(stream, "container_extension", "containerExtension") ?? (kind == .live ? output : nil))
+                if kind == .live, direct == nil, carPlayHLS {
+                    carPlayURL = try XtreamURLBuilder.stream(connection, kind: .live, id: rawID, extension: "m3u8")
+                }
             }
             channels.append(Channel(id: channels.count, name: name, group: group, url: url, kind: kind,
                                     categoryID: categoryID, seriesID: kind == .series ? rawID : nil,
-                                    artworkURL: value(stream, "stream_icon", "cover", "cover_big").flatMap(httpURL)))
+                                    artworkURL: value(stream, "stream_icon", "cover", "cover_big").flatMap(httpURL), carPlayURL: carPlayURL))
         }
         if !streams.isEmpty && channels.isEmpty { throw PlaylistError.providerResponse }
         return PlaylistImport(channels: channels, warningCount: issues,

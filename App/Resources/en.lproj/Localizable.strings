@@ -126,3 +126,34 @@
 "Change connection" = "Change connection";
 "Your current connection stays saved until a new one connects successfully." = "Your current connection stays saved until a new one connects successfully.";
 "Choose an episode to watch" = "Choose an episode to watch";
+
+/* On-iPhone CarPlay preparation */
+"Video preparation was interrupted. Open Harbor on iPhone and try again." = "Video preparation was interrupted. Open Harbor on iPhone and try again.";
+"Connect iPhone and receiver to a reachable local network, then try again." = "Connect iPhone and receiver to a reachable local network, then try again.";
+"Convert to H.264 on iPhone" = "Convert to H.264 on iPhone";
+"Converted playback seeks within the prepared portion of the stream." = "Converted playback seeks within the prepared portion of the stream.";
+"Delivery address for next stream" = "Delivery address for next stream";
+"Native playback could not open this stream. Try an on-iPhone playback mode or another stream." = "Native playback could not open this stream. Try an on-iPhone playback mode or another stream.";
+"Native · prefer provider HLS" = "Native · prefer provider HLS";
+"Playback mode" = "Playback mode";
+"Playing video prepared on iPhone" = "Playing video prepared on iPhone";
+"Playlist requests" = "Playlist requests";
+"Prepared on iPhone" = "Prepared on iPhone";
+"Prepared segments" = "Prepared segments";
+"Preparing video on iPhone…" = "Preparing video on iPhone…";
+"Repackage on iPhone" = "Repackage on iPhone";
+"Repackage preserves codecs. Convert prepares H.264 video and AAC audio on iPhone." = "Repackage preserves codecs. Convert prepares H.264 video and AAC audio on iPhone.";
+"Segment requests" = "Segment requests";
+"This video needs conversion. Choose Convert to H.264, then select it again." = "This video needs conversion. Choose Convert to H.264, then select it again.";
+"Unable to package this stream. Try Convert to H.264 or another stream." = "Unable to package this stream. Try Convert to H.264 or another stream.";
+"Unable to prepare video on iPhone. Try another playback mode." = "Unable to prepare video on iPhone. Try another playback mode.";
+"Video preparation timed out. Try another playback mode or stream." = "Video preparation timed out. Try another playback mode or stream.";
+"Video prepared. Connecting to receiver…" = "Video prepared. Connecting to receiver…";
+"Video was prepared, but native playback failed. Check receiver connectivity or try Convert to H.264." = "Video was prepared, but native playback failed. Check receiver connectivity or try Convert to H.264.";
+"Video was prepared, but the receiver is not loading it. Check the delivery address and local network." = "Video was prepared, but the receiver is not loading it. Check the delivery address and local network.";
+"iPhone conversion failed. Try Repackage or Native mode." = "iPhone conversion failed. Try Repackage or Native mode.";
+"No stream data arrived. Check that this title plays on iPhone, then try again." = "No stream data arrived. Check that this title plays on iPhone, then try again.";
+"Source returned HTTP %d. Try this title on iPhone." = "Source returned HTTP %d. Try this title on iPhone.";
+"Stream preparation failed. Try this title on iPhone or another playback mode." = "Stream preparation failed. Try this title on iPhone or another playback mode.";
+"Resolving stream address on iPhone…" = "Resolving stream address on iPhone…";
+"The stream address could not be resolved. Check your connection or try another title." = "The stream address could not be resolved. Check your connection or try another title.";
