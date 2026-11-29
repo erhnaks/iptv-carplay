@@ -30,6 +30,7 @@
 		9A9623BF07591890BC261C42 /* BridgeSourceResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 293108E6278979C7B5065973 /* BridgeSourceResolver.swift */; };
 		9AF40C693E07E31BA2A1E701 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 29A3F3B03FCF2169F13F12D4 /* Foundation.framework */; };
 		9B10A95615A93335DB6148AF /* M3UParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD09CA8A18F8EC2850DA5941 /* M3UParser.swift */; };
+		A1964C508649D4D03E2DC83F /* PlaybackPreparation.swift in Sources */ = {isa = PBXBuildFile; fileRef = D503DED2A949E88CF1F10E52 /* PlaybackPreparation.swift */; };
 		A903B57DA78512CF65F9222D /* XtreamService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AEF194256DBE070CAA88753 /* XtreamService.swift */; };
 		B43124BAE440224C488CCF53 /* CarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6386A4D396B463AC1F9C1DA8 /* CarPlaySceneDelegate.swift */; };
 		C4BC7225A4C5BC9DCBDB5106 /* PlaybackCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FE1F2031DAC3A01DEA0054D /* PlaybackCoordinator.swift */; };
@@ -87,6 +88,7 @@
 		CEE561B86881AF6AEB81AB6B /* BridgeVLCProducer.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = BridgeVLCProducer.m; path = Playback/BridgeVLCProducer.m; sourceTree = "<group>"; };
 		CFAB56708886EED569E194AE /* BridgeVLCProducer.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = BridgeVLCProducer.h; path = Playback/BridgeVLCProducer.h; sourceTree = "<group>"; };
 		D2850C45AE1ED6DF3C2FB666 /* HarborUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HarborUITests.swift; sourceTree = "<group>"; };
+		D503DED2A949E88CF1F10E52 /* PlaybackPreparation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PlaybackPreparation.swift; path = Core/PlaybackPreparation.swift; sourceTree = "<group>"; };
 		DFB2718C47B5480FC732AFA1 /* BridgeHTTPServer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BridgeHTTPServer.swift; path = Playback/BridgeHTTPServer.swift; sourceTree = "<group>"; };
 		F4407A6AED3142AD76EB7435 /* tr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		F5600559343303982DD82966 /* CompatibilityPlaybackEngine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CompatibilityPlaybackEngine.swift; path = Playback/CompatibilityPlaybackEngine.swift; sourceTree = "<group>"; };
@@ -203,6 +205,7 @@
 				CFAB56708886EED569E194AE /* BridgeVLCProducer.h */,
 				BE8CADAF17F821F15923AB95 /* Harbor-Bridging-Header.h */,
 				293108E6278979C7B5065973 /* BridgeSourceResolver.swift */,
+				D503DED2A949E88CF1F10E52 /* PlaybackPreparation.swift */,
 			);
 			name = App;
 			path = App;
@@ -343,6 +346,7 @@
 				95A41874C99F34264877850E /* BridgeWorker.swift in Sources */,
 				F39CA022E4E494A112465E25 /* BridgeVLCProducer.m in Sources */,
 				9A9623BF07591890BC261C42 /* BridgeSourceResolver.swift in Sources */,
+				A1964C508649D4D03E2DC83F /* PlaybackPreparation.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

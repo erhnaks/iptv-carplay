@@ -1,0 +1,672 @@
+{
+  "researchDate": "2026-11-29",
+  "timezone": "Europe/London",
+  "source": "MobileAction authenticated Keyword Inspector UI",
+  "platform": "Apple App Store",
+  "deviceScope": "UI default; no separate iPad analysis",
+  "organicResultsLastUpdated": "2026-11-28",
+  "keywordMetricTimestamp": "Not separately exposed in captured overview",
+  "apiUsed": false,
+  "apiStatus": "API Usage showed API Keys table with No Rows To Show; no token available",
+  "volumeUnit": "Relative search popularity score, not searches per month",
+  "estimationFlags": "Not exposed in captured UI; do not assume scores are unestimated",
+  "nullMeaning": "N/A or no data shown; not zero",
+  "rows": [
+    {
+      "country": "FR",
+      "keyword": "iptv",
+      "volume": 65,
+      "difficulty": 34,
+      "rankedApps": 243,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=FR&keyword=iptv&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "iptv",
+      "volume": 57,
+      "difficulty": 25,
+      "rankedApps": 249,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=iptv&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "carplay",
+      "volume": 66,
+      "difficulty": 44,
+      "rankedApps": 245,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=carplay&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "car tv",
+      "volume": 40,
+      "difficulty": 31,
+      "rankedApps": 245,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=car+tv&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "m3u",
+      "volume": 22,
+      "difficulty": 15,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=m3u&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "xtream",
+      "volume": 24,
+      "difficulty": 18,
+      "rankedApps": 249,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=xtream&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "carplay iptv",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=carplay+iptv&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "m3u player",
+      "volume": 36,
+      "difficulty": 17,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=m3u+player&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "live tv",
+      "volume": 44,
+      "difficulty": 46,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=live+tv&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "carplay video",
+      "volume": 39,
+      "difficulty": 18,
+      "rankedApps": 246,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=carplay+video&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "carplay player",
+      "volume": 5,
+      "difficulty": null,
+      "rankedApps": 227,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=carplay+player&store=ios"
+    },
+    {
+      "country": "DE",
+      "keyword": "iptv",
+      "volume": 64,
+      "difficulty": 29,
+      "rankedApps": 245,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=DE&keyword=iptv&store=ios"
+    },
+    {
+      "country": "DE",
+      "keyword": "carplay",
+      "volume": 64,
+      "difficulty": 50,
+      "rankedApps": 231,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=DE&keyword=carplay&store=ios"
+    },
+    {
+      "country": "DE",
+      "keyword": "iptv player",
+      "volume": 38,
+      "difficulty": 28,
+      "rankedApps": 244,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=DE&keyword=iptv+player&store=ios"
+    },
+    {
+      "country": "DE",
+      "keyword": "m3u player",
+      "volume": 36,
+      "difficulty": 23,
+      "rankedApps": 243,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=DE&keyword=m3u+player&store=ios"
+    },
+    {
+      "country": "DE",
+      "keyword": "fernsehen",
+      "volume": 35,
+      "difficulty": 35,
+      "rankedApps": 163,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=DE&keyword=fernsehen&store=ios"
+    },
+    {
+      "country": "FR",
+      "keyword": "carplay",
+      "volume": 64,
+      "difficulty": 47,
+      "rankedApps": 243,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=FR&keyword=carplay&store=ios"
+    },
+    {
+      "country": "FR",
+      "keyword": "lecteur iptv",
+      "volume": 5,
+      "difficulty": 26,
+      "rankedApps": 246,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=FR&keyword=lecteur+iptv&store=ios"
+    },
+    {
+      "country": "FR",
+      "keyword": "tv en direct",
+      "volume": 5,
+      "difficulty": 42,
+      "rankedApps": 222,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=FR&keyword=tv+en+direct&store=ios"
+    },
+    {
+      "country": "FR",
+      "keyword": "m3u",
+      "volume": 34,
+      "difficulty": 24,
+      "rankedApps": 242,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=FR&keyword=m3u&store=ios"
+    },
+    {
+      "country": "ES",
+      "keyword": "iptv",
+      "volume": 61,
+      "difficulty": 32,
+      "rankedApps": 245,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=ES&keyword=iptv&store=ios"
+    },
+    {
+      "country": "ES",
+      "keyword": "carplay",
+      "volume": 64,
+      "difficulty": 51,
+      "rankedApps": 245,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=ES&keyword=carplay&store=ios"
+    },
+    {
+      "country": "ES",
+      "keyword": "reproductor iptv",
+      "volume": 5,
+      "difficulty": 31,
+      "rankedApps": 244,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=ES&keyword=reproductor+iptv&store=ios"
+    },
+    {
+      "country": "ES",
+      "keyword": "tv en directo",
+      "volume": 5,
+      "difficulty": 41,
+      "rankedApps": 245,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=ES&keyword=tv+en+directo&store=ios"
+    },
+    {
+      "country": "ES",
+      "keyword": "m3u",
+      "volume": 26,
+      "difficulty": 23,
+      "rankedApps": 241,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=ES&keyword=m3u&store=ios"
+    },
+    {
+      "country": "IT",
+      "keyword": "iptv",
+      "volume": 61,
+      "difficulty": 28,
+      "rankedApps": 247,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=IT&keyword=iptv&store=ios"
+    },
+    {
+      "country": "IT",
+      "keyword": "carplay",
+      "volume": 51,
+      "difficulty": 52,
+      "rankedApps": 245,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=IT&keyword=carplay&store=ios"
+    },
+    {
+      "country": "IT",
+      "keyword": "lettore iptv",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=IT&keyword=lettore+iptv&store=ios"
+    },
+    {
+      "country": "IT",
+      "keyword": "tv diretta",
+      "volume": 5,
+      "difficulty": 30,
+      "rankedApps": 240,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=IT&keyword=tv+diretta&store=ios"
+    },
+    {
+      "country": "IT",
+      "keyword": "m3u",
+      "volume": 34,
+      "difficulty": 24,
+      "rankedApps": 241,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=IT&keyword=m3u&store=ios"
+    },
+    {
+      "country": "PT",
+      "keyword": "iptv",
+      "volume": 62,
+      "difficulty": 29,
+      "rankedApps": 246,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PT&keyword=iptv&store=ios"
+    },
+    {
+      "country": "PT",
+      "keyword": "carplay",
+      "volume": 28,
+      "difficulty": 42,
+      "rankedApps": 236,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PT&keyword=carplay&store=ios"
+    },
+    {
+      "country": "PT",
+      "keyword": "reprodutor iptv",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PT&keyword=reprodutor+iptv&store=ios"
+    },
+    {
+      "country": "PT",
+      "keyword": "tv em direto",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PT&keyword=tv+em+direto&store=ios"
+    },
+    {
+      "country": "PT",
+      "keyword": "m3u",
+      "volume": 5,
+      "difficulty": 23,
+      "rankedApps": 244,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PT&keyword=m3u&store=ios"
+    },
+    {
+      "country": "NL",
+      "keyword": "iptv",
+      "volume": 60,
+      "difficulty": 30,
+      "rankedApps": 248,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=NL&keyword=iptv&store=ios"
+    },
+    {
+      "country": "NL",
+      "keyword": "carplay",
+      "volume": 64,
+      "difficulty": 49,
+      "rankedApps": 243,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=NL&keyword=carplay&store=ios"
+    },
+    {
+      "country": "NL",
+      "keyword": "iptv speler",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=NL&keyword=iptv+speler&store=ios"
+    },
+    {
+      "country": "NL",
+      "keyword": "m3u",
+      "volume": 5,
+      "difficulty": 21,
+      "rankedApps": 244,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=NL&keyword=m3u&store=ios"
+    },
+    {
+      "country": "PL",
+      "keyword": "iptv",
+      "volume": 47,
+      "difficulty": 18,
+      "rankedApps": 245,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PL&keyword=iptv&store=ios"
+    },
+    {
+      "country": "PL",
+      "keyword": "carplay",
+      "volume": 65,
+      "difficulty": 44,
+      "rankedApps": 242,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PL&keyword=carplay&store=ios"
+    },
+    {
+      "country": "PL",
+      "keyword": "odtwarzacz iptv",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PL&keyword=odtwarzacz+iptv&store=ios"
+    },
+    {
+      "country": "PL",
+      "keyword": "m3u",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PL&keyword=m3u&store=ios"
+    },
+    {
+      "country": "SE",
+      "keyword": "iptv",
+      "volume": 59,
+      "difficulty": 30,
+      "rankedApps": 245,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SE&keyword=iptv&store=ios"
+    },
+    {
+      "country": "SE",
+      "keyword": "carplay",
+      "volume": 61,
+      "difficulty": 45,
+      "rankedApps": 243,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SE&keyword=carplay&store=ios"
+    },
+    {
+      "country": "SE",
+      "keyword": "iptv spelare",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SE&keyword=iptv+spelare&store=ios"
+    },
+    {
+      "country": "SE",
+      "keyword": "m3u",
+      "volume": 5,
+      "difficulty": 18,
+      "rankedApps": 245,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SE&keyword=m3u&store=ios"
+    },
+    {
+      "country": "GB",
+      "keyword": "iptv",
+      "volume": 58,
+      "difficulty": 25,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=GB&keyword=iptv&store=ios"
+    },
+    {
+      "country": "GB",
+      "keyword": "carplay",
+      "volume": 62,
+      "difficulty": 55,
+      "rankedApps": 246,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=GB&keyword=carplay&store=ios"
+    },
+    {
+      "country": "GB",
+      "keyword": "carplay video",
+      "volume": 26,
+      "difficulty": 15,
+      "rankedApps": 247,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=GB&keyword=carplay+video&store=ios"
+    },
+    {
+      "country": "GB",
+      "keyword": "m3u player",
+      "volume": 5,
+      "difficulty": 22,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=GB&keyword=m3u+player&store=ios"
+    },
+    {
+      "country": "GB",
+      "keyword": "xtream",
+      "volume": 5,
+      "difficulty": 20,
+      "rankedApps": 249,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=GB&keyword=xtream&store=ios"
+    },
+    {
+      "country": "SA",
+      "keyword": "iptv",
+      "volume": 64,
+      "difficulty": 35,
+      "rankedApps": 248,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=iptv&store=ios"
+    },
+    {
+      "country": "SA",
+      "keyword": "carplay",
+      "volume": 63,
+      "difficulty": 59,
+      "rankedApps": 243,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=carplay&store=ios"
+    },
+    {
+      "country": "SA",
+      "keyword": "مشغل iptv",
+      "volume": 24,
+      "difficulty": 16,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=%D9%85%D8%B4%D8%BA%D9%84+iptv&store=ios"
+    },
+    {
+      "country": "SA",
+      "keyword": "بث مباشر",
+      "volume": 57,
+      "difficulty": 45,
+      "rankedApps": 238,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=%D8%A8%D8%AB+%D9%85%D8%A8%D8%A7%D8%B4%D8%B1&store=ios"
+    },
+    {
+      "country": "SA",
+      "keyword": "كار بلاي",
+      "volume": 55,
+      "difficulty": 47,
+      "rankedApps": 245,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=%D9%83%D8%A7%D8%B1+%D8%A8%D9%84%D8%A7%D9%8A&store=ios"
+    },
+    {
+      "country": "SA",
+      "keyword": "m3u",
+      "volume": 28,
+      "difficulty": 12,
+      "rankedApps": 248,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=m3u&store=ios"
+    },
+    {
+      "country": "SA",
+      "keyword": "xtream",
+      "volume": 5,
+      "difficulty": 19,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=xtream&store=ios"
+    },
+    {
+      "country": "AE",
+      "keyword": "iptv",
+      "volume": 55,
+      "difficulty": 22,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=AE&keyword=iptv&store=ios"
+    },
+    {
+      "country": "AE",
+      "keyword": "carplay",
+      "volume": 58,
+      "difficulty": 42,
+      "rankedApps": 247,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=AE&keyword=carplay&store=ios"
+    },
+    {
+      "country": "AE",
+      "keyword": "مشغل iptv",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=AE&keyword=%D9%85%D8%B4%D8%BA%D9%84+iptv&store=ios"
+    },
+    {
+      "country": "AE",
+      "keyword": "بث مباشر",
+      "volume": 43,
+      "difficulty": 27,
+      "rankedApps": 247,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=AE&keyword=%D8%A8%D8%AB+%D9%85%D8%A8%D8%A7%D8%B4%D8%B1&store=ios"
+    },
+    {
+      "country": "AE",
+      "keyword": "كار بلاي",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=AE&keyword=%D9%83%D8%A7%D8%B1+%D8%A8%D9%84%D8%A7%D9%8A&store=ios"
+    },
+    {
+      "country": "AE",
+      "keyword": "m3u",
+      "volume": 5,
+      "difficulty": 10,
+      "rankedApps": 248,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=AE&keyword=m3u&store=ios"
+    },
+    {
+      "country": "TR",
+      "keyword": "iptv",
+      "volume": 57,
+      "difficulty": 24,
+      "rankedApps": 248,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=TR&keyword=iptv&store=ios"
+    },
+    {
+      "country": "TR",
+      "keyword": "carplay",
+      "volume": 66,
+      "difficulty": 52,
+      "rankedApps": 243,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=TR&keyword=carplay&store=ios"
+    },
+    {
+      "country": "TR",
+      "keyword": "canlı tv",
+      "volume": 5,
+      "difficulty": 27,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=TR&keyword=canl%C4%B1+tv&store=ios"
+    },
+    {
+      "country": "TR",
+      "keyword": "m3u",
+      "volume": 5,
+      "difficulty": 12,
+      "rankedApps": 248,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=TR&keyword=m3u&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "iptv player",
+      "volume": 35,
+      "difficulty": 20,
+      "rankedApps": 249,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=iptv+player&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "m3u8",
+      "volume": 32,
+      "difficulty": 10,
+      "rankedApps": 249,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=m3u8&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "xtream iptv",
+      "volume": 37,
+      "difficulty": 19,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=xtream+iptv&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "carplay tv",
+      "volume": 5,
+      "difficulty": 18,
+      "rankedApps": 246,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=carplay+tv&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "reproductor iptv",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=reproductor+iptv&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "tv en vivo",
+      "volume": 5,
+      "difficulty": 27,
+      "rankedApps": 249,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=tv+en+vivo&store=ios"
+    },
+    {
+      "country": "DE",
+      "keyword": "carplay video",
+      "volume": 5,
+      "difficulty": 30,
+      "rankedApps": 225,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=DE&keyword=carplay+video&store=ios"
+    },
+    {
+      "country": "FR",
+      "keyword": "carplay video",
+      "volume": 5,
+      "difficulty": null,
+      "rankedApps": 224,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=FR&keyword=carplay+video&store=ios"
+    },
+    {
+      "country": "ES",
+      "keyword": "carplay video",
+      "volume": 5,
+      "difficulty": null,
+      "rankedApps": 146,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=ES&keyword=carplay+video&store=ios"
+    },
+    {
+      "country": "IT",
+      "keyword": "carplay video",
+      "volume": 5,
+      "difficulty": null,
+      "rankedApps": 144,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=IT&keyword=carplay+video&store=ios"
+    },
+    {
+      "country": "SA",
+      "keyword": "carplay video",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=carplay+video&store=ios"
+    },
+    {
+      "country": "AE",
+      "keyword": "carplay video",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=AE&keyword=carplay+video&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "iptv carplay",
+      "volume": 5,
+      "difficulty": 18,
+      "rankedApps": 246,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=iptv+carplay&store=ios"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ struct PlayerView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(verbatim: playback.title).font(.headline).lineLimit(2)
-                    Text(playback.engineKind == .vlc ? "VLC playback" : playback.engineKind == .compatibility ? "Prepared on iPhone" : "Native HLS playback")
+                    Text(playback.engineKind == .vlc ? "VLC playback" : playback.engineKind == .compatibility && playback.compatibility.activePreparation != .native ? "Prepared on iPhone" : "Native HLS playback")
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -38,8 +38,10 @@ struct PlayerView: View {
             if playback.engineKind == .compatibility {
                 Text(verbatim: playback.compatibility.message)
                     .font(.footnote).padding(.horizontal)
-                Text("Converted playback seeks within the prepared portion of the stream.")
-                    .font(.caption).foregroundStyle(.secondary).padding(.horizontal).padding(.bottom)
+                if playback.compatibility.activePreparation != .native {
+                    Text("Converted playback seeks within the prepared portion of the stream.")
+                        .font(.caption).foregroundStyle(.secondary).padding(.horizontal).padding(.bottom)
+                }
             }
             if playback.destination == .car && playback.engineKind != .compatibility {
                 Text(playback.engineKind == .vlc ? "VLC-to-CarPlay video is unproven. Phone video, an audio route, AirPlay audio, and screen mirroring do not establish receiver video delivery. Confirm picture and sound on supported physical hardware." : "The native HLS control diagnoses routing on supported hardware. It doesn't establish general IPTV format support. External playback status alone doesn't prove picture and sound.")

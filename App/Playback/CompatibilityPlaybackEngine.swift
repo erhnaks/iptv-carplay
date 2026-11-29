@@ -5,11 +5,16 @@ import VLCKitSPM
 
 @MainActor
 final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurrency VLCMediaPlayerDelegate {
-    enum Mode: String { case repackage, convert }
+    enum Mode: String { case automatic, repackage, audioOnly, convert }
     private var producerSession: BridgeVLCProducer?
     private var producer: VLCMediaPlayer? { producerSession?.player }
     private let output: NativePlaybackEngine
-    var mode: Mode = .repackage
+    var mode: Mode = .automatic
+    var preferredNativeURL: URL?
+    private(set) var activePreparation: PlaybackPreparation = .repackage
+    private var sessionMode: Mode = .automatic
+    private var automaticPlan: AutomaticPlaybackPlan?
+    private var effectiveSourceURL: URL?
     #if DEBUG
     var deliveryProbeOnly = false
     #endif
@@ -23,6 +28,8 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
     private(set) var sourceReadBytes = 0
     private(set) var packagedBytes = 0
     private(set) var packagedVideoType: UInt8?
+    private var packagedStreamTypes: [UInt8] = []
+    private var decodedVideoBlocks = 0, decodedAudioBlocks = 0
     private var producerState = "idle"
     private var failureSignals: [String] = []
     private var sourceHTTPStatus = 0
@@ -61,18 +68,29 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
     }
 
     func play(_ url: URL) {
-        start(url, original: url, resolved: false)
+        var native = preferredNativeURL ?? (url.pathExtension.lowercased() == "m3u8" ? url : nil)
+        #if DEBUG
+        if deliveryProbeOnly { native = nil }
+        #endif
+        let plan = mode == .automatic ? AutomaticPlaybackPlan(nativeAvailable: native != nil) : nil
+        let preparation = plan?.current ?? PlaybackPreparation(rawValue: mode.rawValue) ?? .repackage
+        start(url, original: url, resolved: false, preparation: preparation, plan: plan,
+              requestedMode: mode, nativeURL: native)
     }
 
-    private func start(_ url: URL, original: URL, resolved: Bool) {
+    private func start(_ url: URL, original: URL, resolved: Bool, preparation: PlaybackPreparation,
+                       plan: AutomaticPlaybackPlan?, requestedMode: Mode, nativeURL: URL? = nil,
+                       initiallyPaused: Bool = false) {
         stop()
+        sessionMode = requestedMode; automaticPlan = plan; activePreparation = preparation
+        effectiveSourceURL = url; paused = initiallyPaused
         sourceURL = original
         resolvedSourceAttempt = resolved
         #if DEBUG
         if !deliveryProbeOnly { DebugBridgeSource.save(original) }
         #endif
         let id = generation
-        let selectedMode = mode
+        let selectedPreparation = preparation
         state = .opening; message = String(localized: "Preparing video on iPhone…")
         preparationTask = UIApplication.shared.beginBackgroundTask(withName: "Prepare CarPlay video") { [weak self] in
             Task { @MainActor in
@@ -88,6 +106,16 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
                 await previousTeardown?.value
                 try Task.checkCancellation()
                 guard generation == id else { return }
+                if selectedPreparation == .native, let nativeURL {
+                    startedOutput = true
+                    message = String(localized: "Opening native stream…")
+                    output.controller.requiresLinearPlayback = false
+                    output.play(nativeURL)
+                    if paused { output.pause() }
+                    watchOutput(generation: id, timeout: 15)
+                    changed()
+                    return
+                }
                 let folder = FileManager.default.temporaryDirectory.appendingPathComponent("Harbor-HLS-" + UUID().uuidString, isDirectory: true)
                 try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
                 guard generation == id else { try? FileManager.default.removeItem(at: folder); return }
@@ -121,7 +149,7 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
                 }
                 worker = Task.detached(priority: .userInitiated) {
                     do {
-                        try await BridgeWorker.run(fifo: fifo, directory: folder, remuxOnly: selectedMode == .repackage,
+                        try await BridgeWorker.run(fifo: fifo, directory: folder, remuxOnly: selectedPreparation != .convert,
                                                    clock: clock) { progress in
                             await owner.received(progress, generation: id)
                         }
@@ -131,9 +159,7 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
                     }
                 }
                 let media = VLCMedia(url: url)
-                let destination = "std{access=file,mux=ts,dst='\(fifo.path)'}"
-                let conversion = "transcode{vcodec=h264,venc=x264{preset=ultrafast,tune=zerolatency,profile=main,keyint=60},vb=2500,fps=30,maxwidth=1280,maxheight=720,acodec=mp4a,ab=128,channels=2,samplerate=48000,scodec=none}:"
-                media.addOption(":sout=#" + (selectedMode == .convert ? conversion : "") + destination)
+                media.addOption(":sout=#" + selectedPreparation.streamOutput(destination: fifo.path))
                 media.addOption(":sout-ts-use-key-frames")
                 media.addOption(":sout-ts-shaping=200")
                 media.addOption(":network-caching=1000")
@@ -145,7 +171,7 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
                 session.player.media = media
                 session.player.play()
                 if paused { session.player.pause() }
-                playbackTrace("compatibility producer started mode=\(selectedMode.rawValue)")
+                playbackTrace("compatibility producer started preparation=\(selectedPreparation.rawValue)")
                 changed()
                 deadline = Task { [weak self] in
                     var activeSeconds = 0
@@ -153,10 +179,12 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
                         try? await Task.sleep(for: .seconds(1))
                         guard let self, self.generation == id, !self.startedOutput else { return }
                         self.sampleProducer()
+                        if self.inspectInputCodecs() { return }
                         self.changed()
                         if !self.paused { activeSeconds += 1 }
                     }
                     guard !Task.isCancelled, let self, self.generation == id, !self.startedOutput else { return }
+                    if self.packagedBytes > 0, self.fallback(incompatibleVideo: true) { return }
                     if self.sourceReadBytes == 0, self.packagedBytes == 0 {
                         self.fail(String(localized: "No stream data arrived. Check that this title plays on iPhone, then try again."))
                     } else {
@@ -194,6 +222,8 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
         sourceProbeResult = [:]; nativeFailure = [:]; preparedPlaylist = ""; sourceURL = nil
         sourceProbeMetadata = [:]
         resolvedSourceAttempt = false
+        packagedStreamTypes = []; decodedVideoBlocks = 0; decodedAudioBlocks = 0
+        automaticPlan = nil; effectiveSourceURL = nil
         changed()
     }
 
@@ -201,12 +231,19 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
         guard startedOutput, !shuttingDown else { return }
         if output.state == .failed {
             nativeFailure = output.failureDetails
+            if fallback() { return }
             fail(String(localized: "Video was prepared, but native playback failed. Check receiver connectivity or try Convert to H.264."))
         } else {
             state = output.state
             if state == .playing {
+                automaticPlan?.markPlaying()
                 endPreparationTask()
-                message = String(localized: "Playing video prepared on iPhone")
+                switch activePreparation {
+                case .native: message = String(localized: "Playing directly with native playback")
+                case .audioOnly: message = String(localized: "Audio converted to AAC. Original video preserved.")
+                case .repackage: message = String(localized: "Playing original video and audio")
+                case .convert: message = String(localized: "Playing video prepared on iPhone")
+                }
             }
             changed()
         }
@@ -223,6 +260,13 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
                ["http", "https"].contains(failedSource.scheme?.lowercased() ?? "") {
                 recoverSource(failedSource)
                 return
+            }
+            let networkFailure = sourceHTTPStatus >= 400 || failureSignals.contains {
+                $0.hasPrefix("source.")
+            }
+            if !networkFailure {
+                if inspectInputCodecs() { return }
+                if fallback() { return }
             }
             if sourceHTTPStatus > 0 {
                 fail(String(format: String(localized: "Source returned HTTP %d. Try this title on iPhone."), Int32(sourceHTTPStatus)))
@@ -241,7 +285,17 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
         preparedSegments = progress.segments; generatedSeconds = progress.duration
         packagedBytes = progress.bytes
         packagedVideoType = progress.videoType
+        packagedStreamTypes = progress.streamTypes
         sampleProducer()
+        if let profile = StreamCodecProfile.transport(video: progress.videoType, streams: progress.streamTypes),
+           let next = automaticPlan?.inspect(profile) {
+            restartAutomatically(next)
+            return
+        }
+        if activePreparation == .audioOnly, let type = progress.videoType, type != 0x1b {
+            fail(String(localized: "This video needs conversion. Choose Convert to H.264, then select it again."))
+            return
+        }
         #if DEBUG
         if deliveryProbeOnly {
             if progress.segments >= 3 || progress.ended && progress.segments > 0 {
@@ -260,28 +314,71 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
             output.play(deliveryURL)
             if paused { output.pause() }
             playbackTrace("compatibility HLS ready segments=\(progress.segments)")
-            deadline = Task { [weak self] in
-                var waiting = 0
-                while !Task.isCancelled, waiting < 45 {
-                    try? await Task.sleep(for: .seconds(1))
-                    guard let self, self.generation == id else { return }
-                    if self.paused { continue }
-                    if self.output.state == .playing { waiting = 0 }
-                    else if self.output.state == .opening { waiting += 1 }
-                    else { return }
-                }
-                guard !Task.isCancelled, let self, self.generation == id else { return }
-                self.fail(String(localized: "Video was prepared, but the receiver is not loading it. Check the delivery address and local network."))
-            }
+            watchOutput(generation: id, timeout: 45)
         }
         changed()
     }
 
     private func workerFailed(_ error: Error, generation id: UUID) {
         guard generation == id else { return }
+        if case BridgeWorker.Failure.stalled = error {
+            fail(String(localized: "The source stopped supplying stream data. Try again."))
+            return
+        }
+        if fallback(incompatibleVideo: true) { return }
         if case BridgeWorker.Failure.incompatibleVideo = error {
             fail(String(localized: "This video needs conversion. Choose Convert to H.264, then select it again."))
         } else { fail(String(localized: "Unable to package this stream. Try Convert to H.264 or another stream.")) }
+    }
+
+    @discardableResult
+    private func fallback(incompatibleVideo: Bool = false) -> Bool {
+        guard let next = automaticPlan?.failed(incompatibleVideo: incompatibleVideo) else { return false }
+        restartAutomatically(next)
+        return true
+    }
+
+    private func restartAutomatically(_ next: PlaybackPreparation) {
+        guard let original = sourceURL, let effective = effectiveSourceURL else { return }
+        let plan = automaticPlan, resolved = resolvedSourceAttempt, selectedMode = sessionMode, wasPaused = paused
+        playbackTrace("automatic preparation changed to=\(next.rawValue)")
+        start(effective, original: original, resolved: resolved, preparation: next, plan: plan,
+              requestedMode: selectedMode, initiallyPaused: wasPaused)
+    }
+
+    @discardableResult
+    private func inspectInputCodecs() -> Bool {
+        guard automaticPlan != nil, !startedOutput, let producer else { return false }
+        let tracks = (producer.media?.tracksInformation as? [[String: Any]]) ?? []
+        let videos = tracks.filter { ($0[VLCMediaTracksInformationType] as? String) == VLCMediaTracksInformationTypeVideo }
+        guard let video = videos.first?[VLCMediaTracksInformationCodec] as? NSNumber else { return false }
+        let audioTracks = tracks.filter { ($0[VLCMediaTracksInformationType] as? String) == VLCMediaTracksInformationTypeAudio }
+        let selected = audioTracks.first {
+            ($0[VLCMediaTracksInformationId] as? NSNumber)?.int32Value == producer.currentAudioTrackIndex
+        } ?? audioTracks.first
+        let audio = (selected?[VLCMediaTracksInformationCodec] as? NSNumber).map { [StreamCodecProfile.fourCC($0.uint32Value)] } ?? []
+        let profile = StreamCodecProfile(video: StreamCodecProfile.fourCC(video.uint32Value), audio: audio)
+        guard let next = automaticPlan?.inspect(profile) else { return false }
+        restartAutomatically(next)
+        return true
+    }
+
+    private func watchOutput(generation id: UUID, timeout: Int) {
+        deadline?.cancel()
+        deadline = Task { [weak self] in
+            var waiting = 0
+            while !Task.isCancelled, waiting < timeout {
+                try? await Task.sleep(for: .seconds(1))
+                guard let self, self.generation == id else { return }
+                if self.paused { continue }
+                if self.output.state == .playing { waiting = 0 }
+                else if self.output.state == .opening { waiting += 1 }
+                else { return }
+            }
+            guard !Task.isCancelled, let self, self.generation == id else { return }
+            if self.fallback() { return }
+            self.fail(String(localized: "Video was prepared, but the receiver is not loading it. Check the delivery address and local network."))
+        }
     }
 
     private func fail(_ reason: String) {
@@ -340,12 +437,15 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
         #if DEBUG
         // A private, app-container-only report lets development check network delivery
         // without capturing the protected simulator window. No source URL or title.
-        let report: [String: Any] = ["state": state.text, "mode": mode.rawValue, "message": message,
+        let report: [String: Any] = ["state": state.text, "mode": sessionMode.rawValue, "message": message,
+            "activePreparation": activePreparation.rawValue, "automaticAttempts": automaticPlan?.attempts.map(\.rawValue) ?? [],
             "preparedSegments": preparedSegments, "generatedSeconds": generatedSeconds,
             "playlistRequests": playlistRequests, "segmentRequests": segmentRequests,
             "otherDeviceRequests": otherDeviceRequests, "externalPlayback": externalPlaybackActive,
             "sourceReadBytes": sourceReadBytes, "packagedBytes": packagedBytes,
             "packagedVideoType": packagedVideoType.map(Int.init) ?? -1, "producerState": producerState,
+            "packagedStreamTypes": packagedStreamTypes.map(Int.init),
+            "decodedVideoBlocks": decodedVideoBlocks, "decodedAudioBlocks": decodedAudioBlocks,
             "failureSignals": failureSignals, "sourceHTTPStatus": sourceHTTPStatus,
             "sourceProbe": sourceProbeResult, "nativeFailure": nativeFailure, "preparedPlaylist": preparedPlaylist,
             "sourceProbeMetadata": sourceProbeMetadata,
@@ -361,6 +461,8 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
 
     private func sampleProducer() {
         sourceReadBytes = max(sourceReadBytes, Int(producer?.media?.statistics.readBytes ?? 0))
+        decodedVideoBlocks = max(decodedVideoBlocks, Int(producer?.media?.statistics.decodedVideo ?? 0))
+        decodedAudioBlocks = max(decodedAudioBlocks, Int(producer?.media?.statistics.decodedAudio ?? 0))
         if let producer { producerState = String(describing: producer.state) }
         if let session = producerSession {
             failureSignals = session.failureSignals
@@ -371,7 +473,10 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
     private func recoverSource(_ original: URL) {
         // A single recovery, only before playable output exists. Complete the
         // failed player's teardown before opening either probe or replacement.
-        let selectedMode = mode
+        let selectedMode = sessionMode
+        let selectedPreparation = activePreparation
+        let plan = automaticPlan
+        let wasPaused = paused
         generation = UUID()
         releaseResources()
         let id = generation
@@ -391,8 +496,9 @@ final class CompatibilityPlaybackEngine: NSObject, PlaybackEngine, @preconcurren
                 let result = try await BridgeSourceResolver.resolve(original)
                 guard !Task.isCancelled, self.generation == id else { return }
                 self.sourceProbe = nil
-                self.mode = selectedMode
-                self.start(result.url, original: original, resolved: true)
+                self.start(result.url, original: original, resolved: true,
+                           preparation: selectedPreparation, plan: plan, requestedMode: selectedMode,
+                           initiallyPaused: wasPaused)
             } catch {
                 guard !Task.isCancelled, self.generation == id else { return }
                 if case BridgeSourceResolver.Failure.httpStatus(let status) = error {

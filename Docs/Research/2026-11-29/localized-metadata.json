@@ -1,0 +1,150 @@
+{
+  "status": "Draft; CarPlay claims require exact release and compatible receiver validation; native language review pending",
+  "brand": "Vistuno",
+  "metadataOnly": true,
+  "locales": [
+    {
+      "locale": "en-US",
+      "language": "US English",
+      "title": "Vistuno: IPTV Player",
+      "titleCharacters": 20,
+      "subtitle": "M3U & Xtream Video for CarPlay",
+      "subtitleCharacters": 30,
+      "keywords": "m3u8,live tv,playlist,stream,channels,movies,series,hls",
+      "keywordCharacters": 55,
+      "keywordUtf8Bytes": 55
+    },
+    {
+      "locale": "en-GB",
+      "language": "UK English",
+      "title": "Vistuno: IPTV Player",
+      "titleCharacters": 20,
+      "subtitle": "M3U & Xtream Video for CarPlay",
+      "subtitleCharacters": 30,
+      "keywords": "m3u8,live tv,playlist,stream,channels,films,series,hls",
+      "keywordCharacters": 54,
+      "keywordUtf8Bytes": 54
+    },
+    {
+      "locale": "es-MX",
+      "language": "US Spanish",
+      "title": "Vistuno: Reproductor IPTV",
+      "titleCharacters": 25,
+      "subtitle": "M3U y Xtream para CarPlay",
+      "subtitleCharacters": 25,
+      "keywords": "m3u8,tv en vivo,vídeo,listas,canales,películas,series,hls",
+      "keywordCharacters": 57,
+      "keywordUtf8Bytes": 59
+    },
+    {
+      "locale": "de-DE",
+      "language": "German",
+      "title": "Vistuno: IPTV Player",
+      "titleCharacters": 20,
+      "subtitle": "M3U & Xtream für CarPlay",
+      "subtitleCharacters": 24,
+      "keywords": "m3u8,fernsehen,video,sender,playlist,filme,serien,hls",
+      "keywordCharacters": 53,
+      "keywordUtf8Bytes": 53
+    },
+    {
+      "locale": "fr-FR",
+      "language": "French",
+      "title": "Vistuno : Lecteur IPTV",
+      "titleCharacters": 22,
+      "subtitle": "M3U et Xtream pour CarPlay",
+      "subtitleCharacters": 26,
+      "keywords": "m3u8,tv en direct,vidéo,chaînes,liste,films,séries,hls",
+      "keywordCharacters": 54,
+      "keywordUtf8Bytes": 57
+    },
+    {
+      "locale": "es-ES",
+      "language": "Spain Spanish",
+      "title": "Vistuno: Reproductor IPTV",
+      "titleCharacters": 25,
+      "subtitle": "M3U y Xtream para CarPlay",
+      "subtitleCharacters": 25,
+      "keywords": "m3u8,tv en directo,vídeo,listas,canales,películas,series,hls",
+      "keywordCharacters": 60,
+      "keywordUtf8Bytes": 62
+    },
+    {
+      "locale": "it",
+      "language": "Italian",
+      "title": "Vistuno: Lettore IPTV",
+      "titleCharacters": 21,
+      "subtitle": "M3U e Xtream per CarPlay",
+      "subtitleCharacters": 24,
+      "keywords": "m3u8,tv diretta,video,canali,playlist,film,serie,hls",
+      "keywordCharacters": 52,
+      "keywordUtf8Bytes": 52
+    },
+    {
+      "locale": "pt-PT",
+      "language": "Portugal Portuguese",
+      "title": "Vistuno: Leitor IPTV",
+      "titleCharacters": 20,
+      "subtitle": "M3U e Xtream para CarPlay",
+      "subtitleCharacters": 25,
+      "keywords": "m3u8,tv em direto,vídeo,canais,listas,filmes,séries,hls",
+      "keywordCharacters": 55,
+      "keywordUtf8Bytes": 57
+    },
+    {
+      "locale": "nl-NL",
+      "language": "Dutch",
+      "title": "Vistuno: IPTV Speler",
+      "titleCharacters": 20,
+      "subtitle": "M3U & Xtream voor CarPlay",
+      "subtitleCharacters": 25,
+      "keywords": "m3u8,live tv,video,zenders,afspeellijst,films,series,hls",
+      "keywordCharacters": 56,
+      "keywordUtf8Bytes": 56
+    },
+    {
+      "locale": "pl",
+      "language": "Polish",
+      "title": "Vistuno: Odtwarzacz IPTV",
+      "titleCharacters": 24,
+      "subtitle": "M3U i Xtream dla CarPlay",
+      "subtitleCharacters": 24,
+      "keywords": "m3u8,telewizja,wideo,kanały,lista,filmy,seriale,hls",
+      "keywordCharacters": 51,
+      "keywordUtf8Bytes": 52
+    },
+    {
+      "locale": "sv",
+      "language": "Swedish",
+      "title": "Vistuno: IPTV Spelare",
+      "titleCharacters": 21,
+      "subtitle": "M3U & Xtream för CarPlay",
+      "subtitleCharacters": 24,
+      "keywords": "m3u8,live tv,video,kanaler,spellista,filmer,serier,hls",
+      "keywordCharacters": 54,
+      "keywordUtf8Bytes": 54
+    },
+    {
+      "locale": "ar-SA",
+      "language": "Arabic",
+      "title": "Vistuno: مشغل IPTV",
+      "titleCharacters": 18,
+      "subtitle": "بث مباشر مع CarPlay",
+      "subtitleCharacters": 19,
+      "keywords": "m3u,m3u8,xtream,كار بلاي,فيستونو,قنوات,فيديو",
+      "keywordCharacters": 44,
+      "keywordUtf8Bytes": 68
+    },
+    {
+      "locale": "tr",
+      "language": "Turkish bonus",
+      "title": "Vistuno: IPTV Oynatıcı",
+      "titleCharacters": 22,
+      "subtitle": "M3U ve Xtream ile CarPlay",
+      "subtitleCharacters": 25,
+      "keywords": "m3u8,canlı tv,video,kanal,liste,film,dizi,hls",
+      "keywordCharacters": 45,
+      "keywordUtf8Bytes": 46
+    }
+  ]
+}

@@ -177,3 +177,29 @@ Compatibility playback now performs one bounded recovery when VLC reports DNS fa
 The simulator was found disconnected, reconnected, and Harbor reopened. With the user's control authorization, only launcher/menu captures were used to find the app and select a live channel; no captured black video was used as an acceptance judgment. The actual receiver run in Convert mode reached native Playing, external playback active, and segment requests, with no native error. The user confirmed audible sound, then requested control stop. All UI control stopped, the normal app remained installed without preflight flags, and the live channel was left playing.
 
 The user subsequently reported that all requested manual tests, including switching, work: “all are tested. switched. all are working.” This records the simulator playback/switching milestone as user-confirmed. No additional simulator actions, app restarts, installations, or playback changes were made after that report. Physical vehicle/Honda support, long-run thermal and battery behavior, and arbitrary full-VOD seeking remain outside this acceptance result. Both app configurations build, the signed CarPlay entitlement/profile checks pass, and all 28 core tests pass. Additional evidence includes `provider-phone-comparison.json`, `provider-endpoint-check.json`, `provider-decoded.log`, `resolver-check.log`, and `actual-live-report.json` in the private evidence directory. Source and session-address reports stay local.
+
+## Auto mode and audio-only conversion
+
+Before this change, the clean working baseline was saved as annotated local tag `milestone/carplay-playback-2026-11-29`, pointing to commit `a579e9e84cb439aecec539bf6b02d1a52055b239`. A signed app copy, source archive, signing report, and SHA-256 manifest are preserved outside the checkout in `/Volumes/Predator_Storage_1TB/Development/HarborMilestones/2026-11-29-carplay-playback`. No remote push was performed.
+
+CarPlay's Playback mode control is now a native list containing Auto and the four explicit alternatives. Existing saved choices remain selected; new installs default to Auto. Choosing a mode applies to the next title selection. Auto uses an existing `.m3u8` URL or explicitly advertised provider HLS alternative for its initial native attempt, preserving the original source for fallback. It does not guess a new provider extension or infer codecs from a title suffix.
+
+For the bridge, Auto reads input track codec information and the actual MPEG-TS program map. Compatible AVC/AAC is repackaged. AVC with other or unknown audio is prepared with AAC while retaining compressed video; the VLC transcode chain omits a video encoder. Other video uses the existing full H.264/AAC encoder. The TS bridge conservatively converts HEVC; direct native HLS remains the path for preserving supported HEVC. Explicit Audio-only mode requires AVC video. These are compatibility choices, not universal codec/receiver guarantees.
+
+Fallback attempts progress only forward and never revisit a preparation stage. Source/authentication failures do not trigger a ladder of codec conversions. Once native playback reports Playing, further errors are surfaced instead of automatically restarting a VOD from the beginning. Switching and DNS recovery retain the tested asynchronous teardown protections. Phone Playback checks shows the preparation actually in use, and direct-native playback does not display the bridge's limited-seeking notice.
+
+### Backend validation
+
+All work for this update used source/build/backend tools; the simulator was neither controlled nor captured. iOS initially blocked launch while the phone was locked; the user unlocked it before device tests continued.
+
+| Synthetic input | Auto bridge result | Output |
+| --- | --- | --- |
+| H.264 / AAC MOV | Repackage | H.264 / AAC |
+| H.264 / PCM MOV | Repackage → Audio-only | H.264 / AAC |
+| HEVC / PCM MOV | Repackage → full conversion | H.264 / AAC |
+
+All three preparations ran on the connected iPhone and their generated HLS decoded to three nonblack frames in headless Mac AVFoundation checks. A compressed-video payload check compared AVC slice hashes before and after audio-only conversion: all 402 output VCL units matched unchanged source units. The fourteen-second synthetic source contained 420 units, so this verifies passthrough of the emitted video, not exact preservation of every source frame or start time. The fixture output duration was approximately 13.43 seconds. Long-session continuity and sync still require broader testing.
+
+Six additional device preparations alternated the AVC/PCM and AVC/AAC fixtures within one engine, correctly alternating Audio-only and Repackage. All reached startup readiness; each replacement after the first also cancelled an opening session after 100 ms. These are backend preparation checks with native output disabled, not receiver acceptance or measured provider startup latency.
+
+All 36 core tests pass, including eight new tests for codec selection, PMT/FourCC interpretation, native fallback order, bounded attempts, source-error handling, and preventing a restart after Playing. Both app configurations build; the installed CarPlay app passes entitlement/profile checks. English and Turkish resource files lint. Evidence is under `/tmp/harbor-auto-mode`, including fixture reports, `matrix-results.json`, `decode-results.json`, `iphone-video-copy-check.json`, and build/test/signing logs. Normal app launch was restored without preflight flags and the temporary fixture files are removed on normal startup. Native Auto routing, the new mode list, and provider live/VOD/switching acceptance are reserved for the user's manual simulator test.

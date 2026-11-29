@@ -157,3 +157,19 @@
 "Stream preparation failed. Try this title on iPhone or another playback mode." = "Stream preparation failed. Try this title on iPhone or another playback mode.";
 "Resolving stream address on iPhone…" = "Resolving stream address on iPhone…";
 "The stream address could not be resolved. Check your connection or try another title." = "The stream address could not be resolved. Check your connection or try another title.";
+
+"Opening native stream…" = "Opening native stream…";
+
+"Playing directly with native playback" = "Playing directly with native playback";
+
+"Audio converted to AAC. Original video preserved." = "Audio converted to AAC. Original video preserved.";
+
+"Playing original video and audio" = "Playing original video and audio";
+
+"The source stopped supplying stream data. Try again." = "The source stopped supplying stream data. Try again.";
+
+"Auto · choose compatible playback" = "Auto · choose compatible playback";
+
+"Convert audio only · preserve video" = "Convert audio only · preserve video";
+
+"Active preparation" = "Active preparation";

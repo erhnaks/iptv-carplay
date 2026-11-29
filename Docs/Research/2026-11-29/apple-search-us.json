@@ -1,0 +1,2747 @@
+[
+  {
+    "term": "Veylio",
+    "url": "https://itunes.apple.com/search?term=Veylio&country=us&entity=software&limit=50",
+    "storefront": "US",
+    "retrieved_at": "2026-11-29",
+    "resultCount": 29,
+    "apps": [
+      {
+        "id": 6809938846,
+        "name": "Veylio",
+        "url": "https://apps.apple.com/us/app/veylio/id6809938846?uo=4",
+        "seller": "Emre Pekda",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1179743474,
+        "name": "Vero marketi",
+        "url": "https://apps.apple.com/us/app/vero-marketi/id1179743474?uo=4",
+        "seller": "VEROPULOS D.O.O.E.L.",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1479054678,
+        "name": "VERO CAFE",
+        "url": "https://apps.apple.com/us/app/vero-cafe/id1479054678?uo=4",
+        "seller": "EX PROMPTO UAB",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6814740469,
+        "name": "vCompanion",
+        "url": "https://apps.apple.com/us/app/vcompanion/id6814740469?uo=4",
+        "seller": "Ezequiel Leonardo Aceto",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6760236860,
+        "name": "Veylo: Stil ve Moda",
+        "url": "https://apps.apple.com/us/app/veylo-stil-ve-moda/id6760236860?uo=4",
+        "seller": "Mert Bayram",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 850514058,
+        "name": "BikeMe",
+        "url": "https://apps.apple.com/us/app/bikeme/id850514058?uo=4",
+        "seller": "Antoine DAUGUET",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1106276365,
+        "name": "Verena Russia",
+        "url": "https://apps.apple.com/us/app/verena-russia/id1106276365?uo=4",
+        "seller": "Magzter Inc.",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6461416386,
+        "name": "Veneto24",
+        "url": "https://apps.apple.com/us/app/veneto24/id6461416386?uo=4",
+        "seller": "GIVE EMOTIONS S.R.L.",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6815671269,
+        "name": "Lokmilo",
+        "url": "https://apps.apple.com/us/app/lokmilo/id6815671269?uo=4",
+        "seller": "VELUGU PRIVATE LIMITED",
+        "rating": 5,
+        "ratingCount": 1
+      },
+      {
+        "id": 6758736490,
+        "name": "QR Car - Consultas Veiculares",
+        "url": "https://apps.apple.com/us/app/qr-car-consultas-veiculares/id6758736490?uo=4",
+        "seller": "QR CAR SERVICOS DIGITAIS LTDA",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1563654376,
+        "name": "Ideal Rastreamento",
+        "url": "https://apps.apple.com/us/app/ideal-rastreamento/id1563654376?uo=4",
+        "seller": "Eliseu Pompeo",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6747893617,
+        "name": "Veiga Net",
+        "url": "https://apps.apple.com/us/app/veiga-net/id6747893617?uo=4",
+        "seller": "Eduardo Felipe Silva de Amorim",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1574836436,
+        "name": "Alpha Tracking",
+        "url": "https://apps.apple.com/us/app/alpha-tracking/id1574836436?uo=4",
+        "seller": "Eliseu Pompeo",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1587964964,
+        "name": "Km Proteção Veicular",
+        "url": "https://apps.apple.com/us/app/km-prote%C3%A7%C3%A3o-veicular/id1587964964?uo=4",
+        "seller": "Softruck Brasil desenvolvimento de Software Ltda - ME",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1557178733,
+        "name": "Ultron Rastreamento",
+        "url": "https://apps.apple.com/us/app/ultron-rastreamento/id1557178733?uo=4",
+        "seller": "Eliseu Pompeo",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1525012223,
+        "name": "TOP 24 HORAS",
+        "url": "https://apps.apple.com/us/app/top-24-horas/id1525012223?uo=4",
+        "seller": "Softruck Brasil desenvolvimento de Software Ltda - ME",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6761768304,
+        "name": "Buskcar Consulta Veicular",
+        "url": "https://apps.apple.com/us/app/buskcar-consulta-veicular/id6761768304?uo=4",
+        "seller": "Mega Tech Automacao ltda",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6479362218,
+        "name": "Velox Net Rural",
+        "url": "https://apps.apple.com/us/app/velox-net-rural/id6479362218?uo=4",
+        "seller": "Eduardo Felipe Silva de Amorim",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1586006352,
+        "name": "Visao VVR",
+        "url": "https://apps.apple.com/us/app/visao-vvr/id1586006352?uo=4",
+        "seller": "Softruck Brasil desenvolvimento de Software Ltda - ME",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6747820180,
+        "name": "Seglog",
+        "url": "https://apps.apple.com/us/app/seglog/id6747820180?uo=4",
+        "seller": "Billions Brasil LTDA",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6761501773,
+        "name": "RevendaFácil",
+        "url": "https://apps.apple.com/us/app/revendaf%C3%A1cil/id6761501773?uo=4",
+        "seller": "Filipe Ferreira",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6467557990,
+        "name": "Do Telematics",
+        "url": "https://apps.apple.com/us/app/do-telematics/id6467557990?uo=4",
+        "seller": "Billions Brasil LTDA",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6474098819,
+        "name": "Federal",
+        "url": "https://apps.apple.com/us/app/federal/id6474098819?uo=4",
+        "seller": "Billions Brasil LTDA",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6758106989,
+        "name": "Vorona",
+        "url": "https://apps.apple.com/us/app/vorona/id6758106989?uo=4",
+        "seller": "Yevhen Henyk",
+        "rating": 5,
+        "ratingCount": 1
+      },
+      {
+        "id": 6767314538,
+        "name": "COcartera",
+        "url": "https://apps.apple.com/us/app/cocartera/id6767314538?uo=4",
+        "seller": "VERLEIDIS VARILLA VASQUEZ",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6746433729,
+        "name": "Cavalletta - Vehicle Tracking",
+        "url": "https://apps.apple.com/us/app/cavalletta-vehicle-tracking/id6746433729?uo=4",
+        "seller": "Huaheng Technology Co., Limited",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1451634602,
+        "name": "Convenção de Vendas Grupo Kyly",
+        "url": "https://apps.apple.com/us/app/conven%C3%A7%C3%A3o-de-vendas-grupo-kyly/id1451634602?uo=4",
+        "seller": "Kyly Industria Textil Ltda",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6792431857,
+        "name": "Scalene for Vercel",
+        "url": "https://apps.apple.com/us/app/scalene-for-vercel/id6792431857?uo=4",
+        "seller": "Keegan Donley",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6784846893,
+        "name": "TK Veículos",
+        "url": "https://apps.apple.com/us/app/tk-ve%C3%ADculos/id6784846893?uo=4",
+        "seller": "Eduardo Rocha Ferreira",
+        "rating": 0,
+        "ratingCount": 0
+      }
+    ]
+  },
+  {
+    "term": "Tivelo",
+    "url": "https://itunes.apple.com/search?term=Tivelo&country=us&entity=software&limit=50",
+    "storefront": "US",
+    "retrieved_at": "2026-11-29",
+    "resultCount": 39,
+    "apps": [
+      {
+        "id": 1567078803,
+        "name": "Ti Vélo",
+        "url": "https://apps.apple.com/us/app/ti-v%C3%A9lo/id1567078803?uo=4",
+        "seller": "Fifteen",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1549967840,
+        "name": "Velo Poker: Play Texas Holdem",
+        "url": "https://apps.apple.com/us/app/velo-poker-play-texas-holdem/id1549967840?uo=4",
+        "seller": "Velo Oyun Yazilim ve Pazarlama Anonim Sirketi",
+        "rating": 4.56376,
+        "ratingCount": 2588
+      },
+      {
+        "id": 1071385008,
+        "name": "City Traffic Car Simulator",
+        "url": "https://apps.apple.com/us/app/city-traffic-car-simulator/id1071385008?uo=4",
+        "seller": "ER Games Bilisim Sanayi ve Ticaret Limited Sirketi",
+        "rating": 4.24719,
+        "ratingCount": 534
+      },
+      {
+        "id": 1090803647,
+        "name": "Jeep Traffic Parking Driving",
+        "url": "https://apps.apple.com/us/app/jeep-traffic-parking-driving/id1090803647?uo=4",
+        "seller": "ER Games Bilisim Sanayi ve Ticaret Limited Sirketi",
+        "rating": 3.77273,
+        "ratingCount": 22
+      },
+      {
+        "id": 6787114205,
+        "name": "Path Out! - Puzzle Rush",
+        "url": "https://apps.apple.com/us/app/path-out-puzzle-rush/id6787114205?uo=4",
+        "seller": "Velo Oyun Yazilim ve Pazarlama Anonim Sirketi",
+        "rating": 4.564,
+        "ratingCount": 250
+      },
+      {
+        "id": 1074965102,
+        "name": "Night Traffic Car Driving Parking Career Simulator",
+        "url": "https://apps.apple.com/us/app/night-traffic-car-driving-parking-career-simulator/id1074965102?uo=4",
+        "seller": "ER Games Bilisim Sanayi ve Ticaret Limited Sirketi",
+        "rating": 4.08772,
+        "ratingCount": 57
+      },
+      {
+        "id": 6832965502,
+        "name": "Juice Jam! - Puzzle Game",
+        "url": "https://apps.apple.com/us/app/juice-jam-puzzle-game/id6832965502?uo=4",
+        "seller": "Velo Oyun Yazilim ve Pazarlama Anonim Sirketi",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6469529957,
+        "name": "Bicycle Extreme Rider 3D",
+        "url": "https://apps.apple.com/us/app/bicycle-extreme-rider-3d/id6469529957?uo=4",
+        "seller": "Eonevolve Yazilim Sanayi Ticaret Limited Sirketi",
+        "rating": 4.62076,
+        "ratingCount": 501
+      },
+      {
+        "id": 6751541328,
+        "name": "Roy Story: Match 3 Puzzle Game",
+        "url": "https://apps.apple.com/us/app/roy-story-match-3-puzzle-game/id6751541328?uo=4",
+        "seller": "Velo Oyun Yazilim ve Pazarlama Anonim Sirketi",
+        "rating": 4.77029,
+        "ratingCount": 653
+      },
+      {
+        "id": 1558883724,
+        "name": "Receita Federal",
+        "url": "https://apps.apple.com/us/app/receita-federal/id1558883724?uo=4",
+        "seller": "Servicos e Informacoes do Brasil",
+        "rating": 4.59163,
+        "ratingCount": 693
+      },
+      {
+        "id": 324684580,
+        "name": "Spotify: Music and Podcasts",
+        "url": "https://apps.apple.com/us/app/spotify-music-and-podcasts/id324684580?uo=4",
+        "seller": "Spotify",
+        "rating": 4.76797,
+        "ratingCount": 43385036
+      },
+      {
+        "id": 1177073407,
+        "name": "Sport Car Driving Extreme Parking Simulator",
+        "url": "https://apps.apple.com/us/app/sport-car-driving-extreme-parking-simulator/id1177073407?uo=4",
+        "seller": "ER Games Bilisim Sanayi ve Ticaret Limited Sirketi",
+        "rating": 4.88571,
+        "ratingCount": 35
+      },
+      {
+        "id": 6824496820,
+        "name": "Rings Away! - Rotate Puzzle",
+        "url": "https://apps.apple.com/us/app/rings-away-rotate-puzzle/id6824496820?uo=4",
+        "seller": "Velo Oyun Yazilim ve Pazarlama Anonim Sirketi",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 284882215,
+        "name": "Facebook",
+        "url": "https://apps.apple.com/us/app/facebook/id284882215?uo=4",
+        "seller": "Meta Platforms, Inc.",
+        "rating": 4.52759,
+        "ratingCount": 29390168
+      },
+      {
+        "id": 544007664,
+        "name": "YouTube",
+        "url": "https://apps.apple.com/us/app/youtube/id544007664?uo=4",
+        "seller": "Google LLC",
+        "rating": 4.66284,
+        "ratingCount": 50113493
+      },
+      {
+        "id": 1089049930,
+        "name": "Offroad Jeep Vehicle Driving",
+        "url": "https://apps.apple.com/us/app/offroad-jeep-vehicle-driving/id1089049930?uo=4",
+        "seller": "ER Games Bilisim Sanayi ve Ticaret Limited Sirketi",
+        "rating": 4.45455,
+        "ratingCount": 11
+      },
+      {
+        "id": 1203622917,
+        "name": "Sport Car Driving Night Extreme Parking Simulator",
+        "url": "https://apps.apple.com/us/app/sport-car-driving-night-extreme-parking-simulator/id1203622917?uo=4",
+        "seller": "ER Games Bilisim Sanayi ve Ticaret Limited Sirketi",
+        "rating": 5,
+        "ratingCount": 11
+      },
+      {
+        "id": 585027354,
+        "name": "Google Maps",
+        "url": "https://apps.apple.com/us/app/google-maps/id585027354?uo=4",
+        "seller": "Google LLC",
+        "rating": 4.66774,
+        "ratingCount": 7477106
+      },
+      {
+        "id": 389801252,
+        "name": "Instagram",
+        "url": "https://apps.apple.com/us/app/instagram/id389801252?uo=4",
+        "seller": "Instagram, Inc.",
+        "rating": 4.6905,
+        "ratingCount": 29762848
+      },
+      {
+        "id": 1069779951,
+        "name": "Sport Car Parking Simulator 18",
+        "url": "https://apps.apple.com/us/app/sport-car-parking-simulator-18/id1069779951?uo=4",
+        "seller": "ER Games Bilisim Sanayi ve Ticaret Limited Sirketi",
+        "rating": 3.5,
+        "ratingCount": 4
+      },
+      {
+        "id": 1077341993,
+        "name": "Sport Car Traffic Parking",
+        "url": "https://apps.apple.com/us/app/sport-car-traffic-parking/id1077341993?uo=4",
+        "seller": "ER Games Bilisim Sanayi ve Ticaret Limited Sirketi",
+        "rating": 3.33333,
+        "ratingCount": 3
+      },
+      {
+        "id": 1188755548,
+        "name": "Sport Car Parking Night City Driving Simulator",
+        "url": "https://apps.apple.com/us/app/sport-car-parking-night-city-driving-simulator/id1188755548?uo=4",
+        "seller": "ER Games Bilisim Sanayi ve Ticaret Limited Sirketi",
+        "rating": 4.90909,
+        "ratingCount": 11
+      },
+      {
+        "id": 1242084813,
+        "name": "Realistic Car Simulator",
+        "url": "https://apps.apple.com/us/app/realistic-car-simulator/id1242084813?uo=4",
+        "seller": "ER Games Bilisim Sanayi ve Ticaret Limited Sirketi",
+        "rating": 3.66667,
+        "ratingCount": 3
+      },
+      {
+        "id": 1104648978,
+        "name": "Car Parking Simulator School",
+        "url": "https://apps.apple.com/us/app/car-parking-simulator-school/id1104648978?uo=4",
+        "seller": "ER Games Bilisim Sanayi ve Ticaret Limited Sirketi",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1171402029,
+        "name": "Extreme Parking Car Simulator",
+        "url": "https://apps.apple.com/us/app/extreme-parking-car-simulator/id1171402029?uo=4",
+        "seller": "ER Games Bilisim Sanayi ve Ticaret Limited Sirketi",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1179995636,
+        "name": "Sport Car Traffic Parking Driving Simulator",
+        "url": "https://apps.apple.com/us/app/sport-car-traffic-parking-driving-simulator/id1179995636?uo=4",
+        "seller": "ER Games Bilisim Sanayi ve Ticaret Limited Sirketi",
+        "rating": 3,
+        "ratingCount": 2
+      },
+      {
+        "id": 1236029093,
+        "name": "Traffic Sport Car Driving Sim",
+        "url": "https://apps.apple.com/us/app/traffic-sport-car-driving-sim/id1236029093?uo=4",
+        "seller": "ER Games Bilisim Sanayi ve Ticaret Limited Sirketi",
+        "rating": 4.16667,
+        "ratingCount": 6
+      },
+      {
+        "id": 6499326939,
+        "name": "Rune Puzzle: Match & Blast",
+        "url": "https://apps.apple.com/us/app/rune-puzzle-match-blast/id6499326939?uo=4",
+        "seller": "Velo Oyun Yazilim ve Pazarlama Anonim Sirketi",
+        "rating": 5,
+        "ratingCount": 4
+      },
+      {
+        "id": 6829736375,
+        "name": "Slice Shake! - Puzzle Game",
+        "url": "https://apps.apple.com/us/app/slice-shake-puzzle-game/id6829736375?uo=4",
+        "seller": "Velo Oyun Yazilim ve Pazarlama Anonim Sirketi",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1241220835,
+        "name": "Motorcycle Driving - Simulator",
+        "url": "https://apps.apple.com/us/app/motorcycle-driving-simulator/id1241220835?uo=4",
+        "seller": "ER Games Bilisim Sanayi ve Ticaret Limited Sirketi",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6448311069,
+        "name": "ChatGPT",
+        "url": "https://apps.apple.com/us/app/chatgpt/id6448311069?uo=4",
+        "seller": "OpenAI OpCo, LLC",
+        "rating": 4.8228,
+        "ratingCount": 12681576
+      },
+      {
+        "id": 1542461767,
+        "name": "Mountain Bike Drive Simulator",
+        "url": "https://apps.apple.com/us/app/mountain-bike-drive-simulator/id1542461767?uo=4",
+        "seller": "Moso Organizasyon Limited Sirketi",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1113534852,
+        "name": "Traffic Jeep Driving Parking",
+        "url": "https://apps.apple.com/us/app/traffic-jeep-driving-parking/id1113534852?uo=4",
+        "seller": "ER Games Bilisim Sanayi ve Ticaret Limited Sirketi",
+        "rating": 1,
+        "ratingCount": 1
+      },
+      {
+        "id": 6499254862,
+        "name": "Clover Slots Epic Casino Games",
+        "url": "https://apps.apple.com/us/app/clover-slots-epic-casino-games/id6499254862?uo=4",
+        "seller": "Velo Oyun Yazilim ve Pazarlama Anonim Sirketi",
+        "rating": 5,
+        "ratingCount": 1
+      },
+      {
+        "id": 1659074641,
+        "name": "Salão 365º",
+        "url": "https://apps.apple.com/us/app/sal%C3%A3o-365%C2%BA/id1659074641?uo=4",
+        "seller": "Rodolfo da Silva Santos",
+        "rating": 5,
+        "ratingCount": 6
+      },
+      {
+        "id": 1267891226,
+        "name": "Excited Parking - Car Driving Parking Simulator",
+        "url": "https://apps.apple.com/us/app/excited-parking-car-driving-parking-simulator/id1267891226?uo=4",
+        "seller": "ER Games Bilisim Sanayi ve Ticaret Limited Sirketi",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6465292240,
+        "name": "Tiro",
+        "url": "https://apps.apple.com/us/app/tiro/id6465292240?uo=4",
+        "seller": "CBSM Holdings Ltd",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6755944420,
+        "name": "Speedometer: Simple GPS meter",
+        "url": "https://apps.apple.com/us/app/speedometer-simple-gps-meter/id6755944420?uo=4",
+        "seller": "体龙 付",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 368677368,
+        "name": "Uber - Rides, Eats, Hotels",
+        "url": "https://apps.apple.com/us/app/uber-rides-eats-hotels/id368677368?uo=4",
+        "seller": "Uber Technologies, Inc.",
+        "rating": 4.89494,
+        "ratingCount": 17375884
+      }
+    ]
+  },
+  {
+    "term": "Vistuno",
+    "url": "https://itunes.apple.com/search?term=Vistuno&country=us&entity=software&limit=50",
+    "storefront": "US",
+    "retrieved_at": "2026-11-29",
+    "resultCount": 27,
+    "apps": [
+      {
+        "id": 406204105,
+        "name": "Exame",
+        "url": "https://apps.apple.com/us/app/exame/id406204105?uo=4",
+        "seller": "EDITORA E COMERCIO VALONGO LTDA",
+        "rating": 4.90345,
+        "ratingCount": 145
+      },
+      {
+        "id": 616603928,
+        "name": "La Civiltà Cattolica",
+        "url": "https://apps.apple.com/us/app/la-civilt%C3%A0-cattolica/id616603928?uo=4",
+        "seller": "ENTE COLLEGIO DEGLI SCRITTORI DELLA CIVILTA' CATTOLICA DELLA COMPAGNIA DI GESU",
+        "rating": 4.4,
+        "ratingCount": 15
+      },
+      {
+        "id": 1082680991,
+        "name": "Visto - Digital",
+        "url": "https://apps.apple.com/us/app/visto-digital/id1082680991?uo=4",
+        "seller": "Visibilia Editrice S.r.l.",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 381327591,
+        "name": "Il Giornale della Vela",
+        "url": "https://apps.apple.com/us/app/il-giornale-della-vela/id381327591?uo=4",
+        "seller": "PANAMA EDITORE SRL",
+        "rating": 4.5,
+        "ratingCount": 6
+      },
+      {
+        "id": 598882959,
+        "name": "Focus Italia",
+        "url": "https://apps.apple.com/us/app/focus-italia/id598882959?uo=4",
+        "seller": "Arnoldo Mondadori Editore S.p.A.",
+        "rating": 4.58333,
+        "ratingCount": 12
+      },
+      {
+        "id": 646729230,
+        "name": "Focus Storia",
+        "url": "https://apps.apple.com/us/app/focus-storia/id646729230?uo=4",
+        "seller": "Arnoldo Mondadori Editore S.p.A.",
+        "rating": 4.875,
+        "ratingCount": 8
+      },
+      {
+        "id": 1433908815,
+        "name": "Învață engleza: Conversații AI",
+        "url": "https://apps.apple.com/us/app/%C3%AEnva%C8%9B%C4%83-engleza-conversa%C8%9Bii-ai/id1433908815?uo=4",
+        "seller": "Albcoding SH.P.K.",
+        "rating": 5,
+        "ratingCount": 2
+      },
+      {
+        "id": 474437383,
+        "name": "Famiglia Cristiana Edicola",
+        "url": "https://apps.apple.com/us/app/famiglia-cristiana-edicola/id474437383?uo=4",
+        "seller": "Editoriale San Paolo S.r.l.",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 698164342,
+        "name": "La Voce di Ferrara-Comacchio",
+        "url": "https://apps.apple.com/us/app/la-voce-di-ferrara-comacchio/id698164342?uo=4",
+        "seller": "OPERA ARCHIDIOCESANA DELLA PRESERVAZIONE DELLA FEDE E DELLA RELIGIONE",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1165330114,
+        "name": "mVrtec",
+        "url": "https://apps.apple.com/us/app/mvrtec/id1165330114?uo=4",
+        "seller": "Vasco d.o.o.",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1082680148,
+        "name": "Novella 2000 - Digital",
+        "url": "https://apps.apple.com/us/app/novella-2000-digital/id1082680148?uo=4",
+        "seller": "Visibilia Editrice S.r.l.",
+        "rating": 5,
+        "ratingCount": 3
+      },
+      {
+        "id": 791502997,
+        "name": "Gazzetta d'Alba",
+        "url": "https://apps.apple.com/us/app/gazzetta-dalba/id791502997?uo=4",
+        "seller": "Editoriale San Paolo S.r.l.",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6443974498,
+        "name": "TeamTime - Registro Presenze",
+        "url": "https://apps.apple.com/us/app/teamtime-registro-presenze/id6443974498?uo=4",
+        "seller": "Maurizio Polverini",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 891632256,
+        "name": "VilleGiardini - Digital",
+        "url": "https://apps.apple.com/us/app/villegiardini-digital/id891632256?uo=4",
+        "seller": "Visibilia Editrice S.r.l.",
+        "rating": 2.5,
+        "ratingCount": 4
+      },
+      {
+        "id": 6461416386,
+        "name": "Veneto24",
+        "url": "https://apps.apple.com/us/app/veneto24/id6461416386?uo=4",
+        "seller": "GIVE EMOTIONS S.R.L.",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6753267029,
+        "name": "VISE Móvil",
+        "url": "https://apps.apple.com/us/app/vise-m%C3%B3vil/id6753267029?uo=4",
+        "seller": "Pablo Barron Navarro",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1242802308,
+        "name": "Avtohiša Vrtač",
+        "url": "https://apps.apple.com/us/app/avtohi%C5%A1a-vrta%C4%8D/id1242802308?uo=4",
+        "seller": "AVTOHISA VRTAC, d.o.o. Kranj",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6815169516,
+        "name": "Corsivo Italiano: ABC bambini",
+        "url": "https://apps.apple.com/us/app/corsivo-italiano-abc-bambini/id6815169516?uo=4",
+        "seller": "druidori s.r.o.",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6747707771,
+        "name": "OPS Ordine TSRM PSTRP NAAVBNCE",
+        "url": "https://apps.apple.com/us/app/ops-ordine-tsrm-pstrp-naavbnce/id6747707771?uo=4",
+        "seller": "Bluenet srl",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6816497067,
+        "name": "Le Mie Scadenze - Promemoria",
+        "url": "https://apps.apple.com/us/app/le-mie-scadenze-promemoria/id6816497067?uo=4",
+        "seller": "GIUSEPPE SEVERINO",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6814537364,
+        "name": "Pizzico: Salva Ricette con AI",
+        "url": "https://apps.apple.com/us/app/pizzico-salva-ricette-con-ai/id6814537364?uo=4",
+        "seller": "francesco spagnuolo",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6746122264,
+        "name": "Kauno Rajono Verslas",
+        "url": "https://apps.apple.com/us/app/kauno-rajono-verslas/id6746122264?uo=4",
+        "seller": "Kauno rajono savivaldybes administracija",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6446352979,
+        "name": "Visiitide haldussüsteem",
+        "url": "https://apps.apple.com/us/app/visiitide-halduss%C3%BCsteem/id6446352979?uo=4",
+        "seller": "Vabariigi Presidendi Kantselei",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6832001235,
+        "name": "vislu.me",
+        "url": "https://apps.apple.com/us/app/vislu-me/id6832001235?uo=4",
+        "seller": "R G BRESOLIN DESENVOLVIMENTO DE SOFTWARE LTDA",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6812873072,
+        "name": "Venzallo",
+        "url": "https://apps.apple.com/us/app/venzallo/id6812873072?uo=4",
+        "seller": "Pavao Kipson",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6829707307,
+        "name": "Terminuj",
+        "url": "https://apps.apple.com/us/app/terminuj/id6829707307?uo=4",
+        "seller": "Vassweb s. r. o.",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6820641304,
+        "name": "Panko: Pomodoro & Focus",
+        "url": "https://apps.apple.com/us/app/panko-pomodoro-focus/id6820641304?uo=4",
+        "seller": "TOMINIC Mickael",
+        "rating": 0,
+        "ratingCount": 0
+      }
+    ]
+  },
+  {
+    "term": "Rovela",
+    "url": "https://itunes.apple.com/search?term=Rovela&country=us&entity=software&limit=50",
+    "storefront": "US",
+    "retrieved_at": "2026-11-29",
+    "resultCount": 8,
+    "apps": [
+      {
+        "id": 6817192083,
+        "name": "Rovela",
+        "url": "https://apps.apple.com/us/app/rovela/id6817192083?uo=4",
+        "seller": "NEO PAY JOINT STOCK COMPANY",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6838621551,
+        "name": "Rovela - Life",
+        "url": "https://apps.apple.com/us/app/rovela-life/id6838621551?uo=4",
+        "seller": "Aiden Vane Worthington",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6479318565,
+        "name": "Gaúcha Porto Alegre Ao VIVO",
+        "url": "https://apps.apple.com/us/app/ga%C3%BAcha-porto-alegre-ao-vivo/id6479318565?uo=4",
+        "seller": "ROLY RAFAEL RASHUAMAN YGNACIO",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6813937552,
+        "name": "Ruaj Radio",
+        "url": "https://apps.apple.com/us/app/ruaj-radio/id6813937552?uo=4",
+        "seller": "Hugo Roman",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6736406604,
+        "name": "Aguas de Canecas",
+        "url": "https://apps.apple.com/us/app/aguas-de-canecas/id6736406604?uo=4",
+        "seller": "REALIZASOM - PRODUCAO AUDIO, LDA",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1663630626,
+        "name": "GoGest RH",
+        "url": "https://apps.apple.com/us/app/gogest-rh/id1663630626?uo=4",
+        "seller": "hes inovacao, lda.",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6757074101,
+        "name": "Guide to Ronda",
+        "url": "https://apps.apple.com/us/app/guide-to-ronda/id6757074101?uo=4",
+        "seller": "ClearVision Sp. z o.o.",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6745517884,
+        "name": "Cruz Roja Puebla",
+        "url": "https://apps.apple.com/us/app/cruz-roja-puebla/id6745517884?uo=4",
+        "seller": "Interdesk S.A. de C.V.",
+        "rating": 0,
+        "ratingCount": 0
+      }
+    ]
+  },
+  {
+    "term": "Harbor Player",
+    "url": "https://itunes.apple.com/search?term=Harbor+Player&country=us&entity=software&limit=50",
+    "storefront": "US",
+    "retrieved_at": "2026-11-29",
+    "resultCount": 48,
+    "apps": [
+      {
+        "id": 6754588812,
+        "name": "Harbor Life Idle",
+        "url": "https://apps.apple.com/us/app/harbor-life-idle/id6754588812?uo=4",
+        "seller": "Supercraft Oyun Teknolojileri Anonim Sirketi",
+        "rating": 4.6273,
+        "ratingCount": 4497
+      },
+      {
+        "id": 1069619421,
+        "name": "Harbor Tycoon Clicker",
+        "url": "https://apps.apple.com/us/app/harbor-tycoon-clicker/id1069619421?uo=4",
+        "seller": "Softcen Oy",
+        "rating": 4.60799,
+        "ratingCount": 375
+      },
+      {
+        "id": 1492196042,
+        "name": "SHGCribbage 2 Player",
+        "url": "https://apps.apple.com/us/app/shgcribbage-2-player/id1492196042?uo=4",
+        "seller": "Safe Harbor Games, LP",
+        "rating": 4,
+        "ratingCount": 1
+      },
+      {
+        "id": 6792407366,
+        "name": "MediaHarbor: NAS Media Player",
+        "url": "https://apps.apple.com/us/app/mediaharbor-nas-media-player/id6792407366?uo=4",
+        "seller": "Ian Marrero Falcon",
+        "rating": 5,
+        "ratingCount": 2
+      },
+      {
+        "id": 1565520195,
+        "name": "Audify Music Player",
+        "url": "https://apps.apple.com/us/app/audify-music-player/id1565520195?uo=4",
+        "seller": "Audify Tech Private Limited",
+        "rating": 4.65584,
+        "ratingCount": 1848
+      },
+      {
+        "id": 1216710959,
+        "name": "Sea Port: Cargo Ships Harbor",
+        "url": "https://apps.apple.com/us/app/sea-port-cargo-ships-harbor/id1216710959?uo=4",
+        "seller": "Pixel Federation Games",
+        "rating": 4.38204,
+        "ratingCount": 10491
+      },
+      {
+        "id": 1623318294,
+        "name": "Gossip Harbor®: Merge & Story",
+        "url": "https://apps.apple.com/us/app/gossip-harbor-merge-story/id1623318294?uo=4",
+        "seller": "Microfun Limited",
+        "rating": 4.61874,
+        "ratingCount": 217331
+      },
+      {
+        "id": 6830230481,
+        "name": "Harbor NAS Player",
+        "url": "https://apps.apple.com/us/app/harbor-nas-player/id6830230481?uo=4",
+        "seller": "Shanghai Shuxia Xiaowu Network Technology Co., Ltd.",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1493028286,
+        "name": "SHGCribbage 4 Player",
+        "url": "https://apps.apple.com/us/app/shgcribbage-4-player/id1493028286?uo=4",
+        "seller": "Safe Harbor Games, LP",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1469948986,
+        "name": "Albums: Music Library Player",
+        "url": "https://apps.apple.com/us/app/albums-music-library-player/id1469948986?uo=4",
+        "seller": "Adam Linder",
+        "rating": 4.67959,
+        "ratingCount": 387
+      },
+      {
+        "id": 1221701870,
+        "name": "Music Player X : MPX Equalizer",
+        "url": "https://apps.apple.com/us/app/music-player-x-mpx-equalizer/id1221701870?uo=4",
+        "seller": "Layo Lake LLC",
+        "rating": 4.34898,
+        "ratingCount": 1129
+      },
+      {
+        "id": 6746545958,
+        "name": "SonicNest-Music Player",
+        "url": "https://apps.apple.com/us/app/sonicnest-music-player/id6746545958?uo=4",
+        "seller": "Shenzhen Lewan Technology Co., Ltd.",
+        "rating": 4.68275,
+        "ratingCount": 3171
+      },
+      {
+        "id": 6443975850,
+        "name": "SenPlayer - Media Player",
+        "url": "https://apps.apple.com/us/app/senplayer-media-player/id6443975850?uo=4",
+        "seller": "Hangzhou Yuesen Vision Technology Co., Ltd.",
+        "rating": 4.67957,
+        "ratingCount": 1292
+      },
+      {
+        "id": 1072807669,
+        "name": "foobar2000",
+        "url": "https://apps.apple.com/us/app/foobar2000/id1072807669?uo=4",
+        "seller": "Illustrate Limited",
+        "rating": 4.50826,
+        "ratingCount": 242
+      },
+      {
+        "id": 6502967807,
+        "name": "Lenna - Video Library Player",
+        "url": "https://apps.apple.com/us/app/lenna-video-library-player/id6502967807?uo=4",
+        "seller": "佳琦 王",
+        "rating": 4.90833,
+        "ratingCount": 120
+      },
+      {
+        "id": 6764757127,
+        "name": "SepiaPod - Retro Music Player",
+        "url": "https://apps.apple.com/us/app/sepiapod-retro-music-player/id6764757127?uo=4",
+        "seller": "Kazuki Awasawa",
+        "rating": 4.70899,
+        "ratingCount": 189
+      },
+      {
+        "id": 1517886190,
+        "name": "Listento Player",
+        "url": "https://apps.apple.com/us/app/listento-player/id1517886190?uo=4",
+        "seller": "VIRGIN RECORDS LIMITED",
+        "rating": 4.05882,
+        "ratingCount": 17
+      },
+      {
+        "id": 317178520,
+        "name": "Sea Battle Classic Online",
+        "url": "https://apps.apple.com/us/app/sea-battle-classic-online/id317178520?uo=4",
+        "seller": "KamaGames",
+        "rating": 4.37313,
+        "ratingCount": 67
+      },
+      {
+        "id": 1097961510,
+        "name": "MPlayer: player for MEGA.NZ",
+        "url": "https://apps.apple.com/us/app/mplayer-player-for-mega-nz/id1097961510?uo=4",
+        "seller": "Igor Meleshko",
+        "rating": 4.43724,
+        "ratingCount": 988
+      },
+      {
+        "id": 6739731396,
+        "name": "Musiup: Mp3 Music Player EQ",
+        "url": "https://apps.apple.com/us/app/musiup-mp3-music-player-eq/id6739731396?uo=4",
+        "seller": "雅芸 陈",
+        "rating": 3.79412,
+        "ratingCount": 68
+      },
+      {
+        "id": 857650606,
+        "name": "HS Player - FLAC, EQualizer",
+        "url": "https://apps.apple.com/us/app/hs-player-flac-equalizer/id857650606?uo=4",
+        "seller": "Dmitriy Golubev",
+        "rating": 4.31163,
+        "ratingCount": 215
+      },
+      {
+        "id": 557852808,
+        "name": "Harbor Mania HD",
+        "url": "https://apps.apple.com/us/app/harbor-mania-hd/id557852808?uo=4",
+        "seller": "Hana Mobile LLC",
+        "rating": 3.48387,
+        "ratingCount": 31
+      },
+      {
+        "id": 6788396436,
+        "name": "Maestro Music Player",
+        "url": "https://apps.apple.com/us/app/maestro-music-player/id6788396436?uo=4",
+        "seller": "PAUL BLAIR MCGOWAN",
+        "rating": 5,
+        "ratingCount": 3
+      },
+      {
+        "id": 913754563,
+        "name": "Seabeard",
+        "url": "https://apps.apple.com/us/app/seabeard/id913754563?uo=4",
+        "seller": "HandCircus Limited",
+        "rating": 4.66021,
+        "ratingCount": 3202
+      },
+      {
+        "id": 6738831424,
+        "name": "Vibe Player - Offline",
+        "url": "https://apps.apple.com/us/app/vibe-player-offline/id6738831424?uo=4",
+        "seller": "APPWORDS HK LIMITED",
+        "rating": 4.25,
+        "ratingCount": 16
+      },
+      {
+        "id": 1593846629,
+        "name": "Lord of Seas",
+        "url": "https://apps.apple.com/us/app/lord-of-seas/id1593846629?uo=4",
+        "seller": "SPARKLER GAMES HONG KONG LIMITED",
+        "rating": 4.70324,
+        "ratingCount": 5321
+      },
+      {
+        "id": 6747248118,
+        "name": "Tavern Legend",
+        "url": "https://apps.apple.com/us/app/tavern-legend/id6747248118?uo=4",
+        "seller": "Larks Holding (Hong Kong) Limited",
+        "rating": 4.58671,
+        "ratingCount": 3460
+      },
+      {
+        "id": 766858884,
+        "name": "Neutron Music Player",
+        "url": "https://apps.apple.com/us/app/neutron-music-player/id766858884?uo=4",
+        "seller": "Neutron Code Limited",
+        "rating": 3.95714,
+        "ratingCount": 210
+      },
+      {
+        "id": 1537120479,
+        "name": "Harbor Lookout",
+        "url": "https://apps.apple.com/us/app/harbor-lookout/id1537120479?uo=4",
+        "seller": "Saturn Systems, Inc.",
+        "rating": 3.61905,
+        "ratingCount": 21
+      },
+      {
+        "id": 6780391796,
+        "name": "UltraPod: Retro Music Player",
+        "url": "https://apps.apple.com/us/app/ultrapod-retro-music-player/id6780391796?uo=4",
+        "seller": "志超 杨",
+        "rating": 4.74648,
+        "ratingCount": 71
+      },
+      {
+        "id": 1444729417,
+        "name": "Idle Harbor Tycoon - Sea Docks",
+        "url": "https://apps.apple.com/us/app/idle-harbor-tycoon-sea-docks/id1444729417?uo=4",
+        "seller": "Codigames SL",
+        "rating": 4.67961,
+        "ratingCount": 1751
+      },
+      {
+        "id": 6760936018,
+        "name": "Trovu: Jellyfin & Plex Player",
+        "url": "https://apps.apple.com/us/app/trovu-jellyfin-plex-player/id6760936018?uo=4",
+        "seller": "BetterSIM LLC",
+        "rating": 5,
+        "ratingCount": 2
+      },
+      {
+        "id": 6780204762,
+        "name": "PotPlayer - HD Video Player",
+        "url": "https://apps.apple.com/us/app/potplayer-hd-video-player/id6780204762?uo=4",
+        "seller": "YANAPPS LAB LLC",
+        "rating": 3,
+        "ratingCount": 2
+      },
+      {
+        "id": 1614115295,
+        "name": "One Player: Offline hifi Music",
+        "url": "https://apps.apple.com/us/app/one-player-offline-hifi-music/id1614115295?uo=4",
+        "seller": "Guangzhou Charming Island Technology Co., Ltd.",
+        "rating": 4.45627,
+        "ratingCount": 263
+      },
+      {
+        "id": 1524920370,
+        "name": "Hyper Boat",
+        "url": "https://apps.apple.com/us/app/hyper-boat/id1524920370?uo=4",
+        "seller": "Sunday GmbH",
+        "rating": 4.54677,
+        "ratingCount": 47007
+      },
+      {
+        "id": 6747369377,
+        "name": "EplayerX - Video Player",
+        "url": "https://apps.apple.com/us/app/eplayerx-video-player/id6747369377?uo=4",
+        "seller": "星 黎",
+        "rating": 3.67568,
+        "ratingCount": 37
+      },
+      {
+        "id": 788290967,
+        "name": "MusiQ Player - Queue Music",
+        "url": "https://apps.apple.com/us/app/musiq-player-queue-music/id788290967?uo=4",
+        "seller": "New-Clor of America Inc.",
+        "rating": 4.95652,
+        "ratingCount": 23
+      },
+      {
+        "id": 6827653674,
+        "name": "0Player",
+        "url": "https://apps.apple.com/us/app/0player/id6827653674?uo=4",
+        "seller": "NANIMAD, S.L.",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1450137571,
+        "name": "Port Control",
+        "url": "https://apps.apple.com/us/app/port-control/id1450137571?uo=4",
+        "seller": "OMICRON BILISIM HIZMETLERI TICARET LIMITED SIRKETI",
+        "rating": 4.35135,
+        "ratingCount": 259
+      },
+      {
+        "id": 6754964694,
+        "name": "Melosik - Offline Music player",
+        "url": "https://apps.apple.com/us/app/melosik-offline-music-player/id6754964694?uo=4",
+        "seller": "Shyam Sharma",
+        "rating": 5,
+        "ratingCount": 4
+      },
+      {
+        "id": 6757920503,
+        "name": "Boat Transport",
+        "url": "https://apps.apple.com/us/app/boat-transport/id6757920503?uo=4",
+        "seller": "SKYLOFT YAZILIM BILISIM VE TICARET ANONIM SIRKETI",
+        "rating": 4.58969,
+        "ratingCount": 2447
+      },
+      {
+        "id": 1578646614,
+        "name": "Equalizer Bass Booster MPX EQ",
+        "url": "https://apps.apple.com/us/app/equalizer-bass-booster-mpx-eq/id1578646614?uo=4",
+        "seller": "Layo Lake LLC",
+        "rating": 3.65116,
+        "ratingCount": 258
+      },
+      {
+        "id": 1003415673,
+        "name": "Magic River",
+        "url": "https://apps.apple.com/us/app/magic-river/id1003415673?uo=4",
+        "seller": "Ketchapp",
+        "rating": 3.16327,
+        "ratingCount": 196
+      },
+      {
+        "id": 1047053453,
+        "name": "music player-NePLAYER Lite",
+        "url": "https://apps.apple.com/us/app/music-player-neplayer-lite/id1047053453?uo=4",
+        "seller": "radius co., ltd.",
+        "rating": 4.33333,
+        "ratingCount": 36
+      },
+      {
+        "id": 6769602965,
+        "name": "Aeva Music - Offline Player",
+        "url": "https://apps.apple.com/us/app/aeva-music-offline-player/id6769602965?uo=4",
+        "seller": "中贤 齐",
+        "rating": 3.94222,
+        "ratingCount": 225
+      },
+      {
+        "id": 1213793301,
+        "name": "scylla - Hi-Res Music Player",
+        "url": "https://apps.apple.com/us/app/scylla-hi-res-music-player/id1213793301?uo=4",
+        "seller": "bismark LLC",
+        "rating": 4.37984,
+        "ratingCount": 129
+      },
+      {
+        "id": 1492928510,
+        "name": "1sland",
+        "url": "https://apps.apple.com/us/app/1sland/id1492928510?uo=4",
+        "seller": "nada studio, sl",
+        "rating": 4.45059,
+        "ratingCount": 2672
+      },
+      {
+        "id": 1547554783,
+        "name": "Music Player: Play Music",
+        "url": "https://apps.apple.com/us/app/music-player-play-music/id1547554783?uo=4",
+        "seller": "Laxay Gajera",
+        "rating": 4.50633,
+        "ratingCount": 158
+      }
+    ]
+  },
+  {
+    "term": "CarPlay IPTV",
+    "url": "https://itunes.apple.com/search?term=CarPlay+IPTV&country=us&entity=software&limit=50",
+    "storefront": "US",
+    "retrieved_at": "2026-11-29",
+    "resultCount": 46,
+    "apps": [
+      {
+        "id": 6815615283,
+        "name": "Car TV - IPTV M3U Video Player",
+        "url": "https://apps.apple.com/us/app/car-tv-iptv-m3u-video-player/id6815615283?uo=4",
+        "seller": "Vandana Merja",
+        "rating": 4.6715,
+        "ratingCount": 895
+      },
+      {
+        "id": 6818414002,
+        "name": "Car TV: Smart M3U IPTV Player",
+        "url": "https://apps.apple.com/us/app/car-tv-smart-m3u-iptv-player/id6818414002?uo=4",
+        "seller": "ALLEY 51 CO., LTD",
+        "rating": 4.00649,
+        "ratingCount": 154
+      },
+      {
+        "id": 6823139380,
+        "name": "asCar – Car Browser & IPTV",
+        "url": "https://apps.apple.com/us/app/ascar-car-browser-iptv/id6823139380?uo=4",
+        "seller": "Sumbul Oksz",
+        "rating": 5,
+        "ratingCount": 2
+      },
+      {
+        "id": 1630403500,
+        "name": "APTV",
+        "url": "https://apps.apple.com/us/app/aptv/id1630403500?uo=4",
+        "seller": "Suzhou Xiying Guangnian Technology Co., Ltd",
+        "rating": 4.34856,
+        "ratingCount": 3325
+      },
+      {
+        "id": 1134525405,
+        "name": "Car TV: Car Video Player",
+        "url": "https://apps.apple.com/us/app/car-tv-car-video-player/id1134525405?uo=4",
+        "seller": "Patel Nishaben",
+        "rating": 4.73684,
+        "ratingCount": 38
+      },
+      {
+        "id": 6819820648,
+        "name": "Car Cinema: TV, IPTV & Cast",
+        "url": "https://apps.apple.com/us/app/car-cinema-tv-iptv-cast/id6819820648?uo=4",
+        "seller": "Serhii Blinov",
+        "rating": 4.49618,
+        "ratingCount": 131
+      },
+      {
+        "id": 6823188516,
+        "name": "CarPlayIPTV",
+        "url": "https://apps.apple.com/us/app/carplayiptv/id6823188516?uo=4",
+        "seller": "Andrii Buchkivskyi",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6740481525,
+        "name": "CarPlay Screen Mirroring",
+        "url": "https://apps.apple.com/us/app/carplay-screen-mirroring/id6740481525?uo=4",
+        "seller": "Oliver Davis",
+        "rating": 4.04894,
+        "ratingCount": 143
+      },
+      {
+        "id": 6823909313,
+        "name": "CarCast: Car TV & Video Player",
+        "url": "https://apps.apple.com/us/app/carcast-car-tv-video-player/id6823909313?uo=4",
+        "seller": "Saleel Pichen",
+        "rating": 4,
+        "ratingCount": 10
+      },
+      {
+        "id": 6817764674,
+        "name": "Car TV: Watch in Your Car",
+        "url": "https://apps.apple.com/us/app/car-tv-watch-in-your-car/id6817764674?uo=4",
+        "seller": "Emre Ugurlu",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6745681594,
+        "name": "Car Auto Play - Connect Sync",
+        "url": "https://apps.apple.com/us/app/car-auto-play-connect-sync/id6745681594?uo=4",
+        "seller": "App Ventures Teknoloji Limited Sirketi",
+        "rating": 4.52511,
+        "ratingCount": 7806
+      },
+      {
+        "id": 6827249400,
+        "name": "CarTV Kit - M3U IPTV & Casting",
+        "url": "https://apps.apple.com/us/app/cartv-kit-m3u-iptv-casting/id6827249400?uo=4",
+        "seller": "Raj Hirani",
+        "rating": 5,
+        "ratingCount": 3
+      },
+      {
+        "id": 6818349626,
+        "name": "AutoCinema: Car IPTV Player",
+        "url": "https://apps.apple.com/us/app/autocinema-car-iptv-player/id6818349626?uo=4",
+        "seller": "ismail budak",
+        "rating": 5,
+        "ratingCount": 1
+      },
+      {
+        "id": 6818045286,
+        "name": "CarTV: M3U IPTV Player & Cast",
+        "url": "https://apps.apple.com/us/app/cartv-m3u-iptv-player-cast/id6818045286?uo=4",
+        "seller": "Avaniben Sardhara",
+        "rating": 4.42856,
+        "ratingCount": 7
+      },
+      {
+        "id": 6818243651,
+        "name": "Carlizu: Car Maps & Media",
+        "url": "https://apps.apple.com/us/app/carlizu-car-maps-media/id6818243651?uo=4",
+        "seller": "UNION COMMUNICATIONS AGENCY LIMITED",
+        "rating": 3.51923,
+        "ratingCount": 52
+      },
+      {
+        "id": 6823294978,
+        "name": "CarPlayer: Video & TV for Car",
+        "url": "https://apps.apple.com/us/app/carplayer-video-tv-for-car/id6823294978?uo=4",
+        "seller": "Abdirahman Ali",
+        "rating": 4,
+        "ratingCount": 4
+      },
+      {
+        "id": 6476621657,
+        "name": "APTV - Car TV Player & Cast",
+        "url": "https://apps.apple.com/us/app/aptv-car-tv-player-cast/id6476621657?uo=4",
+        "seller": "Ion Danilov",
+        "rating": 4.27208,
+        "ratingCount": 702
+      },
+      {
+        "id": 6740556805,
+        "name": "Car Auto Play: Connect & Sync",
+        "url": "https://apps.apple.com/us/app/car-auto-play-connect-sync/id6740556805?uo=4",
+        "seller": "5SKay VietNam Technology JSC",
+        "rating": 4.27019,
+        "ratingCount": 13705
+      },
+      {
+        "id": 6814788876,
+        "name": "Cabin Cinema: Car TV & IPTV",
+        "url": "https://apps.apple.com/us/app/cabin-cinema-car-tv-iptv/id6814788876?uo=4",
+        "seller": "Elliot Alderson",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6459474877,
+        "name": "IPTV Smarters・Smart TV Player",
+        "url": "https://apps.apple.com/us/app/iptv-smarters-smart-tv-player/id6459474877?uo=4",
+        "seller": "Poster App LLP",
+        "rating": 4.40022,
+        "ratingCount": 1779
+      },
+      {
+        "id": 6824923408,
+        "name": "TeleCar",
+        "url": "https://apps.apple.com/us/app/telecar/id6824923408?uo=4",
+        "seller": "ADELINA RAILEAN",
+        "rating": 3,
+        "ratingCount": 9
+      },
+      {
+        "id": 6449777404,
+        "name": "IPTV Smarters",
+        "url": "https://apps.apple.com/us/app/iptv-smarters/id6449777404?uo=4",
+        "seller": "MULTIVERSE TECHNOLOGIES",
+        "rating": 4.55009,
+        "ratingCount": 1687
+      },
+      {
+        "id": 1454657417,
+        "name": "IPTV Pro Play List M3U",
+        "url": "https://apps.apple.com/us/app/iptv-pro-play-list-m3u/id1454657417?uo=4",
+        "seller": "Andres Ramirez",
+        "rating": 4.73822,
+        "ratingCount": 42792
+      },
+      {
+        "id": 6818544027,
+        "name": "CarTVPro: Playlist Player",
+        "url": "https://apps.apple.com/us/app/cartvpro-playlist-player/id6818544027?uo=4",
+        "seller": "BUBISOFT YAZILIM TEKNOLOJI ITHALAT IHRACAT SANAYI TICARET LIMITED SIRKETI",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6824541941,
+        "name": "DriveTV: Car IPTV & M3U Player",
+        "url": "https://apps.apple.com/us/app/drivetv-car-iptv-m3u-player/id6824541941?uo=4",
+        "seller": "Shanghai Dacheng Youwei Network Technology Co., Ltd.",
+        "rating": 5,
+        "ratingCount": 3
+      },
+      {
+        "id": 6820984228,
+        "name": "Viondo: CarTV Player & Cast",
+        "url": "https://apps.apple.com/us/app/viondo-cartv-player-cast/id6820984228?uo=4",
+        "seller": "Oleksii Velykodnyi",
+        "rating": 4.55172,
+        "ratingCount": 29
+      },
+      {
+        "id": 1466071412,
+        "name": "tvRadio IPTV",
+        "url": "https://apps.apple.com/us/app/tvradio-iptv/id1466071412?uo=4",
+        "seller": "Jacobo Rodriguez",
+        "rating": 1,
+        "ratingCount": 1
+      },
+      {
+        "id": 1516946830,
+        "name": "Perfect IPTV Player",
+        "url": "https://apps.apple.com/us/app/perfect-iptv-player/id1516946830?uo=4",
+        "seller": "Nguyen Van Sy",
+        "rating": 4.62338,
+        "ratingCount": 8449
+      },
+      {
+        "id": 6810484281,
+        "name": "CarTV: M3U IPTV & Video Player",
+        "url": "https://apps.apple.com/us/app/cartv-m3u-iptv-video-player/id6810484281?uo=4",
+        "seller": "Bao Nguyen",
+        "rating": 5,
+        "ratingCount": 6
+      },
+      {
+        "id": 6822158238,
+        "name": "DashTV: Car Video & Mirroring",
+        "url": "https://apps.apple.com/us/app/dashtv-car-video-mirroring/id6822158238?uo=4",
+        "seller": "EverInfinite LLC",
+        "rating": 4.72043,
+        "ratingCount": 93
+      },
+      {
+        "id": 6756980211,
+        "name": "Smarter IPTV Stream: LiveTV",
+        "url": "https://apps.apple.com/us/app/smarter-iptv-stream-livetv/id6756980211?uo=4",
+        "seller": "Mehmet Akif Saroglu",
+        "rating": 4.38298,
+        "ratingCount": 94
+      },
+      {
+        "id": 6825464030,
+        "name": "CarTV Play: IPTV Player & Cast",
+        "url": "https://apps.apple.com/us/app/cartv-play-iptv-player-cast/id6825464030?uo=4",
+        "seller": "Hind Kao",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6818469083,
+        "name": "APTV: IPTV Player for Car",
+        "url": "https://apps.apple.com/us/app/aptv-iptv-player-for-car/id6818469083?uo=4",
+        "seller": "Clayton Wullems",
+        "rating": 3.66667,
+        "ratingCount": 3
+      },
+      {
+        "id": 6827130267,
+        "name": "CarTV",
+        "url": "https://apps.apple.com/us/app/cartv/id6827130267?uo=4",
+        "seller": "Neetu Choudhary",
+        "rating": 5,
+        "ratingCount": 1
+      },
+      {
+        "id": 6834397813,
+        "name": "Car TV Player: IPTV, M3U, Cast",
+        "url": "https://apps.apple.com/us/app/car-tv-player-iptv-m3u-cast/id6834397813?uo=4",
+        "seller": "MK APPS PRIVATE LIMITED",
+        "rating": 5,
+        "ratingCount": 2
+      },
+      {
+        "id": 1525121231,
+        "name": "IPTV+ Smart Player: Live TV",
+        "url": "https://apps.apple.com/us/app/iptv-smart-player-live-tv/id1525121231?uo=4",
+        "seller": "Mohamed Ali BEN YAAGOUB",
+        "rating": 3.96866,
+        "ratingCount": 351
+      },
+      {
+        "id": 6745006962,
+        "name": "IPTV Stream Smart IP TV Player",
+        "url": "https://apps.apple.com/us/app/iptv-stream-smart-ip-tv-player/id6745006962?uo=4",
+        "seller": "DIGITLEY, MB",
+        "rating": 4.46211,
+        "ratingCount": 132
+      },
+      {
+        "id": 6827956645,
+        "name": "Dricast: Car TV & IPTV",
+        "url": "https://apps.apple.com/us/app/dricast-car-tv-iptv/id6827956645?uo=4",
+        "seller": "Ozmert Group",
+        "rating": 4.57143,
+        "ratingCount": 7
+      },
+      {
+        "id": 6830173025,
+        "name": "toCar: Cast & M3U IPTV Player",
+        "url": "https://apps.apple.com/us/app/tocar-cast-m3u-iptv-player/id6830173025?uo=4",
+        "seller": "Hangzhou Qingzhou Technology Company Limited",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6448987395,
+        "name": "Car TV - IPTV Smart Player",
+        "url": "https://apps.apple.com/us/app/car-tv-iptv-smart-player/id6448987395?uo=4",
+        "seller": "Dmitri Iasibis",
+        "rating": 4.6083,
+        "ratingCount": 26081
+      },
+      {
+        "id": 6443751726,
+        "name": "UHF - Love your IPTV Player",
+        "url": "https://apps.apple.com/us/app/uhf-love-your-iptv-player/id6443751726?uo=4",
+        "seller": "Short Wavelength Applications SL",
+        "rating": 4.69735,
+        "ratingCount": 3476
+      },
+      {
+        "id": 6526480705,
+        "name": "VU IPTV PLAYER",
+        "url": "https://apps.apple.com/us/app/vu-iptv-player/id6526480705?uo=4",
+        "seller": "Byte9 Inc",
+        "rating": 4.76194,
+        "ratingCount": 4394
+      },
+      {
+        "id": 6776157131,
+        "name": "CARFACE Car Widgets & Lyrics",
+        "url": "https://apps.apple.com/us/app/carface-car-widgets-lyrics/id6776157131?uo=4",
+        "seller": "KAIN SUITE PTE. LTD.",
+        "rating": 4.05714,
+        "ratingCount": 840
+      },
+      {
+        "id": 6836018855,
+        "name": "CabinCast: Car TV for CarPlay",
+        "url": "https://apps.apple.com/us/app/cabincast-car-tv-for-carplay/id6836018855?uo=4",
+        "seller": "THINKAD INC",
+        "rating": 4.83333,
+        "ratingCount": 6
+      },
+      {
+        "id": 6816670712,
+        "name": "CarCast: Cast M3U TV Player",
+        "url": "https://apps.apple.com/us/app/carcast-cast-m3u-tv-player/id6816670712?uo=4",
+        "seller": "Aman Singhal",
+        "rating": 4.15094,
+        "ratingCount": 53
+      },
+      {
+        "id": 6795949531,
+        "name": "Tub IPTV Player Xtream M3U",
+        "url": "https://apps.apple.com/us/app/tub-iptv-player-xtream-m3u/id6795949531?uo=4",
+        "seller": "Azad Mohamed",
+        "rating": 0,
+        "ratingCount": 0
+      }
+    ]
+  },
+  {
+    "term": "IPTV CarPlay",
+    "url": "https://itunes.apple.com/search?term=IPTV+CarPlay&country=us&entity=software&limit=50",
+    "storefront": "US",
+    "retrieved_at": "2026-11-29",
+    "resultCount": 45,
+    "apps": [
+      {
+        "id": 6815615283,
+        "name": "Car TV - IPTV M3U Video Player",
+        "url": "https://apps.apple.com/us/app/car-tv-iptv-m3u-video-player/id6815615283?uo=4",
+        "seller": "Vandana Merja",
+        "rating": 4.6715,
+        "ratingCount": 895
+      },
+      {
+        "id": 6818349626,
+        "name": "AutoCinema: Car IPTV Player",
+        "url": "https://apps.apple.com/us/app/autocinema-car-iptv-player/id6818349626?uo=4",
+        "seller": "ismail budak",
+        "rating": 5,
+        "ratingCount": 1
+      },
+      {
+        "id": 6819970177,
+        "name": "Parked TV: Car Video & Maps",
+        "url": "https://apps.apple.com/us/app/parked-tv-car-video-maps/id6819970177?uo=4",
+        "seller": "Srujan Kumar Avula",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 1630403500,
+        "name": "APTV",
+        "url": "https://apps.apple.com/us/app/aptv/id1630403500?uo=4",
+        "seller": "Suzhou Xiying Guangnian Technology Co., Ltd",
+        "rating": 4.34856,
+        "ratingCount": 3325
+      },
+      {
+        "id": 6829202734,
+        "name": "CarPlay Widgets: Car Connect",
+        "url": "https://apps.apple.com/us/app/carplay-widgets-car-connect/id6829202734?uo=4",
+        "seller": "Ivanna Koryliak",
+        "rating": 5,
+        "ratingCount": 6
+      },
+      {
+        "id": 6742452345,
+        "name": "APTV: Car TV Player & Cast",
+        "url": "https://apps.apple.com/us/app/aptv-car-tv-player-cast/id6742452345?uo=4",
+        "seller": "Tobin Doran",
+        "rating": 4.33333,
+        "ratingCount": 30
+      },
+      {
+        "id": 6823188516,
+        "name": "CarPlayIPTV",
+        "url": "https://apps.apple.com/us/app/carplayiptv/id6823188516?uo=4",
+        "seller": "Andrii Buchkivskyi",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6819269005,
+        "name": "CarScreen: Video in Your Car",
+        "url": "https://apps.apple.com/us/app/carscreen-video-in-your-car/id6819269005?uo=4",
+        "seller": "COBI Management",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6823909313,
+        "name": "CarCast: Car TV & Video Player",
+        "url": "https://apps.apple.com/us/app/carcast-car-tv-video-player/id6823909313?uo=4",
+        "seller": "Saleel Pichen",
+        "rating": 4,
+        "ratingCount": 10
+      },
+      {
+        "id": 6818469083,
+        "name": "APTV: IPTV Player for Car",
+        "url": "https://apps.apple.com/us/app/aptv-iptv-player-for-car/id6818469083?uo=4",
+        "seller": "Clayton Wullems",
+        "rating": 3.66667,
+        "ratingCount": 3
+      },
+      {
+        "id": 6818414002,
+        "name": "Car TV: Smart M3U IPTV Player",
+        "url": "https://apps.apple.com/us/app/car-tv-smart-m3u-iptv-player/id6818414002?uo=4",
+        "seller": "ALLEY 51 CO., LTD",
+        "rating": 4.00649,
+        "ratingCount": 154
+      },
+      {
+        "id": 6818045286,
+        "name": "CarTV: M3U IPTV Player & Cast",
+        "url": "https://apps.apple.com/us/app/cartv-m3u-iptv-player-cast/id6818045286?uo=4",
+        "seller": "Avaniben Sardhara",
+        "rating": 4.42856,
+        "ratingCount": 7
+      },
+      {
+        "id": 6740481525,
+        "name": "CarPlay Screen Mirroring",
+        "url": "https://apps.apple.com/us/app/carplay-screen-mirroring/id6740481525?uo=4",
+        "seller": "Oliver Davis",
+        "rating": 4.04894,
+        "ratingCount": 143
+      },
+      {
+        "id": 6815275073,
+        "name": "LeyTV: IPTV & Media Player",
+        "url": "https://apps.apple.com/us/app/leytv-iptv-media-player/id6815275073?uo=4",
+        "seller": "Kerem Demirkol",
+        "rating": 3.66667,
+        "ratingCount": 3
+      },
+      {
+        "id": 6823139380,
+        "name": "asCar – Car Browser & IPTV",
+        "url": "https://apps.apple.com/us/app/ascar-car-browser-iptv/id6823139380?uo=4",
+        "seller": "Sumbul Oksz",
+        "rating": 5,
+        "ratingCount": 2
+      },
+      {
+        "id": 6741024387,
+        "name": "Car Video Player: Televix",
+        "url": "https://apps.apple.com/us/app/car-video-player-televix/id6741024387?uo=4",
+        "seller": "Valeriu Moiseev",
+        "rating": 4.14706,
+        "ratingCount": 34
+      },
+      {
+        "id": 6827956645,
+        "name": "Dricast: Car TV & IPTV",
+        "url": "https://apps.apple.com/us/app/dricast-car-tv-iptv/id6827956645?uo=4",
+        "seller": "Ozmert Group",
+        "rating": 4.57143,
+        "ratingCount": 7
+      },
+      {
+        "id": 6830489242,
+        "name": "RoadTV: M3U IPTV Player & Cast",
+        "url": "https://apps.apple.com/us/app/roadtv-m3u-iptv-player-cast/id6830489242?uo=4",
+        "seller": "Abdulrahman AlHaji",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6801933480,
+        "name": "Smart IPTV Stream",
+        "url": "https://apps.apple.com/us/app/smart-iptv-stream/id6801933480?uo=4",
+        "seller": "Mehmet Akif Saroglu",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6814788876,
+        "name": "Cabin Cinema: Car TV & IPTV",
+        "url": "https://apps.apple.com/us/app/cabin-cinema-car-tv-iptv/id6814788876?uo=4",
+        "seller": "Elliot Alderson",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6448987395,
+        "name": "Car TV - IPTV Smart Player",
+        "url": "https://apps.apple.com/us/app/car-tv-iptv-smart-player/id6448987395?uo=4",
+        "seller": "Dmitri Iasibis",
+        "rating": 4.6083,
+        "ratingCount": 26081
+      },
+      {
+        "id": 6793892368,
+        "name": "途播-APTV播放器",
+        "url": "https://apps.apple.com/us/app/%E9%80%94%E6%92%AD-aptv%E6%92%AD%E6%94%BE%E5%99%A8/id6793892368?uo=4",
+        "seller": "帅 李",
+        "rating": 4.2381,
+        "ratingCount": 42
+      },
+      {
+        "id": 6740556805,
+        "name": "Car Auto Play: Connect & Sync",
+        "url": "https://apps.apple.com/us/app/car-auto-play-connect-sync/id6740556805?uo=4",
+        "seller": "5SKay VietNam Technology JSC",
+        "rating": 4.27019,
+        "ratingCount": 13705
+      },
+      {
+        "id": 6819820648,
+        "name": "Car Cinema: TV, IPTV & Cast",
+        "url": "https://apps.apple.com/us/app/car-cinema-tv-iptv-cast/id6819820648?uo=4",
+        "seller": "Serhii Blinov",
+        "rating": 4.49618,
+        "ratingCount": 131
+      },
+      {
+        "id": 6476621657,
+        "name": "APTV - Car TV Player & Cast",
+        "url": "https://apps.apple.com/us/app/aptv-car-tv-player-cast/id6476621657?uo=4",
+        "seller": "Ion Danilov",
+        "rating": 4.27208,
+        "ratingCount": 702
+      },
+      {
+        "id": 6818243651,
+        "name": "Carlizu: Car Maps & Media",
+        "url": "https://apps.apple.com/us/app/carlizu-car-maps-media/id6818243651?uo=4",
+        "seller": "UNION COMMUNICATIONS AGENCY LIMITED",
+        "rating": 3.51923,
+        "ratingCount": 52
+      },
+      {
+        "id": 6459474877,
+        "name": "IPTV Smarters・Smart TV Player",
+        "url": "https://apps.apple.com/us/app/iptv-smarters-smart-tv-player/id6459474877?uo=4",
+        "seller": "Poster App LLP",
+        "rating": 4.40022,
+        "ratingCount": 1779
+      },
+      {
+        "id": 6823750834,
+        "name": "By Car: Video Player & Cast TV",
+        "url": "https://apps.apple.com/us/app/by-car-video-player-cast-tv/id6823750834?uo=4",
+        "seller": "YG TECT YAZILIM LIMITED SIRKETI",
+        "rating": 4.4359,
+        "ratingCount": 39
+      },
+      {
+        "id": 6827249400,
+        "name": "CarTV Kit - M3U IPTV & Casting",
+        "url": "https://apps.apple.com/us/app/cartv-kit-m3u-iptv-casting/id6827249400?uo=4",
+        "seller": "Raj Hirani",
+        "rating": 5,
+        "ratingCount": 3
+      },
+      {
+        "id": 1454657417,
+        "name": "IPTV Pro Play List M3U",
+        "url": "https://apps.apple.com/us/app/iptv-pro-play-list-m3u/id1454657417?uo=4",
+        "seller": "Andres Ramirez",
+        "rating": 4.73822,
+        "ratingCount": 42792
+      },
+      {
+        "id": 1134525405,
+        "name": "Car TV: Car Video Player",
+        "url": "https://apps.apple.com/us/app/car-tv-car-video-player/id1134525405?uo=4",
+        "seller": "Patel Nishaben",
+        "rating": 4.73684,
+        "ratingCount": 38
+      },
+      {
+        "id": 6745681594,
+        "name": "Car Auto Play - Connect Sync",
+        "url": "https://apps.apple.com/us/app/car-auto-play-connect-sync/id6745681594?uo=4",
+        "seller": "App Ventures Teknoloji Limited Sirketi",
+        "rating": 4.52511,
+        "ratingCount": 7806
+      },
+      {
+        "id": 1605476037,
+        "name": "IPTV Divo Player",
+        "url": "https://apps.apple.com/us/app/iptv-divo-player/id1605476037?uo=4",
+        "seller": "Alexander Algashev",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6449777404,
+        "name": "IPTV Smarters",
+        "url": "https://apps.apple.com/us/app/iptv-smarters/id6449777404?uo=4",
+        "seller": "MULTIVERSE TECHNOLOGIES",
+        "rating": 4.55009,
+        "ratingCount": 1687
+      },
+      {
+        "id": 6776157131,
+        "name": "CARFACE Car Widgets & Lyrics",
+        "url": "https://apps.apple.com/us/app/carface-car-widgets-lyrics/id6776157131?uo=4",
+        "seller": "KAIN SUITE PTE. LTD.",
+        "rating": 4.05714,
+        "ratingCount": 840
+      },
+      {
+        "id": 6443751726,
+        "name": "UHF - Love your IPTV Player",
+        "url": "https://apps.apple.com/us/app/uhf-love-your-iptv-player/id6443751726?uo=4",
+        "seller": "Short Wavelength Applications SL",
+        "rating": 4.69735,
+        "ratingCount": 3476
+      },
+      {
+        "id": 6526480705,
+        "name": "VU IPTV PLAYER",
+        "url": "https://apps.apple.com/us/app/vu-iptv-player/id6526480705?uo=4",
+        "seller": "Byte9 Inc",
+        "rating": 4.76194,
+        "ratingCount": 4394
+      },
+      {
+        "id": 1516946830,
+        "name": "Perfect IPTV Player",
+        "url": "https://apps.apple.com/us/app/perfect-iptv-player/id1516946830?uo=4",
+        "seller": "Nguyen Van Sy",
+        "rating": 4.62338,
+        "ratingCount": 8449
+      },
+      {
+        "id": 6824541941,
+        "name": "DriveTV: Car IPTV & M3U Player",
+        "url": "https://apps.apple.com/us/app/drivetv-car-iptv-m3u-player/id6824541941?uo=4",
+        "seller": "Shanghai Dacheng Youwei Network Technology Co., Ltd.",
+        "rating": 5,
+        "ratingCount": 3
+      },
+      {
+        "id": 6824923408,
+        "name": "TeleCar",
+        "url": "https://apps.apple.com/us/app/telecar/id6824923408?uo=4",
+        "seller": "ADELINA RAILEAN",
+        "rating": 3,
+        "ratingCount": 9
+      },
+      {
+        "id": 6773268028,
+        "name": "TVium: IPTV, M3U & Xtream",
+        "url": "https://apps.apple.com/us/app/tvium-iptv-m3u-xtream/id6773268028?uo=4",
+        "seller": "Giuseppe Giglio",
+        "rating": 5,
+        "ratingCount": 6
+      },
+      {
+        "id": 6809499840,
+        "name": "IPTV Smarters Pro - TV & VOD",
+        "url": "https://apps.apple.com/us/app/iptv-smarters-pro-tv-vod/id6809499840?uo=4",
+        "seller": "ADRIAN J WILLETT",
+        "rating": 5,
+        "ratingCount": 4
+      },
+      {
+        "id": 6825464030,
+        "name": "CarTV Play: IPTV Player & Cast",
+        "url": "https://apps.apple.com/us/app/cartv-play-iptv-player-cast/id6825464030?uo=4",
+        "seller": "Hind Kao",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6822158238,
+        "name": "DashTV: Car Video & Mirroring",
+        "url": "https://apps.apple.com/us/app/dashtv-car-video-mirroring/id6822158238?uo=4",
+        "seller": "EverInfinite LLC",
+        "rating": 4.72043,
+        "ratingCount": 93
+      },
+      {
+        "id": 1525121231,
+        "name": "IPTV+ Smart Player: Live TV",
+        "url": "https://apps.apple.com/us/app/iptv-smart-player-live-tv/id1525121231?uo=4",
+        "seller": "Mohamed Ali BEN YAAGOUB",
+        "rating": 3.96866,
+        "ratingCount": 351
+      }
+    ]
+  },
+  {
+    "term": "car tv",
+    "url": "https://itunes.apple.com/search?term=car+tv&country=us&entity=software&limit=50",
+    "storefront": "US",
+    "retrieved_at": "2026-11-29",
+    "resultCount": 42,
+    "apps": [
+      {
+        "id": 6815615283,
+        "name": "Car TV - IPTV M3U Video Player",
+        "url": "https://apps.apple.com/us/app/car-tv-iptv-m3u-video-player/id6815615283?uo=4",
+        "seller": "Vandana Merja",
+        "rating": 4.6715,
+        "ratingCount": 895
+      },
+      {
+        "id": 6818414002,
+        "name": "Car TV: Smart M3U IPTV Player",
+        "url": "https://apps.apple.com/us/app/car-tv-smart-m3u-iptv-player/id6818414002?uo=4",
+        "seller": "ALLEY 51 CO., LTD",
+        "rating": 4.00649,
+        "ratingCount": 154
+      },
+      {
+        "id": 1134525405,
+        "name": "Car TV: Car Video Player",
+        "url": "https://apps.apple.com/us/app/car-tv-car-video-player/id1134525405?uo=4",
+        "seller": "Patel Nishaben",
+        "rating": 4.73684,
+        "ratingCount": 38
+      },
+      {
+        "id": 1630403500,
+        "name": "APTV",
+        "url": "https://apps.apple.com/us/app/aptv/id1630403500?uo=4",
+        "seller": "Suzhou Xiying Guangnian Technology Co., Ltd",
+        "rating": 4.34856,
+        "ratingCount": 3325
+      },
+      {
+        "id": 6740556805,
+        "name": "Car Auto Play: Connect & Sync",
+        "url": "https://apps.apple.com/us/app/car-auto-play-connect-sync/id6740556805?uo=4",
+        "seller": "5SKay VietNam Technology JSC",
+        "rating": 4.27019,
+        "ratingCount": 13705
+      },
+      {
+        "id": 6742452345,
+        "name": "APTV: Car TV Player & Cast",
+        "url": "https://apps.apple.com/us/app/aptv-car-tv-player-cast/id6742452345?uo=4",
+        "seller": "Tobin Doran",
+        "rating": 4.33333,
+        "ratingCount": 30
+      },
+      {
+        "id": 6476621657,
+        "name": "APTV - Car TV Player & Cast",
+        "url": "https://apps.apple.com/us/app/aptv-car-tv-player-cast/id6476621657?uo=4",
+        "seller": "Ion Danilov",
+        "rating": 4.27208,
+        "ratingCount": 702
+      },
+      {
+        "id": 6827130267,
+        "name": "CarTV",
+        "url": "https://apps.apple.com/us/app/cartv/id6827130267?uo=4",
+        "seller": "Neetu Choudhary",
+        "rating": 5,
+        "ratingCount": 1
+      },
+      {
+        "id": 6819820648,
+        "name": "Car Cinema: TV, IPTV & Cast",
+        "url": "https://apps.apple.com/us/app/car-cinema-tv-iptv-cast/id6819820648?uo=4",
+        "seller": "Serhii Blinov",
+        "rating": 4.49618,
+        "ratingCount": 131
+      },
+      {
+        "id": 6818243651,
+        "name": "Carlizu: Car Maps & Media",
+        "url": "https://apps.apple.com/us/app/carlizu-car-maps-media/id6818243651?uo=4",
+        "seller": "UNION COMMUNICATIONS AGENCY LIMITED",
+        "rating": 3.51923,
+        "ratingCount": 52
+      },
+      {
+        "id": 6823909313,
+        "name": "CarCast: Car TV & Video Player",
+        "url": "https://apps.apple.com/us/app/carcast-car-tv-video-player/id6823909313?uo=4",
+        "seller": "Saleel Pichen",
+        "rating": 4,
+        "ratingCount": 10
+      },
+      {
+        "id": 310633997,
+        "name": "WhatsApp",
+        "url": "https://apps.apple.com/us/app/whatsapp/id310633997?uo=4",
+        "seller": "WhatsApp Inc.",
+        "rating": 4.68229,
+        "ratingCount": 19047925
+      },
+      {
+        "id": 6824923408,
+        "name": "TeleCar",
+        "url": "https://apps.apple.com/us/app/telecar/id6824923408?uo=4",
+        "seller": "ADELINA RAILEAN",
+        "rating": 3,
+        "ratingCount": 9
+      },
+      {
+        "id": 6819389627,
+        "name": "Car.TV: Cast & M3U IPTV Player",
+        "url": "https://apps.apple.com/us/app/car-tv-cast-m3u-iptv-player/id6819389627?uo=4",
+        "seller": "ACCOUNTING PLATFORM HUMAN RESOURCES JOINT STOCK COMPANY",
+        "rating": 5,
+        "ratingCount": 1
+      },
+      {
+        "id": 6818264613,
+        "name": "Car TV - Media Player & Cast",
+        "url": "https://apps.apple.com/us/app/car-tv-media-player-cast/id6818264613?uo=4",
+        "seller": "BON APP & T LTD",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6825464030,
+        "name": "CarTV Play: IPTV Player & Cast",
+        "url": "https://apps.apple.com/us/app/cartv-play-iptv-player-cast/id6825464030?uo=4",
+        "seller": "Hind Kao",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6820984228,
+        "name": "Viondo: CarTV Player & Cast",
+        "url": "https://apps.apple.com/us/app/viondo-cartv-player-cast/id6820984228?uo=4",
+        "seller": "Oleksii Velykodnyi",
+        "rating": 4.55172,
+        "ratingCount": 29
+      },
+      {
+        "id": 6834397813,
+        "name": "Car TV Player: IPTV, M3U, Cast",
+        "url": "https://apps.apple.com/us/app/car-tv-player-iptv-m3u-cast/id6834397813?uo=4",
+        "seller": "MK APPS PRIVATE LIMITED",
+        "rating": 5,
+        "ratingCount": 2
+      },
+      {
+        "id": 6810484281,
+        "name": "CarTV: M3U IPTV & Video Player",
+        "url": "https://apps.apple.com/us/app/cartv-m3u-iptv-video-player/id6810484281?uo=4",
+        "seller": "Bao Nguyen",
+        "rating": 5,
+        "ratingCount": 6
+      },
+      {
+        "id": 6827249400,
+        "name": "CarTV Kit - M3U IPTV & Casting",
+        "url": "https://apps.apple.com/us/app/cartv-kit-m3u-iptv-casting/id6827249400?uo=4",
+        "seller": "Raj Hirani",
+        "rating": 5,
+        "ratingCount": 3
+      },
+      {
+        "id": 6754972319,
+        "name": "APTV CarPlay Screen Mirroring",
+        "url": "https://apps.apple.com/us/app/aptv-carplay-screen-mirroring/id6754972319?uo=4",
+        "seller": "Nevad Brise",
+        "rating": 4.16667,
+        "ratingCount": 42
+      },
+      {
+        "id": 6816799017,
+        "name": "Car TV: Cast M3U TV Player",
+        "url": "https://apps.apple.com/us/app/car-tv-cast-m3u-tv-player/id6816799017?uo=4",
+        "seller": "宁宁 王",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6816670712,
+        "name": "CarCast: Cast M3U TV Player",
+        "url": "https://apps.apple.com/us/app/carcast-cast-m3u-tv-player/id6816670712?uo=4",
+        "seller": "Aman Singhal",
+        "rating": 4.15094,
+        "ratingCount": 53
+      },
+      {
+        "id": 6817764674,
+        "name": "Car TV: Watch in Your Car",
+        "url": "https://apps.apple.com/us/app/car-tv-watch-in-your-car/id6817764674?uo=4",
+        "seller": "Emre Ugurlu",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6789526292,
+        "name": "Car Auto Play & Widgets",
+        "url": "https://apps.apple.com/us/app/car-auto-play-widgets/id6789526292?uo=4",
+        "seller": "NowXGroup Investment And Technology Development Joint Stock Company",
+        "rating": 4.14286,
+        "ratingCount": 56
+      },
+      {
+        "id": 323229106,
+        "name": "Waze Navigation & Live Traffic",
+        "url": "https://apps.apple.com/us/app/waze-navigation-live-traffic/id323229106?uo=4",
+        "seller": "waze",
+        "rating": 4.83878,
+        "ratingCount": 3205811
+      },
+      {
+        "id": 6822158238,
+        "name": "DashTV: Car Video & Mirroring",
+        "url": "https://apps.apple.com/us/app/dashtv-car-video-mirroring/id6822158238?uo=4",
+        "seller": "EverInfinite LLC",
+        "rating": 4.72043,
+        "ratingCount": 93
+      },
+      {
+        "id": 6836018855,
+        "name": "CabinCast: Car TV for CarPlay",
+        "url": "https://apps.apple.com/us/app/cabincast-car-tv-for-carplay/id6836018855?uo=4",
+        "seller": "THINKAD INC",
+        "rating": 4.83333,
+        "ratingCount": 6
+      },
+      {
+        "id": 6463870028,
+        "name": "APTV - Car Player (Official)",
+        "url": "https://apps.apple.com/us/app/aptv-car-player-official/id6463870028?uo=4",
+        "seller": "Charles Wilson",
+        "rating": 4.25,
+        "ratingCount": 108
+      },
+      {
+        "id": 6823139380,
+        "name": "asCar – Car Browser & IPTV",
+        "url": "https://apps.apple.com/us/app/ascar-car-browser-iptv/id6823139380?uo=4",
+        "seller": "Sumbul Oksz",
+        "rating": 5,
+        "ratingCount": 2
+      },
+      {
+        "id": 585027354,
+        "name": "Google Maps",
+        "url": "https://apps.apple.com/us/app/google-maps/id585027354?uo=4",
+        "seller": "Google LLC",
+        "rating": 4.66774,
+        "ratingCount": 7477106
+      },
+      {
+        "id": 6793892368,
+        "name": "途播-APTV播放器",
+        "url": "https://apps.apple.com/us/app/%E9%80%94%E6%92%AD-aptv%E6%92%AD%E6%94%BE%E5%99%A8/id6793892368?uo=4",
+        "seller": "帅 李",
+        "rating": 4.2381,
+        "ratingCount": 42
+      },
+      {
+        "id": 1193350206,
+        "name": "YouTube TV",
+        "url": "https://apps.apple.com/us/app/youtube-tv/id1193350206?uo=4",
+        "seller": "Google LLC",
+        "rating": 3.63863,
+        "ratingCount": 59975
+      },
+      {
+        "id": 6448987395,
+        "name": "Car TV - IPTV Smart Player",
+        "url": "https://apps.apple.com/us/app/car-tv-iptv-smart-player/id6448987395?uo=4",
+        "seller": "Dmitri Iasibis",
+        "rating": 4.6083,
+        "ratingCount": 26081
+      },
+      {
+        "id": 6741024387,
+        "name": "Car Video Player: Televix",
+        "url": "https://apps.apple.com/us/app/car-video-player-televix/id6741024387?uo=4",
+        "seller": "Valeriu Moiseev",
+        "rating": 4.14706,
+        "ratingCount": 34
+      },
+      {
+        "id": 6825600376,
+        "name": "CarVue: Videos in Your Car",
+        "url": "https://apps.apple.com/us/app/carvue-videos-in-your-car/id6825600376?uo=4",
+        "seller": "Humberto Garcia Hinojosa",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6778658196,
+        "name": "Car Play TV: M3U IPTV Player",
+        "url": "https://apps.apple.com/us/app/car-play-tv-m3u-iptv-player/id6778658196?uo=4",
+        "seller": "锦菊 曾",
+        "rating": 4.2,
+        "ratingCount": 5
+      },
+      {
+        "id": 6451399317,
+        "name": "Car Key Connect - Remote Start",
+        "url": "https://apps.apple.com/us/app/car-key-connect-remote-start/id6451399317?uo=4",
+        "seller": "TV Cast Pte. Ltd.",
+        "rating": 4.65363,
+        "ratingCount": 27895
+      },
+      {
+        "id": 6827956645,
+        "name": "Dricast: Car TV & IPTV",
+        "url": "https://apps.apple.com/us/app/dricast-car-tv-iptv/id6827956645?uo=4",
+        "seller": "Ozmert Group",
+        "rating": 4.57143,
+        "ratingCount": 7
+      },
+      {
+        "id": 6818349626,
+        "name": "AutoCinema: Car IPTV Player",
+        "url": "https://apps.apple.com/us/app/autocinema-car-iptv-player/id6818349626?uo=4",
+        "seller": "ismail budak",
+        "rating": 5,
+        "ratingCount": 1
+      },
+      {
+        "id": 1529106085,
+        "name": "Screen Mirroring・Smart View TV",
+        "url": "https://apps.apple.com/us/app/screen-mirroring-smart-view-tv/id1529106085?uo=4",
+        "seller": "TOGGLE APPS SP Z O O",
+        "rating": 4.71853,
+        "ratingCount": 59442
+      },
+      {
+        "id": 6751218845,
+        "name": "Cast to CarTV - IPTV Player",
+        "url": "https://apps.apple.com/us/app/cast-to-cartv-iptv-player/id6751218845?uo=4",
+        "seller": "Abhijith Jishankar",
+        "rating": 5,
+        "ratingCount": 1
+      }
+    ]
+  },
+  {
+    "term": "iptv player",
+    "url": "https://itunes.apple.com/search?term=iptv+player&country=us&entity=software&limit=50",
+    "storefront": "US",
+    "retrieved_at": "2026-11-29",
+    "resultCount": 49,
+    "apps": [
+      {
+        "id": 6526480705,
+        "name": "VU IPTV PLAYER",
+        "url": "https://apps.apple.com/us/app/vu-iptv-player/id6526480705?uo=4",
+        "seller": "Byte9 Inc",
+        "rating": 4.76194,
+        "ratingCount": 4394
+      },
+      {
+        "id": 1628995509,
+        "name": "Smarters Player Lite",
+        "url": "https://apps.apple.com/us/app/smarters-player-lite/id1628995509?uo=4",
+        "seller": "WHMCS SMARTERS",
+        "rating": 4.76266,
+        "ratingCount": 458345
+      },
+      {
+        "id": 6482853350,
+        "name": "IPTV Player.io | m3u & Xtream",
+        "url": "https://apps.apple.com/us/app/iptv-player-io-m3u-xtream/id6482853350?uo=4",
+        "seller": "Armen Hakobyan",
+        "rating": 3.5,
+        "ratingCount": 10
+      },
+      {
+        "id": 1516946830,
+        "name": "Perfect IPTV Player",
+        "url": "https://apps.apple.com/us/app/perfect-iptv-player/id1516946830?uo=4",
+        "seller": "Nguyen Van Sy",
+        "rating": 4.62338,
+        "ratingCount": 8449
+      },
+      {
+        "id": 6450746159,
+        "name": "Smarters Pro",
+        "url": "https://apps.apple.com/us/app/smarters-pro/id6450746159?uo=4",
+        "seller": "Tech Smarters Private Limited",
+        "rating": 4.48881,
+        "ratingCount": 9261
+      },
+      {
+        "id": 6810266868,
+        "name": "IPTV Player: M3U & Xtream",
+        "url": "https://apps.apple.com/us/app/iptv-player-m3u-xtream/id6810266868?uo=4",
+        "seller": "Saman Fayyaz",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6502480987,
+        "name": "IPTV Player: Xtream, M3U, EPG",
+        "url": "https://apps.apple.com/us/app/iptv-player-xtream-m3u-epg/id6502480987?uo=4",
+        "seller": "TVGSOFT LIMITED",
+        "rating": 4.3349,
+        "ratingCount": 3622
+      },
+      {
+        "id": 6448987395,
+        "name": "Car TV - IPTV Smart Player",
+        "url": "https://apps.apple.com/us/app/car-tv-iptv-smart-player/id6448987395?uo=4",
+        "seller": "Dmitri Iasibis",
+        "rating": 4.6083,
+        "ratingCount": 26081
+      },
+      {
+        "id": 6815057454,
+        "name": "XCIPTV Player Xtream",
+        "url": "https://apps.apple.com/us/app/xciptv-player-xtream/id6815057454?uo=4",
+        "seller": "Saad El ghandali",
+        "rating": 0,
+        "ratingCount": 0
+      },
+      {
+        "id": 6449647925,
+        "name": "ibo Pro Player",
+        "url": "https://apps.apple.com/us/app/ibo-pro-player/id6449647925?uo=4",
+        "seller": "IRBOETECH CO., LIMITED",
+        "rating": 4.75431,
+        "ratingCount": 14628
+      },
+      {
+        "id": 1662299469,
+        "name": "IPTV Player Live: M3U & Xtream",
+        "url": "https://apps.apple.com/us/app/iptv-player-live-m3u-xtream/id1662299469?uo=4",
+        "seller": "Ibrahim Hanna Zananiri",
+        "rating": 4.85722,
+        "ratingCount": 1758
+      },
+      {
+        "id": 6772827732,
+        "name": "IPTV Player",
+        "url": "https://apps.apple.com/us/app/iptv-player/id6772827732?uo=4",
+        "seller": "Ali Mahdi Jabal",
+        "rating": 5,
+        "ratingCount": 2
+      },
+      {
+        "id": 1137962801,
+        "name": "IPTV Streamer",
+        "url": "https://apps.apple.com/us/app/iptv-streamer/id1137962801?uo=4",
+        "seller": "HOLD-APPS - FZCO",
+        "rating": 4.4949,
+        "ratingCount": 3825
+      },
+      {
+        "id": 6781227315,
+        "name": "Xtream-Masters IPTV Player",
+        "url": "https://apps.apple.com/us/app/xtream-masters-iptv-player/id6781227315?uo=4",
+        "seller": "misbah mehar",
+        "rating": 5,
+        "ratingCount": 2
+      },
+      {
+        "id": 6695725513,
+        "name": "iMPlayer IPTV Player",
+        "url": "https://apps.apple.com/us/app/implayer-iptv-player/id6695725513?uo=4",
+        "seller": "Horizon Applications LLC",
+        "rating": 4.79465,
+        "ratingCount": 2878
+      },
+      {
+        "id": 6766356636,
+        "name": "TiviMe IPTV Player xtream",
+        "url": "https://apps.apple.com/us/app/tivime-iptv-player-xtream/id6766356636?uo=4",
+        "seller": "Vasta Jean-Luc Gilbert",
+        "rating": 4,
+        "ratingCount": 7
+      },
+      {
+        "id": 1672208961,
+        "name": "OttPlayertv",
+        "url": "https://apps.apple.com/us/app/ottplayertv/id1672208961?uo=4",
+        "seller": "OTTPLEER, OOO",
+        "rating": 4.49315,
+        "ratingCount": 9340
+      },
+      {
+        "id": 6794938383,
+        "name": "Novi: Smart IPTV Player & EPG",
+        "url": "https://apps.apple.com/us/app/novi-smart-iptv-player-epg/id6794938383?uo=4",
+        "seller": "Aventura Virtual Solutions Inc.",
+        "rating": 5,
+        "ratingCount": 2
+      },
+      {
+        "id": 1303327384,
+        "name": "IPTV Player: play m3u playlist",
+        "url": "https://apps.apple.com/us/app/iptv-player-play-m3u-playlist/id1303327384?uo=4",
+        "seller": "Luong Hoang",
+        "rating": 4.41787,
+        "ratingCount": 3939
+      },
+      {
+        "id": 6803850413,
+        "name": "IPTV Player: M3U Playlist",
+        "url": "https://apps.apple.com/us/app/iptv-player-m3u-playlist/id6803850413?uo=4",
+        "seller": "Manh Dung Nguyen",
+        "rating": 3.625,
+        "ratingCount": 16
+      },
+      {
+        "id": 6756980211,
+        "name": "Smarter IPTV Stream: LiveTV",
+        "url": "https://apps.apple.com/us/app/smarter-iptv-stream-livetv/id6756980211?uo=4",
+        "seller": "Mehmet Akif Saroglu",
+        "rating": 4.38298,
+        "ratingCount": 94
+      },
+      {
+        "id": 6820585128,
+        "name": "IPTV Player : The Ultimate TV",
+        "url": "https://apps.apple.com/us/app/iptv-player-the-ultimate-tv/id6820585128?uo=4",
+        "seller": "ROCK TEAM LLC",
+        "rating": 4,
+        "ratingCount": 1
+      },
+      {
+        "id": 6761920446,
+        "name": "IPTV Player: Smart Live TV",
+        "url": "https://apps.apple.com/us/app/iptv-player-smart-live-tv/id6761920446?uo=4",
+        "seller": "Denis Parfenov",
+        "rating": 5,
+        "ratingCount": 6
+      },
+      {
+        "id": 1626142556,
+        "name": "IPTV Smart Player Watch LiveTV",
+        "url": "https://apps.apple.com/us/app/iptv-smart-player-watch-livetv/id1626142556?uo=4",
+        "seller": "Anhelina Buianivska",
+        "rating": 4.04746,
+        "ratingCount": 1201
+      },
+      {
+        "id": 6449777404,
+        "name": "IPTV Smarters",
+        "url": "https://apps.apple.com/us/app/iptv-smarters/id6449777404?uo=4",
+        "seller": "MULTIVERSE TECHNOLOGIES",
+        "rating": 4.55009,
+        "ratingCount": 1687
+      },
+      {
+        "id": 6758356180,
+        "name": "IPTV Smarters Pro Player+",
+        "url": "https://apps.apple.com/us/app/iptv-smarters-pro-player/id6758356180?uo=4",
+        "seller": "Barancan YARDIMCI",
+        "rating": 5,
+        "ratingCount": 2
+      },
+      {
+        "id": 6740247760,
+        "name": "Smarters IPTV Player",
+        "url": "https://apps.apple.com/us/app/smarters-iptv-player/id6740247760?uo=4",
+        "seller": "SmartersPlayer LLC",
+        "rating": 4.71727,
+        "ratingCount": 1673
+      },
+      {
+        "id": 6808591137,
+        "name": "IPTV Smart Pro Player",
+        "url": "https://apps.apple.com/us/app/iptv-smart-pro-player/id6808591137?uo=4",
+        "seller": "Dustin Friese",
+        "rating": 5,
+        "ratingCount": 4
+      },
+      {
+        "id": 6444845680,
+        "name": "GSE Smart IPTV Player Live TV",
+        "url": "https://apps.apple.com/us/app/gse-smart-iptv-player-live-tv/id6444845680?uo=4",
+        "seller": "Animesh Sharma",
+        "rating": 4.45869,
+        "ratingCount": 3401
+      },
+      {
+        "id": 6499447429,
+        "name": "Best IPTV Player: Xtream M3U",
+        "url": "https://apps.apple.com/us/app/best-iptv-player-xtream-m3u/id6499447429?uo=4",
+        "seller": "Smarters TV LLC",
+        "rating": 3.375,
+        "ratingCount": 8
+      },
+      {
+        "id": 1491658839,
+        "name": "Mega IPTV - m3u Player",
+        "url": "https://apps.apple.com/us/app/mega-iptv-m3u-player/id1491658839?uo=4",
+        "seller": "Bazimo GmbH",
+        "rating": 4.51037,
+        "ratingCount": 3615
+      },
+      {
+        "id": 1492738910,
+        "name": "Smart IPTV Player: BigPlay",
+        "url": "https://apps.apple.com/us/app/smart-iptv-player-bigplay/id1492738910?uo=4",
+        "seller": "Irfan Shah",
+        "rating": 4.75713,
+        "ratingCount": 70
+      },
+      {
+        "id": 6443751726,
+        "name": "UHF - Love your IPTV Player",
+        "url": "https://apps.apple.com/us/app/uhf-love-your-iptv-player/id6443751726?uo=4",
+        "seller": "Short Wavelength Applications SL",
+        "rating": 4.69735,
+        "ratingCount": 3476
+      },
+      {
+        "id": 6761611447,
+        "name": "IPTV Smarters Pro・Smart Player",
+        "url": "https://apps.apple.com/us/app/iptv-smarters-pro-smart-player/id6761611447?uo=4",
+        "seller": "HABBITHUB DEVELOPERS",
+        "rating": 3.5,
+        "ratingCount": 14
+      },
+      {
+        "id": 6740768613,
+        "name": "IPTV Smart Player, Live Stream",
+        "url": "https://apps.apple.com/us/app/iptv-smart-player-live-stream/id6740768613?uo=4",
+        "seller": "Muhammad Uzair Ajmal",
+        "rating": 1.8,
+        "ratingCount": 5
+      },
+      {
+        "id": 1454657417,
+        "name": "IPTV Pro Play List M3U",
+        "url": "https://apps.apple.com/us/app/iptv-pro-play-list-m3u/id1454657417?uo=4",
+        "seller": "Andres Ramirez",
+        "rating": 4.73822,
+        "ratingCount": 42792
+      },
+      {
+        "id": 1642581892,
+        "name": "IPTV Player M3U8 Xtream EPG",
+        "url": "https://apps.apple.com/us/app/iptv-player-m3u8-xtream-epg/id1642581892?uo=4",
+        "seller": "Oleksandr Danchenko",
+        "rating": 4.70608,
+        "ratingCount": 296
+      },
+      {
+        "id": 6760380837,
+        "name": "MyPTV Smart IPTV Player",
+        "url": "https://apps.apple.com/us/app/myptv-smart-iptv-player/id6760380837?uo=4",
+        "seller": "Mehmet Tahir KOCAKURT",
+        "rating": 5,
+        "ratingCount": 2
+      },
+      {
+        "id": 6794907929,
+        "name": "IPTV Player One",
+        "url": "https://apps.apple.com/us/app/iptv-player-one/id6794907929?uo=4",
+        "seller": "Jerry van der Werf",
+        "rating": 5,
+        "ratingCount": 1
+      },
+      {
+        "id": 1138002135,
+        "name": "Cloud Stream IPTV Player",
+        "url": "https://apps.apple.com/us/app/cloud-stream-iptv-player/id1138002135?uo=4",
+        "seller": "Giovanny Aranda",
+        "rating": 4.65431,
+        "ratingCount": 3156
+      },
+      {
+        "id": 1446967273,
+        "name": "LillyPlayer - IPTV Player",
+        "url": "https://apps.apple.com/us/app/lillyplayer-iptv-player/id1446967273?uo=4",
+        "seller": "Eric Degrange",
+        "rating": 4.56802,
+        "ratingCount": 713
+      },
+      {
+        "id": 1628255348,
+        "name": "IPTV m3u player + Chromecast",
+        "url": "https://apps.apple.com/us/app/iptv-m3u-player-chromecast/id1628255348?uo=4",
+        "seller": "Alexey Beschetnikov",
+        "rating": 4.55999,
+        "ratingCount": 25
+      },
+      {
+        "id": 6443561096,
+        "name": "IPTV Smarters Player",
+        "url": "https://apps.apple.com/us/app/iptv-smarters-player/id6443561096?uo=4",
+        "seller": "ABDELLAH AMCHTAKOU",
+        "rating": 4.57191,
+        "ratingCount": 2385
+      },
+      {
+        "id": 1491605049,
+        "name": "Channels Pro - IPTV Player",
+        "url": "https://apps.apple.com/us/app/channels-pro-iptv-player/id1491605049?uo=4",
+        "seller": "Furkan Simsir",
+        "rating": 4.54241,
+        "ratingCount": 4539
+      },
+      {
+        "id": 6783412659,
+        "name": "Smarters IPTV Pro: splayer",
+        "url": "https://apps.apple.com/us/app/smarters-iptv-pro-splayer/id6783412659?uo=4",
+        "seller": "NAIMI ACHRAF",
+        "rating": 4.42105,
+        "ratingCount": 19
+      },
+      {
+        "id": 6754688595,
+        "name": "IPTV Core: M3U Xtream Player",
+        "url": "https://apps.apple.com/us/app/iptv-core-m3u-xtream-player/id6754688595?uo=4",
+        "seller": "Saykudan ltd",
+        "rating": 4.63333,
+        "ratingCount": 30
+      },
+      {
+        "id": 6771099409,
+        "name": "TnC IPTV Player",
+        "url": "https://apps.apple.com/us/app/tnc-iptv-player/id6771099409?uo=4",
+        "seller": "Madhukar Konda",
+        "rating": 5,
+        "ratingCount": 6
+      },
+      {
+        "id": 6453170089,
+        "name": "IPTV Player Pro: M3U Live TV",
+        "url": "https://apps.apple.com/us/app/iptv-player-pro-m3u-live-tv/id6453170089?uo=4",
+        "seller": "Trong Le",
+        "rating": 4.65169,
+        "ratingCount": 89
+      },
+      {
+        "id": 6459474877,
+        "name": "IPTV Smarters・Smart TV Player",
+        "url": "https://apps.apple.com/us/app/iptv-smarters-smart-tv-player/id6459474877?uo=4",
+        "seller": "Poster App LLP",
+        "rating": 4.40022,
+        "ratingCount": 1779
+      }
+    ]
+  }
+]

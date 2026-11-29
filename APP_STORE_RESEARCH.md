@@ -1,0 +1,211 @@
+# IPTV player naming and App Store research
+
+Research date: **29 November 2026**, Europe/London. Internal decision document. App Store metadata unchanged.
+
+**Recommended new brand: Vistuno.** English title: **Vistuno: IPTV Player**. Once CarPlay playback is validated on the release build and supported receiver, use subtitle **M3U & Xtream Video for CarPlay**. Title uses 20/30 characters; subtitle 30/30. Keep current Harbor name until naming checks and product decision complete.
+
+Vistuno offers clearer brand discovery than crowded CarTV/APTV names. No exact-name match appeared in the first 50 Apple Search API results requested for each of 12 storefronts. This is preliminary collision screening; name reservation, trademarks and domains remain unchecked. No name can ensure immediate indexing or first place: Apple also considers downloads, ratings, reviews and relevance. [Apple search guidance](https://developer.apple.com/app-store/search/)
+
+## Evidence and scope
+
+- **82 keyword observations, 13 storefronts:** US, UK, Germany, France, Spain, Italy, Portugal, Netherlands, Poland, Sweden, Saudi Arabia, UAE and Türkiye. Countries measure storefront demand; languages describe localized metadata. Scores cannot establish total market size.
+- **MobileAction source:** authenticated Keyword Inspector, Apple App Store selected. Organic results showed **28 November 2026** as last update; overview metrics did not expose separate timestamps or estimation flags. No separate iPad analysis.
+- **API limitation:** signed-in account's [API Usage page](https://insights.mobileaction.co/user/settings/api-usage) showed API Keys table with **“No Rows To Show.”** No API token available; **MobileAction REST API was not used**. Live UI measurements replace API results here. Batch Performance Comparison required an upgrade and was not used. [API access documentation](https://docs.mobileaction.co/guide/introduction)
+- Competitor facts come from live Apple listing pages and Apple iTunes Lookup API. Apple Search API order is a discovery sample, not a verified on-device App Store rank. MobileAction organic ranks are identified separately below.
+- Volume is relative popularity, **not monthly searches**. Higher volume indicates more interest within a storefront; difficulty is a separate competitive signal. **5 is a floor/low-score observation, not proof of zero demand. N/A means unavailable, not zero.** MobileAction may estimate scores; captured UI did not identify which were estimated. [Volume methodology](https://helpcenter.mobileaction.co/en/how-mobileaction-determines-keyword-volume-data), [API metric definitions](https://docs.mobileaction.co/app-store/keyword-services)
+
+Full observations and source URLs: [MobileAction keywords](Docs/Research/2026-11-29/mobileaction-keywords.json). Competitor facts: [Apple lookup evidence](Docs/Research/2026-11-29/app-store-competitors.json). Name screening: [12 storefront checks](Docs/Research/2026-11-29/name-screen.json), [US search samples](Docs/Research/2026-11-29/apple-search-us.json).
+
+## Naming decision
+
+| Name | Finding | Decision |
+| --- | --- | --- |
+| **Vistuno** | Seven Latin letters; suggested pronunciation “vis-TOO-no.” No exact-name match in checked Apple results. Arabic display aid: فيستونو. | **Lead candidate.** Distinct brand plus IPTV descriptor. Pronunciation and Arabic spelling are proposals. |
+| **Harbor** | Already project identity and registered draft, per [README](README.md). Another [Harbor media player](https://github.com/Harborofficial/Harbor) supports IPTV, and [IPTV Harbor](https://iptvharbor.com/) sells subscriptions. | Retain only if avoiding rename matters more than category confusion. “Harbor Player” alone hides IPTV purpose. |
+| **CarTV / Car TV / APTV** | Multiple unrelated sellers use these names; see competitor IDs below. | Avoid. Easy category recognition, weak brand separation. |
+| **Tivelo** | Existing [IPTV media player](https://tivelo.app/). | Reject category conflict. |
+| **Parkora** | Existing [parking product](https://parkora.net/en); US search also returned Parkora parkour game. | Reject for this car-focused product. |
+| **Veylio / Rovela** | Existing [Veylio reading app](https://veylioapp.com/) and [Rovela app](https://apps.apple.com/us/app/rovela-life/id6838621551). | Reject avoidable app-name collisions. |
+
+Suggested public identity: **Vistuno**, home-screen label **Vistuno**, App Store title **Vistuno: IPTV Player**. Keep brand spelling stable across languages. Localize functional descriptor, subtitle and screenshots. This report does not rename project, bundle ID or App Store Connect record.
+
+For users searching remembered brand, distinct spelling reduces ambiguity. For new users searching category, retain `IPTV` in every title and relevant format/CarPlay terms elsewhere. Both routes matter; a unique brand initially has little existing search demand.
+
+Before choosing permanently, check exact localized names in App Store Connect, similar software brands and suitable domain. Current name is recorded as **Harbor Player**, app ID `6840588035`, in repository README; this research did not independently inspect that private record.
+
+## App Store players advertising CarPlay
+
+**These are advertised capabilities, not physical-car verification.** No competitor installed, purchased or tested in a vehicle. An app's installable iOS minimum does not establish minimum iOS for its CarPlay video feature. Ratings below are US Apple lookup snapshots, rounded to one decimal; counts are ratings, not downloads.
+
+| App and seller | US rating / count | Advertised car capability |
+| --- | --- | --- |
+| [Car TV - IPTV M3U Video Player](https://apps.apple.com/us/app/id6815615283) · Vandana Merja · `6815615283` | 4.7 / 895 | Claims M3U playback and casting/mirroring to parked car display; native video path unspecified. |
+| [APTV - Car TV Player & Cast](https://apps.apple.com/us/app/id6476621657) · Ion Danilov · `6476621657` | 4.3 / 702 | Explicit playlist browsing and parked CarPlay video; says iOS 27 plus compatible vehicle. |
+| [Car TV: Smart M3U IPTV Player](https://apps.apple.com/us/app/id6818414002) · ALLEY 51 CO., LTD · `6818414002` | 4.0 / 154 | Explicit car-video compatibility caveat; standard CarPlay alone insufficient. |
+| [Carlizu: Car Maps & Media](https://apps.apple.com/us/app/id6818243651) · UNION COMMUNICATIONS AGENCY LIMITED · `6818243651` | 3.5 / 52 | Formerly Carvia; current listing says iOS 27 and video-capable car. M3U and Xtream. |
+| [CarTV: IPTV, M3U, Xtream, Cast](https://apps.apple.com/us/app/id6834610359) · Mehmet Akif Saroglu · `6834610359` | Unrated / 0 | M3U/Xtream and parked-car positioning; explicitly does not guarantee standard CarPlay video. |
+| [CarCast: M3U IPTV Player, M3U8](https://apps.apple.com/us/app/id6820999972) · Bloom Data Technology Limited · `6820999972` | Unrated / 0 | Claims car casting/mirroring and M3U; vehicle/software dependent. |
+| [Car Play TV: M3U IPTV Player](https://apps.apple.com/us/app/id6778658196) · 锦菊 曾 · `6778658196` | 4.2 / 5 | Claims M3U/Xtream, CarPlay display, casting and mirroring; feature route requires verification. |
+| [AutoCinema: Car IPTV Player](https://apps.apple.com/us/app/id6818349626) · ismail budak · `6818349626` | 5.0 / 1 | Explicit supported-car video with Pro; advertises iOS 26.4+ and audio fallback. Seller claim differs from native video guidance. |
+| [CarPlayIPTV](https://apps.apple.com/us/app/id6823188516) · Andrii Buchkivskyi · `6823188516` | Unrated / 0 | Advertises compatible IPTV/video through supported CarPlay; install minimum iOS 27. |
+| [Car Cinema: TV, IPTV & Cast](https://apps.apple.com/us/app/id6819820648) · Serhii Blinov · `6819820648` | 4.5 / 131 | Claims parked CarPlay video, M3U, provider accounts and car library browsing. |
+| [APTV Player: Cast to Car](https://apps.apple.com/us/app/id6780478697) · APPLACE LIMITED · `6780478697` | 3.7 / 3 | Claims M3U casting to supported CarPlay video displays; explicit parked/vehicle caveat. |
+| [Cabin Cinema: Car TV & IPTV](https://apps.apple.com/us/app/id6814788876) · Elliot Alderson · `6814788876` | Unrated / 0 | Claims parked video in supported cars, M3U/Xtream, browsing and mirroring with Pro. |
+
+Several results need separation:
+
+- **Carvia is now Carlizu**, same app ID `6818243651`. Old search snippets claimed operation in every CarPlay car; current listing specifies iOS 27 and a car supporting CarPlay video. Use current page, not old snippet. [Current Carlizu listing](https://apps.apple.com/us/app/carlizu-car-maps-media/id6818243651)
+- **APTV is not one product.** `6476621657` is Ion Danilov's app; `1630403500` is Suzhou Xiying Guangnian's app; `6780478697` belongs to APPLACE LIMITED; `6818469083` belongs to Clayton Wullems. Match seller and ID before comparing claims.
+- **RoadTV** (`6830489242`) describes CarPlay media controls and audio navigation; this does not establish dashboard video. **Car TV – IPTV Smart Player** (`6448987395`) has strong IPTV visibility, but its description alone does not establish CarPlay video. **APTV** (`1630403500`) has user reports of CarPlay use and failures; current description examined did not explicitly establish parked video. [RoadTV](https://apps.apple.com/us/app/id6830489242), [Car TV](https://apps.apple.com/us/app/car-tv-iptv-smart-player/id6448987395), [APTV](https://apps.apple.com/us/app/aptv/id1630403500)
+- Search-indexed app `6800211040` could not be confirmed: direct US listing returned 404 and lookup returned no record. Do not count it as currently available.
+
+For US `iptv carplay`, MobileAction organic results dated 28 November placed **Car TV – IPTV M3U Video Player first**, AutoCinema fourth, CarPlayIPTV fifth and APTV (`1630403500`) eighth. Top ten also contained widget/dashboard products: search intent is mixed. [MobileAction result](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=iptv%20carplay&store=ios)
+
+Selected current reviews mention playback regressions and car-display failures in [Ion Danilov's APTV](https://apps.apple.com/us/app/aptv-car-tv-player-cast/id6476621657) and [Car TV by ALLEY 51](https://apps.apple.com/us/app/car-tv-smart-m3u-iptv-player/id6818414002). These are anecdotes, not measured failure rates. Product opportunity: make compatibility clear and let users establish working playback before a purchase decision.
+
+## Popular keywords and practical priorities
+
+### US keyword comparison
+
+| US term | Volume | Difficulty | Use |
+| --- | --- | --- | --- |
+| [carplay](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=carplay&store=ios) | 66 | 44 | Broad compatibility intent; high competition. |
+| [iptv](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=iptv&store=ios) | 57 | 25 | Core category term. |
+| [live tv](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=live+tv&store=ios) | 44 | 46 | Relevant, broad; supplied-content expectations. |
+| [car tv](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=car+tv&store=ios) | 40 | 31 | Mixed generic/brand intent; crowded naming. |
+| [carplay video](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=carplay+video&store=ios) | 39 | 18 | Focused US car-video opportunity. |
+| [xtream iptv](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=xtream+iptv&store=ios) | 37 | 19 | Format-aware intent. |
+| [m3u player](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=m3u+player&store=ios) | 36 | 17 | Clear playlist-player intent. |
+| [iptv player](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=iptv+player&store=ios) | 35 | 20 | Direct category/function intent. |
+| [m3u8](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=m3u8&store=ios) | 32 | 10 | Relevant technical term; lower measured difficulty. |
+| [xtream](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=xtream&store=ios) | 24 | 18 | Relevant login-format term. |
+| [m3u](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=m3u&store=ios) | 22 | 15 | Relevant playlist format. |
+| [iptv carplay](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=iptv+carplay&store=ios) | 5 | 18 | Low-score niche phrase. |
+| [carplay tv](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=carplay+tv&store=ios) | 5 | 18 | Low-score niche phrase. |
+| [carplay player](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=carplay+player&store=ios) | 5 | N/A | Low-score phrase; results include music players. |
+| [carplay iptv](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=carplay+iptv&store=ios) | N/A | N/A | No data; not evidence of no demand. |
+
+**Priority recommendation:** `iptv` for category, `carplay video` for focused US intent after feature validation, `m3u player`, `xtream iptv` and `m3u8` for format-aware users. `live tv` is relevant but harder and may attract people expecting included channels. `carplay` has large broad demand, including navigation, widgets and audio; relevance and conversion matter more than raw score.
+
+Avoid building whole name around `iptv carplay` or `carplay tv`: both measured 5 in US. Reversing `iptv carplay` to `carplay iptv` returned N/A, illustrating limits of exact-phrase coverage. This does not mean Apple cannot combine separately indexed words.
+
+### Country comparison
+
+Cells show **volume / difficulty**, linked to measured term. These scores describe each storefront; a score of 64 in two countries does not imply equal numbers of searches.
+
+| Storefront | `iptv` | `carplay` | Format/support term |
+| --- | --- | --- | --- |
+| United States | [57 / 25](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=iptv&store=ios) | [66 / 44](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=carplay&store=ios) | `m3u player` [36 / 17](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=m3u+player&store=ios) |
+| United Kingdom | [58 / 25](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=GB&keyword=iptv&store=ios) | [62 / 55](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=GB&keyword=carplay&store=ios) | `m3u player` [5 / 22](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=GB&keyword=m3u+player&store=ios) |
+| Germany | [64 / 29](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=DE&keyword=iptv&store=ios) | [64 / 50](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=DE&keyword=carplay&store=ios) | `m3u player` [36 / 23](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=DE&keyword=m3u+player&store=ios) |
+| France | [65 / 34](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=FR&keyword=iptv&store=ios) | [64 / 47](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=FR&keyword=carplay&store=ios) | `m3u` [34 / 24](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=FR&keyword=m3u&store=ios) |
+| Spain | [61 / 32](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=ES&keyword=iptv&store=ios) | [64 / 51](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=ES&keyword=carplay&store=ios) | `m3u` [26 / 23](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=ES&keyword=m3u&store=ios) |
+| Italy | [61 / 28](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=IT&keyword=iptv&store=ios) | [51 / 52](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=IT&keyword=carplay&store=ios) | `m3u` [34 / 24](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=IT&keyword=m3u&store=ios) |
+| Portugal | [62 / 29](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PT&keyword=iptv&store=ios) | [28 / 42](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PT&keyword=carplay&store=ios) | `m3u` [5 / 23](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PT&keyword=m3u&store=ios) |
+| Netherlands | [60 / 30](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=NL&keyword=iptv&store=ios) | [64 / 49](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=NL&keyword=carplay&store=ios) | `m3u` [5 / 21](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=NL&keyword=m3u&store=ios) |
+| Poland | [47 / 18](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PL&keyword=iptv&store=ios) | [65 / 44](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PL&keyword=carplay&store=ios) | `m3u` [N/A / N/A](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PL&keyword=m3u&store=ios) |
+| Sweden | [59 / 30](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SE&keyword=iptv&store=ios) | [61 / 45](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SE&keyword=carplay&store=ios) | `m3u` [5 / 18](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SE&keyword=m3u&store=ios) |
+| Saudi Arabia | [64 / 35](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=iptv&store=ios) | [63 / 59](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=carplay&store=ios) | `m3u` [28 / 12](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=m3u&store=ios) |
+| UAE | [55 / 22](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=AE&keyword=iptv&store=ios) | [58 / 42](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=AE&keyword=carplay&store=ios) | `m3u` [5 / 10](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=AE&keyword=m3u&store=ios) |
+| Türkiye bonus | [57 / 24](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=TR&keyword=iptv&store=ios) | [66 / 52](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=TR&keyword=carplay&store=ios) | `m3u` [5 / 12](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=TR&keyword=m3u&store=ios) |
+
+English `carplay video` measured **26 / 15 in UK**, but **5 / 30 in Germany**, **5 / N/A in France, Spain and Italy**, and **N/A in Saudi Arabia/UAE**. English US subtitle should emphasize video; use natural localized compatibility wording elsewhere.
+
+### Local-language evidence
+
+| Market | Measured phrase | Volume / difficulty | Implication |
+| --- | --- | --- | --- |
+| Germany | `fernsehen` | 35 / 35 | Relevant supporting term; avoid promising supplied broadcasts. |
+| France | `lecteur iptv`; `tv en direct` | 5 / 26; 5 / 42 | Natural copy still useful; these literal phrases did not outperform `iptv`. |
+| Spain | `reproductor iptv`; `tv en directo` | 5 / 31; 5 / 41 | Retain `IPTV`; localize descriptor for comprehension. |
+| Italy | `lettore iptv`; `tv diretta` | N/A; 5 / 30 | Do not assign invented volume to translation. |
+| Netherlands, Poland, Sweden | `iptv speler`; `odtwarzacz iptv`; `iptv spelare` | All N/A | Readable localized titles; no measured demand claim. |
+| Portugal | `reprodutor iptv`; `tv em direto` | Both N/A | `iptv` is strongest tested category term. |
+| Saudi Arabia | `مشغل iptv`; `بث مباشر`; `كار بلاي` | 24 / 16; 57 / 45; 55 / 47 | Arabic wording has measured demand; mix Latin IPTV/formats with Arabic benefits. |
+| UAE | `بث مباشر` | 43 / 27 | Relevant Arabic term; Saudi demand cannot be transferred to UAE. |
+| UAE | `مشغل iptv`; `كار بلاي` | Both N/A | Preserve Latin CarPlay and IPTV; no evidence of matching Saudi scores. |
+| US Spanish | `reproductor iptv`; `tv en vivo` | N/A; 5 / 27 | Localization serves comprehension; no proven volume advantage. |
+| Türkiye | `canlı tv` | 5 / 27 | Bonus localization aligned with existing Turkish app strings. |
+
+All phrases above appear in [observations with individual source links](Docs/Research/2026-11-29/mobileaction-keywords.json). Other suggested words below are **relevance candidates, not measured popular keywords**.
+
+## Localized titles and subtitles
+
+Drafts below assume validated CarPlay release. **Current standard Harbor build has no CarPlay scene; experimental HarborCarPlay receiver delivery remains unproven**, per [README](README.md) and [receiver procedure](Docs/CARPLAY.md). Do not publish these CarPlay subtitles for standard phone-only build.
+
+For current English phone-only scope, use title **Vistuno: IPTV Player** and subtitle **M3U, Xtream & Live TV** (21 characters), subject to choosing/reserving Vistuno. Replace CarPlay wording in other languages with verified playlist/live-TV wording if shipping phone-only.
+
+Counts include spaces and punctuation. Each title/subtitle is within Apple's 30-character limit. Native-language editorial review, especially Arabic mixed-direction rendering, remains before submission. App UI language support and App Store metadata localization are separate. [Apple metadata limits](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/)
+
+| Localization | Title | Characters | Subtitle | Characters |
+| --- | --- | --- | --- | --- |
+| US English (`en-US`) | `Vistuno: IPTV Player` | 20 | `M3U & Xtream Video for CarPlay` | 30 |
+| UK English (`en-GB`) | `Vistuno: IPTV Player` | 20 | `M3U & Xtream Video for CarPlay` | 30 |
+| US Spanish (`es-MX`) | `Vistuno: Reproductor IPTV` | 25 | `M3U y Xtream para CarPlay` | 25 |
+| German (`de-DE`) | `Vistuno: IPTV Player` | 20 | `M3U & Xtream für CarPlay` | 24 |
+| French (`fr-FR`) | `Vistuno : Lecteur IPTV` | 22 | `M3U et Xtream pour CarPlay` | 26 |
+| Spain Spanish (`es-ES`) | `Vistuno: Reproductor IPTV` | 25 | `M3U y Xtream para CarPlay` | 25 |
+| Italian (`it`) | `Vistuno: Lettore IPTV` | 21 | `M3U e Xtream per CarPlay` | 24 |
+| Portugal Portuguese (`pt-PT`) | `Vistuno: Leitor IPTV` | 20 | `M3U e Xtream para CarPlay` | 25 |
+| Dutch (`nl-NL`) | `Vistuno: IPTV Speler` | 20 | `M3U & Xtream voor CarPlay` | 25 |
+| Polish (`pl`) | `Vistuno: Odtwarzacz IPTV` | 24 | `M3U i Xtream dla CarPlay` | 24 |
+| Swedish (`sv`) | `Vistuno: IPTV Spelare` | 21 | `M3U & Xtream för CarPlay` | 24 |
+| Arabic (`ar-SA`) | `Vistuno: مشغل IPTV` | 18 | `بث مباشر مع CarPlay` | 19 |
+| Turkish bonus (`tr`) | `Vistuno: IPTV Oynatıcı` | 22 | `M3U ve Xtream ile CarPlay` | 25 |
+
+US Spanish uses App Store Connect **Spanish (Mexico)** (`es-MX`), while Spain uses `es-ES`. Arabic uses one Arabic metadata localization (`ar-SA`) for these drafts; Saudi and UAE keyword measurements remain separate. UK English also serves markets where Apple lists it as default/fallback. Additional localization display depends on storefront, device language and supplied metadata. This does not establish an undocumented cross-indexing guarantee. [Apple localization reference](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations)
+
+Scope covers core launch languages above, not every EU language. Czech, Romanian, Greek, Hungarian, Danish and Finnish can follow country-specific research; English (UK) provides readable initial coverage where appropriate.
+
+### Keyword field drafts
+
+These fields complement CarPlay title/subtitle matrix, omit competing brands, and stay below **100 UTF-8 bytes**. Apple product-page guidance says 100 characters; App Store Connect reference specifies 100 bytes. Staying within both avoids Arabic/accent overflow. [Keyword field reference](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/)
+
+Natural phrases retain internal spaces; commas have no surrounding spaces. No need to fill 100 bytes with weak terms. Supplied movie/series words describe user's imported catalog, not content supplied by app. Candidate words without measured scores need later validation.
+
+| Locale | Keyword field | UTF-8 bytes |
+| --- | --- | --- |
+| `en-US` | `m3u8,live tv,playlist,stream,channels,movies,series,hls` | 55 |
+| `en-GB` | `m3u8,live tv,playlist,stream,channels,films,series,hls` | 54 |
+| `es-MX` | `m3u8,tv en vivo,vídeo,listas,canales,películas,series,hls` | 59 |
+| `de-DE` | `m3u8,fernsehen,video,sender,playlist,filme,serien,hls` | 53 |
+| `fr-FR` | `m3u8,tv en direct,vidéo,chaînes,liste,films,séries,hls` | 57 |
+| `es-ES` | `m3u8,tv en directo,vídeo,listas,canales,películas,series,hls` | 62 |
+| `it` | `m3u8,tv diretta,video,canali,playlist,film,serie,hls` | 52 |
+| `pt-PT` | `m3u8,tv em direto,vídeo,canais,listas,filmes,séries,hls` | 57 |
+| `nl-NL` | `m3u8,live tv,video,zenders,afspeellijst,films,series,hls` | 56 |
+| `pl` | `m3u8,telewizja,wideo,kanały,lista,filmy,seriale,hls` | 52 |
+| `sv` | `m3u8,live tv,video,kanaler,spellista,filmer,serier,hls` | 54 |
+| `ar-SA` | `m3u,m3u8,xtream,كار بلاي,فيستونو,قنوات,فيديو` | 68 |
+| `tr` | `m3u8,canlı tv,video,kanal,liste,film,dizi,hls` | 46 |
+
+Arabic field includes **فيستونو** as proposed brand transliteration, **كار بلاي** for Saudi search interest, and M3U/Xtream omitted from Arabic subtitle. Preview right-to-left layout before publishing. Metadata does not imply Arabic channels are included.
+
+Do not add `smarters`, `iptvx`, `tivimate`, `gse`, `uhf`, competing app names or unrelated TV services to capture their traffic. Do not claim EPG, downloads, mirroring, Plex, Jellyfin, 4K or broad casting because competitors do; current MVP does not establish those features. Apple requires relevant metadata and excludes competing names from keywords. [Search keyword rules](https://developer.apple.com/app-store/search/), [Review metadata rules](https://developer.apple.com/app-store/review/guidelines/)
+
+## CarPlay positioning that matches product
+
+Apple's current WWDC26 guidance distinguishes AirPlay video to supported cars from native CarPlay video browsing introduced with iOS 27. Video requires a vehicle supporting that feature and parked availability; a video-only app may not appear on unsupported car home screens. Current developer guide lists CarPlay video app minimum as iOS 27. Repository deployment target of iOS 26.4 and signed entitlement alone do not establish receiver compatibility. [Apple session](https://developer.apple.com/videos/play/wwdc2026/212/), [CarPlay developer guide](https://developer.apple.com/download/files/CarPlay-Developer-Guide.pdf)
+
+Use compatibility wording only after confirming exact behavior on release build and supported car. Keep **CarPlay** as compatibility reference, outside brand name. Apple trademark guidance permits qualifying compatibility references and distinguishes them from product names. Competitors' naming does not establish approval for our metadata. [Apple trademark guidance](https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html)
+
+Suggested English description opening after validation:
+
+> Play your own IPTV playlists on iPhone. In supported vehicles, watch compatible video with CarPlay while safely parked. Import M3U playlists or connect with Xtream. No channels or subscriptions included.
+
+Suggested Arabic opening after validation:
+
+> شغّل قوائم IPTV الخاصة بك على iPhone. شاهد الفيديو عبر CarPlay في السيارات المدعومة عند الوقوف بأمان. أضف قائمة M3U أو اتصل عبر Xtream. لا يتضمن التطبيق قنوات أو اشتراكات.
+
+Never promise every CarPlay car, every stream format, video while driving or guaranteed first result. Keep supported iOS/vehicle requirements visible in description and purchase flow. CarPlay entitlement documentation, platform version and actual playback mode must agree before submission.
+
+## Launch measurement plan
+
+1. Select brand, check exact names and complete supported-receiver validation before applying CarPlay metadata. Use exact app ID and seller when tracking competitors.
+2. Start with US/UK English, German, French, Spanish and Arabic; add remaining drafts as language review and product support allow. Publish only accurate screenshots and an explicit bring-your-own-playlist statement.
+3. After release, verify full brand and full title in each priority storefront. Track brand discovery separately from generic keyword discovery; no fixed indexing time promised.
+4. Establish baseline, then review after 7, 14 and 28 days: keyword ranks, search impressions, product-page conversion, downloads, successful imports, playback failures and ratings. These are proposed review intervals, not ranking guarantees.
+5. Test one metadata hypothesis at a time across versions. Apple's Product Page Optimization can test supported visual assets; it is not a title/subtitle A/B-testing mechanism. [Apple testing reference](https://developer.apple.com/app-store/product-page-optimization/)
+6. When a MobileAction API token becomes available, refresh same country/keyword pairs through read-only keyword metadata endpoint, retain estimation flags and actual response dates, then compare with this UI baseline. No tracking mutations or account upgrade needed for this report.
+
+Machine-readable localization drafts, character counts and keyword byte counts: [localized metadata](Docs/Research/2026-11-29/localized-metadata.json).

@@ -34,6 +34,7 @@ final class TransportStreamSegmenterTests: XCTestCase {
         XCTAssertEqual(segments[0].duration, 3, accuracy: 0.001)
         XCTAssertEqual(segments[1].duration, 2, accuracy: 0.001)
         XCTAssertEqual(parser.videoStreamType, 0x1b)
+        XCTAssertEqual(parser.streamTypes, [0x1b])
         for segment in segments {
             XCTAssertEqual(segment.data.count % 188, 0)
             XCTAssertEqual(Data(segment.data.prefix(376)), tables)

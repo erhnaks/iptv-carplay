@@ -157,3 +157,19 @@
 "Stream preparation failed. Try this title on iPhone or another playback mode." = "Yayın hazırlanamadı. Bu içeriği iPhone'da veya başka bir oynatma modunda deneyin.";
 "Resolving stream address on iPhone…" = "Yayın adresi iPhone'da çözümleniyor…";
 "The stream address could not be resolved. Check your connection or try another title." = "Yayın adresi çözümlenemedi. Bağlantınızı kontrol edin veya başka bir içerik deneyin.";
+
+"Opening native stream…" = "Yerel yayın açılıyor…";
+
+"Playing directly with native playback" = "Yayın doğrudan yerel oynatıcıyla oynatılıyor";
+
+"Audio converted to AAC. Original video preserved." = "Ses AAC biçimine dönüştürüldü. Orijinal video korundu.";
+
+"Playing original video and audio" = "Orijinal video ve ses oynatılıyor";
+
+"The source stopped supplying stream data. Try again." = "Kaynak yayın verisi göndermeyi durdurdu. Tekrar deneyin.";
+
+"Auto · choose compatible playback" = "Otomatik · uyumlu oynatmayı seç";
+
+"Convert audio only · preserve video" = "Yalnızca sesi dönüştür · videoyu koru";
+
+"Active preparation" = "Etkin hazırlama yöntemi";

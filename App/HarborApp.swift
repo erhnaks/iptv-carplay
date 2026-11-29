@@ -17,7 +17,8 @@ struct HarborApp: App {
                             await testPhoneSource(url: url)
                             return
                         }
-                        model.playback.compatibility.mode = ProcessInfo.processInfo.environment["HARBOR_BRIDGE_PREFLIGHT_MODE"] == "convert" ? .convert : .repackage
+                        model.playback.compatibility.mode = ProcessInfo.processInfo.environment["HARBOR_BRIDGE_PREFLIGHT_MODE"]
+                            .flatMap(CompatibilityPlaybackEngine.Mode.init(rawValue:)) ?? .repackage
                         if ProcessInfo.processInfo.environment["HARBOR_BRIDGE_PREFLIGHT_NATIVE_OUTPUT"] == "1" {
                             model.start()
                             for _ in 0..<200 {
@@ -43,6 +44,7 @@ struct HarborApp: App {
                     }
                     if let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
                         try? FileManager.default.removeItem(at: documents.appendingPathComponent("bridge-fixture.mov"))
+                        try? FileManager.default.removeItem(at: documents.appendingPathComponent("bridge-auto-alternate.mov"))
                     }
                     DebugBridgeSource.clear()
                     #endif
@@ -76,10 +78,14 @@ struct HarborApp: App {
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
         let fixture = documents.appendingPathComponent("bridge-fixture.mov")
         let hasFixture = FileManager.default.fileExists(atPath: fixture.path)
+        let automatic = bridge.mode == .automatic
+        let alternate = documents.appendingPathComponent("bridge-auto-alternate.mov")
+        let hasAlternate = FileManager.default.fileExists(atPath: alternate.path)
         var results: [[String: Any]] = []
         for index in 0..<count {
-            bridge.mode = index % 2 == 0 ? .repackage : .convert
-            let selected = index % 2 == 1 && hasFixture ? fixture : url
+            bridge.mode = automatic ? .automatic : index % 2 == 0 ? .repackage : .convert
+            let selected = automatic && hasAlternate && index % 2 == 1 ? alternate
+                : index % 2 == 1 && hasFixture ? fixture : url
             // Also replace an opening session, before any output is prepared.
             if index > 0 {
                 bridge.play(selected)
@@ -93,6 +99,7 @@ struct HarborApp: App {
             }
             let ready = bridge.preparedSegments >= 3 && bridge.state != .failed
             results.append(["iteration": index + 1, "mode": bridge.mode.rawValue,
+                            "activePreparation": bridge.activePreparation.rawValue,
                             "fixture": selected == fixture, "ready": ready,
                             "preparedSegments": bridge.preparedSegments, "packagedBytes": bridge.packagedBytes,
                             "waitMilliseconds": waited * 100, "message": bridge.message])

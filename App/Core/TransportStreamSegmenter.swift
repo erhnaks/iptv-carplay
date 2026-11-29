@@ -47,6 +47,7 @@ struct TransportStreamSegmenter {
     private var timeline: Double = 0
     private var index = 0
     private(set) var videoStreamType: UInt8?
+    private(set) var streamTypes: [UInt8] = []
 
     init(targetDuration: Double = 2) { self.targetDuration = targetDuration }
 
@@ -99,14 +100,17 @@ struct TransportStreamSegmenter {
         if pid == pmtPID, let table = pmt.accept(packet: packet, payload: payload, starts: starts), table.first == 2 {
             guard table.count >= 16 else { throw Failure.invalidProgram }
             pmtPackets = pmt.packets
+            var types: [UInt8] = []
             var i = 12 + (Int(table[10] & 0x0f) << 8 | Int(table[11]))
             while i + 4 < table.count - 4 {
                 let type = table[i]
+                types.append(type)
                 if [UInt8(0x1b), 0x24, 0x02, 0x10].contains(type) {
                     videoPID = Int(table[i + 1] & 0x1f) << 8 | Int(table[i + 2]); videoStreamType = type
                 }
                 i += 5 + (Int(table[i + 3] & 0x0f) << 8 | Int(table[i + 4]))
             }
+            streamTypes = types
         }
         var completed: Segment?
         if pid == videoPID, starts, let raw = Self.pts(payload) {

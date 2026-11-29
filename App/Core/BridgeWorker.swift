@@ -7,6 +7,7 @@ enum BridgeWorker {
     struct Progress: Sendable {
         let segments: Int; let duration: Double; let ended: Bool
         let bytes: Int; let videoType: UInt8?
+        let streamTypes: [UInt8]
     }
 
     static func run(fifo: URL, directory: URL, remuxOnly: Bool,
@@ -42,12 +43,12 @@ enum BridgeWorker {
                 for segment in segments {
                     try save(segment, ended: false)
                     await progress(.init(segments: total, duration: duration, ended: false,
-                                         bytes: bytesRead, videoType: segmenter.videoStreamType))
+                                         bytes: bytesRead, videoType: segmenter.videoStreamType, streamTypes: segmenter.streamTypes))
                 }
                 if Date().timeIntervalSince(lastReport) >= 1 {
                     lastReport = Date()
                     await progress(.init(segments: total, duration: duration, ended: false,
-                                         bytes: bytesRead, videoType: segmenter.videoStreamType))
+                                         bytes: bytesRead, videoType: segmenter.videoStreamType, streamTypes: segmenter.streamTypes))
                 }
                 // Backpressure bounds both VOD conversion lead and storage. libVLC's
                 // file output blocks on the FIFO instead of accumulating a whole movie.
@@ -69,7 +70,7 @@ enum BridgeWorker {
                             .write(to: directory.appendingPathComponent("index.m3u8"), options: .atomic)
                     }
                     await progress(.init(segments: total, duration: duration, ended: true,
-                                         bytes: bytesRead, videoType: segmenter.videoStreamType))
+                                         bytes: bytesRead, videoType: segmenter.videoStreamType, streamTypes: segmenter.streamTypes))
                     return
                 }
                 if !playback.paused, Date().timeIntervalSince(lastData) > 60 { throw Failure.stalled }

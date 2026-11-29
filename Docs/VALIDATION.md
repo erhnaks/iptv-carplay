@@ -12,7 +12,13 @@ The current pipeline prepares HLS on iPhone using the existing VLC library and a
 
 Both app configurations build successfully, signing/profile checks pass for the CarPlay build, and all 28 core tests pass. Five resolver integration checks cover redirects, exact query preservation, the bounded Range request, rejected HTTP status, and non-HTTP URL rejection. Six earlier backend replacement runs passed, including cancellation during startup. Source accessibility was intermittent during investigation; the observed HEAD 502 did not establish a persistent provider outage, and a later bounded GET reached the provider's redirected stream. Detailed chronology and private evidence references are in `Docs/CARPLAY.md`.
 
-## Import limits removed
+## Auto/audio-only update — backend checked, manual acceptance pending
+
+The preceding working simulator milestone is preserved at local tag `milestone/carplay-playback-2026-11-29` with a signed app/source backup outside the checkout. The subsequent Auto implementation adds codec-aware, bounded startup fallbacks and AVC-preserving AAC audio conversion; existing explicit modes remain available.
+
+All 36 core tests pass. Both app configurations build and the installed CarPlay app passes signing/profile entitlement checks. On iPhone, AVC/AAC selected Repackage, AVC/PCM selected Audio-only, and HEVC/PCM selected full conversion. Each output decoded successfully in headless AVFoundation. All six mixed Auto replacement tests passed, including replacement during startup. Every emitted AVC VCL unit in the audio-only fixture matched an unchanged source unit; this does not claim exact preservation of the full source frame sequence. Native Auto routing and provider receiver acceptance remain for the user's manual test, as requested. No simulator control or capture was used for this update. Detailed limits, evidence, and the milestone backup path are in `Docs/CARPLAY.md`.
+
+## Import limits removed (initial MVP)
 
 The initial 12 MB, 50,000-item, and 1 MB-line restrictions were inappropriate for the requested providers. All app-imposed download-size, item-count, and line-length caps have been removed from both provider paths. Production M3U import now uses the reference buffered UTF-8 file reader and streaming entry callback. Downloads stay on disk, parser cancellation is preserved, and temporary files are removed after import. Bounded diagnostic warning samples do not limit imported content.
 

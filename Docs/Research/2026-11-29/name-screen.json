@@ -1,0 +1,124 @@
+[
+  {
+    "term": "Vistuno",
+    "country": "us",
+    "url": "https://itunes.apple.com/search?term=Vistuno&country=us&entity=software&limit=50",
+    "resultCount": 27,
+    "exactMatches": [],
+    "topApps": [
+      {
+        "id": 406204105,
+        "name": "Exame"
+      },
+      {
+        "id": 616603928,
+        "name": "La Civiltà Cattolica"
+      },
+      {
+        "id": 1082680991,
+        "name": "Visto - Digital"
+      }
+    ]
+  },
+  {
+    "term": "Vistuno",
+    "country": "gb",
+    "url": "https://itunes.apple.com/search?term=Vistuno&country=gb&entity=software&limit=50",
+    "resultCount": 25,
+    "exactMatches": [],
+    "topApps": [
+      {
+        "id": 1433908815,
+        "name": "Învață engleza: Conversații AI"
+      },
+      {
+        "id": 646729230,
+        "name": "Focus Storia"
+      },
+      {
+        "id": 406204105,
+        "name": "Exame"
+      }
+    ]
+  },
+  {
+    "term": "Vistuno",
+    "country": "de",
+    "url": "https://itunes.apple.com/search?term=Vistuno&country=de&entity=software&limit=50",
+    "resultCount": 0,
+    "exactMatches": [],
+    "topApps": []
+  },
+  {
+    "term": "Vistuno",
+    "country": "fr",
+    "url": "https://itunes.apple.com/search?term=Vistuno&country=fr&entity=software&limit=50",
+    "resultCount": 0,
+    "exactMatches": [],
+    "topApps": []
+  },
+  {
+    "term": "Vistuno",
+    "country": "es",
+    "url": "https://itunes.apple.com/search?term=Vistuno&country=es&entity=software&limit=50",
+    "resultCount": 0,
+    "exactMatches": [],
+    "topApps": []
+  },
+  {
+    "term": "Vistuno",
+    "country": "it",
+    "url": "https://itunes.apple.com/search?term=Vistuno&country=it&entity=software&limit=50",
+    "resultCount": 0,
+    "exactMatches": [],
+    "topApps": []
+  },
+  {
+    "term": "Vistuno",
+    "country": "pt",
+    "url": "https://itunes.apple.com/search?term=Vistuno&country=pt&entity=software&limit=50",
+    "resultCount": 0,
+    "exactMatches": [],
+    "topApps": []
+  },
+  {
+    "term": "Vistuno",
+    "country": "nl",
+    "url": "https://itunes.apple.com/search?term=Vistuno&country=nl&entity=software&limit=50",
+    "resultCount": 0,
+    "exactMatches": [],
+    "topApps": []
+  },
+  {
+    "term": "Vistuno",
+    "country": "pl",
+    "url": "https://itunes.apple.com/search?term=Vistuno&country=pl&entity=software&limit=50",
+    "resultCount": 0,
+    "exactMatches": [],
+    "topApps": []
+  },
+  {
+    "term": "Vistuno",
+    "country": "se",
+    "url": "https://itunes.apple.com/search?term=Vistuno&country=se&entity=software&limit=50",
+    "resultCount": 0,
+    "exactMatches": [],
+    "topApps": []
+  },
+  {
+    "term": "Vistuno",
+    "country": "sa",
+    "url": "https://itunes.apple.com/search?term=Vistuno&country=sa&entity=software&limit=50",
+    "resultCount": 0,
+    "exactMatches": [],
+    "topApps": []
+  },
+  {
+    "term": "Vistuno",
+    "country": "ae",
+    "url": "https://itunes.apple.com/search?term=Vistuno&country=ae&entity=software&limit=50",
+    "resultCount": 0,
+    "exactMatches": [],
+    "topApps": []
+  }
+]

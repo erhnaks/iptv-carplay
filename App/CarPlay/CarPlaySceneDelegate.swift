@@ -14,8 +14,8 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     private var page = 0
     private var channelList: CPListTemplate?
     private var playingRows: [(CPListItem, String)] = []
-    private enum Preparation: String { case native, repackage, convert }
-    private var preparation = Preparation(rawValue: UserDefaults.standard.string(forKey: "HarborCarPlayPreparation") ?? "repackage") ?? .repackage
+    private enum Preparation: String { case automatic, native, repackage, audioOnly, convert }
+    private var preparation = Preparation(rawValue: UserDefaults.standard.string(forKey: "HarborCarPlayPreparation") ?? "automatic") ?? .automatic
     private var reportedFailure = false
 
     func templateApplicationScene(_ scene: CPTemplateApplicationScene,
@@ -116,7 +116,8 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
             guard let url = channel.url else { return nil }
             let engine: PlaybackCoordinator.Engine = preparation == .native ? .native : .compatibility
             return playable(channel.name, detail: channel.group,
-                            url: preparation == .native ? (channel.carPlayURL ?? url) : url, engine: engine)
+                            url: preparation == .native ? (channel.carPlayURL ?? url) : url, engine: engine,
+                            preferredNativeURL: channel.carPlayURL)
         }
         if page > 0 { rows.insert(pageItem("Previous channels", delta: -1), at: 0) }
         if end < model.channels.count { rows.append(pageItem("More channels", delta: 1)) }
@@ -136,16 +137,23 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         return item
     }
 
-    private func playable(_ title: String, detail: String?, url: URL, engine: PlaybackCoordinator.Engine) -> CPListItem {
+    private func playable(_ title: String, detail: String?, url: URL, engine: PlaybackCoordinator.Engine,
+                          preferredNativeURL: URL? = nil) -> CPListItem {
         let item = CPListItem(text: title, detailText: detail)
         item.playbackConfiguration = CPPlaybackConfiguration(preferredPresentation: .video, playbackAction: .play,
                                                              elapsedTime: .zero, duration: .zero)
         item.handler = { [weak self] _, completion in
             defer { completion() }
             guard let self, self.configuration?.supportsVideoPlayback == true else { return }
-            self.model.playback.compatibility.mode = self.preparation == .convert ? .convert : .repackage
+            switch self.preparation {
+            case .automatic: self.model.playback.compatibility.mode = .automatic
+            case .audioOnly: self.model.playback.compatibility.mode = .audioOnly
+            case .convert: self.model.playback.compatibility.mode = .convert
+            case .native, .repackage: self.model.playback.compatibility.mode = .repackage
+            }
             self.reportedFailure = false
-            self.model.playback.play(url: url, title: title, using: engine, destination: .car)
+            self.model.playback.play(url: url, title: title, using: engine, destination: .car,
+                                     preferredNativeURL: preferredNativeURL)
         }
         playingRows.append((item, title))
         return item
@@ -159,29 +167,34 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
 
     private var preparationTitle: String {
         switch preparation {
+        case .automatic: String(localized: "Auto · choose compatible playback")
         case .native: String(localized: "Native · prefer provider HLS")
         case .repackage: String(localized: "Repackage on iPhone")
+        case .audioOnly: String(localized: "Convert audio only · preserve video")
         case .convert: String(localized: "Convert to H.264 on iPhone")
         }
     }
 
     private func choosePreparation() {
-        let choices: [(Preparation, String)] = [(.native, String(localized: "Native · prefer provider HLS")),
-            (.repackage, String(localized: "Repackage on iPhone")), (.convert, String(localized: "Convert to H.264 on iPhone"))]
-        let actions = choices.map { choice, title in
-            CPAlertAction(title: title, style: .default) { [weak self] _ in
+        let choices: [(Preparation, String)] = [(.automatic, String(localized: "Auto · choose compatible playback")),
+            (.native, String(localized: "Native · prefer provider HLS")),
+            (.repackage, String(localized: "Repackage on iPhone")),
+            (.audioOnly, String(localized: "Convert audio only · preserve video")),
+            (.convert, String(localized: "Convert to H.264 on iPhone"))]
+        let rows = choices.map { choice, title in
+            let item = CPListItem(text: title, detailText: nil)
+            item.handler = { [weak self] _, done in
+                defer { done() }
                 guard let self else { return }
                 self.preparation = choice
                 UserDefaults.standard.set(choice.rawValue, forKey: "HarborCarPlayPreparation")
-                self.controller?.dismissTemplate(animated: true, completion: nil)
                 self.rebuild()
+                self.controller?.popTemplate(animated: true, completion: nil)
             }
-        } + [CPAlertAction(title: String(localized: "Cancel"), style: .cancel, handler: { [weak self] _ in
-            self?.controller?.dismissTemplate(animated: true, completion: nil)
-        })]
-        controller?.presentTemplate(CPActionSheetTemplate(title: String(localized: "Playback mode"),
-            message: String(localized: "Repackage preserves codecs. Convert prepares H.264 video and AAC audio on iPhone."), actions: actions),
-            animated: true, completion: nil)
+            return item
+        }
+        controller?.pushTemplate(CPListTemplate(title: String(localized: "Playback mode"),
+                                               sections: [CPListSection(items: rows)]), animated: true, completion: nil)
     }
 
     private func reportFailure() {
