@@ -1,0 +1,15 @@
+# Dependency provenance
+
+Harbor is an independent app. The Xcode project depends only on the public `tylerjonesio/vlckit-spm` package, exactly **3.6.0**, revision `e932bbd488872fdb74f6654d28c2f291eae03daf`. `Package.resolved` is included. SwiftPM verifies binary SHA-256 `5da4747e001900bbb4153f58db2be4695096c9c2350aea00376ad67b39c053f6`.
+
+The wrapper's [generation script](https://github.com/tylerjonesio/vlckit-spm/blob/3.6.0/generate.sh) identifies the upstream iOS artifact as `MobileVLCKit-3.6.0-c73b779f-dd8bfdba.tar.xz`. The resolved device slice is a **dynamic** MobileVLCKit framework, embedded and signed by Xcode. There are no library modifications. The package downloads roughly 779 MB and expands to about 2.1 GB because its release also contains other platforms. Keep the cache outside this checkout.
+
+The exact package license is bundled as `VLCKit-LICENSE.txt` and shown in the app with attribution and upstream source links. Before distributing a release, preserve the notices and provide the exact corresponding VLCKit/libVLC source, build information, and any other materials required by the included LGPL license for the chosen distribution method. The wrapper's script repackages binaries; it is not itself the complete corresponding source. Upstream revisions are identified by the artifact name above; confirm and archive their full source and bundled component notices for a release. This development task does not publish or distribute an App Store build.
+
+App-owned adaptations use read-only reference branch commit `05c4239f0aab540008c63157cb35f6131a67db9d`. `App/Core/M3UParser.swift` comes from `Sources/NextGenPlaylist/M3UParser.swift`, including its buffered file/entry parser. Changes accept a UTF-8 BOM, report HLS stream-manifest markers, and remove the arbitrary line-length cap. Harbor's importer now uses this streaming file path, with no download-size or item-count caps. It filters unsafe stream schemes and distinguishes stream manifests from channel playlists.
+
+`XtreamService.swift` and `CategoryOrganizer.swift` adapt focused behavior from `XtreamURLBuilder.swift`, `XtreamAPIClient.swift`, `XtreamAPIModels.swift`, `XtreamLiveOutputResolver.swift`, `XtreamCategoryTransformer.swift`, `XtreamSeriesEpisodeTransformer.swift`, `M3UContentClassifier.swift`, and `M3UNormalizer.swift`. That includes base-path normalization, credential encoding, flexible numeric/string fields, explicit account-state rejection, output negotiation, provider category IDs/order/deduplication, and numeric episode ordering. Harbor keeps its own small models and services. No reference checkout is needed to build or run it.
+
+The reference's private KSPlayer/FFmpeg dependencies and localhost HLS bridge are not included. No provider accounts, signing profiles, cloud containers, App Groups, purchase services, or existing app data are bundled.
+
+Apple's [BipBop HLS example](https://developer.apple.com/streaming/examples/) is referenced remotely as diagnostic media; its content is not copied into the app.

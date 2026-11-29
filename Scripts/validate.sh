@@ -1,0 +1,36 @@
+#!/bin/bash
+set -euo pipefail
+repo_root="$(cd "$(dirname "$0")/.." && pwd)"
+build_root="${HARBOR_BUILD_ROOT:-/tmp/harbor-iptv-build}"
+python3 - "$repo_root" "$build_root" <<'PY'
+import pathlib, sys
+repo, build = map(lambda x: pathlib.Path(x).resolve(), sys.argv[1:])
+if build == repo or repo in build.parents:
+    raise SystemExit('HARBOR_BUILD_ROOT must be outside the repository')
+PY
+mkdir -p "$build_root"
+cd "$repo_root"
+simulator_id="${HARBOR_SIMULATOR_ID:-$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for group in json.load(sys.stdin)["devices"].values() for d in group if d["name"] == "iPhone 18 Pro"))')}"
+if ! xcrun simctl list devices booted | rg -q "$simulator_id"; then
+    xcrun simctl boot "$simulator_id"
+fi
+# Simulator apps must be ad-hoc signed for Keychain access. Do not disable code signing.
+mkdir -p "$build_root/CorePackage/Sources/HarborCore" "$build_root/CorePackage/Tests/HarborCoreTests"
+cp Scripts/CoreTests.Package.swift "$build_root/CorePackage/Package.swift"
+cp App/Core/*.swift "$build_root/CorePackage/Sources/HarborCore/"
+cp Tests/CoreTests/*.swift "$build_root/CorePackage/Tests/HarborCoreTests/"
+swift test --package-path "$build_root/CorePackage" --scratch-path "$build_root/CoreTests"
+python3 Scripts/fixture-server.py &
+fixture_pid=$!
+trap 'kill "$fixture_pid" 2>/dev/null || true' EXIT
+sleep 0.2
+kill -0 "$fixture_pid" 2>/dev/null || { echo 'Fixture server could not start; port 18761 may be in use.' >&2; exit 1; }
+test_stamp="$(date +%Y%m%d-%H%M%S)"
+xcodebuild -project Harbor.xcodeproj -scheme Harbor -configuration Debug \
+    -destination "platform=iOS Simulator,id=$simulator_id" \
+    -derivedDataPath "$build_root/DerivedData" \
+    -clonedSourcePackagesDirPath "$build_root/SourcePackages" \
+    -resultBundlePath "$build_root/Tests-$test_stamp.xcresult" \
+    -only-testing:HarborUITests/HarborUITests/testM3UImportCategoriesAndPersistence \
+    -only-testing:HarborUITests/HarborUITests/testXtreamLoginCategoriesAndPersistence \
+    -parallel-testing-enabled NO test
