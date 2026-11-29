@@ -1,6 +1,6 @@
 # Shared category browsing — Phase 3
 
-The owner approved this phase after catalogue persistence. It covers one category selector and browsing-state restoration across Live TV, Movies and Series. Shelf layouts, premium details and playlist-name removal remain in later UI phases.
+The owner approved this phase after catalogue persistence. It covers one category selector and browsing-state restoration across Live TV, Movies and Series. This slice did not include shelf layouts, premium details or playlist-name removal. Phase 4 subsequently adds shelves, grids and playlist-name removal; see [LAYOUTS.md](LAYOUTS.md).
 
 ## Assessment and reference
 
@@ -10,9 +10,9 @@ The native NextGen reference was read before implementation: Apps/iOS/TouchLibra
 
 ## Components and data flow
 
-`CategorySelector.swift` owns the shared red action and selection interface. The action remains accessible at the bottom of the browser while scrolling, with a constrained trailing width on iPad. It displays the currently selected provider category and exposes it to VoiceOver. The selector preserves provider order, highlights the selected row, retains empty/duplicate categories, and searches metadata without fetching category content.
+`CategorySelector.swift` owns the shared category action and selection interface. Phase 4 replaces the original red labelled action with a native circular floating button and X dismissal; the original phase results below are historical. It displays the currently selected provider category and exposes it to VoiceOver. The selector preserves provider order, highlights the selected row, retains empty/duplicate categories, and searches metadata without fetching category content.
 
-Search is debounced, runs in a cancellable detached task, and checks cancellation during large scans. Empty queries reuse the metadata array. The selector initially renders 100 categories; it can open the page containing a distant selected category and reveal earlier/later rows incrementally. All categories is pinned independently of the scrolling rows. Category selection reads a scoped database page through the existing repository rather than loading other categories' content.
+Search is debounced, runs in a cancellable detached task, and checks cancellation during large scans. Empty queries reuse the metadata array. Phase 4 uses a native virtualized list for all category metadata and scrolls to the selected category, without manual category batch buttons. Phase 4 keeps All categories available as a native toolbar action independently of the scrolling rows. Category selection reads a scoped database page through the existing repository rather than loading other categories' content.
 
 `PlaylistIdentity` centralizes the existing connection identity encoding: exact URL, mode, credentials and output, excluding display name. Catalogue scope hashing is unchanged. Episode request sharing, browse preferences and catalogue caches use the same normalization.
 

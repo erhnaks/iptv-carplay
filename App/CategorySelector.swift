@@ -3,24 +3,17 @@ import SwiftUI
 /// One category action and one selector for Live TV, Movies and Series.
 struct CategorySelectorButton: View {
     let title: String
+    var isClosing = false
     let action: () -> Void
-
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 12) {
-                Image(systemName: "line.3.horizontal.decrease")
-                Text(verbatim: title).multilineTextAlignment(.leading).lineLimit(2)
-                Spacer(minLength: 8)
-                Image(systemName: "chevron.down").font(.caption.weight(.bold))
-            }
-            .font(.body.weight(.semibold)).foregroundStyle(.white)
-            .padding(14).frame(minHeight: 48)
-            // Deep red keeps white text readable in both appearances.
-            .background(Color(red: 0.72, green: 0.06, blue: 0.13), in: RoundedRectangle(cornerRadius: 16))
-            .contentShape(RoundedRectangle(cornerRadius: 16))
+            Image(systemName: isClosing ? "xmark" : "line.3.horizontal")
+                .font(.title3).frame(width: 28, height: 28)
         }
-        .buttonStyle(.plain).accessibilityIdentifier("chooseCategory")
-        .accessibilityLabel(Text("Categories")).accessibilityValue(Text(verbatim: title))
+        .buttonStyle(.borderedProminent).buttonBorderShape(.circle).controlSize(.large).tint(HarborStyle.accent)
+        .accessibilityIdentifier(isClosing ? "closeCategories" : "chooseCategory")
+        .accessibilityLabel(Text(String(localized: isClosing ? "Close categories" : "Categories")))
+        .accessibilityValue(Text(verbatim: title))
     }
 }
 
@@ -32,10 +25,9 @@ struct CategorySelector: View {
     @Environment(\.dismiss) private var dismiss
     @State private var search = ""
     @State private var matches: [LibraryCategory] = []
-    @State private var start = 0
-    @State private var end = 0
     @State private var searching = true
     @State private var restoreID: String?
+    @State private var searchPresented = false
 
     private struct Request: Equatable {
         let query: String
@@ -49,32 +41,26 @@ struct CategorySelector: View {
                 List {
                     if searching { ProgressView().frame(maxWidth: .infinity) }
                     else {
-                        if start > 0 {
-                            Button("Show previous") { start = max(0, start - 100) }
-                                .accessibilityIdentifier("categoriesPrevious")
-                        }
-                        ForEach(matches.dropFirst(start).prefix(max(0, end - start))) { category in
+                        ForEach(matches) { category in
                             row(id: category.id, name: category.name ?? String(localized: "Uncategorized"), count: category.count)
                                 .id(category.id).accessibilityIdentifier("category-\(category.id)")
-                        }
-                        if end < matches.count {
-                            Button("Show more") { end = min(matches.count, end + 100) }
-                                .accessibilityIdentifier("categoriesMore")
                         }
                         if matches.isEmpty, !search.isEmpty { ContentUnavailableView.search(text: search) }
                     }
                 }
-                .safeAreaInset(edge: .top) {
-                    if search.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                        row(id: nil, name: String(localized: "All categories"), count: total)
-                            .padding(.horizontal, 20).padding(.vertical, 4)
-                            .background(HarborStyle.canvas).accessibilityIdentifier("category-all")
-                    }
-                }
+                .scrollDismissesKeyboard(.interactively)
                 .onChange(of: restoreID) { _, id in
                     guard let id else { return }
                     // Restore after List has installed the bounded set of rows.
-                    DispatchQueue.main.async { proxy.scrollTo(id, anchor: .center) }
+                    DispatchQueue.main.async {
+                        guard !searchPresented, search.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+                        proxy.scrollTo(id, anchor: .center)
+                    }
+                }
+                .onChange(of: searchPresented) { _, presented in
+                    if !presented, search.isEmpty, let id = restoreID {
+                        DispatchQueue.main.async { proxy.scrollTo(id, anchor: .center) }
+                    }
                 }
                 .task(id: request) {
                     let current = request
@@ -88,31 +74,41 @@ struct CategorySelector: View {
                         let result = try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
                         guard !Task.isCancelled, current == request else { return }
                         matches = result
-                        let index = current.query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                            ? selected.flatMap { id in result.firstIndex { $0.id == id } } ?? 0 : 0
-                        start = index / 100 * 100; end = min(result.count, start + 100)
                         searching = false
                         restoreID = current.query.isEmpty ? selected : nil
                     } catch { /* The next query/presentation owns the result. */ }
                 }
             }
-            .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search categories")
+            .searchable(text: $search, isPresented: $searchPresented, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search categories")
             .navigationTitle("Categories").navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("All categories") { selected = nil; dismiss() }
+                        .accessibilityIdentifier("category-all")
+                        .accessibilityValue(Text(total, format: .number))
+                        .accessibilityAddTraits(selected == nil ? .isSelected : [])
+                }
+            }
+
         }
-        .tint(.red).presentationDragIndicator(.visible)
+        .tint(.primary).presentationDragIndicator(.visible)
+        .safeAreaInset(edge: .bottom, alignment: .trailing, spacing: 0) {
+            CategorySelectorButton(title: String(localized: "Categories"), isClosing: true) { dismiss() }
+                .padding(16)
+        }
     }
 
     private func row(id: String?, name: String, count: Int) -> some View {
         Button { selected = id; dismiss() } label: {
             HStack(spacing: 12) {
                 Image(systemName: selected == id ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(selected == id ? Color.red : .secondary)
+                    .foregroundStyle(selected == id ? Color.primary : .secondary)
                 Text(verbatim: name).foregroundStyle(.primary).fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 8)
                 Text(count, format: .number).font(.subheadline).monospacedDigit().foregroundStyle(.secondary)
-            }.padding(.vertical, 8).frame(minHeight: 44)
+            }.padding(.vertical, 8).frame(minHeight: 44).contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
         .accessibilityAddTraits(selected == id ? .isSelected : [])
     }
 }

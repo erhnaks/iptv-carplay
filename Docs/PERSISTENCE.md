@@ -66,7 +66,7 @@ iOS catalogue/episode pages contain 100 records; the repository caps any request
 
 ## Later work and regression limits
 
-Poster/backdrop/thumbnail caching, movie-detail fetch caching and EPG caching remain with their feature phases: there is no movie-detail or EPG service in the current app, and artwork still uses the existing AsyncImage path. This slice retains provider artwork URLs and episode metadata but does not claim decoded-image-cache coverage. Phase 3 adds shared category selection and browsing-state restoration; see BROWSING.md. Shelf layouts remain in the later UI phase.
+Poster/backdrop/thumbnail caching, movie-detail fetch caching and EPG caching remain with their feature phases: there is no movie-detail or EPG service in the current app, and Phase 2 retained the existing AsyncImage path. Phase 4 subsequently adds bounded shared artwork reuse for logos and posters; see [LAYOUTS.md](LAYOUTS.md). This slice retains provider artwork URLs and episode metadata but does not claim decoded-image-cache coverage. Phase 3 adds shared category selection and browsing-state restoration; see BROWSING.md. Phase 4 subsequently adds shelf layouts and complete-category grids.
 
 The normal schema is new; migration preserves existing Keychain connections and preferences by leaving them independent. Future schema changes must use additive/transactional migration and must not delete valid catalogues as a recovery shortcut. Simulator subscription tests verify access gating, not purchases or physical receiver video. CarPlay compilation and signed entitlements do not establish physical vehicle playback. No phone frame-rate/device-memory claim is made from desktop benchmarks.
 

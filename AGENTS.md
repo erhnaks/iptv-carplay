@@ -46,6 +46,16 @@ presentation must preserve the provider's content and ordering.
   user preferences. See `Docs/PERSISTENCE.md` for schema, policy and limitations.
 - The owner approved Phase 3: shared category selection and scoped browsing-state restoration.
   Shelf/detail redesign remains outside this slice.
+- The owner subsequently approved Phase 4: Live TV list refinement, shared Movie/Series
+  shelves, 20-item previews, incremental Show All grids, and removal of the playlist-name
+  row under search. The owner clarified that all Movie/Series category rows must remain
+  vertically navigable in a lazy list; fetch at most 20 posters only for needed rows.
+  Do not gate category rows behind batch buttons. The shared category control is circular,
+  opens a searchable list, closes with X/selection, and scrolls VOD to the chosen category.
+  Use native button styles, system typography and semantic colors; no custom red styling.
+  The category opener uses a prominent system-accent circle with a high-contrast icon
+  in both Light and Dark appearances; do not use a faint bordered-only treatment.
+  Premium detail screens and the final performance phase remain later work.
 - Keep phases small and controlled. Complete and validate each phase before the
   next. Identify changed files, regression risks and acceptance evidence.
 - Follow SOLID and DRY where useful; maintain clear boundaries between network,

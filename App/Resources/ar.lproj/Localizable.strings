@@ -127,3 +127,9 @@
 "Show more" = "عرض المزيد";
 "Done" = "تم";
 "Uncategorized" = "غير مصنّف";
+
+/* Shared poster shelves and category grids */
+"Show All" = "عرض الكل";
+"No items in this category" = "لا يوجد محتوى في هذه الفئة";
+"Try again" = "إعادة المحاولة";
+"Close categories" = "إغلاق الفئات";

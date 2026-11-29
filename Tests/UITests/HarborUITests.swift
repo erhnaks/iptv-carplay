@@ -338,7 +338,7 @@ final class HarborUITests: XCTestCase {
         app.buttons["chooseCategory"].tap()
         XCTAssertTrue(app.buttons["category-provider:2"].exists)
         XCTAssertTrue(app.buttons["category-provider:1"].exists)
-        app.buttons["Done"].tap()
+        app.buttons["closeCategories"].tap()
         removeConnection(app)
     }
 
@@ -460,7 +460,7 @@ final class HarborUITests: XCTestCase {
         XCTAssertEqual(app.buttons["chooseCategory"].value as? String, "Sports")
         app.buttons["chooseCategory"].tap()
         XCTAssertTrue(app.buttons["category-provider:2"].isSelected)
-        app.buttons["Done"].tap()
+        app.buttons["closeCategories"].tap()
         app.terminate(); app.launch()
         XCTAssertTrue(app.staticTexts["Xtream sports"].waitForExistence(timeout: 5))
         tab("Movies", in: app).tap()
@@ -489,12 +489,8 @@ final class HarborUITests: XCTestCase {
         app.buttons["chooseCategory"].tap()
         XCTAssertTrue(app.buttons["category-m3u:Group%201001"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["category-m3u:Group%201001"].isSelected)
-        let previous = app.buttons["categoriesPrevious"]
-        for _ in 0..<20 {
-            if previous.exists && previous.isHittable { break }
-            app.swipeDown()
-        }
-        XCTAssertTrue(previous.isHittable)
+        XCTAssertTrue(app.buttons["category-m3u:Group%201001"].isHittable)
+        XCTAssertFalse(app.buttons["categoriesMore"].exists)
         capture(app, "tenThousandCategorySelected")
         app.buttons["category-all"].tap()
         XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 5))
@@ -537,7 +533,17 @@ final class HarborUITests: XCTestCase {
         }
         XCTAssertTrue(previous.isHittable)
         previous.tap()
-        XCTAssertTrue(app.buttons["channel-99"].waitForExistence(timeout: 5))
+        func previousRecordIsVisible() -> Bool {
+            app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "channel-")).allElementsBoundByIndex.contains {
+                guard let id = Int($0.identifier.replacingOccurrences(of: "channel-", with: "")) else { return false }
+                return id < 100 && $0.isHittable
+            }
+        }
+        for _ in 0..<6 {
+            if previousRecordIsVisible() { break }
+            app.swipeDown(velocity: .slow)
+        }
+        XCTAssertTrue(previousRecordIsVisible(), "Previous-page records must remain reachable after preserving the current anchor")
         removeConnection(app)
     }
 
@@ -561,12 +567,230 @@ final class HarborUITests: XCTestCase {
             XCTAssertTrue(row.waitForExistence(timeout: 180), "Authorized provider library should load")
             app.buttons["chooseCategory"].tap()
             XCTAssertTrue(app.buttons["category-all"].waitForExistence(timeout: 5))
-            app.buttons["Done"].firstMatch.tap()
+            app.buttons["closeCategories"].firstMatch.tap()
             tab("Settings", in: app).tap()
             let expected = choice == "Keep M3U" ? "M3U playlist · stored on this iPhone" : "Xtream account · stored on this iPhone"
             XCTAssertTrue(app.staticTexts[expected].waitForExistence(timeout: 5))
             removeConnection(app)
         }
+    }
+
+    @MainActor
+    func testMovieShelvesPreviewAndIncrementalShowAll() async throws {
+        continueAfterFailure = false
+        let app = shelfFixture()
+        XCTAssertFalse(app.staticTexts["My test playlist"].exists, "Playlist name belongs in Settings, not beneath search")
+        tab("Movies", in: app).tap()
+        let showAll = app.descendants(matching: .any)["showAll-provider:z"]
+        XCTAssertTrue(showAll.waitForExistence(timeout: 20))
+        XCTAssertFalse(app.staticTexts["My test playlist"].exists)
+        let shelf = app.scrollViews["shelfPosters-provider:z"]
+        let twentieth = app.buttons["channel-19"]
+        for _ in 0..<15 {
+            if twentieth.exists && twentieth.isHittable { break }
+            shelf.swipeLeft()
+        }
+        XCTAssertTrue(twentieth.isHittable, "All twenty preview items remain reachable in provider order")
+        XCTAssertFalse(app.buttons["channel-20"].exists, "Preview must stop at twenty, not truncate the catalogue")
+        capture(app, "movieShelfTwentyPreview")
+        let previewRequests = try await artworkCounts(app)
+        XCTAssertEqual(previewRequests["portrait.png"], 1, "Repeated visible posters must share a single artwork request")
+        XCTAssertEqual(previewRequests["wide.png"], 1)
+        showAll.tap()
+        let more = app.buttons["posterLoadMore"]
+        let grid = app.scrollViews["posterGrid"]
+        for _ in 0..<40 {
+            if more.exists && more.isHittable { break }
+            grid.swipeUp(velocity: .fast)
+        }
+        XCTAssertTrue(more.isHittable)
+        more.tap()
+        let last = app.buttons["channel-129"]
+        for _ in 0..<15 {
+            if last.exists && last.isHittable { break }
+            grid.swipeUp(velocity: .fast)
+        }
+        XCTAssertTrue(last.isHittable, "Show All must reach the final provider item after incremental loading")
+        XCTAssertFalse(more.exists)
+        capture(app, "movieShowAllFinalPage")
+        let gridRequests = try await artworkCounts(app)
+        XCTAssertEqual(gridRequests["portrait.png"], previewRequests["portrait.png"])
+        XCTAssertEqual(gridRequests["wide.png"], previewRequests["wide.png"], "Grid scrolling must reuse downloaded/decoded artwork")
+        let visible = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "channel-")).allElementsBoundByIndex.filter { $0.isHittable }
+        let priorVisibleIDs = Set(visible.map(\.identifier))
+        XCTAssertTrue(priorVisibleIDs.allSatisfy { (Int($0.replacingOccurrences(of: "channel-", with: "")) ?? 0) >= 100 })
+        app.navigationBars.buttons["Movies"].firstMatch.tap()
+        XCTAssertTrue(twentieth.waitForExistence(timeout: 5))
+        let shelfRestored = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: twentieth)
+        XCTAssertEqual(XCTWaiter.wait(for: [shelfRestored], timeout: 10), .completed,
+            "Returning from Show All must retain the shelf's horizontal position")
+        showAll.tap()
+        waitForGridNeighborhood(app, identifiers: priorVisibleIDs)
+        app.terminate(); app.launch()
+        tab("Movies", in: app).tap()
+        for _ in 0..<6 {
+            if showAll.exists && showAll.isHittable { break }
+            app.scrollViews["posterShelves"].swipeDown()
+        }
+        showAll.tap()
+        waitForGridNeighborhood(app, identifiers: priorVisibleIDs)
+        let previousGridPage = app.buttons["posterLoadPrevious"]
+        for _ in 0..<12 {
+            if previousGridPage.exists && previousGridPage.isHittable { break }
+            app.scrollViews["posterGrid"].swipeDown()
+        }
+        XCTAssertTrue(previousGridPage.isHittable, "Cold launch must open the bookmarked page with access to earlier records")
+        capture(app, "movieColdGridBookmark")
+        app.navigationBars.buttons["Movies"].firstMatch.tap()
+        let empty = app.descendants(matching: .any)["showAll-provider:empty"]
+        for _ in 0..<8 {
+            if empty.exists && empty.isHittable { break }
+            app.scrollViews["posterShelves"].swipeUp()
+        }
+        empty.tap()
+        XCTAssertTrue(app.staticTexts["Nothing here yet"].waitForExistence(timeout: 5))
+        app.navigationBars.buttons["Movies"].firstMatch.tap()
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testSeriesShelvesPagingSearchAndEpisodeReturn() {
+        continueAfterFailure = false
+        let app = shelfFixture()
+        tab("Series", in: app).tap()
+        let first = app.staticTexts["Series z 130"]
+        XCTAssertTrue(first.waitForExistence(timeout: 20))
+        first.tap()
+        XCTAssertTrue(app.staticTexts["Shelf episode"].waitForExistence(timeout: 10))
+        app.navigationBars.buttons["Series"].firstMatch.tap()
+        XCTAssertTrue(first.isHittable, "Episode navigation must preserve the browsing view")
+        XCTAssertFalse(app.buttons["shelvesMore"].exists, "All category rows must be available without a batch button")
+        let fifth = app.descendants(matching: .any)["showAll-provider:b"]
+        for _ in 0..<8 {
+            if fifth.exists && fifth.isHittable { break }
+            app.scrollViews["posterShelves"].swipeUp()
+        }
+        XCTAssertTrue(fifth.isHittable, "All category rows must remain vertically reachable")
+        capture(app, "seriesProgressiveShelves")
+        app.buttons["chooseCategory"].tap()
+        app.buttons["category-provider:b"].tap()
+        XCTAssertTrue(app.staticTexts["Series b 001"].waitForExistence(timeout: 5))
+        app.terminate(); app.launch()
+        tab("Series", in: app).tap()
+        XCTAssertTrue(app.staticTexts["Series b 001"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.buttons["chooseCategory"].value as? String, "Beta")
+        app.buttons["chooseCategory"].tap()
+        app.buttons["category-all"].tap()
+        let dismissed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: app.buttons["closeCategories"])
+        XCTAssertEqual(XCTWaiter.wait(for: [dismissed], timeout: 10), .completed)
+        let search = app.searchFields["Search titles or categories"]
+        search.tap(); search.typeText("Series z 001")
+        XCTAssertTrue(app.staticTexts["Series z 001"].waitForExistence(timeout: 10), "Search must reach beyond shelf previews")
+        XCTAssertFalse(app.staticTexts["Series z 130"].exists)
+        capture(app, "seriesScopedSearch")
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testPosterShelvesLightDarkAndIPadLayout() {
+        continueAfterFailure = false
+        let app = shelfFixture()
+        for appearance in ["Light", "Dark"] {
+            tab("Settings", in: app).tap()
+            let setting = app.buttons["appearanceSetting"]
+            for _ in 0..<5 {
+                if setting.exists && setting.isHittable { break }
+                app.swipeUp()
+            }
+            setting.tap(); app.buttons[appearance].tap()
+            if app.navigationBars.buttons["Settings"].exists { app.navigationBars.buttons["Settings"].firstMatch.tap() }
+            tab("Movies", in: app).tap()
+            XCTAssertTrue(app.descendants(matching: .any)["showAll-provider:z"].waitForExistence(timeout: 10))
+            capture(app, "posterShelves" + appearance)
+        }
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            defer { XCUIDevice.shared.orientation = .portrait }
+            XCUIDevice.shared.orientation = .landscapeLeft
+            let landscape = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                let size = XCUIScreen.main.screenshot().image.size
+                return size.width > size.height
+            }, object: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [landscape], timeout: 10), .completed)
+            XCTAssertTrue(app.buttons["chooseCategory"].isHittable)
+            capture(app, "iPadLandscapeShelves")
+            app.descendants(matching: .any)["showAll-provider:z"].tap()
+            XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 10))
+            capture(app, "iPadLandscapePosterGrid")
+            app.navigationBars.buttons["Movies"].firstMatch.tap()
+        }
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testAllCategoryShelvesAndCircularPickerJump() {
+        continueAfterFailure = false
+        let app = shelfFixture(large: true)
+        tab("Movies", in: app).tap()
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 30))
+        XCTAssertFalse(app.buttons["shelvesMore"].exists)
+        let toggle = app.buttons["chooseCategory"]
+        XCTAssertGreaterThanOrEqual(toggle.frame.width, 44)
+        XCTAssertEqual(toggle.frame.width, toggle.frame.height, accuracy: 2)
+        toggle.tap()
+        XCTAssertTrue(app.buttons["closeCategories"].waitForExistence(timeout: 5))
+        app.searchFields["Search categories"].tap(); app.searchFields["Search categories"].typeText("Category 1001")
+        app.buttons["category-provider:8999"].tap()
+        let target = app.buttons["channel-8999"]
+        XCTAssertTrue(target.waitForExistence(timeout: 15))
+        XCTAssertTrue(target.isHittable, "Selecting a distant category must scroll to its row")
+        capture(app, "categoryJumpHeading")
+        let headingVisible = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"),
+            object: app.descendants(matching: .any)["showAll-provider:8999"])
+        XCTAssertEqual(XCTWaiter.wait(for: [headingVisible], timeout: 10), .completed)
+        XCTAssertFalse(app.buttons["closeCategories"].exists, "Selection must dismiss the category list")
+        capture(app, "allCategoriesJumpTo8999")
+        toggle.tap()
+        XCTAssertTrue(app.buttons["category-provider:8999"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["category-provider:8999"].isSelected)
+        app.buttons["closeCategories"].tap()
+        let returned = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: target)
+        XCTAssertEqual(XCTWaiter.wait(for: [returned], timeout: 10), .completed, "X must dismiss without changing the scroll target")
+        toggle.tap(); app.buttons["category-all"].tap()
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["channel-0"].isHittable)
+        removeConnection(app)
+    }
+
+    @MainActor
+    private func shelfFixture(large: Bool = false) -> XCUIApplication {
+        let app = cleanApp()
+        let caseID = UUID().uuidString
+        app.launchEnvironment["HARBOR_ARTWORK_CASE"] = caseID
+        let path = large ? "shelves-long" : "shelves"
+        // Use the existing explicit provider-link flow; secure-field autofill UI is a separate importer test.
+        openSetup(app, url: "http://127.0.0.1:18761/\(path)/\(caseID)/get.php?username=demo&password=demo")
+        app.buttons["connectPlaylist"].tap()
+        let prompt = app.alerts["Use Xtream instead?"].firstMatch
+        XCTAssertTrue(prompt.waitForExistence(timeout: 5))
+        prompt.buttons["Use Xtream"].firstMatch.tap()
+        finishImport(app)
+        return app
+    }
+
+    @MainActor
+    private func waitForGridNeighborhood(_ app: XCUIApplication, identifiers: Set<String>) {
+        let visible = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            identifiers.contains { identifier in app.buttons[identifier].exists && app.buttons[identifier].isHittable }
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [visible], timeout: 10), .completed,
+            "Row-based restoration must return to the same deep grid neighborhood")
+    }
+
+    @MainActor
+    private func artworkCounts(_ app: XCUIApplication) async throws -> [String: Int] {
+        let caseID = try XCTUnwrap(app.launchEnvironment["HARBOR_ARTWORK_CASE"])
+        let (data, _) = try await URLSession.shared.data(from: URL(string: "http://127.0.0.1:18761/artwork-counts?case=\(caseID)")!)
+        return try XCTUnwrap(try JSONSerialization.jsonObject(with: data) as? [String: Int])
     }
 
     @MainActor
@@ -626,9 +850,12 @@ final class HarborUITests: XCTestCase {
     private func removeConnection(_ app: XCUIApplication) {
         // Native search hides the tab bar while editing; leave it before navigating.
         for title in ["Close", "Cancel"] {
-            let exitSearch = app.navigationBars.buttons[title].firstMatch
+            let exitSearch = app.buttons[title].firstMatch
             if exitSearch.exists && exitSearch.isHittable { exitSearch.tap(); break }
         }
+        // iPad can replace its floating tabs while native search is active.
+        // Relaunch before fixture teardown if no Settings destination is exposed.
+        if !tab("Settings", in: app).exists { app.terminate(); app.launch() }
         tab("Settings", in: app).tap()
         let remove = app.buttons["Remove playlist"].firstMatch
         for _ in 0..<5 {

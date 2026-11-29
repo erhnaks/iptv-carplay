@@ -5,6 +5,8 @@ from urllib.parse import urlparse, parse_qs
 import json
 import time
 import threading
+import struct
+import zlib
 
 SAMPLE = "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8"
 PLAYLIST = f'\ufeff#EXTM3U\n#EXTINF:-1 group-title="Test, channels",Harbor test channel\n{SAMPLE}\n#EXTINF:-1 group-title="Test, channels",Second test channel\n{SAMPLE}\n#EXTINF:-1 group-title="Sports",Sports test channel\n{SAMPLE}\n#EXTINF:-1,No group test channel\n{SAMPLE}\n#EXTINF:-1 tvg-type="movie" group-title="Movies",M3U test movie\n{SAMPLE}\n#EXTINF:-1 tvg-type="series" group-title="Series",M3U test episode\n{SAMPLE}\n'.encode()
@@ -34,12 +36,74 @@ def api(query):
                              "1": [{"id": "401", "title": "Pilot", "episode_num": "1", "container_extension": "m3u8"}]}}
     return []
 
+def shelf_api(query, case="default", long=False):
+    action = query.get("action", [None])[0]
+    if long and action in ("get_vod_categories", "get_series_categories"):
+        return [{"category_id": str(i), "category_name": f"Category {10000-i}"} for i in range(10000)]
+    if long and action in ("get_vod_streams", "get_series"):
+        series = action == "get_series"
+        return [{"series_id" if series else "stream_id": str(2000+i), "category_id": str(i),
+                 "name": f"Category content {10000-i}", "container_extension": "m3u8", "direct_source": SAMPLE} for i in range(10000)]
+    if action in ("get_vod_categories", "get_series_categories"):
+        return [{"category_id": k, "category_name": n} for k, n in [("z", "Zeta"), ("a", "Alpha"), ("empty", "Empty"), ("d", "Delta"), ("b", "Beta"), ("q", "Quiet")]]
+    if action in ("get_vod_streams", "get_series"):
+        series = action == "get_series"
+        result = []
+        for group, count in [("z", 130), ("a", 25), ("d", 21), ("b", 1), ("q", 1)]:
+            for number in range(count):
+                ordinal = len(result)
+                row = {"series_id" if series else "stream_id": str(3000 + ordinal if series else 2000 + ordinal),
+                       "name": f'{"Series" if series else "Movie"} {group} {count - number:03}', "category_id": group,
+                       "container_extension": "m3u8", "direct_source": SAMPLE}
+                if ordinal % 4 != 3:
+                    row["cover" if series else "stream_icon"] = f"http://127.0.0.1:18761/artwork/{case}/" + ["portrait", "wide", "broken"][ordinal % 4] + ".png"
+                result.append(row)
+        return result
+    if action == "get_series_info":
+        return {"episodes": {"2": [{"id": "402", "title": "Shelf episode", "container_extension": "m3u8", "direct_source": SAMPLE}]}}
+    return api(query)
+
+
+def artwork_png(width, height):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    rows = b"".join(b"\x00" + bytes((35 + y % 180, 80, 145)) * width for y in range(height))
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b"")
+
 class Fixture(BaseHTTPRequestHandler):
     integrity_counts = {}
     integrity_lock = threading.Lock()
     cache_cases = {}
+    artwork_requests = {}
     def do_GET(self):
         parsed = urlparse(self.path)
+        if parsed.path == "/artwork-counts":
+            case = parse_qs(parsed.query).get("case", ["default"])[0]
+            with self.integrity_lock:
+                payload = json.dumps(self.artwork_requests.get(case, {})).encode()
+            self.send_response(200)
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+            return
+        if parsed.path.startswith("/artwork/"):
+            parts = parsed.path.split("/")
+            case = parts[2] if len(parts) == 4 else "default"
+            with self.integrity_lock:
+                counts = self.artwork_requests.setdefault(case, {})
+                counts[parts[-1]] = counts.get(parts[-1], 0) + 1
+            if parsed.path.endswith("broken.png"):
+                self.send_error(404)
+                return
+            payload = artwork_png(120, 180) if parsed.path.endswith("portrait.png") else artwork_png(240, 90)
+            self.send_response(200)
+            self.send_header("Content-Type", "image/png")
+            self.send_header("Cache-Control", "public, max-age=3600")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+            return
         if parsed.path == "/cache-control":
             query = parse_qs(parsed.query)
             case = query.get("case", [""])[0]
@@ -55,6 +119,7 @@ class Fixture(BaseHTTPRequestHandler):
             return
         cache_parts = parsed.path.split("/")
         is_cache = len(cache_parts) == 4 and cache_parts[1] == "cache-panel"
+        is_shelf = len(cache_parts) == 4 and cache_parts[1] in ("shelves", "shelves-long") and cache_parts[3] == "player_api.php"
         if is_cache:
             with self.integrity_lock:
                 state = self.cache_cases.setdefault(cache_parts[2], {"offline": False, "requests": 0})
@@ -84,9 +149,9 @@ class Fixture(BaseHTTPRequestHandler):
                     pass
             else:
                 self.wfile.write(payload)
-        elif parsed.path in ("/panel/player_api.php", "/integrity-refresh/player_api.php", "/vod-only/player_api.php") or (is_cache and cache_parts[3] == "player_api.php"):
+        elif parsed.path in ("/panel/player_api.php", "/integrity-refresh/player_api.php", "/vod-only/player_api.php", "/shelves/player_api.php") or (is_cache and cache_parts[3] == "player_api.php") or is_shelf:
             query = parse_qs(parsed.query)
-            result = api(query)
+            result = shelf_api(query, cache_parts[2] if is_shelf else "default", long=is_shelf and cache_parts[1] == "shelves-long") if is_shelf or parsed.path == "/shelves/player_api.php" else api(query)
             if parsed.path == "/vod-only/player_api.php" and query.get("action", [None])[0] in ("get_live_categories", "get_live_streams"):
                 result = []
             if parsed.path == "/integrity-refresh/player_api.php":

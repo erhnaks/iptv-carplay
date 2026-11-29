@@ -127,3 +127,9 @@
 "Show more" = "Mostrar mais";
 "Done" = "Concluído";
 "Uncategorized" = "Sem categoria";
+
+/* Shared poster shelves and category grids */
+"Show All" = "Mostrar tudo";
+"No items in this category" = "Sem conteúdo nesta categoria";
+"Try again" = "Tentar novamente";
+"Close categories" = "Fechar categorias";

@@ -54,4 +54,8 @@ xcodebuild -project Harbor.xcodeproj -scheme Harbor -configuration Debug \
     -only-testing:HarborUITests/HarborUITests/testSharedCategorySelectionRestoresPerKindAcrossRestart \
     -only-testing:HarborUITests/HarborUITests/testTenThousandCategorySearchAndSelectedRowRestoration \
     -only-testing:HarborUITests/HarborUITests/testScrollAnchorRestoresBeyondFirstPageWithoutLoadingPrefix \
+    -only-testing:HarborUITests/HarborUITests/testMovieShelvesPreviewAndIncrementalShowAll \
+    -only-testing:HarborUITests/HarborUITests/testSeriesShelvesPagingSearchAndEpisodeReturn \
+    -only-testing:HarborUITests/HarborUITests/testPosterShelvesLightDarkAndIPadLayout \
+    -only-testing:HarborUITests/HarborUITests/testAllCategoryShelvesAndCircularPickerJump \
     -parallel-testing-enabled NO test

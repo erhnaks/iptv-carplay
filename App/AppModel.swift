@@ -77,6 +77,10 @@ final class AppModel: ObservableObject {
         try await repository.page(source, categoryID: categoryID, query: query, offset: offset, limit: limit)
     }
 
+    func shelfPreview(_ source: LibrarySource, category: LibraryCategory?) async throws -> LibraryShelf {
+        try await repository.shelfPreview(source, category: category)
+    }
+
     func browseState(connection: PlaylistConnection, kind: ContentKind) async -> BrowseState {
         guard let identity = try? PlaylistIdentity.data(for: connection) else { return BrowseState() }
         if let state = browseMemory[identity]?[kind] { return state }
@@ -92,6 +96,13 @@ final class AppModel: ObservableObject {
         browseSequence += 1
         let sequence = browseSequence
         Task { try? await repository.saveBrowseState(state, connection: connection, kind: kind, sequence: sequence) }
+    }
+
+    func rememberPosterBookmark(_ bookmark: PosterGridBookmark, connection: PlaylistConnection, kind: ContentKind) {
+        guard let identity = try? PlaylistIdentity.data(for: connection) else { return }
+        var state = browseMemory[identity]?[kind] ?? BrowseState(generation: bookmark.generation)
+        state.posterGrid = bookmark
+        rememberBrowseState(state, connection: connection, kind: kind)
     }
 
     func refresh() {

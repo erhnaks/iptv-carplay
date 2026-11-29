@@ -333,3 +333,9 @@
 "Your library couldn't be saved on this device. You can keep browsing, but reopening may need an internet connection." = "Kitaplığınız bu aygıta kaydedilemedi. Göz atmaya devam edebilirsiniz ancak yeniden açarken internet bağlantısı gerekebilir.";
 
 "Show previous" = "Öncekileri göster";
+
+/* Shared poster shelves and category grids */
+"Show All" = "Tümünü göster";
+"No items in this category" = "Bu kategoride içerik yok";
+"Try again" = "Tekrar dene";
+"Close categories" = "Kategorileri kapat";

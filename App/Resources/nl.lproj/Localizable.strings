@@ -127,3 +127,9 @@
 "Show more" = "Meer tonen";
 "Done" = "Gereed";
 "Uncategorized" = "Zonder categorie";
+
+/* Shared poster shelves and category grids */
+"Show All" = "Alles tonen";
+"No items in this category" = "Geen inhoud in deze categorie";
+"Try again" = "Opnieuw proberen";
+"Close categories" = "Categorieën sluiten";

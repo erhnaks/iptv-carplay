@@ -74,7 +74,8 @@ struct LibraryView: View {
                                 if item == .settings {
                                     SettingsView(model: model, adding: $adding, diagnostics: $diagnostics)
                                 } else if item == tab, let kind = item.kind {
-                                    LibraryBrowser(model: model, kind: kind)
+                                    if kind == .live { LibraryBrowser(model: model, kind: kind) }
+                                    else { PosterLibraryView(model: model, kind: kind) }
                                 }
                             }
                         }
@@ -148,25 +149,6 @@ private struct LibraryBrowser: View {
     var body: some View {
         ScrollViewReader { proxy in
         List {
-            Section {
-                VStack(alignment: .leading, spacing: 15) {
-                    HStack {
-                        Label(model.connection?.playlistName ?? "", systemImage: "link")
-                            .lineLimit(1).font(.subheadline).foregroundStyle(.secondary)
-                        Spacer()
-                        Text(model.connection?.isXtream == true ? "Xtream" : "M3U")
-                            .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                            .padding(.horizontal, 10).padding(.vertical, 5)
-                            .background(HarborStyle.canvas, in: Capsule())
-                    }
-                    HStack(alignment: .firstTextBaseline) {
-                        Text("Ready when you are.").font(.title2.bold())
-                        Spacer()
-                        Text(total, format: .number).monospacedDigit().font(.subheadline).foregroundStyle(.secondary)
-                    }
-                }.padding(.vertical, 6)
-            }.listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
-
             if model.loading {
                 Section { HStack(spacing: 12) { ProgressView(); Text("Loading playlist…"); Spacer(); Button("Cancel") { model.cancelImport() } } }
             }
@@ -210,7 +192,9 @@ private struct LibraryBrowser: View {
                             .disabled(paging)
                             .frame(maxWidth: .infinity, minHeight: 44).accessibilityIdentifier("loadMore")
                     }
-                } header: { Text(verbatim: categoryTitle) }
+                } header: {
+                    HStack { Text(verbatim: categoryTitle); Spacer(); Text(total, format: .number).monospacedDigit() }
+                }
             } else if !model.loading {
                 Section {
                     if filtering { ProgressView().frame(maxWidth: .infinity, minHeight: 140) }
@@ -232,12 +216,8 @@ private struct LibraryBrowser: View {
         }
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { viewport = $0 }
         .listStyle(.insetGrouped).scrollContentBackground(.hidden).background(HarborStyle.canvas)
-        .safeAreaInset(edge: .bottom) {
-            HStack {
-                Spacer(minLength: 0)
-                CategorySelectorButton(title: categoryTitle) { choosingCategory = true }
-                    .frame(maxWidth: 420)
-            }.padding(.horizontal, 16).padding(.vertical, 8).background(.regularMaterial)
+        .safeAreaInset(edge: .bottom, alignment: .trailing, spacing: 0) {
+            CategorySelectorButton(title: categoryTitle) { choosingCategory = true }.padding(16)
         }
         .navigationTitle(kind.title)
         .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search titles or categories")
@@ -418,11 +398,8 @@ private struct ChannelArtwork: View {
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 14).fill(Color(uiColor: .tertiarySystemGroupedBackground))
-            if let url = channel.artworkURL {
-                AsyncImage(url: url) { image in image.resizable().scaledToFit() } placeholder: {
-                    Image(systemName: channel.kind.symbol).font(.title3).foregroundStyle(.secondary)
-                }.padding(6)
-            } else { Image(systemName: channel.kind.symbol).font(.title3).foregroundStyle(.secondary) }
+            ArtworkImage(url: channel.artworkURL, symbol: channel.kind.symbol, pixels: 180, fills: false)
+                .padding(6)
         }.clipShape(RoundedRectangle(cornerRadius: 14)).accessibilityHidden(true)
     }
 }
@@ -510,7 +487,7 @@ private struct SettingsView: View {
     }
 }
 
-private struct SeriesView: View {
+struct SeriesView: View {
     @ObservedObject var model: AppModel
     let series: Channel
     let connection: PlaylistConnection

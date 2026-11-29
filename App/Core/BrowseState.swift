@@ -7,6 +7,8 @@ struct BrowseState: Codable, Equatable, Sendable {
     var generation: String?
     var anchorID: Int?
     var pageOffset = 0
+    var shelfID: String?
+    var posterGrid: PosterGridBookmark?
 
     func reconciled(categories: [LibraryCategory], generation: String) -> Self {
         var state = self
@@ -19,11 +21,23 @@ struct BrowseState: Codable, Equatable, Sendable {
             // Positional channel IDs may change across provider refreshes.
             state.anchorID = nil
             state.pageOffset = 0
+            state.posterGrid = nil
         }
+        if let id = state.posterGrid?.categoryID, !categories.contains(where: { $0.id == id }) { state.posterGrid = nil }
+        if state.posterGrid?.generation != generation { state.posterGrid = nil }
+        if let id = state.shelfID, !categories.contains(where: { $0.id == id }) { state.shelfID = nil }
         state.generation = generation
         state.pageOffset = max(0, state.pageOffset / 100 * 100)
         return state
     }
+}
+
+struct PosterGridBookmark: Codable, Equatable, Sendable {
+    let categoryID: String?
+    let query: String
+    let generation: String
+    let anchorID: Int
+    let pageOffset: Int
 }
 
 /// User-owned browsing preferences are independent of disposable catalogue eviction.
