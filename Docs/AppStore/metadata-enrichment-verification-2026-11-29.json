@@ -1,0 +1,166 @@
+{
+  "date": "2026-11-29",
+  "appId": "6840588035",
+  "version": "1.0",
+  "status": "saved-and-verified-after-reload",
+  "localizedDescriptions": 13,
+  "keywordFields": 13,
+  "allKeywordFieldsCharacters": 100,
+  "descriptionCharacters": {
+    "min": 2265,
+    "max": 3020
+  },
+  "copyScope": [
+    "M3U and Xtream setup",
+    "Live TV, movies, series, categories and search",
+    "Provider-supplied artwork and episode data",
+    "System, Light and Dark appearance",
+    "Device Keychain credential storage",
+    "Supported parked CarPlay video use",
+    "EAZY Pro required for playback, browsing available without playback access",
+    "Bring-your-own-content requirements"
+  ],
+  "fieldsChanged": [
+    "description",
+    "keywords"
+  ],
+  "appStoreConnectVerified": true,
+  "unsavedChanges": false,
+  "submittedForReview": false,
+  "localizations": [
+    {
+      "locale": "en-US",
+      "storeLabel": "English (U.S.)",
+      "descriptionCharacters": 2702,
+      "keywordCharacters": 100,
+      "keywordUtf8Bytes": 100,
+      "descriptionHash": "4cf5120b",
+      "keywordHash": "6566640d",
+      "verifiedAfterReload": true
+    },
+    {
+      "locale": "en-GB",
+      "storeLabel": "English (U.K.)",
+      "descriptionCharacters": 2705,
+      "keywordCharacters": 100,
+      "keywordUtf8Bytes": 100,
+      "descriptionHash": "a0778cbb",
+      "keywordHash": "65244451",
+      "verifiedAfterReload": true
+    },
+    {
+      "locale": "es-MX",
+      "storeLabel": "Spanish (Mexico)",
+      "descriptionCharacters": 2896,
+      "keywordCharacters": 100,
+      "keywordUtf8Bytes": 103,
+      "descriptionHash": "e14b745",
+      "keywordHash": "7adcb53a",
+      "verifiedAfterReload": true
+    },
+    {
+      "locale": "de-DE",
+      "storeLabel": "German",
+      "descriptionCharacters": 2952,
+      "keywordCharacters": 100,
+      "keywordUtf8Bytes": 100,
+      "descriptionHash": "1bd59e8d",
+      "keywordHash": "c5184611",
+      "verifiedAfterReload": true
+    },
+    {
+      "locale": "fr-FR",
+      "storeLabel": "French",
+      "descriptionCharacters": 3020,
+      "keywordCharacters": 100,
+      "keywordUtf8Bytes": 107,
+      "descriptionHash": "44c933e2",
+      "keywordHash": "20ac2cf7",
+      "verifiedAfterReload": true
+    },
+    {
+      "locale": "es-ES",
+      "storeLabel": "Spanish (Spain)",
+      "descriptionCharacters": 2886,
+      "keywordCharacters": 100,
+      "keywordUtf8Bytes": 102,
+      "descriptionHash": "6087b0c8",
+      "keywordHash": "98584952",
+      "verifiedAfterReload": true
+    },
+    {
+      "locale": "it",
+      "storeLabel": "Italian",
+      "descriptionCharacters": 2773,
+      "keywordCharacters": 100,
+      "keywordUtf8Bytes": 100,
+      "descriptionHash": "bbbb7f3e",
+      "keywordHash": "4f120987",
+      "verifiedAfterReload": true
+    },
+    {
+      "locale": "pt-PT",
+      "storeLabel": "Portuguese (Portugal)",
+      "descriptionCharacters": 2782,
+      "keywordCharacters": 100,
+      "keywordUtf8Bytes": 103,
+      "descriptionHash": "3c7e04a",
+      "keywordHash": "a5ca4fbc",
+      "verifiedAfterReload": true
+    },
+    {
+      "locale": "nl-NL",
+      "storeLabel": "Dutch",
+      "descriptionCharacters": 2781,
+      "keywordCharacters": 100,
+      "keywordUtf8Bytes": 100,
+      "descriptionHash": "a6e5a691",
+      "keywordHash": "9ecc2af8",
+      "verifiedAfterReload": true
+    },
+    {
+      "locale": "pl",
+      "storeLabel": "Polish",
+      "descriptionCharacters": 2646,
+      "keywordCharacters": 100,
+      "keywordUtf8Bytes": 101,
+      "descriptionHash": "4c976de9",
+      "keywordHash": "d510d531",
+      "verifiedAfterReload": true
+    },
+    {
+      "locale": "sv",
+      "storeLabel": "Swedish",
+      "descriptionCharacters": 2661,
+      "keywordCharacters": 100,
+      "keywordUtf8Bytes": 101,
+      "descriptionHash": "87b40224",
+      "keywordHash": "c3ba961e",
+      "verifiedAfterReload": true
+    },
+    {
+      "locale": "ar-SA",
+      "storeLabel": "Arabic",
+      "descriptionCharacters": 2265,
+      "keywordCharacters": 100,
+      "keywordUtf8Bytes": 173,
+      "descriptionHash": "1a354538",
+      "keywordHash": "3efab718",
+      "verifiedAfterReload": true
+    },
+    {
+      "locale": "tr",
+      "storeLabel": "Turkish",
+      "descriptionCharacters": 2661,
+      "keywordCharacters": 100,
+      "keywordUtf8Bytes": 104,
+      "descriptionHash": "19cc1c58",
+      "keywordHash": "16f2f50c",
+      "verifiedAfterReload": true
+    }
+  ],
+  "references": [
+    "https://developer.apple.com/app-store/search/",
+    "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/"
+  ]
+}
