@@ -1,0 +1,19 @@
+// Subscription UI. Remote paywall copy is managed in RevenueCat.
+"Loading plans…" = "Wczytywanie planów…";
+"Plans unavailable" = "Plany niedostępne";
+"Please check your connection and try again. Your playlist stays saved." = "Sprawdź połączenie i spróbuj ponownie. Twoja playlista pozostaje zapisana.";
+"Try again" = "Spróbuj ponownie";
+"Restore purchases" = "Przywróć zakupy";
+"Continue browsing" = "Przeglądaj dalej";
+"Active" = "Aktywna";
+"Not subscribed" = "Brak subskrypcji";
+"View plans" = "Zobacz plany";
+"Manage subscription" = "Zarządzaj subskrypcją";
+"Subscription" = "Subskrypcja";
+"EAZY Pro is required for playback. You can browse your library without a subscription." = "Do odtwarzania wymagane jest EAZY Pro. Bibliotekę można przeglądać bez subskrypcji.";
+"EAZY Pro is required for playback. Open the iPhone app when safely parked to subscribe or restore purchases." = "Do odtwarzania wymagane jest EAZY Pro. Po bezpiecznym zaparkowaniu otwórz aplikację na iPhonie, aby wykupić subskrypcję lub przywrócić zakupy.";
+"No active subscription found." = "Nie znaleziono aktywnej subskrypcji.";
+"Purchases restored." = "Zakupy przywrócone.";
+"Couldn't restore purchases. Please try again." = "Nie udało się przywrócić zakupów. Spróbuj ponownie.";
+"Test subscriptions use no real money." = "Subskrypcje testowe nie kosztują prawdziwych pieniędzy.";
+"Couldn't open subscriptions. Please try again." = "Nie udało się otworzyć subskrypcji. Spróbuj ponownie.";

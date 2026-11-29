@@ -4,6 +4,7 @@ final class HarborUITests: XCTestCase {
     @MainActor
     func testNativeSampleThenVLCSampleReachPlaying() {
         let app = XCUIApplication()
+        app.launchEnvironment["HARBOR_SUBSCRIPTIONS_TEST_STATE"] = "active"
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]
         app.launch()
         for sample in ["nativeSample", "vlcSample"] {
@@ -27,18 +28,12 @@ final class HarborUITests: XCTestCase {
         // Real network import, using a disposable loopback server on the simulator host.
         let url = ProcessInfo.processInfo.environment["HARBOR_TEST_PLAYLIST_URL"] ?? "http://127.0.0.1:18761/playlist.m3u"
         let app = XCUIApplication()
+        app.launchEnvironment["HARBOR_SUBSCRIPTIONS_TEST_STATE"] = "active"
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]
         app.launch()
-        if app.buttons["addPlaylist"].exists { app.buttons["addPlaylist"].tap() }
-        else {
-            app.buttons["Playlist options"].tap()
-            app.buttons["Add playlist"].tap()
-        }
-        let input = app.textFields["playlistURL"]
-        XCTAssertTrue(input.waitForExistence(timeout: 5))
-        input.tap()
-        input.typeText(url)
+        openSetup(app, url: url)
         app.buttons["connectPlaylist"].tap()
+        finishImport(app)
         let row = app.buttons["channel-0"]
         XCTAssertTrue(row.waitForExistence(timeout: 30))
         app.terminate()
@@ -60,26 +55,31 @@ final class HarborUITests: XCTestCase {
         removeConnection(app)
         app.terminate()
         app.launch()
-        XCTAssertTrue(app.buttons["addPlaylist"].waitForExistence(timeout: 5), "Removal must survive process restart")
+        XCTAssertTrue(app.textFields["playlistName"].waitForExistence(timeout: 5), "Removal must return directly to the form")
     }
 
     @MainActor
     func testXtreamLoginCategoriesAndPersistence() {
-        let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]
-        app.launch()
-        if app.buttons["addPlaylist"].exists { app.buttons["addPlaylist"].tap() }
-        else {
-            app.buttons["Playlist options"].tap()
-            app.buttons["Add playlist"].tap()
-        }
+        continueAfterFailure = false
+        let app = cleanApp()
+        beginSetup(app)
         app.segmentedControls["sourceType"].buttons["Xtream"].tap()
         let server = app.textFields["playlistURL"]
         server.tap()
-        // Pasted provider URL also exercises credential extraction without
-        // triggering an unrelated system Passwords save prompt in automation.
-        server.typeText("http://127.0.0.1:18761/panel/get.php?username=demo&password=demo&output=m3u8")
+        server.typeText("http://127.0.0.1:18761/panel\n")
+        let username = app.textFields["xtreamUsername"]
+        username.tap(); username.typeText("demo\n")
+        let password = app.secureTextFields["xtreamPassword"]
+        password.tap(); password.typeText("demo\n")
+        app.buttons["Show password"].tap()
+        XCTAssertEqual(app.textFields["xtreamPassword"].value as? String, "demo")
+        app.buttons["Hide password"].tap()
         app.buttons["connectPlaylist"].tap()
+        // iOS may offer to save a manually entered password after the form closes.
+        let savePrompt = app.buttons["Not Now"]
+        if savePrompt.waitForExistence(timeout: 5) { savePrompt.tap() }
+        finishImport(app)
+        if savePrompt.waitForExistence(timeout: 3) { savePrompt.tap() }
         XCTAssertTrue(app.staticTexts["Xtream news"].waitForExistence(timeout: 20))
         app.buttons["chooseCategory"].tap()
         app.buttons["category-provider:2"].tap()
@@ -104,7 +104,7 @@ final class HarborUITests: XCTestCase {
     @MainActor
     func testDetectedXtreamChoiceAndOriginalM3U() {
         let app = cleanApp()
-        capture(app, "welcome")
+        capture(app, "initialConnectionForm")
         openSetup(app, url: "http://127.0.0.1:18761/panel/get.php?username=demo&password=demo&output=m3u8")
         capture(app, "setup")
         app.buttons["connectPlaylist"].tap()
@@ -116,6 +116,7 @@ final class HarborUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["Xtream news"].exists)
         app.buttons["connectPlaylist"].tap()
         prompt.buttons["Keep M3U"].firstMatch.tap()
+        finishImport(app)
         XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 20))
         XCTAssertTrue(app.staticTexts["Harbor test channel"].exists)
         removeConnection(app)
@@ -127,10 +128,13 @@ final class HarborUITests: XCTestCase {
         openSetup(app, url: "http://127.0.0.1:18761/panel/get.php?username=demo&password=demo&output=m3u8")
         app.buttons["connectPlaylist"].tap()
         app.alerts.buttons["Use Xtream"].firstMatch.tap()
+        finishImport(app)
         XCTAssertTrue(app.staticTexts["Xtream news"].waitForExistence(timeout: 20))
         capture(app, "detectedXtreamLibrary")
-        app.tabBars.buttons["Connection"].tap()
-        app.buttons["Change connection"].tap()
+        app.tabBars.buttons["Settings"].tap()
+        app.buttons["settingsAddPlaylist"].tap()
+        app.segmentedControls["sourceType"].buttons["M3U"].tap()
+        fillPlaylistName(app)
         let input = app.textFields["playlistURL"]
         XCTAssertTrue(input.waitForExistence(timeout: 5))
         input.tap()
@@ -141,6 +145,7 @@ final class HarborUITests: XCTestCase {
         XCTAssertTrue(fallback.waitForExistence(timeout: 20))
         capture(app, "xtreamFallback")
         fallback.tap()
+        finishImport(app)
         XCTAssertTrue(app.staticTexts["Harbor test channel"].waitForExistence(timeout: 20))
         removeConnection(app)
     }
@@ -150,6 +155,7 @@ final class HarborUITests: XCTestCase {
         let app = cleanApp()
         openSetup(app, url: "http://127.0.0.1:18761/large.m3u")
         app.buttons["connectPlaylist"].tap()
+        finishImport(app)
         XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 45))
         app.buttons["chooseCategory"].tap()
         let categorySearch = app.searchFields.firstMatch
@@ -167,18 +173,120 @@ final class HarborUITests: XCTestCase {
     }
 
     @MainActor
-    func testEnglishFallbackScreens() {
-        let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR"]
-        app.launch()
-        if app.tabBars.buttons["Connection"].exists { removeConnection(app) }
-        XCTAssertTrue(app.staticTexts["Your TV.\nA calmer place."].waitForExistence(timeout: 5))
-        capture(app, "englishFallbackWelcome")
-        app.buttons["addPlaylist"].tap()
+    func testLocalizedConnectionForms() {
+        for (language, locale, placeholder) in [
+            ("fr", "fr_FR", "ex. Mon salon"),
+            ("ar", "ar_SA", "مثال: غرفة معيشتي")
+        ] {
+            let app = XCUIApplication()
+        app.launchEnvironment["HARBOR_SUBSCRIPTIONS_TEST_STATE"] = "active"
+            app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+            app.launch()
+            XCTAssertTrue(app.textFields["playlistName"].waitForExistence(timeout: 10))
+            XCTAssertEqual(app.textFields["playlistName"].placeholderValue, placeholder)
+            XCTAssertTrue(app.textFields["xtreamUsername"].exists)
+            XCTAssertTrue(app.buttons["connectPlaylist"].isHittable)
+            XCTAssertFalse(app.buttons["pastePlaylist"].exists)
+            capture(app, "\(language)XtreamForm")
+            app.segmentedControls["sourceType"].buttons["M3U"].tap()
+            XCTAssertFalse(app.textFields["xtreamUsername"].exists)
+            capture(app, "\(language)M3UForm")
+            app.terminate()
+        }
+    }
+
+    @MainActor
+    func testImportProgressCancelRetryAndRestart() {
+        let app = cleanApp()
+        openSetup(app, url: "http://127.0.0.1:18761/slow.m3u")
+        app.buttons["connectPlaylist"].tap()
+        XCTAssertTrue(app.buttons["cancelImport"].waitForExistence(timeout: 10))
+        capture(app, "importProgress")
+        app.buttons["cancelImport"].tap()
         XCTAssertTrue(app.textFields["playlistURL"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Make yourself at home."].exists)
-        capture(app, "englishFallbackSetup")
+        XCTAssertEqual(app.textFields["playlistName"].value as? String, "My test playlist")
+        app.buttons["connectPlaylist"].tap()
+        finishImport(app)
+        app.terminate(); app.launch()
+        XCTAssertTrue(app.buttons["chooseCategory"].waitForExistence(timeout: 20))
+        app.tabBars.buttons["Settings"].tap()
+        XCTAssertTrue(app.staticTexts["My test playlist"].exists)
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testFreshInstallShowsFormAndKeepsSavedConnection() {
+        let app = cleanApp()
+        openSetup(app, url: "http://127.0.0.1:18761/playlist.m3u")
+        app.buttons["connectPlaylist"].tap()
+        finishImport(app)
+        app.terminate()
+        // Fresh installation preferences may coexist with a surviving Keychain entry.
+        app.launchArguments += ["-playlistSetup.completed", "NO"]
+        app.launch()
+        XCTAssertTrue(app.textFields["playlistName"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.segmentedControls["sourceType"].exists)
+        XCTAssertTrue(app.textFields["xtreamUsername"].exists)
+        XCTAssertEqual(app.buttons["connectPlaylist"].label, "Add playlist")
+        XCTAssertFalse(app.buttons["Get started"].exists)
+        XCTAssertFalse(app.buttons["pastePlaylist"].exists)
+        capture(app, "directXtreamForm")
+        app.segmentedControls["sourceType"].buttons["M3U"].tap()
+        capture(app, "directM3UForm")
+        app.terminate()
+        app.launchArguments.removeLast(2)
+        app.launch()
+        XCTAssertTrue(app.buttons["chooseCategory"].waitForExistence(timeout: 20))
+        app.tabBars.buttons["Settings"].tap()
+        XCTAssertTrue(app.staticTexts["My test playlist"].exists)
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testSettingsManagementAndAppearancePersistence() {
+        let app = cleanApp()
+        openSetup(app, url: "http://127.0.0.1:18761/playlist.m3u")
+        app.buttons["connectPlaylist"].tap()
+        finishImport(app)
+        XCTAssertFalse(app.buttons["Playlist options"].exists)
+        app.tabBars.buttons["Settings"].tap()
+        let refresh = app.buttons["refreshPlaylist"]
+        XCTAssertTrue(refresh.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["settingsAddPlaylist"].exists)
+        capture(app, "settingsPlaylistManagement")
+        refresh.tap()
+        let refreshed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: refresh)
+        XCTAssertEqual(XCTWaiter.wait(for: [refreshed], timeout: 20), .completed)
+
+        let appearance = app.buttons["appearanceSetting"]
+        for _ in 0..<5 {
+            if appearance.exists && appearance.isHittable { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(app.buttons["appLanguageSetting"].exists)
+        appearance.tap()
+        app.buttons["Dark"].tap()
+        if app.navigationBars.buttons["Settings"].exists { app.navigationBars.buttons["Settings"].tap() }
+        XCTAssertTrue(appearance.label.contains("Dark") || (appearance.value as? String) == "Dark")
+        capture(app, "settingsDarkAppearance")
+        app.terminate(); app.launch()
+        app.tabBars.buttons["Settings"].tap()
+        for _ in 0..<5 {
+            if appearance.exists && appearance.isHittable { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(appearance.label.contains("Dark") || (appearance.value as? String) == "Dark")
+        appearance.tap()
+        app.buttons["System"].tap()
+        if app.navigationBars.buttons["Settings"].exists { app.navigationBars.buttons["Settings"].tap() }
+        for _ in 0..<5 {
+            if app.buttons["settingsAddPlaylist"].isHittable { break }
+            app.swipeDown()
+        }
+        app.buttons["settingsAddPlaylist"].tap()
+        XCTAssertTrue(app.textFields["playlistName"].waitForExistence(timeout: 5))
         app.buttons["Cancel"].firstMatch.tap()
+        removeConnection(app)
     }
 
     // Opt-in only. Source is supplied through a private file outside the checkout.
@@ -196,12 +304,13 @@ final class HarborUITests: XCTestCase {
             let prompt = app.alerts["Use Xtream instead?"]
             XCTAssertTrue(prompt.waitForExistence(timeout: 5))
             prompt.buttons[choice].firstMatch.tap()
+            finishImport(app)
             let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "channel-")).firstMatch
             XCTAssertTrue(row.waitForExistence(timeout: 180), "Authorized provider library should load")
             app.buttons["chooseCategory"].tap()
             XCTAssertTrue(app.buttons["category-all"].waitForExistence(timeout: 5))
             app.buttons["Done"].firstMatch.tap()
-            app.tabBars.buttons["Connection"].tap()
+            app.tabBars.buttons["Settings"].tap()
             let expected = choice == "Keep M3U" ? "M3U playlist · stored on this iPhone" : "Xtream account · stored on this iPhone"
             XCTAssertTrue(app.staticTexts[expected].waitForExistence(timeout: 5))
             removeConnection(app)
@@ -211,18 +320,46 @@ final class HarborUITests: XCTestCase {
     @MainActor
     private func cleanApp() -> XCUIApplication {
         let app = XCUIApplication()
+        app.launchEnvironment["HARBOR_SUBSCRIPTIONS_TEST_STATE"] = "active"
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]
         app.launch()
-        if app.tabBars.buttons["Connection"].exists { removeConnection(app) }
+        if app.tabBars.buttons["Settings"].exists { removeConnection(app) }
         return app
     }
 
     @MainActor
+    private func beginSetup(_ app: XCUIApplication) {
+        if !app.textFields["playlistName"].exists {
+            app.tabBars.buttons["Settings"].tap()
+            app.buttons["settingsAddPlaylist"].tap()
+        }
+        XCTAssertTrue(app.segmentedControls["sourceType"].waitForExistence(timeout: 5))
+        app.segmentedControls["sourceType"].buttons["M3U"].tap()
+        fillPlaylistName(app)
+    }
+
+    @MainActor
+    private func fillPlaylistName(_ app: XCUIApplication) {
+        let name = app.textFields["playlistName"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.tap(); name.typeText("My test playlist\n")
+    }
+
+    @MainActor
     private func openSetup(_ app: XCUIApplication, url: String) {
-        app.buttons["addPlaylist"].tap()
+        beginSetup(app)
         let input = app.textFields["playlistURL"]
         XCTAssertTrue(input.waitForExistence(timeout: 5))
         input.tap(); input.typeText(url)
+        XCTAssertEqual(input.value as? String, url)
+    }
+
+    @MainActor
+    private func finishImport(_ app: XCUIApplication) {
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            app.buttons["chooseCategory"].exists && !app.buttons["connectPlaylist"].exists && !app.buttons["cancelImport"].exists
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 45), .completed)
     }
 
     @MainActor
@@ -232,7 +369,7 @@ final class HarborUITests: XCTestCase {
             let exitSearch = app.navigationBars.buttons[title].firstMatch
             if exitSearch.exists && exitSearch.isHittable { exitSearch.tap(); break }
         }
-        app.tabBars.buttons["Connection"].tap()
+        app.tabBars.buttons["Settings"].tap()
         let remove = app.buttons["Remove playlist"].firstMatch
         for _ in 0..<5 {
             if remove.exists && remove.isHittable { break }
@@ -240,7 +377,7 @@ final class HarborUITests: XCTestCase {
         }
         remove.tap()
         app.buttons["Remove playlist"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["addPlaylist"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.textFields["playlistName"].waitForExistence(timeout: 5))
     }
 
     @MainActor

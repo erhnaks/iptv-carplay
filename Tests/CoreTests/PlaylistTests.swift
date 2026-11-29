@@ -68,6 +68,21 @@ final class PlaylistTests: XCTestCase {
         }
     }
 
+    func testNamedConnectionsRoundTripAndExistingSavedConnectionsStillDecode() throws {
+        let original = try PlaylistService.connection(from: "https://example.com/list.m3u?token=private")
+        let oldData = Data(#"{"url":"https://example.com/list.m3u?token=private"}"#.utf8)
+        let existing = try JSONDecoder().decode(PlaylistConnection.self, from: oldData)
+        XCTAssertEqual(existing, original)
+        XCTAssertEqual(existing.playlistName, "example.com")
+        var named = original
+        named.name = "My living room"
+        let restored = try JSONDecoder().decode(PlaylistConnection.self, from: JSONEncoder().encode(named))
+        XCTAssertEqual(restored.playlistName, "My living room")
+        XCTAssertEqual(restored.url, original.url)
+        // Vehicle-facing host display remains unchanged.
+        XCTAssertEqual(restored.displayName, original.displayName)
+    }
+
     func testInvalidEncoding() {
         XCTAssertThrowsError(try PlaylistService.parse(Data([0xFF, 0xFE]), baseURL: base)) {
             XCTAssertEqual($0 as? PlaylistError, .invalidEncoding)

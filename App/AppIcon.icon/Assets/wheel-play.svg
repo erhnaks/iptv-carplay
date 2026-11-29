@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Harbor C-wheel play mark</title>
+  <!-- The approved single left spoke connects the open C rim to the play hub. -->
+  <!-- Filled outlines keep automatic dark/mono recoloring from filling an open stroke. -->
+  <path d="M 785.650 238.350 A 387 387 0 1 0 785.650 785.650
+           A 37 37 0 0 0 733.324 733.324 A 313 313 0 1 1 733.324 290.676
+           A 37 37 0 0 0 785.650 238.350 Z" fill="#ffffff"/>
+  <path d="M 201 608 L 370 541 Q 387 535 394 553 L 409 595 Q 415 611 399 618
+           L 231 685 Q 211 693 204 675 L 186 632 Q 180 615 201 608 Z" fill="#ffffff"/>
+  <path fill="#ffffff" fill-rule="evenodd"
+        d="M 660 512 A 148 148 0 1 1 364 512 A 148 148 0 1 1 660 512 Z
+           M 461 452 Q 461 431 480 441 L 590 500 Q 608 512 590 524
+           L 480 583 Q 461 594 461 572 Z"/>
+</svg>

@@ -1,12 +1,22 @@
 # IPTV player naming and App Store research
 
-Research date: **29 November 2026**, Europe/London. Internal decision document. App Store metadata unchanged.
+Research date: **29 November 2026**, Europe/London. Internal research and preparation record. App Store draft updated; not submitted.
 
 **Selected name: EAZY CarPlay - IPTV Player** — **26/30 characters**, preserving owner's spelling and hyphen. Owner's proposed English subtitle **Live TV, Xtream & M3U** uses **21/30 characters**. Recommended expansion: **Live TV, Xtream, M3U & Video** — **28/30 characters**. Keep selected title identical across localizations; localize subtitle and supporting keywords.
 
 Adding `Video` complements `CarPlay` already in title and targets the measured US `carplay video` phrase (volume 39, difficulty 18). This is a keyword-coverage recommendation, not proof of a ranking increase. Keep `m3u8` in keyword field. English subtitle contains Live TV, Xtream, M3U and Video; avoid repeating them in English keyword field. [Measured phrase](https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=carplay%20video&store=ios)
 
-Exact name availability and App Review acceptance remain unverified. Selected title includes Apple's CarPlay mark; previously identified naming-guideline concern remains documented below. Earlier Tivzo and Vistuno collision checks do not establish availability of this selected name. No name guarantees immediate indexing or first place: Apple also considers downloads, ratings, reviews and relevance. [Apple search guidance](https://developer.apple.com/app-store/search/)
+Selected title was accepted when saving the draft. App Review acceptance remains unverified. Selected title includes Apple's CarPlay mark; previously identified naming-guideline concern remains documented below. Earlier Tivzo and Vistuno collision checks do not establish availability of this selected name. No name guarantees immediate indexing or first place: Apple also considers downloads, ratings, reviews and relevance. [Apple search guidance](https://developer.apple.com/app-store/search/)
+
+## Store draft saved
+
+[App Store Connect version 1.0](https://appstoreconnect.apple.com/apps/6840588035/distribution/ios/version/inflight) now contains the selected title and 13 localizations: English (UK/US), German, French, Spanish (Spain/Mexico), Italian, Portuguese (Portugal), Dutch, Polish, Swedish, Arabic and Turkish. Names, subtitles, descriptions, promotional text, keywords, support/marketing links and privacy URLs were reloaded and verified. Bundle ID remains `com.erhan.harboriptv`. Primary category is Entertainment; secondary is Photo & Video. Copyright is 2026 Erhan Aksu.
+
+Latest keyword pass contains **75 refreshed/expanded observations** across 13 countries. [Refresh evidence](Docs/Research/2026-11-29/mobileaction-refresh.json) supplements the original 82 observations below. Metadata package and save status: [store metadata](Docs/AppStore/metadata.json).
+
+Requested links saved: [Privacy](https://nextgeniptvplayer.com/privacy), [Support](https://nextgeniptvplayer.com/support), [Marketing](https://nextgeniptvplayer.com/). [Terms](https://nextgeniptvplayer.com/terms) appears in every description; existing Apple standard EULA retained. Website privacy/terms currently identify **NextGen**, including services absent from EAZY. Their scope must explicitly cover EAZY and its actual processing before launch; saving links does not resolve that mismatch.
+
+Draft is **Prepare for Submission**, not review-ready: no build selected or screenshots uploaded; review contact/demo, age rating, content rights and App Privacy questionnaire remain incomplete. CarPlay receiver validation and legal-name acceptance remain release checks. No review submission, pricing changes or distribution changes made.
 
 ## Evidence and scope
 
@@ -22,7 +32,7 @@ Full observations and source URLs: [MobileAction keywords](Docs/Research/2026-11
 
 | Name | Finding | Decision |
 | --- | --- | --- |
-| **EAZY CarPlay - IPTV Player** | Explicit car-platform and IPTV purpose; 26 characters. Owner selected EAZY spelling and separator. | **Selected.** Name availability and review acceptance unverified. |
+| **EAZY CarPlay - IPTV Player** | Explicit car-platform and IPTV purpose; 26 characters. Owner selected EAZY spelling and separator. | **Selected and saved.** App Review acceptance unverified. |
 | **Tivzo** | Five letters, two syllables. Earlier four-storefront screening found no exact-name match; unrelated retail use exists. | Earlier proposal; superseded by owner selection. |
 | **Vistuno** | Seven letters and three syllables. Earlier screening found no exact-name app match in 12 storefronts. | Rejected for this brief: distinct, but too long and no obvious meaning. |
 | **Harbor** | Already project identity and registered draft, per [README](README.md). Another [Harbor media player](https://github.com/Harborofficial/Harbor) supports IPTV, and [IPTV Harbor](https://iptvharbor.com/) sells subscriptions. | Retain only if avoiding rename matters more than category confusion. “Harbor Player” alone hides IPTV purpose. |
@@ -31,11 +41,11 @@ Full observations and source URLs: [MobileAction keywords](Docs/Research/2026-11
 | **Parkora** | Existing [parking product](https://parkora.net/en); US search also returned Parkora parkour game. | Reject for this car-focused product. |
 | **Veylio / Rovela** | Existing [Veylio reading app](https://veylioapp.com/) and [Rovela app](https://apps.apple.com/us/app/rovela-life/id6838621551). | Reject avoidable app-name collisions. |
 
-Selected public title: **EAZY CarPlay - IPTV Player**. **EAZY** is selected brand spelling, pronounced “easy.” Preserve exact title across languages and localize subtitles and screenshots. Research documentation records this decision; app and store renaming are separate implementation tasks.
+Selected public title: **EAZY CarPlay - IPTV Player**. **EAZY** is selected brand spelling, pronounced “easy.” Preserve exact title across languages and localize subtitles and screenshots. App Store draft records this name; app display-name changes remain a separate implementation task.
 
 For new users searching category, selected title contains `IPTV`, `Player` and `CarPlay`. English subtitle adds Live TV, Xtream, M3U and Video without repeating title words. Memorability and search rank have not been measured for this title.
 
-Check exact selected name in App Store Connect before submission. Existing registered name is recorded as **Harbor Player**, app ID `6840588035`, in repository README; this research did not independently inspect private record.
+Existing app record `6840588035` was renamed from **Harbor Player** to **EAZY CarPlay - IPTV Player**. Bundle ID and SKU retained. Saved draft name is verified in App Store Connect.
 
 ## App Store players advertising CarPlay
 
@@ -167,19 +177,19 @@ Natural phrases retain internal spaces; commas have no surrounding spaces. No ne
 
 | Locale | Keyword field | UTF-8 bytes |
 | --- | --- | --- |
-| `en-US` | `m3u8,playlist,stream,channels,movies,series,hls` | 47 |
-| `en-GB` | `m3u8,playlist,stream,channels,films,series,hls` | 46 |
-| `es-MX` | `m3u8,vídeo,listas,canales,películas,series,hls` | 48 |
-| `de-DE` | `m3u8,fernsehen,video,sender,playlist,filme,serien,hls` | 53 |
-| `fr-FR` | `m3u8,vidéo,chaînes,liste,films,séries,hls` | 44 |
-| `es-ES` | `m3u8,vídeo,listas,canales,películas,series,hls` | 48 |
-| `it` | `m3u8,video,canali,playlist,film,serie,hls` | 41 |
-| `pt-PT` | `m3u8,vídeo,canais,listas,filmes,séries,hls` | 44 |
-| `nl-NL` | `m3u8,video,zenders,afspeellijst,films,series,hls` | 48 |
-| `pl` | `m3u8,wideo,kanały,lista,filmy,seriale,hls` | 42 |
-| `sv` | `m3u8,video,kanaler,spellista,filmer,serier,hls` | 46 |
-| `ar-SA` | `m3u8,مشغل,كار بلاي,إيزي,قنوات,فيديو` | 60 |
-| `tr` | `m3u8,video,kanal,liste,film,dizi,hls` | 36 |
+| `en-US` | `m3u8,playlist,streaming,channels,movies,series,hls,codes,online,television` | 74 |
+| `en-GB` | `m3u8,playlist,streaming,channels,films,movies,series,hls,codes,online,television` | 80 |
+| `es-MX` | `series,canales,películas,m3u8,vídeo,reproductor,listas,streaming,hls,codes,en línea` | 86 |
+| `de-DE` | `fernsehen,filme,serien,m3u8,streaming,sender,playlist,hls,codes,online,kanäle` | 78 |
+| `fr-FR` | `films,streaming,m3u8,chaînes,séries,lecteur,liste,vidéo,hls,codes,en ligne` | 77 |
+| `es-ES` | `series,canales,películas,m3u8,vídeo,reproductor,listas,streaming,hls,codes,en línea` | 86 |
+| `it` | `film,serie,streaming,m3u8,canali,lettore,playlist,video,hls,codes,online` | 72 |
+| `pt-PT` | `filmes,séries,m3u8,canais,vídeo,leitor,listas,streaming,hls,codes,online` | 74 |
+| `nl-NL` | `films,series,m3u8,zenders,video,speler,afspeellijst,streaming,hls,codes,online` | 78 |
+| `pl` | `filmy,seriale,m3u8,kanały,wideo,odtwarzacz,lista,streaming,hls,codes,online` | 76 |
+| `sv` | `filmer,serier,m3u8,kanaler,video,spelare,spellista,streaming,hls,codes,online` | 77 |
+| `ar-SA` | `كار بلاي,مشغل,قنوات,فيديو,أفلام,مسلسلات,m3u8,hls,إيزي` | 90 |
+| `tr` | `film,dizi,m3u8,kanal,video,oynatıcı,liste,streaming,hls,codes,online` | 70 |
 
 Arabic field includes **إيزي** as proposed EAZY pronunciation, **مشغل** for player intent and **كار بلاي** for Saudi search interest. M3U and Xtream appear in Arabic subtitle. Preview right-to-left layout before publishing. Metadata does not imply Arabic channels are included.
 

@@ -68,10 +68,12 @@ enum XtreamURLBuilder {
 }
 
 struct XtreamService: Sendable {
-    func load(_ connection: PlaylistConnection, kind: ContentKind) async throws -> PlaylistImport {
+    func load(_ connection: PlaylistConnection, kind: ContentKind,
+              progress: ImportProgressHandler? = nil) async throws -> PlaylistImport {
         let (authData, _) = try await RemoteLoader.fetch(XtreamURLBuilder.api(connection))
         let auth = try Self.object(authData)
         try Self.validateAuthentication(auth)
+        progress?(ImportProgress(stage: .downloading))
         let output = Self.liveOutput(connection: connection, auth: auth)
         let categoryAction: String, listAction: String
         switch kind {
@@ -88,6 +90,7 @@ struct XtreamService: Sendable {
         catch is CancellationError { throw CancellationError() }
         catch { rawCategories = []; warnings += 1 }
         try Task.checkCancellation()
+        progress?(ImportProgress(stage: .reading))
         return try Self.catalog(streams: streams, categories: rawCategories, connection: connection,
                                 kind: kind, output: output, warnings: warnings,
                                 carPlayHLS: Self.advertisesHLS(connection: connection, auth: auth))

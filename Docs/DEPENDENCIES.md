@@ -1,6 +1,8 @@
 # Dependency provenance
 
-Harbor is an independent app. The Xcode project depends only on the public `tylerjonesio/vlckit-spm` package, exactly **3.6.0**, revision `e932bbd488872fdb74f6654d28c2f291eae03daf`. `Package.resolved` is included. SwiftPM verifies binary SHA-256 `5da4747e001900bbb4153f58db2be4695096c9c2350aea00376ad67b39c053f6`.
+Harbor is an independent app. Playback uses the public `tylerjonesio/vlckit-spm` package, exactly **3.6.0**, revision `e932bbd488872fdb74f6654d28c2f291eae03daf`. `Package.resolved` is included. SwiftPM verifies binary SHA-256 `5da4747e001900bbb4153f58db2be4695096c9c2350aea00376ad67b39c053f6`.
+
+Subscriptions use the official [RevenueCat purchases-ios](https://github.com/RevenueCat/purchases-ios/tree/5.105.0) package, exactly **5.105.0**, revision `351a5a8d3105398993d33a6e2794392973f63fbd`, with the `RevenueCat` and `RevenueCatUI` products. These are MIT-licensed; `RevenueCat-LICENSE.txt` and attribution are bundled. SwiftPM includes the SDK privacy manifest. See [subscription configuration and validation](SUBSCRIPTIONS.md).
 
 The wrapper's [generation script](https://github.com/tylerjonesio/vlckit-spm/blob/3.6.0/generate.sh) identifies the upstream iOS artifact as `MobileVLCKit-3.6.0-c73b779f-dd8bfdba.tar.xz`. The resolved device slice is a **dynamic** MobileVLCKit framework, embedded and signed by Xcode. There are no library modifications. The package downloads roughly 779 MB and expands to about 2.1 GB because its release also contains other platforms. Keep the cache outside this checkout.
 
@@ -10,7 +12,7 @@ App-owned adaptations use read-only reference branch commit `05c4239f0aab540008c
 
 `XtreamService.swift` and `CategoryOrganizer.swift` adapt focused behavior from `XtreamURLBuilder.swift`, `XtreamAPIClient.swift`, `XtreamAPIModels.swift`, `XtreamLiveOutputResolver.swift`, `XtreamCategoryTransformer.swift`, `XtreamSeriesEpisodeTransformer.swift`, `M3UContentClassifier.swift`, and `M3UNormalizer.swift`. That includes base-path normalization, credential encoding, flexible numeric/string fields, explicit account-state rejection, output negotiation, provider category IDs/order/deduplication, and numeric episode ordering. Harbor keeps its own small models and services. No reference checkout is needed to build or run it.
 
-The reference's private KSPlayer/FFmpeg dependencies and localhost HLS bridge are not included. No provider accounts, signing profiles, cloud containers, App Groups, purchase services, or existing app data are bundled.
+The reference's private KSPlayer/FFmpeg dependencies and localhost HLS bridge are not included. No provider accounts, signing profiles, cloud containers, App Groups, or existing app data are bundled. RevenueCat uses this app's own project and public SDK keys; no reference-app purchase services or private keys are copied.
 
 The on-iPhone CarPlay compatibility prototype uses stream-output modules already present in this exact MobileVLCKit binary. Repackage uses the MPEG-TS muxer; Convert uses its x264/AAC transcoding path, bounded to 720p/30 fps at the configured output settings. The HLS segmenter and temporary HTTP delivery endpoint are new Harbor code. No FFmpegKit, server service, or additional binary package was added. Existing source/license/component provenance requirements above still apply to distribution. This is a development prototype; long-duration energy/thermal behavior and physical receiver delivery have not been accepted.
 

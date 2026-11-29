@@ -9,7 +9,7 @@
   "supportUrl": "https://nextgeniptvplayer.com/support",
   "marketingUrl": "https://nextgeniptvplayer.com/",
   "copyright": "2026 Erhan Aksu",
-  "status": "Prepared draft; save receipts tracked separately",
+  "status": "Saved to App Store Connect version 1.0 draft; reloaded and all 13 localizations verified; not submitted for review",
   "legalScopeIssue": "Website policies currently identify NextGen and do not explicitly name EAZY. Owner must update scope before launch. Standard Apple EULA remains unchanged.",
   "locales": [
     {
@@ -220,5 +220,34 @@
       "descriptionCharacters": 1139,
       "promotionalTextCharacters": 145
     }
-  ]
+  ],
+  "verification": {
+    "date": "2026-11-29",
+    "appInformationLocales": 13,
+    "versionLocales": 13,
+    "privacyUrlLocales": 13,
+    "fieldsVerifiedAfterReload": [
+      "name",
+      "subtitle",
+      "description",
+      "promotionalText",
+      "keywords",
+      "supportUrl",
+      "marketingUrl",
+      "privacyUrl"
+    ],
+    "bundleIdPreserved": true,
+    "copyrightVerified": true,
+    "appStoreStatus": "Prepare for Submission",
+    "submitted": false,
+    "primaryCategory": "Entertainment",
+    "secondaryCategory": "Photo & Video",
+    "privacyQuestionnaire": "Not completed",
+    "ageRatings": "Not completed",
+    "contentRights": "Not completed",
+    "build": "Not selected",
+    "screenshots": "Not uploaded",
+    "reviewContact": "Not completed",
+    "standardAppleEula": "Existing standard agreement retained; website terms linked in every description"
+  }
 }

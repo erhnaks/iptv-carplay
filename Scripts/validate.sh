@@ -10,6 +10,8 @@ if build == repo or repo in build.parents:
 PY
 mkdir -p "$build_root"
 cd "$repo_root"
+python3 Scripts/check-setup-localization.py
+python3 Scripts/check-billing-configuration.py
 simulator_id="${HARBOR_SIMULATOR_ID:-$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for group in json.load(sys.stdin)["devices"].values() for d in group if d["name"] == "iPhone 18 Pro"))')}"
 if ! xcrun simctl list devices booted | rg -q "$simulator_id"; then
     xcrun simctl boot "$simulator_id"
@@ -36,5 +38,8 @@ xcodebuild -project Harbor.xcodeproj -scheme Harbor -configuration Debug \
     -only-testing:HarborUITests/HarborUITests/testDetectedXtreamChoiceAndOriginalM3U \
     -only-testing:HarborUITests/HarborUITests/testDetectedXtreamAndFailureFallback \
     -only-testing:HarborUITests/HarborUITests/testLargeLibraryCategoryAndSearch \
-    -only-testing:HarborUITests/HarborUITests/testEnglishFallbackScreens \
+    -only-testing:HarborUITests/HarborUITests/testLocalizedConnectionForms \
+    -only-testing:HarborUITests/HarborUITests/testImportProgressCancelRetryAndRestart \
+    -only-testing:HarborUITests/HarborUITests/testFreshInstallShowsFormAndKeepsSavedConnection \
+    -only-testing:HarborUITests/HarborUITests/testSettingsManagementAndAppearancePersistence \
     -parallel-testing-enabled NO test

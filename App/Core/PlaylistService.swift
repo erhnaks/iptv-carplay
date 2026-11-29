@@ -23,9 +23,22 @@ struct Channel: Identifiable, Equatable, Sendable {
 struct PlaylistConnection: Codable, Equatable, Sendable {
     let url: URL
     var xtream: XtreamLogin? = nil
+    var name: String? = nil
     var displayName: String { url.host ?? "" }
+    var playlistName: String { name ?? displayName }
     var isXtream: Bool { xtream != nil }
 }
+
+struct ImportProgress: Sendable {
+    enum Stage: Int, CaseIterable, Sendable {
+        case connecting, downloading, reading, organizing, saving, complete
+    }
+    var stage: Stage
+    var receivedBytes: Int64 = 0
+    var expectedBytes: Int64? = nil
+}
+
+typealias ImportProgressHandler = @Sendable (ImportProgress) -> Void
 
 enum PlaylistError: Error, Equatable {
     case invalidURL, network, invalidEncoding, noChannels, hlsManifest
@@ -48,12 +61,16 @@ actor PlaylistService {
         return PlaylistConnection(url: url)
     }
 
-    func load(_ connection: PlaylistConnection, kind: ContentKind = .live) async throws -> PlaylistImport {
-        if connection.isXtream { return try await XtreamService().load(connection, kind: kind) }
+    func load(_ connection: PlaylistConnection, kind: ContentKind = .live,
+              progress: ImportProgressHandler? = nil) async throws -> PlaylistImport {
+        progress?(ImportProgress(stage: .connecting))
+        if connection.isXtream { return try await XtreamService().load(connection, kind: kind, progress: progress) }
         // Use the reference parser's file/entry API. The download stays on disk;
         // no full playlist Data/String/entry-array copies and no import size caps.
-        return try await RemoteLoader.withFile(connection.url) { file, baseURL in
-            try Self.parse(contentsOf: file, baseURL: baseURL)
+        progress?(ImportProgress(stage: .downloading))
+        return try await RemoteLoader.withFile(connection.url, progress: progress) { file, baseURL in
+            progress?(ImportProgress(stage: .reading))
+            return try Self.parse(contentsOf: file, baseURL: baseURL)
         }
     }
 
@@ -107,7 +124,8 @@ enum RemoteLoader {
         }
     }
 
-    static func withFile<Result: Sendable>(_ url: URL, process: (URL, URL) throws -> Result) async throws -> Result {
+    static func withFile<Result: Sendable>(_ url: URL, progress: ImportProgressHandler? = nil,
+                                           process: (URL, URL) throws -> Result) async throws -> Result {
         let config = URLSessionConfiguration.ephemeral
         config.httpCookieStorage = nil
         config.urlCredentialStorage = nil
@@ -116,7 +134,7 @@ enum RemoteLoader {
         var request = URLRequest(url: url)
         request.setValue("application/json, application/x-mpegURL, audio/x-mpegurl, text/plain", forHTTPHeaderField: "Accept")
         do {
-            let (file, response) = try await session.download(for: request, delegate: NetworkDelegate())
+            let (file, response) = try await session.download(for: request, delegate: NetworkDelegate(progress: progress))
             defer { try? FileManager.default.removeItem(at: file) }
             try Task.checkCancellation()
             if let http = response as? HTTPURLResponse, [401, 403].contains(http.statusCode) { throw PlaylistError.authentication }
@@ -133,7 +151,15 @@ enum RemoteLoader {
     }
 }
 
-private final class NetworkDelegate: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
+private final class NetworkDelegate: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
+    private let progress: ImportProgressHandler?
+    init(progress: ImportProgressHandler?) { self.progress = progress }
+    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {}
+    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask,
+                    didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
+        progress?(ImportProgress(stage: .downloading, receivedBytes: totalBytesWritten,
+                                 expectedBytes: totalBytesExpectedToWrite > 0 ? totalBytesExpectedToWrite : nil))
+    }
     func urlSession(_ session: URLSession, task: URLSessionTask,
                     willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,
                     completionHandler: @escaping (URLRequest?) -> Void) {

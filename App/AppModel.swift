@@ -8,6 +8,9 @@ final class AppModel: ObservableObject {
     @Published private(set) var categories: [LibraryCategory] = []
     @Published private(set) var selectedKind: ContentKind = .live
     @Published private(set) var loading = false
+    @Published private(set) var importProgress = ImportProgress(stage: .connecting)
+    @Published private(set) var startupResolved = false
+    @Published private(set) var needsPlaylistSetup = true
     @Published private(set) var warningCount = 0
     @Published private(set) var libraryRevision = 0
     @Published private(set) var connectionRevision = 0
@@ -27,8 +30,10 @@ final class AppModel: ObservableObject {
         started = true
         do {
             connection = try store.load()
+            needsPlaylistSetup = connection == nil || !UserDefaults.standard.bool(forKey: "playlistSetup.completed")
             if let connection { fetch(connection, persist: false) }
         } catch { errorMessage = String(localized: "The saved connection couldn't be read or updated on this device.") }
+        startupResolved = true
     }
 
     func connect(_ input: String) {
@@ -88,6 +93,7 @@ final class AppModel: ObservableObject {
         selectedKind = .live
         cache = [:]; m3uCatalog = [:]; section = nil; libraryRevision += 1
         warningCount = 0
+        needsPlaylistSetup = true
     }
 
     private func fetch(_ candidate: PlaylistConnection, persist: Bool, kind: ContentKind = .live) {
@@ -95,12 +101,22 @@ final class AppModel: ObservableObject {
         let id = UUID()
         requestID = id
         loading = true
+        importProgress = ImportProgress(stage: .connecting)
         errorMessage = nil
         task = Task { [weak self] in
             guard let self else { return }
             defer { if requestID == id { loading = false; task = nil } }
             do {
-                let result = try await service.load(candidate, kind: kind)
+                let result = try await service.load(candidate, kind: kind) { [weak self] update in
+                    Task { @MainActor [weak self] in
+                        guard let self, self.requestID == id, self.loading,
+                              update.stage.rawValue >= self.importProgress.stage.rawValue else { return }
+                        if update.stage == self.importProgress.stage,
+                           update.receivedBytes < self.importProgress.receivedBytes { return }
+                        self.importProgress = update
+                    }
+                }
+                importProgress = ImportProgress(stage: .organizing)
                 let preparation = Task.detached(priority: .userInitiated) {
                     try LibraryCatalog.prepare(result, xtream: candidate.isXtream)
                 }
@@ -108,7 +124,12 @@ final class AppModel: ObservableObject {
                     try await preparation.value
                 } onCancel: { preparation.cancel() }
                 guard !Task.isCancelled, requestID == id else { return }
-                if persist { try store.save(candidate); connectionRevision += 1 }
+                importProgress = ImportProgress(stage: .saving)
+                if persist {
+                    try store.save(candidate)
+                    UserDefaults.standard.set(true, forKey: "playlistSetup.completed")
+                    connectionRevision += 1
+                }
                 playback.stop(reason: "catalogLoaded")
                 if candidate != connection { cache = [:]; m3uCatalog = [:] }
                 connection = candidate
@@ -116,6 +137,8 @@ final class AppModel: ObservableObject {
                 if candidate.isXtream { cache[kind] = prepared[kind] } else { m3uCatalog = prepared }
                 warningCount = result.warningCount
                 if let section = prepared[kind] { apply(section) }
+                importProgress = ImportProgress(stage: .complete)
+                if persist { needsPlaylistSetup = false }
             } catch is CancellationError {
             } catch {
                 guard requestID == id else { return }

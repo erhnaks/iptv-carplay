@@ -14,3 +14,7 @@ You have the rights granted by the LGPL, including modification and reverse engi
 
 The public HLS diagnostic is Apple's BipBop streaming example. Harbor references it remotely and does not redistribute the media:
 https://developer.apple.com/streaming/examples/
+
+RevenueCat and RevenueCatUI 5.105.0, Copyright RevenueCat Inc.
+Licensed under the MIT License, included in RevenueCat-LICENSE.txt.
+Source: https://github.com/RevenueCat/purchases-ios/tree/5.105.0

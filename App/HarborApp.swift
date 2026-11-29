@@ -6,6 +6,7 @@ struct HarborApp: App {
     var body: some Scene {
         WindowGroup {
             LibraryView(model: model)
+                .modifier(SubscriptionPresentation(model: model))
                 .task {
                     #if DEBUG
                     if let raw = ProcessInfo.processInfo.environment["HARBOR_BRIDGE_PREFLIGHT_URL"],

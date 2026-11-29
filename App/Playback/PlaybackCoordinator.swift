@@ -1,4 +1,5 @@
 import AVKit
+import Combine
 import MediaPlayer
 import SwiftUI
 
@@ -23,10 +24,16 @@ final class PlaybackCoordinator: ObservableObject {
     private var engine: (any PlaybackEngine)?
     private var remoteTargets: [(MPRemoteCommand, Any)] = []
     private var notifications: [NSObjectProtocol] = []
+    private var subscriptionObservation: AnyCancellable?
+    private var subscriptionRefresh: Task<Void, Never>?
     var onChange: (() -> Void)?
 
     init() {
         compatibility = CompatibilityPlaybackEngine(output: native)
+        subscriptionObservation = SubscriptionStore.shared.$hasPro.removeDuplicates().sink { [weak self] active in
+            guard !active, self?.engine != nil else { return }
+            self?.stop(reason: "subscriptionExpired")
+        }
         vlc.onChange = { [weak self] in self?.update() }
         compatibility.onChange = { [weak self] in self?.update() }
         native.onChange = { [weak self] in
@@ -54,6 +61,7 @@ final class PlaybackCoordinator: ObservableObject {
 
     func play(url: URL, title: String, using kind: Engine, destination: Destination = .phone,
               preferredNativeURL: URL? = nil) {
+        guard authorizePlayback(showPaywall: destination == .phone) else { return }
         guard destination != .car || (carConnected && carSupportsVideo) else { return }
         let requestedAt = ProcessInfo.processInfo.systemUptime
         playbackTrace("play engine=\(kind) destination=\(destination) connected=\(carConnected) video=\(carSupportsVideo) publicSample=\(url == DiagnosticSample.url)")
@@ -82,14 +90,33 @@ final class PlaybackCoordinator: ObservableObject {
         compatibility.startupRequestedAt = kind == .compatibility ? requestedAt : nil
         engine?.play(url)
         presented = true
+        subscriptionRefresh = Task {
+            // Refresh during long sessions too, including background CarPlay playback.
+            while !Task.isCancelled {
+                do { try await Task.sleep(for: .seconds(300)) }
+                catch { return }
+                await SubscriptionStore.shared.refreshAccess()
+            }
+        }
     }
 
     func toggle() {
         if state == .playing || state == .opening { engine?.pause() }
-        else { engine?.resume() }
+        else if authorizePlayback(showPaywall: destination == .phone) { engine?.resume() }
+    }
+
+    private func authorizePlayback(showPaywall: Bool) -> Bool {
+        guard SubscriptionStore.shared.canPlay else {
+            if engine != nil { stop(reason: "subscriptionRequired") }
+            if showPaywall { SubscriptionStore.shared.paywallRequested = true }
+            return false
+        }
+        return true
     }
 
     func stop(reason: String = "user") {
+        subscriptionRefresh?.cancel()
+        subscriptionRefresh = nil
         playbackTrace("stop reason=\(reason) engine=\(engineKind) destination=\(destination)")
         let previous = engine
         engine = nil
@@ -127,7 +154,9 @@ final class PlaybackCoordinator: ObservableObject {
             let target = command.addTarget { [weak self] _ in
                 Task { @MainActor in
                     guard let self else { return }
-                    if command === commands.playCommand { self.engine?.resume() }
+                    if command === commands.playCommand {
+                        if self.authorizePlayback(showPaywall: false) { self.engine?.resume() }
+                    }
                     else if command === commands.pauseCommand { self.engine?.pause() }
                     else if command === commands.stopCommand { self.stop(reason: "remoteStop") }
                     else { self.toggle() }

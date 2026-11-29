@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Check connection form and settings translations and format arguments without third-party packages."""
+from collections import Counter
+from pathlib import Path
+import json
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parent.parent
+LANGUAGES = ('en', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'tr', 'ar')
+
+def catalog(language):
+    path = ROOT / 'App' / 'Resources' / f'{language}.lproj' / 'Localizable.strings'
+    return json.loads(subprocess.check_output(['plutil', '-convert', 'json', '-o', '-', str(path)]))
+
+english = catalog('en')
+source = '\n'.join((ROOT / path).read_text() for path in ('App/SetupView.swift', 'App/AppModel.swift'))
+library = (ROOT / 'App/LibraryView.swift').read_text()
+source += library[library.index('private enum AppAppearance:'):library.index('struct LibraryView:')]
+source += library[library.index('private struct SettingsView:'):library.index('private struct SeriesView:')]
+literals = set(re.findall(r'"((?:[^"\\]|\\.)*)"', source))
+required = literals.intersection(english)
+format_pattern = re.compile(r'%(?:\d+\$)?(?:\.\d+)?[@dfu]')
+for language in LANGUAGES:
+    translated = catalog(language)
+    missing = required.difference(translated)
+    assert not missing, f'{language}: missing {sorted(missing)}'
+    for key in required:
+        assert translated[key].strip(), f'{language}: empty {key}'
+        assert Counter(format_pattern.findall(key)) == Counter(format_pattern.findall(translated[key])), f'{language}: format mismatch in {key}'
+print(f'Playlist setup/settings: {len(required)} strings checked across {len(LANGUAGES)} languages; placeholders match.')

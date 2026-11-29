@@ -23,11 +23,29 @@ enum HarborStyle {
     static let card = Color(uiColor: .secondarySystemGroupedBackground)
 }
 
+private enum AppAppearance: String, CaseIterable {
+    case system, light, dark
+    var title: String {
+        switch self {
+        case .system: String(localized: "System")
+        case .light: String(localized: "Light")
+        case .dark: String(localized: "Dark")
+        }
+    }
+    var colorScheme: ColorScheme? {
+        switch self {
+        case .system: nil
+        case .light: .light
+        case .dark: .dark
+        }
+    }
+}
+
 private enum LibraryTab: String, CaseIterable {
-    case live, movie, series, connection
+    case live, movie, series, settings
     var kind: ContentKind? { ContentKind(rawValue: rawValue) }
-    var title: String { kind?.title ?? String(localized: "Connection") }
-    var symbol: String { kind?.symbol ?? "person.crop.circle" }
+    var title: String { kind?.title ?? String(localized: "Settings") }
+    var symbol: String { kind?.symbol ?? "gearshape" }
 }
 
 struct LibraryView: View {
@@ -35,37 +53,24 @@ struct LibraryView: View {
     @State private var tab = LibraryTab.live
     @State private var adding = false
     @State private var diagnostics = false
+    @AppStorage("settings.appearance") private var appearance = AppAppearance.system
     @Environment(\.scenePhase) private var phase
 
     var body: some View {
         Group {
-            if model.connection == nil {
-                NavigationStack {
-                    WelcomeView { adding = true }
-                        .toolbar {
-                            ToolbarItem(placement: .topBarTrailing) {
-                                Button("Help and playback checks", systemImage: "questionmark.circle") { diagnostics = true }
-                                    .labelStyle(.iconOnly)
-                            }
-                        }
-                }
+            if !model.startupResolved {
+                ProgressView()
+            } else if model.needsPlaylistSetup || model.connection == nil {
+                AddPlaylistView(model: model, canCancel: false)
             } else {
                 TabView(selection: $tab) {
                     ForEach(LibraryTab.allCases, id: \.self) { item in
                         NavigationStack {
-                            if item == .connection {
-                                ConnectionView(model: model, adding: $adding, diagnostics: $diagnostics)
+                            if item == .settings {
+                                SettingsView(model: model, adding: $adding, diagnostics: $diagnostics)
                             } else if item == tab {
                                 LibraryBrowser(model: model)
-                                    .toolbar {
-                                        ToolbarItem(placement: .topBarTrailing) {
-                                            Menu {
-                                                Button("Add playlist", systemImage: "plus") { adding = true }
-                                                Button("Refresh playlist", systemImage: "arrow.clockwise") { model.refresh() }
-                                            } label: { Image(systemName: "ellipsis.circle") }
-                                            .accessibilityLabel("Playlist options")
-                                        }
-                                    }
+
                             }
                         }
                         .tabItem { Label(item.title, systemImage: item.symbol) }
@@ -78,9 +83,10 @@ struct LibraryView: View {
             }
         }
         .tint(HarborStyle.accent)
+        .preferredColorScheme(appearance.colorScheme)
         .sheet(isPresented: $adding) { AddPlaylistView(model: model) }
         .sheet(isPresented: $diagnostics) { DiagnosticsView(playback: model.playback) }
-        .alert("Couldn't continue", isPresented: Binding(get: { model.errorMessage != nil && !adding }, set: { if !$0 && !adding { model.errorMessage = nil } })) {
+        .alert("Couldn't continue", isPresented: Binding(get: { model.errorMessage != nil && !adding && !model.needsPlaylistSetup }, set: { if !$0 && !adding { model.errorMessage = nil } })) {
             Button("OK", role: .cancel) { model.errorMessage = nil }
         } message: { Text(verbatim: model.errorMessage ?? "") }
         .onChange(of: model.connection) { _, _ in tab = .live }
@@ -88,67 +94,6 @@ struct LibraryView: View {
         .modifier(PlayerPresentation(playback: model.playback))
         .onChange(of: phase) { _, value in
             if value == .background { model.playback.phoneBackgrounded() }
-        }
-    }
-}
-
-private struct WelcomeView: View {
-    let add: () -> Void
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 30) {
-                VStack(alignment: .leading, spacing: 22) {
-                    Image(systemName: "play.rectangle.on.rectangle.fill")
-                        .font(.system(size: 40, weight: .light))
-                        .foregroundStyle(.secondary)
-                        .padding(18).background(HarborStyle.canvas, in: RoundedRectangle(cornerRadius: 24))
-                        .accessibilityHidden(true)
-                    Text("Harbor").font(.system(.title3, design: .rounded, weight: .semibold)).foregroundStyle(.secondary)
-                    Text("Your TV.\nA calmer place.").font(.system(.largeTitle, design: .rounded, weight: .bold))
-                        .foregroundStyle(.primary).fixedSize(horizontal: false, vertical: true)
-                    Text("Live channels, movies, and series. Your library, beautifully within reach.").font(.body).foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    HStack(spacing: 16) {
-                        Label("Live TV", systemImage: "play.tv")
-                        Label("Movies", systemImage: "film")
-                        Label("Series", systemImage: "rectangle.stack")
-                    }.font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(28).frame(maxWidth: .infinity, alignment: .leading)
-                .background(HarborStyle.card, in: RoundedRectangle(cornerRadius: 30))
-                VStack(alignment: .leading, spacing: 20) {
-                    Text("Set up in a moment").font(.title2.bold())
-                    SetupFeature(symbol: "link", title: "Bring your own source", detail: "Paste a playlist link or sign in with Xtream.")
-                    SetupFeature(symbol: "square.grid.2x2", title: "Find your next watch", detail: "Browse clear categories and search your library.")
-                    SetupFeature(symbol: "lock.shield", title: "Saved on your iPhone", detail: "Your connection stays with you, on this device.")
-                }.padding(.horizontal, 8)
-                Text("Harbor is a player. A playlist or provider account is required; no content is included.").font(.footnote).foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity).multilineTextAlignment(.center)
-            }.padding(22).frame(maxWidth: 600).frame(maxWidth: .infinity)
-        }.background(HarborStyle.canvas).toolbar(.hidden, for: .navigationBar)
-            .safeAreaInset(edge: .bottom) {
-                Button(action: add) {
-                    HStack { Text("Add playlist"); Spacer(); Image(systemName: "arrow.right") }
-                        .font(.headline).padding(.vertical, 10)
-                }.buttonStyle(.borderedProminent).controlSize(.large)
-                    .accessibilityIdentifier("addPlaylist")
-                    .padding(.horizontal, 22).padding(.vertical, 12)
-                    .background(.regularMaterial)
-            }
-    }
-}
-
-private struct SetupFeature: View {
-    let symbol: String
-    let title: LocalizedStringKey
-    let detail: LocalizedStringKey
-    var body: some View {
-        HStack(alignment: .top, spacing: 15) {
-            Image(systemName: symbol).font(.title3).foregroundStyle(.secondary).frame(width: 28).padding(.top, 3)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(.subheadline.weight(.semibold))
-                Text(detail).font(.subheadline).foregroundStyle(.secondary)
-            }
         }
     }
 }
@@ -182,7 +127,7 @@ private struct LibraryBrowser: View {
             Section {
                 VStack(alignment: .leading, spacing: 15) {
                     HStack {
-                        Label(model.connection?.displayName ?? "", systemImage: "link")
+                        Label(model.connection?.playlistName ?? "", systemImage: "link")
                             .lineLimit(1).font(.subheadline).foregroundStyle(.secondary)
                         Spacer()
                         Text(model.connection?.isXtream == true ? "Xtream" : "M3U")
@@ -348,49 +293,83 @@ private struct CategoryPicker: View {
     }
 }
 
-private struct ConnectionView: View {
+private struct SettingsView: View {
     @ObservedObject var model: AppModel
     @Binding var adding: Bool
     @Binding var diagnostics: Bool
     @State private var removing = false
     @State private var upgrade = false
+    @AppStorage("settings.appearance") private var appearance = AppAppearance.system
+    @Environment(\.openURL) private var openURL
+
+    private var appVersion: String {
+        let info = Bundle.main.infoDictionary ?? [:]
+        let version = info["CFBundleShortVersionString"] as? String ?? "—"
+        let build = info["CFBundleVersion"] as? String ?? "—"
+        return "\(version) (\(build))"
+    }
+
     var body: some View {
         List {
             Section {
                 VStack(alignment: .leading, spacing: 12) {
                     Label("Connection saved", systemImage: "checkmark.shield.fill").foregroundStyle(.secondary).font(.subheadline.weight(.semibold))
-                    Text(verbatim: model.connection?.displayName ?? "").font(.title2.bold()).textSelection(.enabled)
+                    Text(verbatim: model.connection?.playlistName ?? "").font(.title2.bold()).textSelection(.enabled)
                     Text(model.connection?.isXtream == true ? "Xtream account · stored on this iPhone" : "M3U playlist · stored on this iPhone")
                         .font(.subheadline).foregroundStyle(.secondary)
-                }.padding(.vertical, 10)
-            }
-            Section {
-                Button("Refresh playlist", systemImage: "arrow.clockwise") { model.refresh() }.disabled(model.loading)
-                Button("Change connection", systemImage: "arrow.triangle.2.circlepath") { adding = true }
+                }.padding(.vertical, 6)
+                Button("Add playlist", systemImage: "plus") { adding = true }
+                    .accessibilityIdentifier("settingsAddPlaylist")
+                Button("Refresh playlist", systemImage: "arrow.clockwise") { model.refresh() }
+                    .disabled(model.loading).accessibilityIdentifier("refreshPlaylist")
                 if let connection = model.connection, !connection.isXtream,
                    let suggestion = try? PlaylistInput(connection.url.absoluteString), suggestion.suggestedXtream != nil {
                     Button("Use Xtream", systemImage: "sparkles") { upgrade = true }
                 }
-            } footer: { Text("Your current connection stays saved until a new one connects successfully.") }
+            } header: { Text("Playlist") }
+            footer: { Text("Your current connection stays saved until a new one connects successfully.") }
             if model.loading { Section { HStack { ProgressView(); Text("Loading playlist…"); Spacer(); Button("Cancel") { model.cancelImport() } } } }
+            SubscriptionSection()
             Section {
-                Label("Saved on your iPhone", systemImage: "lock.shield")
-                Text("Your connection and credentials stay in this app's Keychain on this device. They aren't synced. Use a source you're allowed to access.").font(.footnote).foregroundStyle(.secondary)
+                Picker(selection: $appearance) {
+                    ForEach(AppAppearance.allCases, id: \.self) { option in
+                        Text(verbatim: option.title).tag(option)
+                    }
+                } label: { Label("Appearance", systemImage: "circle.lefthalf.filled") }
+                .pickerStyle(.navigationLink).accessibilityIdentifier("appearanceSetting")
+
+                Button {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                } label: { Label("App language", systemImage: "globe") }
+                    .accessibilityIdentifier("appLanguageSetting")
                 Button("Playback checks", systemImage: "slider.horizontal.3") { diagnostics = true }
                     .accessibilityIdentifier("diagnostics")
-            }
+            } header: { Text("General") }
+            footer: { Text("Change the app language in iPhone Settings.") }
+
+            Section {
+                LabeledContent("Version", value: appVersion).accessibilityIdentifier("appVersion")
+                Text("IPTV player. Content is supplied by your provider.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                Label("Connection details are stored securely in this iPhone’s Keychain.", systemImage: "lock.shield")
+                    .font(.footnote).foregroundStyle(.secondary)
+            } header: { Text("About") }
             Section {
                 Button("Remove playlist", systemImage: "trash", role: .destructive) { removing = true }
+                    .tint(.red)
             }
         }
-        .navigationTitle("Connection")
+        .navigationTitle("Settings")
         .confirmationDialog("Remove this saved connection?", isPresented: $removing, titleVisibility: .visible) {
             Button("Remove playlist", role: .destructive) { model.removeConnection() }
         }
         .alert("Use Xtream instead?", isPresented: $upgrade) {
             Button("Use Xtream") {
                 if let connection = model.connection,
-                   let suggested = try? PlaylistInput(connection.url.absoluteString).suggestedXtream { model.connect(suggested) }
+                   var suggested = try? PlaylistInput(connection.url.absoluteString).suggestedXtream {
+                    suggested.name = connection.name
+                    model.connect(suggested)
+                }
             }
             Button("Cancel", role: .cancel) {}
         } message: { Text("This link contains Xtream sign-in details. Xtream can provide separate live, movie, and series libraries with provider categories and episode lists. Your provider must support its API. You can keep the original M3U playlist instead.") }

@@ -43,6 +43,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
             self?.reportFailure()
         }
         model.start()
+        Task { await SubscriptionStore.shared.refreshAccess() }
         rebuild()
     }
 
@@ -145,6 +146,16 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         item.handler = { [weak self] _, completion in
             defer { completion() }
             guard let self, self.configuration?.supportsVideoPlayback == true else { return }
+            guard SubscriptionStore.shared.canPlay else {
+                let alert = CPAlertTemplate(titleVariants: [subscriptionText("EAZY Pro is required for playback. Open the iPhone app when safely parked to subscribe or restore purchases.")], actions: [
+                    CPAlertAction(title: String(localized: "OK"), style: .default) { [weak self] _ in
+                        self?.controller?.dismissTemplate(animated: true, completion: nil)
+                    }
+                ])
+                self.controller?.presentTemplate(alert, animated: true, completion: nil)
+                Task { await SubscriptionStore.shared.refreshAccess() }
+                return
+            }
             switch self.preparation {
             case .automatic: self.model.playback.compatibility.mode = .automatic
             case .audioOnly: self.model.playback.compatibility.mode = .audioOnly
