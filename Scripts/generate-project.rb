@@ -31,11 +31,13 @@ app.build_configurations.each do |config|
     'MARKETING_VERSION' => '0.1.0',
     'CURRENT_PROJECT_VERSION' => '1',
     'SWIFT_EMIT_LOC_STRINGS' => 'NO',
+    'SWIFT_OBJC_BRIDGING_HEADER' => 'App/Harbor-Bridging-Header.h',
     'ENABLE_USER_SCRIPT_SANDBOXING' => 'YES',
     'SUPPORTS_MACCATALYST' => 'NO',
     'SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD' => 'NO',
     'LD_RUNPATH_SEARCH_PATHS' => '$(inherited) @executable_path/Frameworks',
-    'CLANG_ENABLE_MODULES' => 'YES'
+    'CLANG_ENABLE_MODULES' => 'YES',
+    'CLANG_ENABLE_OBJC_ARC' => 'YES'
   })
 end
 app.build_configurations.find { |c| c.name == 'CarPlay' }.build_settings['CODE_SIGN_ENTITLEMENTS'] = 'App/HarborCarPlay.entitlements'
@@ -54,7 +56,7 @@ tests.build_configurations.each do |config|
 end
 
 sources = project.main_group.new_group('App', 'App')
-Dir.glob(File.join(root, 'App/**/*.swift')).sort.each do |path|
+Dir.glob(File.join(root, 'App/**/*.{swift,m}')).sort.each do |path|
   app.add_file_references([sources.new_file(path.delete_prefix(root + '/App/'))])
 end
 resources = sources.new_group('Resources', 'Resources')

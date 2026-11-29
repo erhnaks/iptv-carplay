@@ -9,6 +9,9 @@ final class AppModel: ObservableObject {
     @Published private(set) var selectedKind: ContentKind = .live
     @Published private(set) var loading = false
     @Published private(set) var warningCount = 0
+    @Published private(set) var libraryRevision = 0
+    @Published private(set) var connectionRevision = 0
+    private(set) var section: LibrarySection?
     @Published var errorMessage: String?
     let playback = PlaybackCoordinator()
     private let store = ConnectionStore()
@@ -16,8 +19,8 @@ final class AppModel: ObservableObject {
     private var started = false
     private var requestID = UUID()
     private var task: Task<Void, Never>?
-    private var cache: [ContentKind: PlaylistImport] = [:]
-    private var m3uCatalog: PlaylistImport?
+    private var cache: [ContentKind: LibrarySection] = [:]
+    private var m3uCatalog: [ContentKind: LibrarySection] = [:]
 
     func start() {
         guard !started else { return }
@@ -25,12 +28,12 @@ final class AppModel: ObservableObject {
         do {
             connection = try store.load()
             if let connection { fetch(connection, persist: false) }
-        } catch { errorMessage = String(localized: "storage.error") }
+        } catch { errorMessage = String(localized: "The saved connection couldn't be read or updated on this device.") }
     }
 
     func connect(_ input: String) {
         do { fetch(try PlaylistService.connection(from: input), persist: true, kind: .live) }
-        catch { errorMessage = String(localized: "playlist.invalidURL") }
+        catch { errorMessage = String(localized: "Enter a complete HTTP or HTTPS address.") }
     }
 
     func connectXtream(server: String, username: String, password: String) {
@@ -38,12 +41,16 @@ final class AppModel: ObservableObject {
         catch { errorMessage = Self.message(for: error) }
     }
 
+    func connect(_ candidate: PlaylistConnection) {
+        fetch(candidate, persist: true, kind: .live)
+    }
+
     func selectKind(_ kind: ContentKind) {
         guard selectedKind != kind, let connection else { return }
         cancelImport()
         selectedKind = kind
-        channels = []; categories = []; warningCount = 0; errorMessage = nil
-        if let snapshot = connection.isXtream ? cache[kind] : m3uCatalog { apply(snapshot, kind: kind) }
+        channels = []; categories = []; section = nil; libraryRevision += 1; errorMessage = nil
+        if let snapshot = connection.isXtream ? cache[kind] : m3uCatalog[kind] { apply(snapshot) }
         else { fetch(connection, persist: false, kind: kind) }
     }
 
@@ -55,6 +62,11 @@ final class AppModel: ObservableObject {
         if let connection { fetch(connection, persist: false, kind: selectedKind) }
     }
 
+    func refreshAndWait() async {
+        refresh()
+        await task?.value
+    }
+
     func cancelImport() {
         requestID = UUID()
         task?.cancel()
@@ -63,15 +75,18 @@ final class AppModel: ObservableObject {
     }
 
     func removeConnection() {
+        #if DEBUG
+        DebugBridgeSource.clear()
+        #endif
         do { try store.remove() }
-        catch { errorMessage = String(localized: "storage.error"); return }
+        catch { errorMessage = String(localized: "The saved connection couldn't be read or updated on this device."); return }
         cancelImport()
         playback.stop()
         connection = nil
         channels = []
         categories = []
         selectedKind = .live
-        cache = [:]; m3uCatalog = nil
+        cache = [:]; m3uCatalog = [:]; section = nil; libraryRevision += 1
         warningCount = 0
     }
 
@@ -86,14 +101,21 @@ final class AppModel: ObservableObject {
             defer { if requestID == id { loading = false; task = nil } }
             do {
                 let result = try await service.load(candidate, kind: kind)
+                let preparation = Task.detached(priority: .userInitiated) {
+                    try LibraryCatalog.prepare(result, xtream: candidate.isXtream)
+                }
+                let prepared = try await withTaskCancellationHandler {
+                    try await preparation.value
+                } onCancel: { preparation.cancel() }
                 guard !Task.isCancelled, requestID == id else { return }
-                if persist { try store.save(candidate) }
-                playback.stop()
-                if candidate != connection { cache = [:]; m3uCatalog = nil }
+                if persist { try store.save(candidate); connectionRevision += 1 }
+                playback.stop(reason: "catalogLoaded")
+                if candidate != connection { cache = [:]; m3uCatalog = [:] }
                 connection = candidate
                 selectedKind = kind
-                if candidate.isXtream { cache[kind] = result } else { m3uCatalog = result }
-                apply(result, kind: kind)
+                if candidate.isXtream { cache[kind] = prepared[kind] } else { m3uCatalog = prepared }
+                warningCount = result.warningCount
+                if let section = prepared[kind] { apply(section) }
             } catch is CancellationError {
             } catch {
                 guard requestID == id else { return }
@@ -102,26 +124,28 @@ final class AppModel: ObservableObject {
         }
     }
 
-    private func apply(_ snapshot: PlaylistImport, kind: ContentKind) {
-        channels = snapshot.channels.filter { $0.kind == kind }
-        categories = connection?.isXtream == true ? snapshot.categories : CategoryOrganizer.organize(channels)
+    private func apply(_ snapshot: LibrarySection) {
+        section = snapshot
+        channels = snapshot.channels
+        categories = snapshot.categories
         warningCount = snapshot.warningCount
+        libraryRevision += 1
     }
 
     static func message(for error: Error) -> String {
         let key: String.LocalizationValue
         switch error as? PlaylistError {
-        case .invalidURL: key = "playlist.invalidURL"
-        case .invalidEncoding: key = "playlist.encoding"
-        case .noChannels: key = "playlist.empty"
-        case .hlsManifest: key = "playlist.hlsManifest"
-        case .network: key = "playlist.network"
-        case .missingCredentials: key = "xtream.missingCredentials"
-        case .authentication: key = "xtream.authentication"
-        case .expired: key = "xtream.expired"
-        case .disabled: key = "xtream.disabled"
-        case .providerResponse: key = "xtream.invalidResponse"
-        case nil: key = "storage.error"
+        case .invalidURL: key = "Enter a complete HTTP or HTTPS address."
+        case .invalidEncoding: key = "Use a playlist encoded as UTF-8."
+        case .noChannels: key = "No playable channel entries were found. Check that this is an extended M3U playlist."
+        case .hlsManifest: key = "This is a single HLS stream. Add an M3U channel playlist instead."
+        case .network: key = "The playlist couldn't be downloaded. Check the address, connection, and provider access, then try again."
+        case .missingCredentials: key = "Enter your Xtream username and password, or paste a provider get.php URL containing both."
+        case .authentication: key = "Access was rejected. Check your address, username, password, and provider permissions."
+        case .expired: key = "Your provider reports that this account has expired."
+        case .disabled: key = "Your provider reports that this account is disabled or inactive."
+        case .providerResponse: key = "The provider returned an unsupported response. Check the server address and try again."
+        case nil: key = "The saved connection couldn't be read or updated on this device."
         }
         return String(localized: key)
     }

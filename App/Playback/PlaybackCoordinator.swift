@@ -4,7 +4,7 @@ import SwiftUI
 
 @MainActor
 final class PlaybackCoordinator: ObservableObject {
-    enum Engine { case vlc, native }
+    enum Engine { case vlc, native, compatibility }
     enum Destination { case phone, car }
     @Published private(set) var title = ""
     @Published private(set) var state: PlaybackState = .idle
@@ -18,19 +18,27 @@ final class PlaybackCoordinator: ObservableObject {
     @Published var carSupportsVideo = false
     let vlc = VLCPlaybackEngine()
     let native = NativePlaybackEngine()
+    let compatibility: CompatibilityPlaybackEngine
+    private var lastTraceState: PlaybackState?
     private var engine: (any PlaybackEngine)?
     private var remoteTargets: [(MPRemoteCommand, Any)] = []
     private var notifications: [NSObjectProtocol] = []
     var onChange: (() -> Void)?
 
     init() {
+        compatibility = CompatibilityPlaybackEngine(output: native)
         vlc.onChange = { [weak self] in self?.update() }
-        native.onChange = { [weak self] in self?.update() }
+        compatibility.onChange = { [weak self] in self?.update() }
+        native.onChange = { [weak self] in
+            self?.compatibility.outputChanged()
+            self?.update()
+        }
         let center = NotificationCenter.default
         notifications.append(center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] note in
             let raw = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt
             Task { @MainActor in
                 // Pause if headphones or a receiver disappear; don't unexpectedly play on the phone speaker.
+                playbackTrace("audio route change reason=\(raw ?? 0)")
                 if raw == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue { self?.engine?.pause() }
                 self?.update()
             }
@@ -38,6 +46,7 @@ final class PlaybackCoordinator: ObservableObject {
         notifications.append(center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] note in
             let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
             Task { @MainActor in
+                playbackTrace("audio interruption type=\(raw ?? 0)")
                 if raw == AVAudioSession.InterruptionType.began.rawValue { self?.engine?.pause() }
             }
         })
@@ -45,16 +54,23 @@ final class PlaybackCoordinator: ObservableObject {
 
     func play(url: URL, title: String, using kind: Engine, destination: Destination = .phone) {
         guard destination != .car || (carConnected && carSupportsVideo) else { return }
-        stop()
+        playbackTrace("play engine=\(kind) destination=\(destination) connected=\(carConnected) video=\(carSupportsVideo) publicSample=\(url == DiagnosticSample.url)")
+        stop(reason: "replacePlayback")
         self.title = title
         self.engineKind = kind
         self.destination = destination
-        engine = kind == .vlc ? vlc : native
+        switch kind {
+        case .vlc: engine = vlc
+        case .native: engine = native
+        case .compatibility: engine = compatibility
+        }
         do {
             let audio = AVAudioSession.sharedInstance()
             try audio.setCategory(.playback, mode: .moviePlayback, policy: .longFormVideo)
             try audio.setActive(true)
         } catch {
+            let failure = error as NSError
+            playbackTrace("audio session failed domain=\(failure.domain) code=\(failure.code)")
             state = .failed
             presented = true
             return
@@ -69,7 +85,8 @@ final class PlaybackCoordinator: ObservableObject {
         else { engine?.resume() }
     }
 
-    func stop() {
+    func stop(reason: String = "user") {
+        playbackTrace("stop reason=\(reason) engine=\(engineKind) destination=\(destination)")
         let previous = engine
         engine = nil
         previous?.stop()
@@ -85,11 +102,19 @@ final class PlaybackCoordinator: ObservableObject {
     }
 
     func phoneDismissed() {
-        if destination == .phone { stop() }
+        if destination == .phone { stop(reason: "phoneDismissed") }
     }
 
     func phoneBackgrounded() {
         if destination == .phone { engine?.pause() }
+    }
+
+    var failureMessage: String {
+        if engineKind == .compatibility, !compatibility.message.isEmpty { return compatibility.message }
+        if engineKind == .vlc {
+            return String(localized: "Close the player and try again. Check your connection, provider access, and stream format.")
+        }
+        return String(localized: "Native playback could not open this stream. Try an on-iPhone playback mode or another stream.")
     }
 
     private func installRemoteCommands() {
@@ -100,7 +125,7 @@ final class PlaybackCoordinator: ObservableObject {
                     guard let self else { return }
                     if command === commands.playCommand { self.engine?.resume() }
                     else if command === commands.pauseCommand { self.engine?.pause() }
-                    else if command === commands.stopCommand { self.stop() }
+                    else if command === commands.stopCommand { self.stop(reason: "remoteStop") }
                     else { self.toggle() }
                 }
                 return .success
@@ -112,7 +137,11 @@ final class PlaybackCoordinator: ObservableObject {
     private func update() {
         guard let engine else { return }
         state = engine.state
-        externalPlaybackActive = engineKind == .native && native.externalPlaybackActive
+        if lastTraceState != state {
+            playbackTrace("state=\(state) engine=\(engineKind) destination=\(destination)")
+            lastTraceState = state
+        }
+        externalPlaybackActive = engineKind != .vlc && native.externalPlaybackActive
         localVideo = engineKind == .vlc && vlc.hasLocalVideo
         // Port types are diagnostic signals only, never proof of receiver picture or sound.
         routeSummary = AVAudioSession.sharedInstance().currentRoute.outputs.map { $0.portType.rawValue }.joined(separator: ", ")

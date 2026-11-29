@@ -8,11 +8,11 @@ struct PlayerView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(verbatim: playback.title).font(.headline).lineLimit(2)
-                    Text(playback.engineKind == .vlc ? "player.vlc" : "player.native")
+                    Text(playback.engineKind == .vlc ? "VLC playback" : playback.engineKind == .compatibility ? "Prepared on iPhone" : "Native HLS playback")
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
-                Button("action.close", systemImage: "xmark.circle.fill") { playback.stop() }
+                Button("Close player", systemImage: "xmark.circle.fill") { playback.stop() }
                     .labelStyle(.iconOnly).font(.title2)
                     .accessibilityIdentifier("closePlayer")
             }.padding()
@@ -26,17 +26,23 @@ struct PlayerView: View {
                 Text(verbatim: playback.state.text)
                     .accessibilityIdentifier("playbackState")
                 Spacer()
-                Button(playback.state == .playing ? "player.pause" : "player.play",
+                Button(playback.state == .playing ? "Pause" : "Play",
                        systemImage: playback.state == .playing ? "pause.fill" : "play.fill") { playback.toggle() }
                     .buttonStyle(.bordered)
                 VideoRoutePicker().frame(width: 44, height: 44)
-                    .accessibilityLabel("player.route")
+                    .accessibilityLabel("Choose playback destination")
             }.padding()
             if playback.state == .failed {
-                Text("player.failureHelp").font(.footnote).foregroundStyle(.secondary).padding(.horizontal).padding(.bottom)
+                Text(verbatim: playback.failureMessage).font(.footnote).foregroundStyle(.secondary).padding(.horizontal).padding(.bottom)
             }
-            if playback.destination == .car {
-                Text(playback.engineKind == .vlc ? "diagnostics.vlcUnproven" : "diagnostics.nativeScope")
+            if playback.engineKind == .compatibility {
+                Text(verbatim: playback.compatibility.message)
+                    .font(.footnote).padding(.horizontal)
+                Text("Converted playback seeks within the prepared portion of the stream.")
+                    .font(.caption).foregroundStyle(.secondary).padding(.horizontal).padding(.bottom)
+            }
+            if playback.destination == .car && playback.engineKind != .compatibility {
+                Text(playback.engineKind == .vlc ? "VLC-to-CarPlay video is unproven. Phone video, an audio route, AirPlay audio, and screen mirroring do not establish receiver video delivery. Confirm picture and sound on supported physical hardware." : "The native HLS control diagnoses routing on supported hardware. It doesn't establish general IPTV format support. External playback status alone doesn't prove picture and sound.")
                     .font(.footnote).foregroundStyle(.secondary).padding()
             }
         }

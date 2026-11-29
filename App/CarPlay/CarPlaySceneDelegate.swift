@@ -14,9 +14,13 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     private var page = 0
     private var channelList: CPListTemplate?
     private var playingRows: [(CPListItem, String)] = []
+    private enum Preparation: String { case native, repackage, convert }
+    private var preparation = Preparation(rawValue: UserDefaults.standard.string(forKey: "HarborCarPlayPreparation") ?? "repackage") ?? .repackage
+    private var reportedFailure = false
 
     func templateApplicationScene(_ scene: CPTemplateApplicationScene,
                                   didConnect interfaceController: CPInterfaceController) {
+        playbackTrace("CarPlay scene connected")
         controller = interfaceController
         let config = CPSessionConfiguration(delegate: self)
         configuration = config
@@ -34,16 +38,20 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
                 self?.rebuild()
             }
         }
-        model.playback.onChange = { [weak self] in self?.updatePlayingRows() }
+        model.playback.onChange = { [weak self] in
+            self?.updatePlayingRows()
+            self?.reportFailure()
+        }
         model.start()
         rebuild()
     }
 
     func templateApplicationScene(_ scene: CPTemplateApplicationScene,
                                   didDisconnectInterfaceController interfaceController: CPInterfaceController) {
+        playbackTrace("CarPlay scene disconnected")
         observation = nil
         model.playback.onChange = nil
-        if model.playback.destination == .car { model.playback.stop() }
+        if model.playback.destination == .car { model.playback.stop(reason: "carDisconnected") }
         model.playback.carConnected = false
         model.playback.carSupportsVideo = false
         configuration = nil
@@ -63,31 +71,34 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         guard let root, controller != nil else { return }
         playingRows.removeAll()
         guard configuration?.supportsVideoPlayback == true else {
-            root.emptyViewTitleVariants = [String(localized: "carplay.unavailable")]
+            root.emptyViewTitleVariants = [String(localized: "Video isn't supported in this session.")]
             root.showsSpinnerWhileEmpty = false
             root.updateSections([])
             channelList?.updateSections([])
             return
         }
-        let native = playable(String(localized: "diagnostics.nativeSample"),
-                              detail: String(localized: "carplay.nativeDetail"),
+        let native = playable(String(localized: "Play native HLS sample"),
+                              detail: String(localized: "Routing control · Apple HTTPS HLS"),
                               url: DiagnosticSample.url, engine: .native)
-        let vlc = playable(String(localized: "carplay.vlcProbe"),
-                           detail: String(localized: "carplay.vlcDetail"),
+        let vlc = playable(String(localized: "VLC receiver probe · unproven"),
+                           detail: String(localized: "Physical picture and sound verification required"),
                            url: DiagnosticSample.url, engine: .vlc)
-        let browse = CPListItem(text: String(localized: "library.title"), detailText: String(localized: "carplay.nativePlaylist"))
+        let browse = CPListItem(text: model.selectedKind.title, detailText: preparationTitle)
         browse.accessoryType = .disclosureIndicator
         browse.handler = { [weak self] _, completion in
             defer { completion() }
             self?.openChannels()
         }
-        root.updateSections([CPListSection(items: [native, browse, vlc])])
+        let mode = CPListItem(text: String(localized: "Playback mode"), detailText: preparationTitle)
+        mode.accessoryType = .disclosureIndicator
+        mode.handler = { [weak self] _, done in self?.choosePreparation(); done() }
+        root.updateSections([CPListSection(items: [native, browse, mode, vlc])])
         rebuildChannels()
     }
 
     private func openChannels() {
         guard let controller else { return }
-        let list = CPListTemplate(title: String(localized: "library.title"), sections: [])
+        let list = CPListTemplate(title: model.selectedKind.title, sections: [])
         channelList = list
         page = 0
         rebuildChannels()
@@ -103,12 +114,14 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         playingRows = Array(playingRows.prefix(2))
         var rows = model.channels[start..<end].compactMap { channel -> CPListItem? in
             guard let url = channel.url else { return nil }
-            return playable(channel.name, detail: channel.group, url: url, engine: .native)
+            let engine: PlaybackCoordinator.Engine = preparation == .native ? .native : .compatibility
+            return playable(channel.name, detail: channel.group,
+                            url: preparation == .native ? (channel.carPlayURL ?? url) : url, engine: engine)
         }
-        if page > 0 { rows.insert(pageItem("carplay.previous", delta: -1), at: 0) }
-        if end < model.channels.count { rows.append(pageItem("carplay.next", delta: 1)) }
+        if page > 0 { rows.insert(pageItem("Previous channels", delta: -1), at: 0) }
+        if end < model.channels.count { rows.append(pageItem("More channels", delta: 1)) }
         list.showsSpinnerWhileEmpty = model.loading
-        list.emptyViewTitleVariants = [String(localized: model.loading ? "playlist.loading" : "carplay.setup")]
+        list.emptyViewTitleVariants = [String(localized: model.loading ? "Loading playlist…" : "Add or reload a playlist on your iPhone.")]
         list.updateSections(rows.isEmpty ? [] : [CPListSection(items: rows)])
     }
 
@@ -130,6 +143,8 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         item.handler = { [weak self] _, completion in
             defer { completion() }
             guard let self, self.configuration?.supportsVideoPlayback == true else { return }
+            self.model.playback.compatibility.mode = self.preparation == .convert ? .convert : .repackage
+            self.reportedFailure = false
             self.model.playback.play(url: url, title: title, using: engine, destination: .car)
         }
         playingRows.append((item, title))
@@ -140,6 +155,44 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         for (item, title) in playingRows {
             item.isPlaying = model.playback.destination == .car && model.playback.title == title && model.playback.state == .playing
         }
+    }
+
+    private var preparationTitle: String {
+        switch preparation {
+        case .native: String(localized: "Native · prefer provider HLS")
+        case .repackage: String(localized: "Repackage on iPhone")
+        case .convert: String(localized: "Convert to H.264 on iPhone")
+        }
+    }
+
+    private func choosePreparation() {
+        let choices: [(Preparation, String)] = [(.native, String(localized: "Native · prefer provider HLS")),
+            (.repackage, String(localized: "Repackage on iPhone")), (.convert, String(localized: "Convert to H.264 on iPhone"))]
+        let actions = choices.map { choice, title in
+            CPAlertAction(title: title, style: .default) { [weak self] _ in
+                guard let self else { return }
+                self.preparation = choice
+                UserDefaults.standard.set(choice.rawValue, forKey: "HarborCarPlayPreparation")
+                self.controller?.dismissTemplate(animated: true, completion: nil)
+                self.rebuild()
+            }
+        } + [CPAlertAction(title: String(localized: "Cancel"), style: .cancel, handler: { [weak self] _ in
+            self?.controller?.dismissTemplate(animated: true, completion: nil)
+        })]
+        controller?.presentTemplate(CPActionSheetTemplate(title: String(localized: "Playback mode"),
+            message: String(localized: "Repackage preserves codecs. Convert prepares H.264 video and AAC audio on iPhone."), actions: actions),
+            animated: true, completion: nil)
+    }
+
+    private func reportFailure() {
+        guard model.playback.destination == .car, model.playback.state == .failed, !reportedFailure else { return }
+        reportedFailure = true
+        let alert = CPAlertTemplate(titleVariants: [model.playback.failureMessage], actions: [
+            CPAlertAction(title: String(localized: "OK"), style: .default) { [weak self] _ in
+                self?.controller?.dismissTemplate(animated: true, completion: nil)
+            }
+        ])
+        controller?.presentTemplate(alert, animated: true, completion: nil)
     }
 }
 #endif

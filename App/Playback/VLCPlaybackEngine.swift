@@ -11,6 +11,9 @@ final class VLCPlaybackEngine: NSObject, PlaybackEngine, @preconcurrency VLCMedi
     var elapsed: TimeInterval { Double(player.time.intValue) / 1_000 }
     var duration: TimeInterval { Double(player.media?.length.intValue ?? 0) / 1_000 }
     var hasLocalVideo: Bool { player.hasVideoOut }
+    #if DEBUG
+    var diagnosticReadBytes: Int { Int(player.media?.statistics.readBytes ?? 0) }
+    #endif
 
     override init() {
         super.init()

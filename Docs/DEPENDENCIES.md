@@ -12,4 +12,8 @@ App-owned adaptations use read-only reference branch commit `05c4239f0aab540008c
 
 The reference's private KSPlayer/FFmpeg dependencies and localhost HLS bridge are not included. No provider accounts, signing profiles, cloud containers, App Groups, purchase services, or existing app data are bundled.
 
+The on-iPhone CarPlay compatibility prototype uses stream-output modules already present in this exact MobileVLCKit binary. Repackage uses the MPEG-TS muxer; Convert uses its x264/AAC transcoding path, bounded to 720p/30 fps at the configured output settings. The HLS segmenter and temporary HTTP delivery endpoint are new Harbor code. No FFmpegKit, server service, or additional binary package was added. Existing source/license/component provenance requirements above still apply to distribution. This is a development prototype; long-duration energy/thermal behavior and physical receiver delivery have not been accepted.
+
 Apple's [BipBop HLS example](https://developer.apple.com/streaming/examples/) is referenced remotely as diagnostic media; its content is not copied into the app.
+
+The 29 November iOS UI update inspected `Apps/iOS/FirstLaunchViews.swift`, `PlaylistManagementViews.swift` (including `playlistXtreamChoice`), and `TouchLibraryCategoryPanel.swift` using `git show` on the same read-only branch. Harbor's `PlaylistInput.swift` adapts the small syntactic detection/explicit-choice behavior from `PlaylistInputClassifier.swift`, `XtreamURLBuilder.extractCredentials`, and `PlaylistImportService.offersXtreamChoice`. The UI itself, immutable category index, and cancellable search are independent Harbor implementations. No reference design tokens, branding, assets, architecture, credentials, or user data were copied.

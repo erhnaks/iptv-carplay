@@ -8,11 +8,15 @@ struct Channel: Identifiable, Equatable, Sendable {
     let kind: ContentKind
     let categoryID: String?
     let seriesID: String?
+    let artworkURL: URL?
+    /// An explicitly advertised provider HLS alternative, never guessed from a suffix.
+    let carPlayURL: URL?
 
     init(id: Int, name: String, group: String?, url: URL?, kind: ContentKind = .live,
-         categoryID: String? = nil, seriesID: String? = nil) {
+         categoryID: String? = nil, seriesID: String? = nil, artworkURL: URL? = nil, carPlayURL: URL? = nil) {
         self.id = id; self.name = name; self.group = group; self.url = url
-        self.kind = kind; self.categoryID = categoryID; self.seriesID = seriesID
+        self.kind = kind; self.categoryID = categoryID; self.seriesID = seriesID; self.artworkURL = artworkURL
+        self.carPlayURL = carPlayURL
     }
 }
 
@@ -91,7 +95,8 @@ actor PlaylistService {
               entry.streamURL.host != nil else { return nil }
         return Channel(id: id, name: entry.title.isEmpty ? (entry.tvgName ?? entry.streamURL.host ?? "") : entry.title,
                        group: CategoryOrganizer.clean(entry.groupTitle), url: entry.streamURL,
-                       kind: ContentKind.classify(entry), categoryID: CategoryOrganizer.m3uID(entry.groupTitle))
+                       kind: ContentKind.classify(entry), categoryID: CategoryOrganizer.m3uID(entry.groupTitle),
+                       artworkURL: entry.tvgLogo.flatMap { URL(string: $0, relativeTo: entry.streamURL)?.absoluteURL }.flatMap(httpArtworkURL))
     }
 }
 
@@ -134,4 +139,9 @@ private final class NetworkDelegate: NSObject, URLSessionTaskDelegate, @unchecke
                     completionHandler: @escaping (URLRequest?) -> Void) {
         completionHandler(["http", "https"].contains(request.url?.scheme?.lowercased() ?? "") ? request : nil)
     }
+}
+
+// Artwork uses network URLs only; local files and custom URL handlers are excluded.
+func httpArtworkURL(_ url: URL) -> URL? {
+    ["https", "http"].contains(url.scheme?.lowercased() ?? "") && url.host != nil ? url : nil
 }
