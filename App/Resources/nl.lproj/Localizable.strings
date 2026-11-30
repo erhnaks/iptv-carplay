@@ -133,3 +133,24 @@
 "No items in this category" = "Geen inhoud in deze categorie";
 "Try again" = "Opnieuw proberen";
 "Close categories" = "Categorieën sluiten";
+
+/* Movie and series details */
+"Play" = "Afspelen";
+"Overview" = "Samenvatting";
+"Episodes" = "Afleveringen";
+"Loading details…" = "Details laden…";
+"Release date" = "Releasedatum";
+"Duration" = "Duur";
+"Genre" = "Genre";
+"Cast" = "Cast";
+"Director" = "Regie";
+"Rating" = "Beoordeling";
+"Country" = "Land";
+"Language" = "Taal";
+"Video" = "Video";
+"Audio" = "Audio";
+"Season %@" = "Seizoen %@";
+"Episode %@" = "Aflevering %@";
+"Details couldn't be refreshed. Your saved information is still available." = "Details konden niet worden vernieuwd. Je opgeslagen informatie blijft beschikbaar.";
+"More episodes couldn't be loaded. Try again." = "Meer afleveringen konden niet worden geladen. Probeer opnieuw.";
+"Refresh details" = "Details vernieuwen";

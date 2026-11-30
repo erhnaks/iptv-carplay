@@ -55,7 +55,12 @@ presentation must preserve the provider's content and ordering.
   Use native button styles, system typography and semantic colors; no custom red styling.
   The category opener uses a prominent system-accent circle with a high-contrast icon
   in both Light and Dark appearances; do not use a faint bordered-only treatment.
-  Premium detail screens and the final performance phase remain later work.
+  Premium detail screens remain outside Phase 4.
+- On 30 November 2026 the owner requested continuation of the next unfinished
+  phase: Phase 5, movie/series details, safe provider metadata, ordered episodes
+  and detail/artwork caching. Read `Docs/DETAILS.md` for its audit, controlled
+  plan and acceptance record. Validate this slice before Phase 6; final device
+  performance and physical receiver acceptance remain later work.
 - Keep phases small and controlled. Complete and validate each phase before the
   next. Identify changed files, regression risks and acceptance evidence.
 - Follow SOLID and DRY where useful; maintain clear boundaries between network,

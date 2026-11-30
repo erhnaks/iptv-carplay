@@ -7,14 +7,16 @@ struct LibrarySection: Sendable {
     let categories: [LibraryCategory]
     let warningCount: Int
     let headerAttributes: [String: String]
+    let detailMetadata: Data?
     private let categoryOffsets: [String: [Int]]
     private let categorySources: [String: String]
 
-    init(channels: [Channel], categories: [LibraryCategory], warningCount: Int = 0, headerAttributes: [String: String] = [:]) throws {
+    init(channels: [Channel], categories: [LibraryCategory], warningCount: Int = 0, headerAttributes: [String: String] = [:], detailMetadata: Data? = nil) throws {
         self.channels = channels
         self.categories = categories
         self.warningCount = warningCount
         self.headerAttributes = headerAttributes
+        self.detailMetadata = detailMetadata
         var sources: [String: String] = [:]
         for category in categories { sources[category.id] = category.contentID }
         categorySources = sources

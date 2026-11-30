@@ -10,17 +10,22 @@ actor LibraryRepository {
         var waiters: Set<UUID>
     }
     private var episodeFlights: [Data: EpisodeFlight] = [:]
+    var movieFlights: [Data: MovieDetailFlight] = [:]
+    let movieLoader: @Sendable (Channel, PlaylistConnection) async throws -> Data
     private let episodeLoader: @Sendable (Channel, PlaylistConnection) async throws -> PlaylistImport
 
     init(catalogStore: CatalogStore? = nil,
          episodeLoader: @escaping @Sendable (Channel, PlaylistConnection) async throws -> PlaylistImport = {
              try await XtreamService().episodeSnapshot($0, connection: $1)
+         }, movieLoader: @escaping @Sendable (Channel, PlaylistConnection) async throws -> Data = {
+             try await XtreamService().movieDetail($0, connection: $1)
          }) {
         persistentStore = catalogStore
         self.episodeLoader = episodeLoader
+        self.movieLoader = movieLoader
     }
 
-    private func catalogStore() throws -> CatalogStore {
+    func catalogStore() throws -> CatalogStore {
         if let persistentStore { return persistentStore }
         let base = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
         let store = try CatalogStore(url: base.appendingPathComponent("ProviderCache/catalog-v1.sqlite"), keyData: CatalogKey.loadOrCreate())
@@ -90,6 +95,9 @@ actor LibraryRepository {
         for request in Array(episodeFlights.keys) where request.starts(with: prefix) {
             episodeFlights.removeValue(forKey: request)?.task.cancel()
         }
+        for request in Array(movieFlights.keys) where request.starts(with: prefix) {
+            movieFlights.removeValue(forKey: request)?.task.cancel()
+        }
         try await catalogStore().remove(connection: connection)
     }
     func cachedEpisodes(_ series: Channel, connection: PlaylistConnection) async throws -> LibrarySource? {
@@ -129,14 +137,16 @@ actor LibraryRepository {
         } else {
             flight = EpisodeFlight(id: UUID(), task: Task {
                 let result = try await episodeLoader(series, connection)
+                try Task.checkCancellation()
                 try result.validateReplacement(previousCount: cached?.count ?? 0, savingConnection: false)
+                if cached?.detailMetadata != nil && !result.complete { throw PlaylistError.providerResponse }
                 if let store, let scope, result.complete {
                     do { return .stored(try await store.saveEpisodes(result, scope: scope, seriesID: seriesID)) }
                     catch is CancellationError { throw CancellationError() }
                     catch let error as PlaylistError { throw error }
                     catch { /* Keep the valid network result usable if local storage is unavailable. */ }
                 }
-                return .memory(try LibrarySection(channels: result.channels, categories: [], warningCount: result.warningCount))
+                return .memory(try LibrarySection(channels: result.channels, categories: [], warningCount: result.warningCount, detailMetadata: result.detailMetadata))
             }, waiters: [waiter])
             episodeFlights[request] = flight
         }

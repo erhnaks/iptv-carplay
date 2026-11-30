@@ -36,6 +36,10 @@ The script uses `/tmp/harbor-iptv-build` for all build outputs, package caches, 
 
 The default validation run checks form translation coverage and format placeholders, direct first-install routing with retained Keychain data, M3U/Xtream imports, authentication errors, category browsing, named connection persistence, cancel/retry, restart behavior, offline catalogue/episode cache reuse without provider requests, failed-refresh retention, subscription playback gating, shared category/selection persistence, 10,000-category search, deep row-bookmark recovery, 20-item poster previews, incremental Show All, artwork request reuse, Series return navigation, light/dark poster layouts, and French/Arabic forms. The existing native/VLC sample test is optional and excluded from that run; it is not repeatedly run for provider-only changes.
 
+Movie and Series posters open shared details with provider artwork, useful supplied metadata and a native Play action. Series Play uses the first known playable episode in provider order and displays its title; all supplied episodes remain available in incremental pages with thumbnails and source season/episode values. Refresh details reloads only the opened detail. Cached information remains visible on refresh failure. M3U entries retain their original playback source without a guessed detail endpoint. See [detail architecture and acceptance](Docs/DETAILS.md).
+
+The validation script also includes detail metadata/cache restart, failed-refresh retention, 205-episode paging through one provider response, detail return navigation, appearance/rotation/Dynamic Type and detail playback-gate scenarios.
+
 Core tests use a small Swift package materialized outside the checkout from `Scripts/CoreTests.Package.swift` and the original source/test files. Keeping the test manifest outside the workspace root also prevents automatic Swift package indexing from creating a local `.build` directory. The iOS app is opened through its Xcode project.
 
 For device signing, select your own team in Xcode. To inspect an actual signed build:

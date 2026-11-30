@@ -65,6 +65,14 @@ final class AppModel: ObservableObject {
         fetch(connection, persist: false, kind: kind, useCache: true)
     }
 
+    func cachedMovieDetail(for movie: Channel, connection: PlaylistConnection, generation: String) async throws -> MovieDetailSnapshot? {
+        try await repository.cachedMovieDetail(movie, connection: connection, generation: generation)
+    }
+
+    func movieDetail(for movie: Channel, connection: PlaylistConnection, generation: String, refresh: Bool = false) async throws -> MovieDetailSnapshot {
+        try await repository.movieDetail(movie, connection: connection, generation: generation, refresh: refresh)
+    }
+
     func episodeSource(for series: Channel, connection: PlaylistConnection, refresh: Bool = false) async throws -> LibrarySource {
         try await repository.episodeSource(series, connection: connection, refresh: refresh)
     }

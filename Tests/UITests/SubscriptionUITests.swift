@@ -31,6 +31,36 @@ final class SubscriptionUITests: XCTestCase {
         app.buttons["closePlayer"].tap()
     }
 
+    @MainActor
+    func testMovieAndM3UEpisodeDetailPlaybackRequirePro() {
+        let app = launch(state: "inactive")
+        importFixture(app); dismissUnavailablePaywall(app)
+        for (tab, id) in [("Movies", "channel-4"), ("Series", "channel-5")] {
+            app.tabBars.buttons[tab].tap()
+            XCTAssertTrue(app.buttons[id].waitForExistence(timeout: 10)); app.buttons[id].tap()
+            let play = app.buttons["detailPlay"]
+            XCTAssertTrue(play.waitForExistence(timeout: 10)); play.tap()
+            XCTAssertTrue(app.buttons["dismissSubscriptionPaywall"].waitForExistence(timeout: 10))
+            XCTAssertFalse(app.buttons["closePlayer"].exists, "Detail Play must retain the shared subscription gate")
+            app.buttons["dismissSubscriptionPaywall"].tap()
+            XCTAssertTrue(play.waitForExistence(timeout: 5))
+            app.navigationBars.buttons[tab].firstMatch.tap()
+        }
+    }
+
+    @MainActor
+    func testActiveProCanPlayFromMovieDetails() {
+        let app = launch(state: "active")
+        importFixture(app)
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 15))
+        app.tabBars.buttons["Movies"].tap()
+        XCTAssertTrue(app.buttons["channel-4"].waitForExistence(timeout: 10)); app.buttons["channel-4"].tap()
+        XCTAssertTrue(app.buttons["detailPlay"].waitForExistence(timeout: 10)); app.buttons["detailPlay"].tap()
+        XCTAssertTrue(app.buttons["closePlayer"].waitForExistence(timeout: 15))
+        app.buttons["closePlayer"].tap()
+        XCTAssertTrue(app.buttons["detailPlay"].waitForExistence(timeout: 5), "Player dismissal must return to details")
+    }
+
     /// Uses the real published paywall, SDK and RevenueCat Test Store backend.
     /// Explicitly selected during integration validation, outside the offline regression suite.
     @MainActor

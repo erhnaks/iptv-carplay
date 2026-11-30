@@ -72,4 +72,6 @@ The normal schema is new; migration preserves existing Keychain connections and 
 
 Validation results and measured tradeoffs are recorded in VALIDATION.md.
 
+Phase 5 reuses this same version-1 snapshot schema for encrypted movie details and optional series-info headers. Its six-hour movie freshness, separate `detail:` namespace, 128-record retention, compatible header decoding and failure policy are documented in [DETAILS.md](DETAILS.md). Existing catalogue/episode rows, Keychain connections and browsing preferences remain independent.
+
 SQLite references: [transactions and rollback](https://www.sqlite.org/lang_transaction.html), [database page limit](https://www.sqlite.org/pragma.html#pragma_max_page_count).

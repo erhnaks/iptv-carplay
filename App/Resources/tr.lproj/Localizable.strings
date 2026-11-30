@@ -339,3 +339,23 @@
 "No items in this category" = "Bu kategoride içerik yok";
 "Try again" = "Tekrar dene";
 "Close categories" = "Kategorileri kapat";
+
+/* Movie and series details */
+"Overview" = "Özet";
+"Episodes" = "Bölümler";
+"Loading details…" = "Ayrıntılar yükleniyor…";
+"Release date" = "Yayın tarihi";
+"Duration" = "Süre";
+"Genre" = "Tür";
+"Cast" = "Oyuncular";
+"Director" = "Yönetmen";
+"Rating" = "Puan";
+"Country" = "Ülke";
+"Language" = "Dil";
+"Video" = "Video";
+"Audio" = "Ses";
+"Season %@" = "Sezon %@";
+"Episode %@" = "Bölüm %@";
+"Details couldn't be refreshed. Your saved information is still available." = "Ayrıntılar yenilenemedi. Kayıtlı bilgileriniz hâlâ kullanılabilir.";
+"More episodes couldn't be loaded. Try again." = "Daha fazla bölüm yüklenemedi. Tekrar deneyin.";
+"Refresh details" = "Ayrıntıları yenile";

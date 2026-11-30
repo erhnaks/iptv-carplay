@@ -64,6 +64,31 @@ def shelf_api(query, case="default", long=False):
     return api(query)
 
 
+
+def detail_api(query, case):
+    action = query.get("action", [None])[0]
+    image = f"http://127.0.0.1:18761/artwork/{case}/"
+    if action == "get_vod_info":
+        return {"info": {"name": "Provider movie detail", "original_title": "Original provider title",
+                         "plot": "Provider overview with meaningful supplied metadata.", "releasedate": "2024-02-03",
+                         "duration": "01:34:00", "genre": ["Drama", "Mystery"], "cast": "Zeta Actor, Alpha Actor",
+                         "director": "Provider Director", "country": "UK", "language": "English", "rating": 8.4,
+                         "backdrop_path": [image + "broken.png", image + "wide.png"], "cover_big": image + "portrait.png",
+                         "video": {"codec_name": "h264", "width": 1920, "height": 1080},
+                         "audio": {"codec_name": "aac", "channels": 2}, "password": "never-render-secret"},
+                "movie_data": {"stream_id": query.get("vod_id", [""])[0], "container_extension": "avi", "direct_source": "https://example.com/must-not-replace.MKV"}}
+    if action == "get_series_info":
+        episodes = [{"id": str(8000+i), "title": f"Detail episode {205-i:03}", "season": "010" if i < 150 else "2",
+                     "episode_num": str(205-i), "container_extension": "m3u8", "direct_source": SAMPLE,
+                     "info": {"duration": "00:45:00", "plot": f"Supplied episode plot {i}",
+                              "movie_image": image + ("broken.png" if i % 3 == 2 else "wide.png")}}
+                    for i in range(205)]
+        return {"info": {"name": "Provider series detail", "plot": "Ordered episodes from provider.",
+                         "backdrop_path": [image + "wide.png"], "cover": image + "portrait.png"},
+                "seasons": [{"season_number": "010", "name": "Tenth supplied season"}, {"season_number": "2", "name": "Second supplied season"}, {"season_number": "0", "name": "Empty specials"}],
+                "episodes": {"2": episodes[150:], "010": episodes[:150], "0": []}}
+    return shelf_api(query, case)
+
 def artwork_png(width, height):
     def chunk(kind, data):
         return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
@@ -75,8 +100,40 @@ class Fixture(BaseHTTPRequestHandler):
     integrity_lock = threading.Lock()
     cache_cases = {}
     artwork_requests = {}
+    detail_cases = {}
     def do_GET(self):
         parsed = urlparse(self.path)
+        parts = parsed.path.split("/")
+        if len(parts) == 4 and parts[1] == "artwork-scope" and parts[3] == "player_api.php":
+            query = parse_qs(parsed.query)
+            action = query.get("action", [None])[0]
+            if not action:
+                result = {"user_info": {"auth": "1", "status": "Active", "allowed_output_formats": ["m3u8"]}}
+            elif action == "get_live_categories":
+                result = [{"category_id": "1", "category_name": "Shared logos"}]
+            elif action == "get_live_streams":
+                result = [{"stream_id": "1", "name": "Scoped logo", "category_id": "1", "direct_source": SAMPLE,
+                           "stream_icon": f"http://127.0.0.1:18761/artwork/{parts[2]}/portrait.png"}]
+            else: result = []
+            payload = json.dumps(result).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers(); self.wfile.write(payload)
+            return
+        if parsed.path == "/detail-control":
+            query = parse_qs(parsed.query)
+            case = query.get("case", [""])[0]
+            with self.integrity_lock:
+                state = self.detail_cases.setdefault(case, {"offline": False, "requests": {}})
+                if query.get("offline") == ["1"]: state["offline"] = True
+                payload = json.dumps(state).encode()
+            self.send_response(200)
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers(); self.wfile.write(payload)
+            return
         if parsed.path == "/artwork-counts":
             case = parse_qs(parsed.query).get("case", ["default"])[0]
             with self.integrity_lock:
@@ -118,6 +175,23 @@ class Fixture(BaseHTTPRequestHandler):
             self.wfile.write(payload)
             return
         cache_parts = parsed.path.split("/")
+        is_detail = len(cache_parts) == 4 and cache_parts[1] == "details" and cache_parts[3] == "player_api.php"
+        if is_detail:
+            query = parse_qs(parsed.query)
+            action = query.get("action", ["auth"])[0]
+            with self.integrity_lock:
+                state = self.detail_cases.setdefault(cache_parts[2], {"offline": False, "requests": {}})
+                state["requests"][action] = state["requests"].get(action, 0) + 1
+                offline = state["offline"]
+            if offline:
+                self.send_response(503); self.end_headers(); return
+            payload = json.dumps(detail_api(query, cache_parts[2])).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers(); self.wfile.write(payload)
+            return
         is_cache = len(cache_parts) == 4 and cache_parts[1] == "cache-panel"
         is_shelf = len(cache_parts) == 4 and cache_parts[1] in ("shelves", "shelves-long") and cache_parts[3] == "player_api.php"
         if is_cache:

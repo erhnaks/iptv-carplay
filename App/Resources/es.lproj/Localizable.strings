@@ -133,3 +133,24 @@
 "No items in this category" = "No hay contenido en esta categoría";
 "Try again" = "Reintentar";
 "Close categories" = "Cerrar categorías";
+
+/* Movie and series details */
+"Play" = "Reproducir";
+"Overview" = "Sinopsis";
+"Episodes" = "Episodios";
+"Loading details…" = "Cargando detalles…";
+"Release date" = "Fecha de estreno";
+"Duration" = "Duración";
+"Genre" = "Género";
+"Cast" = "Reparto";
+"Director" = "Dirección";
+"Rating" = "Valoración";
+"Country" = "País";
+"Language" = "Idioma";
+"Video" = "Vídeo";
+"Audio" = "Audio";
+"Season %@" = "Temporada %@";
+"Episode %@" = "Episodio %@";
+"Details couldn't be refreshed. Your saved information is still available." = "No se pudieron actualizar los detalles. La información guardada sigue disponible.";
+"More episodes couldn't be loaded. Try again." = "No se pudieron cargar más episodios. Inténtalo de nuevo.";
+"Refresh details" = "Actualizar detalles";

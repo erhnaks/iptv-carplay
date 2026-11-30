@@ -57,6 +57,7 @@ struct PlaylistImport: Sendable {
     var complete = true
     var headerAttributes: [String: String] = [:]
     var authenticatedAccount = false
+    var detailMetadata: Data? = nil
 
     /// Never promote a partial/empty response over a populated section, in
     /// memory or persistent storage. An empty new connection needs explicit account

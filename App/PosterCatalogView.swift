@@ -2,10 +2,11 @@ import SwiftUI
 
 struct PosterCard: View {
     let channel: Channel
+    let connection: PlaylistConnection
     @Environment(\.dynamicTypeSize) private var textSize
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            ArtworkImage(url: channel.artworkURL, symbol: channel.kind.symbol, pixels: 720)
+            ArtworkImage(url: channel.artworkURL, symbol: channel.kind.symbol, pixels: 720, connection: connection)
                 .aspectRatio(2.0 / 3.0, contentMode: .fit)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
             Text(verbatim: channel.displayTitle).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
@@ -19,20 +20,11 @@ struct PosterItemLink: View {
     @ObservedObject var model: AppModel
     let channel: Channel
     let connection: PlaylistConnection
+    let generation: String
     var body: some View {
-        Group {
-            if channel.seriesID != nil {
-                NavigationLink {
-                    SeriesView(model: model, series: channel, connection: connection)
-                } label: { PosterCard(channel: channel) }
-            } else {
-                Button {
-                    guard let url = channel.url else { return }
-                    model.playback.play(url: url, title: channel.displayTitle, using: .vlc)
-                } label: { PosterCard(channel: channel) }
-                    .disabled(channel.url == nil)
-            }
-        }
+        NavigationLink {
+            MediaDetailView(model: model, channel: channel, connection: connection, generation: generation)
+        } label: { PosterCard(channel: channel, connection: connection) }
         .buttonStyle(.plain).accessibilityIdentifier("channel-\(channel.id)")
     }
 }
@@ -85,7 +77,7 @@ struct PosterCatalogView: View {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: min(max(1, geometry.size.width - 32), cardWidth),
                                                          maximum: max(cardWidth, 240)), spacing: 16, alignment: .top)], spacing: 20) {
                         ForEach(channels) { channel in
-                            PosterItemLink(model: model, channel: channel, connection: connection).id(channel.id)
+                            PosterItemLink(model: model, channel: channel, connection: connection, generation: source.generation).id(channel.id)
                                 .onAppear { restoreScroll(using: proxy) }
                                 .onGeometryChange(for: Bool.self) { geometry in
                                     let row = geometry.frame(in: .global)

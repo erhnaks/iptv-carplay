@@ -12,6 +12,7 @@ struct CatalogSnapshot: Sendable {
     let warningCount: Int
     let complete: Bool
     let headerAttributes: [String: String]
+    var detailMetadata: Data? = nil
 
     func isFresh(at date: Date = Date()) -> Bool {
         let lifetime: TimeInterval = kind == ContentKind.live.rawValue ? 15 * 60
@@ -40,6 +41,7 @@ actor CatalogStore {
         let warningCount: Int
         let complete: Bool
         let headerAttributes: [String: String]
+        var detailMetadata: Data? = nil
     }
 
     init(url: URL, keyData: Data, maximumBytes: Int = 512 * 1024 * 1024) throws {
@@ -93,7 +95,7 @@ actor CatalogStore {
             let header: Header = try open(CatalogDatabase.data(statement, 3), context: generation + ":header")
             return CatalogSnapshot(scope: scope, kind: kind, generation: generation,
                 count: Int(sqlite3_column_int64(statement, 1)), savedAt: Date(timeIntervalSince1970: sqlite3_column_double(statement, 2)),
-                categories: header.categories, warningCount: header.warningCount, complete: header.complete, headerAttributes: header.headerAttributes)
+                categories: header.categories, warningCount: header.warningCount, complete: header.complete, headerAttributes: header.headerAttributes, detailMetadata: header.detailMetadata)
         }
     }
 
@@ -126,7 +128,8 @@ actor CatalogStore {
         // The episode parser throws for malformed responses. An empty refresh must still retain a populated cache.
         try result.validateReplacement(previousCount: previous?.count ?? 0, savingConnection: false)
         guard result.complete else { throw PlaylistError.providerResponse }
-        let section = try LibrarySection(channels: result.channels, categories: [], warningCount: result.warningCount)
+        let detail = result.detailMetadata.flatMap { MediaMetadata.hasMeaningfulDetail($0) ? $0 : nil } ?? previous?.detailMetadata
+        let section = try LibrarySection(channels: result.channels, categories: [], warningCount: result.warningCount, detailMetadata: detail)
         try database.transaction {
             try write(scope: scope, kind: kind, section: section, complete: true, now: now)
             try pruneEpisodes(scope: scope)
@@ -135,10 +138,34 @@ actor CatalogStore {
         return saved
     }
 
+    /// A separate zero-row snapshot reuses authenticated headers and atomic promotion without replacing catalogues.
+    func movieDetailKind(_ channel: Channel, generation: String) throws -> String {
+        let identity = try JSONEncoder().encode([channel.kind.rawValue, generation, String(channel.id), channel.provider?.id ?? ""])
+        return "detail:" + HMAC<SHA256>.authenticationCode(for: identity, using: key).map { String(format: "%02x", $0) }.joined()
+    }
+
+    func movieDetail(_ channel: Channel, connection: PlaylistConnection, generation: String) throws -> MovieDetailSnapshot? {
+        guard let snapshot = try snapshot(scope: scope(for: connection), kind: movieDetailKind(channel, generation: generation)),
+              let metadata = snapshot.detailMetadata else { return nil }
+        return MovieDetailSnapshot(metadata: metadata, savedAt: snapshot.savedAt)
+    }
+
+    func saveMovieDetail(_ data: Data, channel: Channel, connection: PlaylistConnection, generation: String, now: Date = Date()) throws -> MovieDetailSnapshot {
+        let data = try MediaMetadata.validMoviePayload(data)
+        let scope = try scope(for: connection), kind = try movieDetailKind(channel, generation: generation)
+        let section = try LibrarySection(channels: [], categories: [], detailMetadata: data)
+        try database.transaction {
+            try Task.checkCancellation()
+            try write(scope: scope, kind: kind, section: section, complete: true, now: now)
+            try database.execute("DELETE FROM snapshots WHERE scope=? AND kind LIKE 'detail:%' AND generation NOT IN(SELECT generation FROM snapshots WHERE scope=? AND kind LIKE 'detail:%' ORDER BY saved_at DESC, rowid DESC LIMIT 128)", [.text(scope), .text(scope)])
+        }
+        return MovieDetailSnapshot(metadata: data, savedAt: now)
+    }
+
     private func write(scope: String, kind: String, section: LibrarySection, complete: Bool, now: Date) throws {
         let generation = UUID().uuidString
         let header = Header(categories: section.categories, warningCount: section.warningCount,
-                            complete: complete, headerAttributes: section.headerAttributes)
+                            complete: complete, headerAttributes: section.headerAttributes, detailMetadata: section.detailMetadata)
         try database.execute("INSERT INTO snapshots VALUES(?,?,?,?,?,?)", [.text(generation), .text(scope), .text(kind),
             .integer(Int64(section.channels.count)), .real(now.timeIntervalSince1970), .blob(try seal(header, context: generation + ":header"))])
         try database.statement("INSERT INTO items VALUES(?,?,?,?,?)") { itemStatement in

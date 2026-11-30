@@ -230,6 +230,12 @@ struct XtreamService: Sendable {
             categories: CategoryOrganizer.organize(channels, provider: provider), complete: complete)
     }
 
+    func movieDetail(_ movie: Channel, connection: PlaylistConnection) async throws -> Data {
+        guard connection.isXtream, movie.kind == .movie, let id = movie.provider?.id else { throw PlaylistError.providerResponse }
+        let (data, _) = try await RemoteLoader.fetch(XtreamURLBuilder.api(connection, action: "get_vod_info", parameters: ["vod_id": id]))
+        return try MediaMetadata.validMoviePayload(data)
+    }
+
     func episodes(_ series: Channel, connection: PlaylistConnection) async throws -> [Channel] {
         try await episodeSnapshot(series, connection: connection).channels
     }
@@ -254,7 +260,8 @@ struct XtreamService: Sendable {
             var members = try ProviderPayload.members(data, path: response.path + [episodeKey])
             // An explicit seasons array is authoritative; otherwise preserve wire
             // encounter order. Object-key order is not invented numeric order.
-            if let seasons = ProviderFields.candidates(response.row, ["seasons"]).first?.1 as? [Any] {
+            let seasons = ProviderFields.array(response.row, "seasons")
+            if !seasons.isEmpty {
                 var ordered: [(name: String, value: Any)] = []
                 for season in seasons {
                     guard let row = season as? [String: Any],
@@ -290,6 +297,9 @@ struct XtreamService: Sendable {
                 }
             }
         }
-        return PlaylistImport(channels: result, warningCount: issues, complete: issues == 0)
+        // Episode rows already retain their full source values. Store the top-level info/seasons once.
+        let detail = response.row.filter { !["episodes", "episodesbyseason"].contains(ProviderFields.key($0.key)) }
+        return PlaylistImport(channels: result, warningCount: issues, complete: issues == 0,
+                              detailMetadata: ProviderFields.metadata(detail))
     }
 }

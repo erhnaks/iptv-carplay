@@ -195,7 +195,7 @@ private struct PosterShelfRow: View {
                         LazyHStack(alignment: .top, spacing: 14) {
                             if let preview {
                                 ForEach(preview.channels) { channel in
-                                    PosterItemLink(model: model, channel: channel, connection: connection).frame(width: width).id(channel.id)
+                                    PosterItemLink(model: model, channel: channel, connection: connection, generation: source.generation).frame(width: width).id(channel.id)
                                 }
                             } else if let error {
                                 VStack { Text(verbatim: error).font(.footnote); Button("Try again") { retry += 1 } }

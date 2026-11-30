@@ -613,6 +613,10 @@ final class HarborUITests: XCTestCase {
         XCTAssertTrue(last.isHittable, "Show All must reach the final provider item after incremental loading")
         XCTAssertFalse(more.exists)
         capture(app, "movieShowAllFinalPage")
+        last.tap()
+        XCTAssertTrue(app.buttons["detailPlay"].waitForExistence(timeout: 10))
+        app.navigationBars.buttons["Zeta"].firstMatch.tap()
+        XCTAssertTrue(last.isHittable, "Returning from details must preserve the deep grid viewport")
         let gridRequests = try await artworkCounts(app)
         XCTAssertEqual(gridRequests["portrait.png"], previewRequests["portrait.png"])
         XCTAssertEqual(gridRequests["wide.png"], previewRequests["wide.png"], "Grid scrolling must reuse downloaded/decoded artwork")
@@ -661,7 +665,7 @@ final class HarborUITests: XCTestCase {
         let first = app.staticTexts["Series z 130"]
         XCTAssertTrue(first.waitForExistence(timeout: 20))
         first.tap()
-        XCTAssertTrue(app.staticTexts["Shelf episode"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Shelf episode"].firstMatch.waitForExistence(timeout: 10))
         app.navigationBars.buttons["Series"].firstMatch.tap()
         XCTAssertTrue(first.isHittable, "Episode navigation must preserve the browsing view")
         XCTAssertFalse(app.buttons["shelvesMore"].exists, "All category rows must be available without a batch button")
@@ -762,11 +766,150 @@ final class HarborUITests: XCTestCase {
     }
 
     @MainActor
-    private func shelfFixture(large: Bool = false) -> XCUIApplication {
+    func testMovieDetailsMetadataCacheAndBrowseReturn() async throws {
+        continueAfterFailure = false
+        let app = shelfFixture(details: true)
+        tab("Movies", in: app).tap()
+        let poster = app.buttons["channel-0"]
+        XCTAssertTrue(poster.waitForExistence(timeout: 20)); poster.tap()
+        XCTAssertTrue(app.staticTexts["Provider movie detail"].firstMatch.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["detailPlay"].waitForExistence(timeout: 5))
+        capture(app, "movieDetailHero")
+        let scroll = app.scrollViews.firstMatch
+        for _ in 0..<4 { if app.staticTexts["Provider Director"].isHittable { break }; scroll.swipeUp() }
+        XCTAssertTrue(app.staticTexts["Provider Director"].exists)
+        XCTAssertFalse(app.staticTexts["never-render-secret"].exists)
+        capture(app, "movieDetailMetadata")
+        app.navigationBars.buttons["Movies"].firstMatch.tap()
+        XCTAssertTrue(poster.isHittable, "Details must preserve the originating shelf")
+        let counts = try await detailControl(app)
+        XCTAssertEqual(counts["get_vod_info"], 1)
+        _ = try await detailControl(app, offline: true)
+        poster.tap()
+        XCTAssertTrue(app.buttons["detailPlay"].waitForExistence(timeout: 5))
+        let refresh = app.buttons["refreshDetails"]
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: refresh)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed)
+        refresh.tap()
+        XCTAssertTrue(app.staticTexts["Details couldn't be refreshed. Your saved information is still available."].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Provider movie detail"].firstMatch.exists, "A failed refresh must retain visible details")
+        app.terminate(); app.launch()
+        tab("Movies", in: app).tap()
+        XCTAssertTrue(poster.waitForExistence(timeout: 10)); poster.tap()
+        XCTAssertTrue(app.staticTexts["Provider movie detail"].firstMatch.waitForExistence(timeout: 10))
+        let offlineCounts = try await detailControl(app)
+        XCTAssertEqual(offlineCounts["get_vod_info"], 2, "The failed manual refresh must retain a fresh persisted detail without another restart request")
+        capture(app, "movieDetailOfflineRestart")
+        app.navigationBars.buttons["Movies"].firstMatch.tap()
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testSeriesDetailOrderedPagingAndSingleRequest() async throws {
+        continueAfterFailure = false
+        let app = shelfFixture(details: true)
+        tab("Series", in: app).tap()
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 20)); app.buttons["channel-0"].tap()
+        XCTAssertTrue(app.staticTexts["Provider series detail"].firstMatch.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["detailPlay"].waitForExistence(timeout: 5))
+        app.buttons["detailPlay"].tap()
+        XCTAssertTrue(app.buttons["closePlayer"].waitForExistence(timeout: 10))
+        app.buttons["closePlayer"].tap()
+        let scroll = app.scrollViews.firstMatch
+        for _ in 0..<5 { if app.buttons["episode-0"].isHittable { break }; scroll.swipeUp() }
+        XCTAssertTrue(app.buttons["episode-0"].isHittable)
+        XCTAssertTrue(app.staticTexts["Detail episode 205"].firstMatch.exists, "Source ordering must differ from numeric episode order")
+        capture(app, "seriesDetailEpisodes")
+        for _ in 0..<2 {
+            let more = app.buttons["episodeLoadMore"]
+            for _ in 0..<75 { if more.exists && more.isHittable { break }; scroll.swipeUp(velocity: .fast) }
+            XCTAssertTrue(more.isHittable); more.tap()
+            let moved = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == false"), object: more)
+            XCTAssertEqual(XCTWaiter.wait(for: [moved], timeout: 10), .completed,
+                "Wait for the loaded page to move or remove Show more before searching for its new position")
+        }
+        for _ in 0..<15 { if app.buttons["episode-204"].isHittable { break }; scroll.swipeUp(velocity: .fast) }
+        XCTAssertTrue(app.buttons["episode-204"].isHittable)
+        XCTAssertTrue(app.staticTexts["Detail episode 001"].exists)
+        XCTAssertFalse(app.buttons["episodeLoadMore"].exists)
+        let counts = try await detailControl(app)
+        XCTAssertEqual(counts["get_series_info"], 1, "Top-level detail and every episode page share one provider response")
+        capture(app, "seriesDetailLastPage")
+        app.navigationBars.buttons["Series"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["channel-0"].isHittable)
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testDetailLightDarkRotationAndDynamicType() {
+        continueAfterFailure = false
+        let app = shelfFixture(details: true)
+        for appearance in ["Light", "Dark"] {
+            tab("Settings", in: app).tap()
+            let setting = app.buttons["appearanceSetting"]
+            for _ in 0..<5 { if setting.isHittable { break }; app.swipeUp() }
+            setting.tap(); app.buttons[appearance].tap()
+            if app.navigationBars.buttons["Settings"].exists { app.navigationBars.buttons["Settings"].firstMatch.tap() }
+            tab("Movies", in: app).tap()
+            XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 15)); app.buttons["channel-0"].tap()
+            XCTAssertTrue(app.buttons["detailPlay"].waitForExistence(timeout: 15))
+            capture(app, "detail" + appearance)
+            XCUIDevice.shared.orientation = .landscapeLeft
+            XCTAssertTrue(app.buttons["detailPlay"].waitForExistence(timeout: 5))
+            capture(app, "detailLandscape" + appearance)
+            XCUIDevice.shared.orientation = .portrait
+            app.navigationBars.buttons["Movies"].firstMatch.tap()
+        }
+        app.terminate()
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launch(); tab("Movies", in: app).tap()
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 10)); app.buttons["channel-0"].tap()
+        let play = app.buttons["detailPlay"]
+        for _ in 0..<8 { if play.exists && play.isHittable { break }; app.swipeUp() }
+        XCTAssertTrue(play.isHittable)
+        capture(app, "detailAccessibilityText")
+        app.navigationBars.buttons["Movies"].firstMatch.tap()
+        removeConnection(app)
+    }
+
+    @MainActor
+    private func detailControl(_ app: XCUIApplication, offline: Bool = false) async throws -> [String: Int] {
+        let id = try XCTUnwrap(app.launchEnvironment["HARBOR_ARTWORK_CASE"])
+        let url = URL(string: "http://127.0.0.1:18761/detail-control?case=\(id)" + (offline ? "&offline=1" : ""))!
+        let (data, _) = try await URLSession.shared.data(from: url)
+        let state = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        return try XCTUnwrap(state["requests"] as? [String: Int])
+    }
+
+    @MainActor
+    func testArtworkSameURLIsIsolatedAcrossAccounts() async throws {
+        continueAfterFailure = false
+        let app = cleanApp(), id = UUID().uuidString
+        app.launchEnvironment["HARBOR_ARTWORK_CASE"] = id
+        for (index, user) in ["first", "second"].enumerated() {
+            openSetup(app, url: "http://127.0.0.1:18761/artwork-scope/\(id)/get.php?username=\(user)&password=fixture")
+            app.buttons["connectPlaylist"].tap()
+            let prompt = app.alerts["Use Xtream instead?"].firstMatch
+            XCTAssertTrue(prompt.waitForExistence(timeout: 5)); prompt.buttons["Use Xtream"].firstMatch.tap()
+            finishImport(app)
+            XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 10))
+            var requests = 0
+            for _ in 0..<50 {
+                requests = try await artworkCounts(app)["portrait.png"] ?? 0
+                if requests == index + 1 { break }
+                try await Task.sleep(for: .milliseconds(100))
+            }
+            XCTAssertEqual(requests, index + 1, "Same exact image URL must use a separate account cache; replacing a connection must not reuse the prior account's decoded or HTTP response")
+        }
+        removeConnection(app)
+    }
+
+    @MainActor
+    private func shelfFixture(large: Bool = false, details: Bool = false) -> XCUIApplication {
         let app = cleanApp()
         let caseID = UUID().uuidString
         app.launchEnvironment["HARBOR_ARTWORK_CASE"] = caseID
-        let path = large ? "shelves-long" : "shelves"
+        let path = details ? "details" : large ? "shelves-long" : "shelves"
         // Use the existing explicit provider-link flow; secure-field autofill UI is a separate importer test.
         openSetup(app, url: "http://127.0.0.1:18761/\(path)/\(caseID)/get.php?username=demo&password=demo")
         app.buttons["connectPlaylist"].tap()

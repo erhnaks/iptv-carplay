@@ -76,6 +76,11 @@ enum ProviderFields {
         candidates(row, names).lazy.compactMap { $0.1 as? [String: Any] }.first { !$0.isEmpty } ?? [:]
     }
 
+    static func array(_ row: [String: Any], _ names: String...) -> [Any] {
+        let values = candidates(row, names).compactMap { $0.1 as? [Any] }
+        return values.first { !$0.isEmpty } ?? values.first ?? []
+    }
+
     static func hasContents(_ value: Any) -> Bool {
         if let array = value as? [Any] { return !array.isEmpty }
         if let object = value as? [String: Any] { return !object.isEmpty }

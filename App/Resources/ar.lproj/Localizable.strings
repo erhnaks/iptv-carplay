@@ -133,3 +133,24 @@
 "No items in this category" = "لا يوجد محتوى في هذه الفئة";
 "Try again" = "إعادة المحاولة";
 "Close categories" = "إغلاق الفئات";
+
+/* Movie and series details */
+"Play" = "تشغيل";
+"Overview" = "نبذة";
+"Episodes" = "الحلقات";
+"Loading details…" = "جارٍ تحميل التفاصيل…";
+"Release date" = "تاريخ الإصدار";
+"Duration" = "المدة";
+"Genre" = "النوع";
+"Cast" = "طاقم التمثيل";
+"Director" = "الإخراج";
+"Rating" = "التقييم";
+"Country" = "البلد";
+"Language" = "اللغة";
+"Video" = "الفيديو";
+"Audio" = "الصوت";
+"Season %@" = "الموسم %@";
+"Episode %@" = "الحلقة %@";
+"Details couldn't be refreshed. Your saved information is still available." = "تعذر تحديث التفاصيل. لا تزال المعلومات المحفوظة متاحة.";
+"More episodes couldn't be loaded. Try again." = "تعذر تحميل المزيد من الحلقات. حاول مجددًا.";
+"Refresh details" = "تحديث التفاصيل";

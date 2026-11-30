@@ -162,14 +162,14 @@ private struct LibraryBrowser: View {
                         Group {
                         if channel.seriesID != nil, let connection = model.connection {
                             NavigationLink {
-                                SeriesView(model: model, series: channel, connection: connection)
-                            } label: { LibraryRow(channel: channel) }
+                                MediaDetailView(model: model, channel: channel, connection: connection, generation: model.source?.generation ?? "")
+                            } label: { LibraryRow(channel: channel, connection: loadedConnection) }
                                 .accessibilityIdentifier("channel-\(channel.id)")
                         } else {
                             Button {
                                 guard let url = channel.url else { return }
                                 model.playback.play(url: url, title: channel.displayTitle, using: .vlc)
-                            } label: { LibraryRow(channel: channel) }
+                            } label: { LibraryRow(channel: channel, connection: loadedConnection) }
                                 .buttonStyle(.plain).disabled(channel.url == nil)
                                 .accessibilityIdentifier("channel-\(channel.id)")
                         }
@@ -375,9 +375,10 @@ private struct LibraryBrowser: View {
 
 private struct LibraryRow: View {
     let channel: Channel
+    let connection: PlaylistConnection?
     var body: some View {
         HStack(spacing: 14) {
-            ChannelArtwork(channel: channel).frame(width: 58, height: 58)
+            ChannelArtwork(channel: channel, connection: connection).frame(width: 58, height: 58)
             VStack(alignment: .leading, spacing: 5) {
                 Text(verbatim: channel.displayTitle).font(.body.weight(.medium)).foregroundStyle(.primary).lineLimit(2)
                 if let group = channel.group {
@@ -395,10 +396,11 @@ private struct LibraryRow: View {
 
 private struct ChannelArtwork: View {
     let channel: Channel
+    let connection: PlaylistConnection?
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 14).fill(Color(uiColor: .tertiarySystemGroupedBackground))
-            ArtworkImage(url: channel.artworkURL, symbol: channel.kind.symbol, pixels: 180, fills: false)
+            ArtworkImage(url: channel.artworkURL, symbol: channel.kind.symbol, pixels: 180, connection: connection, fills: false)
                 .padding(6)
         }.clipShape(RoundedRectangle(cornerRadius: 14)).accessibilityHidden(true)
     }
@@ -484,92 +486,6 @@ private struct SettingsView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: { Text("This link contains Xtream sign-in details. Xtream can provide separate live, movie, and series libraries with provider categories and episode lists. Your provider must support its API. You can keep the original M3U playlist instead.") }
-    }
-}
-
-struct SeriesView: View {
-    @ObservedObject var model: AppModel
-    let series: Channel
-    let connection: PlaylistConnection
-    @State private var episodes: [Channel] = []
-    @State private var loading = true
-    @State private var error: String?
-    @State private var retry = 0
-    @State private var source: LibrarySource?
-    @State private var nextOffset: Int?
-    @State private var pageTask: Task<Void, Never>?
-    @State private var paging = false
-    var body: some View {
-        List {
-            Section {
-                Label("Choose an episode to watch", systemImage: "rectangle.stack")
-                    .font(.subheadline).foregroundStyle(.secondary)
-            }
-            Section {
-                ForEach(episodes) { episode in
-                    Button {
-                        guard let url = episode.url else { return }
-                        model.playback.play(url: url, title: episode.displayTitle, using: .vlc)
-                    } label: { LibraryRow(channel: episode) }
-                        .buttonStyle(.plain).accessibilityIdentifier("episode-\(episode.id)")
-                }
-                if nextOffset != nil { Button("Show more") { loadMore() }.disabled(paging) }
-            }
-            if let error, !episodes.isEmpty {
-                Section { Text(verbatim: error).font(.footnote).foregroundStyle(.secondary) }
-            }
-        }
-        .navigationTitle(series.displayTitle).navigationBarTitleDisplayMode(.inline)
-        .overlay {
-            if loading { ProgressView("Loading episodes…") }
-            else if episodes.isEmpty {
-                ContentUnavailableView {
-                    Label("No episodes available", systemImage: "rectangle.stack")
-                } description: { Text(verbatim: error ?? String(localized: "Your provider hasn't supplied playable episodes for this series.")) }
-                actions: { Button("Reload playlist") { retry += 1 } }
-            }
-        }
-        .task(id: retry) {
-            pageTask?.cancel(); paging = false
-            loading = true; error = nil
-            do {
-                if retry == 0, let cached = try? await model.cachedEpisodes(for: series, connection: connection) {
-                    try await show(cached)
-                    loading = false
-                    if cached.isFresh { return }
-                }
-                let result = try await model.episodeSource(for: series, connection: connection, refresh: retry > 0)
-                try await show(result)
-                loading = false
-            } catch is CancellationError {
-            } catch {
-                guard !Task.isCancelled else { return }
-                self.error = AppModel.message(for: error); loading = false
-            }
-        }
-        .onDisappear { pageTask?.cancel() }
-    }
-
-    @MainActor
-    private func show(_ result: LibrarySource) async throws {
-        let page = try await model.page(result)
-        try Task.checkCancellation()
-        pageTask?.cancel(); paging = false
-        source = result; episodes = page.channels; nextOffset = page.nextOffset
-    }
-
-    private func loadMore() {
-        guard !paging, let source, let offset = nextOffset else { return }
-        paging = true
-        pageTask = Task {
-            defer { paging = false }
-            do {
-                let page = try await model.page(source, offset: offset)
-                guard !Task.isCancelled else { return }
-                episodes += page.channels; nextOffset = page.nextOffset
-            } catch is CancellationError {
-            } catch { self.error = AppModel.message(for: error) }
-        }
     }
 }
 

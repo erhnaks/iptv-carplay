@@ -32,6 +32,8 @@ There is no new EPG service in this phase; the current import model does not sup
 
 Acceptance results and measured local hydration work are recorded in [VALIDATION.md](VALIDATION.md).
 
+Phase 5 subsequently routes `PosterItemLink` to the shared movie/series detail destination; its paged episode content replaces the earlier plain `SeriesView`. Shelf/grid paging, provider records and bookmarks retain their existing owners. See [DETAILS.md](DETAILS.md).
+
 ## Category interaction and system styling
 
 The owner clarified this interaction during implementation. The native NextGen `TouchLibraryCategoryToggle`, `TouchLibraryCategoryPanel.choose`, and `TouchLibraryCategoryPresentation` were read directly: a circular floating control opens searchable category navigation, an X closes it, and choosing a category closes the panel. This app uses one native prominent circular SF Symbol button and a native sheet with the same circular X action. Full-row rectangular hit targets include category names, counts and intervening space. Movie/Series selection scrolls the existing lazy category list; it does not replace that list with a single-category filter. Live TV retains its existing channel-filter contract.

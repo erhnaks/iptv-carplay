@@ -58,4 +58,10 @@ xcodebuild -project Harbor.xcodeproj -scheme Harbor -configuration Debug \
     -only-testing:HarborUITests/HarborUITests/testSeriesShelvesPagingSearchAndEpisodeReturn \
     -only-testing:HarborUITests/HarborUITests/testPosterShelvesLightDarkAndIPadLayout \
     -only-testing:HarborUITests/HarborUITests/testAllCategoryShelvesAndCircularPickerJump \
+    -only-testing:HarborUITests/HarborUITests/testMovieDetailsMetadataCacheAndBrowseReturn \
+    -only-testing:HarborUITests/HarborUITests/testSeriesDetailOrderedPagingAndSingleRequest \
+    -only-testing:HarborUITests/HarborUITests/testDetailLightDarkRotationAndDynamicType \
+    -only-testing:HarborUITests/SubscriptionUITests/testMovieAndM3UEpisodeDetailPlaybackRequirePro \
+    -only-testing:HarborUITests/SubscriptionUITests/testActiveProCanPlayFromMovieDetails \
+    -only-testing:HarborUITests/HarborUITests/testArtworkSameURLIsIsolatedAcrossAccounts \
     -parallel-testing-enabled NO test
