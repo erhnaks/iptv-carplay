@@ -199,19 +199,6 @@ struct OptionalContentContext: ViewModifier {
     }
 }
 
-struct FavouriteDestinationLink: View {
-    let model: AppModel
-    let connection: PlaylistConnection
-    let kind: ContentKind
-    let source: LibrarySource
-    var body: some View {
-        NavigationLink {
-            LibraryCollectionView(model:model,connection:connection,kind:kind,source:source)
-        } label: { Label("Favourites",systemImage:"star") }
-        .accessibilityIdentifier("openFavourites")
-    }
-}
-
 enum LibraryCollection: Hashable { case favourites, recent }
 
 private struct CollectionBookmark: Identifiable {
@@ -263,6 +250,7 @@ struct LibraryCollectionView: View {
         }
         .background(Color(uiColor: .systemBackground))
         .navigationTitle(collection == .favourites ? "Favourites" : "Recently watched")
+        .toolbar(.visible, for: .navigationBar)
         .disabled(!accountActive)
         .onChange(of:model.connection) { _, _ in if !accountActive { dismiss() } }
         .toolbar { if collection == .favourites { EditButton().disabled(loading || bookmarks.isEmpty) } }

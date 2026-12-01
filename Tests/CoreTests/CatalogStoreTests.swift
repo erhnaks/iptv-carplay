@@ -239,6 +239,74 @@ final class CatalogStoreTests: XCTestCase {
         XCTAssertFalse(plan.contains("SCAN"), plan)
         XCTAssertFalse(plan.contains("TEMP B-TREE"), plan)
     }
+
+    func testExistingResourceIndexUpgradeSupportsBoundedCascadesAndKeepsData() async throws {
+        let url = try location(), store = try CatalogStore(url: url, keyData: key)
+        let original = item(7)
+        let saved = try await store.save(PlaylistImport(channels: [original], warningCount: 0), connection: connection, kind: .live)
+        // Simulate the previous schema, including an already-built resource lookup.
+        try execute("DROP INDEX resource_lookup_item", at: url)
+        let reopened = try CatalogStore(url: url, keyData: key)
+        let db = try CatalogDatabase(url: url, maximumBytes: 512 * 1024 * 1024)
+        let plan = try db.statement("EXPLAIN QUERY PLAN DELETE FROM items WHERE generation='g' AND ordinal=7") { statement in
+            var lines: [String] = []
+            while try db.step(statement) { lines.append(CatalogDatabase.string(statement, 3)) }
+            return lines.joined(separator: "\n")
+        }
+        XCTAssertTrue(plan.contains("resource_lookup_item (generation=? AND ordinal=?)"), plan)
+        let resolved = try await reopened.resolve([WatchProgressIdentity(original)], snapshot: saved)
+        XCTAssertEqual(resolved, [original])
+        let replacement = try await reopened.save(PlaylistImport(channels: [item(2)], warningCount: 0), connection: connection, kind: .live)
+        let page = try await reopened.page(replacement)
+        XCTAssertEqual(page.channels, [item(2)])
+        XCTAssertEqual(try db.scalar("SELECT count(*) FROM resource_lookup WHERE generation=?", [.text(saved.generation)]), 0)
+        XCTAssertEqual(try db.scalar("PRAGMA user_version"), 1)
+        XCTAssertEqual(try db.scalar("SELECT count(*) FROM pragma_foreign_key_check"), 0)
+    }
+
+    func testRepeatedPageTotalsStayScopedToQueryCategoryAccountAndGeneration() async throws {
+        let store = try CatalogStore(url: location(), keyData: key)
+        let rows = (0..<12).map { item($0, name: $0.isMultiple(of: 2) ? "Café \($0)" : "Other \($0)") }
+        let snapshot = try await store.save(PlaylistImport(channels: rows, warningCount: 0), connection: connection, kind: .live)
+        for offset in stride(from: 0, to: 6, by: 2) {
+            let page = try await store.page(snapshot, categoryID: "z", query: " cafe ", offset: offset, limit: 2)
+            XCTAssertEqual(page.total, 6)
+            XCTAssertEqual(page.channels, Array(rows.filter { $0.name.localizedStandardContains("cafe") }.dropFirst(offset).prefix(2)))
+        }
+        let empty = try await store.page(snapshot, categoryID: "missing", query: "cafe")
+        XCTAssertEqual(empty.total, 0)
+        let otherQuery = try await store.page(snapshot, query: "Other")
+        XCTAssertEqual(otherQuery.total, 6)
+        // Exercise eviction and return to the original query.
+        for index in 0..<70 { _ = try await store.page(snapshot, query: "absent-\(index)") }
+        let returned = try await store.page(snapshot, categoryID: "z", query: "cafe")
+        XCTAssertEqual(returned.total, 6)
+        let other = PlaylistConnection(url: URL(string: "https://fixture.invalid/other")!)
+        let account = try await store.save(PlaylistImport(channels: [item(9, name: "Café")], warningCount: 0), connection: other, kind: .live)
+        let accountPage = try await store.page(account, categoryID: "z", query: "cafe")
+        XCTAssertEqual(accountPage.total, 1)
+        let replaced = try await store.save(PlaylistImport(channels: [item(3, name: "Other")], warningCount: 0), connection: connection, kind: .live)
+        let refreshed = try await store.page(replaced, categoryID: "z", query: "cafe")
+        XCTAssertEqual(refreshed.total, 0)
+        do { _ = try await store.page(snapshot, categoryID: "z", query: "cafe"); XCTFail("Cached total bypassed generation validation") }
+        catch CatalogStoreError.staleSnapshot {}
+    }
+
+    func testIndexUpgradeAtDiskBudgetKeepsExistingCacheReadableOffline() async throws {
+        let url = try location(), store = try CatalogStore(url: url, keyData: key)
+        let original = item(7)
+        _ = try await store.save(PlaylistImport(channels: [original], warningCount: 0), connection: connection, kind: .live)
+        // Remove the optional index and its free pages to simulate a full old cache.
+        try execute("DROP INDEX resource_lookup_item; VACUUM", at: url)
+        let bytes = try XCTUnwrap(url.resourceValues(forKeys: [.fileSizeKey]).fileSize)
+        let reopened = try CatalogStore(url: url, keyData: key, maximumBytes: bytes)
+        let snapshot = try unwrap(try await reopened.snapshot(connection: connection, kind: .live))
+        let page = try await reopened.page(snapshot)
+        XCTAssertEqual(page.channels, [original])
+        let db = try CatalogDatabase(url: url, maximumBytes: bytes)
+        XCTAssertEqual(try db.scalar("SELECT count(*) FROM sqlite_master WHERE name='resource_lookup_item'"), 0)
+        XCTAssertEqual(try db.scalar("SELECT count(*) FROM pragma_foreign_key_check"), 0)
+    }
     private actor EpisodeProbe {
         var calls = 0
         var cancellations = 0

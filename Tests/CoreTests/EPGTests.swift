@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import SQLite3
 import XCTest
 @testable import HarborCore
 
@@ -22,6 +23,68 @@ final class EPGTests: XCTestCase {
                 rawStart: "raw-\(i)", rawStop: "raw-end-\(i)")
         }
         return XMLTVParseResult(channels: [.init(id: "news.uk", displayNames: ["News UK"])], programmes: programmes)
+    }
+
+    func testNowNextKeepsSourceTiesOverlapsBoundariesAndLargeBatches() throws {
+        let store = try EPGStore(url: folder().appendingPathComponent("guide.sqlite"), keyData: key)
+        let programmes = [(0.0, 100.0, "At boundary first"), (-300, -1, "Expired"),
+            (-100, 50, "Earlier overlapping current"), (-100, 200, "Same start later source"),
+            (100, 200, "Next first"), (100, 150, "Next same start later source"), (-500, 0, "Ends now")]
+        var fixture = XMLTVParseResult()
+        for channel in 0..<105 {
+            let id = "c\(channel)"
+            fixture.channels.append(.init(id: id))
+            for (ordinal, row) in programmes.enumerated() {
+                fixture.programmes.append(.init(id: "\(id)-\(ordinal)", channelID: id, title: row.2,
+                    startsAt: now.addingTimeInterval(row.0), endsAt: now.addingTimeInterval(row.1), rawStart: "start", rawStop: "end"))
+            }
+        }
+        fixture.channels += [.init(id: "future"), .init(id: "past")]
+        fixture.programmes += [
+            .init(id: "future", channelID: "future", title: "Future only", startsAt: now.addingTimeInterval(10), endsAt: now.addingTimeInterval(20), rawStart: "start", rawStop: "end"),
+            .init(id: "past", channelID: "past", title: "Past only", startsAt: now.addingTimeInterval(-20), endsAt: now, rawStart: "start", rawStop: "end")]
+        let snapshot = try store.save(fixture, connection: connection())
+        let result = try store.programmes(Set(fixture.channels.map(\.id) + ["missing"]), snapshot: snapshot, at: now)
+        for channel in 0..<105 {
+            XCTAssertEqual(result["c\(channel)"]?.current?.title, "Earlier overlapping current")
+            XCTAssertEqual(result["c\(channel)"]?.next?.title, "Next first")
+        }
+        XCTAssertNil(result["future"]?.current)
+        XCTAssertEqual(result["future"]?.next?.title, "Future only")
+        XCTAssertNil(result["past"])
+        XCTAssertNil(result["missing"])
+        let boundary = try store.programmes(["c0"], snapshot: snapshot, at: now.addingTimeInterval(100))
+        XCTAssertEqual(boundary["c0"]?.current?.title, "Same start later source")
+        XCTAssertNil(boundary["c0"]?.next)
+    }
+
+    func testNowNextQuerySkipsFuturePayloadsWithBoundedSQLiteWork() throws {
+        let url = try folder().appendingPathComponent("guide.sqlite")
+        let store = try EPGStore(url: url, keyData: key)
+        let snapshot = try store.save(guide(), connection: connection())
+        let db = try CatalogDatabase(url: url, maximumBytes: 256 * 1024 * 1024)
+        let channel = try db.statement("SELECT channel FROM programmes LIMIT 1") { statement in
+            _ = try db.step(statement)
+            return CatalogDatabase.string(statement, 0)
+        }
+        // These unselected future payloads intentionally cannot be decrypted.
+        try db.execute("""
+            WITH RECURSIVE sequence(n) AS (VALUES(10) UNION ALL SELECT n+1 FROM sequence WHERE n<2010)
+            INSERT INTO programmes SELECT ?,n,?,?+n*3600,?+(n+1)*3600,x'00' FROM sequence
+            """, [.text(snapshot.generation), .text(channel), .real(now.timeIntervalSince1970), .real(now.timeIntervalSince1970)])
+        let result = try store.programmes(["news.uk"], snapshot: snapshot, at: now)
+        XCTAssertEqual(result["news.uk"]?.current?.title, "Current fixture")
+        XCTAssertEqual(result["news.uk"]?.next?.title, "Next fixture")
+        let work = try db.statement(EPGStore.programmeQuery(count: 1)) { statement in
+            let time = CatalogValue.real(now.timeIntervalSince1970)
+            try db.bind([.text(channel), .text(snapshot.generation), time, time,
+                         .text(snapshot.generation), time, time, .text(snapshot.generation)], to: statement)
+            var count = 0
+            while try db.step(statement) { count += 1 }
+            XCTAssertEqual(count, 2)
+            return sqlite3_stmt_status(statement, SQLITE_STMTSTATUS_VM_STEP, 0)
+        }
+        XCTAssertLessThan(work, 1000, "Two ordinal seeks must not rank thousands of future records")
     }
 
 

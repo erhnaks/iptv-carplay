@@ -68,18 +68,14 @@ struct MediaDetailView: View {
         }
         .background(HarborStyle.canvas)
         .navigationTitle(title).navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 ContentActions(model:model,channel:state.channel,connection:state.connection).accessibilityIdentifier("detailContentActions")
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button("Refresh details", systemImage: "arrow.clockwise") { retry += 1 }
-                    .disabled(state.loading).accessibilityIdentifier("refreshDetails")
-            }
         }
         .toolbar(.hidden, for: .tabBar)
         .accessibilityIdentifier("mediaDetail")
-        .refreshable { await state.load(model: model, refresh: true) }
         .task(id: retry) { await state.load(model: model, refresh: retry > 0) }
         .task(id: progress.revision) { await state.restoreResume(model: model) }
         .onDisappear { state.cancelPaging() }

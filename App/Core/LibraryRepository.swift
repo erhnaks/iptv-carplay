@@ -99,10 +99,7 @@ actor LibraryRepository {
         switch source {
         case .stored(let snapshot): return try await catalogStore().page(snapshot, categoryID: categoryID, query: query, offset: offset, limit: limit)
         case .memory(let section):
-            let values = try section.matching(categoryID: categoryID, query: query)
-            let start = min(max(0, offset), values.count)
-            let end = min(start + max(1, min(500, limit)), values.count)
-            return CatalogPage(channels: Array(values[start..<end]), total: values.count, nextOffset: end < values.count ? end : nil)
+            return try section.page(categoryID: categoryID, query: query, offset: offset, limit: limit)
         }
     }
 

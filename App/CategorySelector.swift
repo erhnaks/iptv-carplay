@@ -35,14 +35,14 @@ struct CategorySelector: View {
         let revision: Int
     }
     private var request: Request { Request(query: search, revision: revision) }
-    private func collectionMatches(_ title: String.LocalizationValue, count: Int) -> Bool {
+    private func collectionMatches(_ title: String.LocalizationValue, count: Int, minimumCount: Int = 2) -> Bool {
         let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
-        return count > 1 && (query.isEmpty || String(localized: title).localizedStandardContains(query))
+        return count >= minimumCount && (query.isEmpty || String(localized: title).localizedStandardContains(query))
     }
     private var hasCollectionMatches: Bool {
         guard let collections else { return false }
         return collectionMatches("Recently watched", count: collections.recentCount)
-            || collectionMatches("Favourites", count: collections.favouriteCount)
+            || collectionMatches("Favourites", count: collections.favouriteCount, minimumCount: 1)
     }
 
     var body: some View {
@@ -61,7 +61,7 @@ struct CategorySelector: View {
                                 }
                             }.accessibilityIdentifier("category-recents")
                         }
-                        if collectionMatches("Favourites", count: collections.favouriteCount) {
+                        if collectionMatches("Favourites", count: collections.favouriteCount, minimumCount: 1) {
                             Button {
                                 collections.open(.favourites); dismiss()
                             } label: {

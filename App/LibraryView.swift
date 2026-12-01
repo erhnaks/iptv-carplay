@@ -1,4 +1,42 @@
 import SwiftUI
+import UIKit
+
+/// Native search without a navigation-title row above the library content.
+struct LibrarySearchField: View {
+    @Binding var text: String
+    @ScaledMetric(relativeTo: .body) private var height = 56.0
+    var body: some View {
+        LibrarySearchBar(text: $text).frame(height: height).padding(.horizontal, 8)
+            .background(Color(uiColor: .systemBackground))
+    }
+}
+
+private struct LibrarySearchBar: UIViewRepresentable {
+    @Binding var text: String
+    func makeCoordinator() -> Coordinator { Coordinator(text: $text) }
+    func makeUIView(context: Context) -> UISearchBar {
+        let bar = UISearchBar()
+        bar.searchBarStyle = .minimal
+        bar.placeholder = String(localized: "Search titles or categories")
+        bar.autocapitalizationType = .none
+        bar.autocorrectionType = .no
+        bar.searchTextField.font = .preferredFont(forTextStyle: .body)
+        bar.searchTextField.adjustsFontForContentSizeCategory = true
+        bar.accessibilityIdentifier = "librarySearch"
+        bar.delegate = context.coordinator
+        return bar
+    }
+    func updateUIView(_ bar: UISearchBar, context: Context) {
+        context.coordinator.text = $text
+        if bar.text != text { bar.text = text }
+    }
+    final class Coordinator: NSObject, UISearchBarDelegate {
+        var text: Binding<String>
+        init(text: Binding<String>) { self.text = text }
+        func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) { text.wrappedValue = searchText }
+        func searchBarSearchButtonClicked(_ searchBar: UISearchBar) { searchBar.resignFirstResponder() }
+    }
+}
 
 extension ContentKind {
     var title: String {
@@ -233,22 +271,10 @@ private struct LibraryBrowser: View {
         .safeAreaInset(edge: .bottom, alignment: .trailing, spacing: 0) {
             CategorySelectorButton(title: categoryTitle) { choosingCategory = true }.padding(16)
         }
-        .navigationTitle(kind.title)
-        .toolbar {
-            if let connection = loadedConnection, let source = model.source {
-                ToolbarItem(placement:.topBarLeading) { FavouriteDestinationLink(model:model,connection:connection,kind:kind,source:source) }
-            }
-        }
-        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search titles or categories")
-        .refreshable { await model.refreshAndWait() }
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu("Refresh", systemImage: "arrow.clockwise") {
-                    Button("Refresh playlist", systemImage: "list.bullet") { model.refresh() }
-                        .disabled(model.loading)
-                    EPGRefreshAction(epg: model.epg)
-                }
-            }
+        .toolbar(.hidden, for: .navigationBar)
+        .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            LibrarySearchField(text: $search)
         }
         .navigationDestination(item: $collectionDestination) { collection in
             if let connection = loadedConnection, let source = model.source {
@@ -515,6 +541,7 @@ private struct SettingsView: View {
             } header: { Text("About") }
         }
         .navigationTitle("Settings")
+        .toolbar(.visible, for: .navigationBar)
         .alert("Use Xtream instead?", isPresented: $upgrade) {
             Button("Use Xtream") {
                 if let connection = model.connection,

@@ -36,7 +36,11 @@ Schema version 1:
 
 The secondary memberships(generation, ordinal) index makes cascading bulk deletion efficient. Row ordinals are explicit encounter positions, independent of duplicate provider IDs and channel IDs. Duplicate/empty category records remain in the ordered encrypted header; duplicate category IDs share their original membership semantics.
 
+The later favourites/history resolver adds `resource_lookup` and `resource_indexed` to v1 databases. The 1 December [performance maintenance](PERFORMANCE.md) adds `resource_lookup_item(generation,ordinal)` so resource foreign-key checks/cascades seek each deleted item directly. Existing databases receive this additive index without changing provider rows or user-data stores. If the disk budget prevents index creation, the optional speedup defers and the valid cache stays readable offline.
+
 A category query starts with the membership primary key and joins the item primary key, ordered by membership ordinal. CROSS JOIN fixes the outer loop: without it, the measured SQLite plan selected the entire item generation first. Count queries use the covering membership key without decrypting rows. Unfiltered pages use the item primary key. A test checks the actual category query plan for both indexed searches and absence of full scans/temporary sorting.
+
+The storage actor now reuses up to 64 totals keyed by immutable generation, source category and exact trimmed query. Each page still validates the active generation first. Repeated search pages avoid another full COUNT scan; page selection and first-time substring counts retain the search/OFFSET limitations below. Storage-unavailable in-memory paging uses category offsets directly and retains only the requested page while counting search matches.
 
 Existing search semantics remain localizedStandardContains for titles/groups, via a SQLite scalar function. Substring search still scans the selected generation/category; it is cancellable and runs off the UI thread, hydrating only the requested page. This is not an indexed full-text-search claim. OFFSET is currently used within an indexed generation/category; deep pages still traverse preceding index entries.
 

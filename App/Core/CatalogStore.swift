@@ -35,6 +35,14 @@ actor CatalogStore {
     private let key: SymmetricKey
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
+    private struct CountKey: Hashable {
+        let generation: String
+        let category: String?
+        let query: String
+    }
+    // Immutable generations make totals reusable. Bound memory across searches/accounts.
+    private var pageCounts: [CountKey: Int] = [:]
+    private var countOrder: [CountKey] = []
 
     private struct Header: Codable {
         let categories: [LibraryCategory]
@@ -71,6 +79,14 @@ actor CatalogStore {
             }
         }
         try database.execute("CREATE TABLE IF NOT EXISTS resource_lookup(generation TEXT NOT NULL,item TEXT NOT NULL,ordinal INTEGER NOT NULL,PRIMARY KEY(generation,item,ordinal),FOREIGN KEY(generation,ordinal) REFERENCES items(generation,ordinal) ON DELETE CASCADE) WITHOUT ROWID")
+        // The primary key cannot seek ordinal without item. Cascades otherwise scan
+        // every resource in a generation once for each deleted catalogue item.
+        do {
+            try database.execute("CREATE INDEX IF NOT EXISTS resource_lookup_item ON resource_lookup(generation,ordinal)")
+        } catch CatalogStoreError.capacity {
+            // This optional speedup must not block offline reads of a valid cache
+            // already at its disk budget. SQLite rolls back the failed DDL.
+        }
         try database.execute("CREATE TABLE IF NOT EXISTS resource_indexed(generation TEXT PRIMARY KEY REFERENCES snapshots(generation) ON DELETE CASCADE) WITHOUT ROWID")
         self.database = database
     }
@@ -217,12 +233,18 @@ actor CatalogStore {
             predicate += " AND (harbor_contains(i.title,?) OR harbor_contains(i.group_name,?))"
             bindings += [.text(search), .text(search)]
         }
+        let countKey = CountKey(generation: snapshot.generation, category: category, query: search)
         let total: Int
-        if search.isEmpty {
-            total = category == nil ? snapshot.count
-                : try database.scalar("SELECT count(*) FROM memberships m WHERE \(predicate)", bindings)
+        if category == nil && search.isEmpty { total = snapshot.count }
+        else if let cached = pageCounts[countKey] {
+            total = cached
+            countOrder.removeAll { $0 == countKey }
+            countOrder.append(countKey)
         } else {
-            total = try database.scalar("SELECT count(*) FROM \(source) WHERE \(predicate)", bindings)
+            total = try database.scalar("SELECT count(*) FROM \(search.isEmpty ? "memberships m" : source) WHERE \(predicate)", bindings)
+            if countOrder.count == 64 { pageCounts.removeValue(forKey: countOrder.removeFirst()) }
+            pageCounts[countKey] = total
+            countOrder.append(countKey)
         }
         let channels = try database.statement("SELECT i.ordinal,i.payload FROM \(source) WHERE \(predicate) ORDER BY \(order) LIMIT ? OFFSET ?") { statement in
             try database.bind(bindings + [.integer(Int64(limit)), .integer(Int64(offset))], to: statement)

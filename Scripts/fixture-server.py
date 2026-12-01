@@ -296,6 +296,9 @@ class Fixture(BaseHTTPRequestHandler):
             with self.integrity_lock:
                 state = self.cache_cases.setdefault(cache_parts[2], {"offline": False, "requests": 0})
                 state["requests"] += 1
+                # Guide refresh is independent of catalogue/episode cache reuse.
+                if cache_parts[3] == "xmltv.php":
+                    state["guide_requests"] = state.get("guide_requests", 0) + 1
                 offline = state["offline"]
             if offline:
                 self.send_response(503)

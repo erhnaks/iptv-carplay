@@ -46,6 +46,38 @@ struct LibrarySection: Sendable {
         try Task.checkCancellation()
         return result
     }
+
+    /// Storage fallback still reads only one page; no full matching Channel array.
+    func page(categoryID: String?, query: String, offset: Int, limit: Int) throws -> CatalogPage {
+        try Task.checkCancellation()
+        let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let contentID = categoryID.map { categorySources[$0] ?? $0 }
+        let offsets = contentID.map { categoryOffsets[$0] ?? [] }
+        let count = offsets?.count ?? channels.count
+        let offset = max(0, offset), limit = max(1, min(500, limit))
+        var page: [Channel] = []
+        let total: Int
+        if query.isEmpty {
+            let start = min(offset, count)
+            let end = start + min(limit, count - start)
+            page = (start..<end).map { channels[offsets?[$0] ?? $0] }
+            total = count
+        } else {
+            var matches = 0
+            for position in 0..<count {
+                if position.isMultiple(of: 256) { try Task.checkCancellation() }
+                let item = channels[offsets?[position] ?? position]
+                if item.name.localizedStandardContains(query) || (item.group?.localizedStandardContains(query) ?? false) {
+                    if matches >= offset && page.count < limit { page.append(item) }
+                    matches += 1
+                }
+            }
+            total = matches
+        }
+        try Task.checkCancellation()
+        let end = min(offset, total) + page.count
+        return CatalogPage(channels: page, total: total, nextOffset: end < total ? end : nil)
+    }
 }
 
 enum LibraryCatalog {

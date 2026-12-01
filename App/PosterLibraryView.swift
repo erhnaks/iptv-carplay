@@ -46,15 +46,10 @@ struct PosterLibraryView: View {
             }
         }
         .background(HarborStyle.canvas)
-        .navigationTitle(kind.title)
-        .toolbar {
-            if let source, let connection {
-                ToolbarItem(placement:.topBarLeading) {
-                    FavouriteDestinationLink(model:model,connection:connection,kind:kind,source:source)
-                }
-            }
+        .toolbar(.hidden, for: .navigationBar)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            LibrarySearchField(text: $search)
         }
-        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search titles or categories")
         .safeAreaInset(edge: .bottom, alignment: .trailing, spacing: 0) {
             CategorySelectorButton(title: categoryTitle) { choosingCategory = true }.padding(16)
         }
@@ -147,7 +142,6 @@ struct PosterLibraryView: View {
                 if phase == .idle { remember() }
             }
             .onChange(of: scrollTarget) { _, _ in restoreScroll(using: proxy) }
-            .refreshable { await model.refreshAndWait() }
         }
     }
 
@@ -163,7 +157,8 @@ struct PosterLibraryView: View {
         DispatchQueue.main.async {
             restoringScroll = false
             guard target == scrollTarget else { return }
-            proxy.scrollTo(target.id, anchor: .center)
+            // Keep the shelf header and Show All below the fixed search control.
+            proxy.scrollTo(target.id, anchor: .top)
         }
     }
 }
@@ -199,6 +194,7 @@ private struct PosterShelfRow: View {
                 NavigationLink {
                     PosterCatalogView(model: model, source: source, connection: connection, categoryID: category?.id, bookmark: $bookmark)
                         .navigationTitle(title).navigationBarTitleDisplayMode(.inline)
+                        .toolbar(.visible, for: .navigationBar)
                 } label: { Text("Show All").font(.subheadline).frame(minHeight: 44) }
                     .fixedSize().accessibilityIdentifier("showAll-\(id)")
             }

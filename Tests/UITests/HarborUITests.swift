@@ -875,7 +875,9 @@ final class HarborUITests: XCTestCase {
         let control = URL(string: "http://127.0.0.1:18761/cache-control?case=\(caseID)&offline=1")!
         let (beforeData, _) = try await URLSession.shared.data(from: control)
         let before = try XCTUnwrap(try JSONSerialization.jsonObject(with: beforeData) as? [String: Any])
-        let previousRequests = try XCTUnwrap(before["requests"] as? Int)
+        // This fixture has no valid EPG. Its independent failed-guide retry is
+        // not a catalogue/episode request; valid EPG offline reuse has its own test.
+        let previousRequests = try XCTUnwrap(before["requests"] as? Int) - (before["guide_requests"] as? Int ?? 0)
         app.terminate(); app.launch()
         XCTAssertTrue(app.staticTexts["Xtream news"].waitForExistence(timeout: 10), "Cached Live TV must open offline")
         tab("Movies", in: app).tap()
@@ -887,7 +889,8 @@ final class HarborUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Pilot"].exists)
         let (afterData, _) = try await URLSession.shared.data(from: control)
         let after = try XCTUnwrap(try JSONSerialization.jsonObject(with: afterData) as? [String: Any])
-        XCTAssertEqual(after["requests"] as? Int, previousRequests, "Fresh persisted catalogues/episodes must not re-request provider content")
+        let catalogueRequests = try XCTUnwrap(after["requests"] as? Int) - (after["guide_requests"] as? Int ?? 0)
+        XCTAssertEqual(catalogueRequests, previousRequests, "Fresh persisted catalogues/episodes must not re-request provider content")
         app.terminate(); app.launch()
         tab("Settings", in: app).tap()
         app.buttons["refreshPlaylist"].tap()
@@ -1119,7 +1122,8 @@ final class HarborUITests: XCTestCase {
         let visible = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "channel-")).allElementsBoundByIndex.filter { $0.isHittable }
         let priorVisibleIDs = Set(visible.map(\.identifier))
         XCTAssertTrue(priorVisibleIDs.allSatisfy { (Int($0.replacingOccurrences(of: "channel-", with: "")) ?? 0) >= 100 })
-        app.navigationBars.buttons["Movies"].firstMatch.tap()
+        // The title-free shelf root gives this native back button the label "Back".
+        app.navigationBars.buttons["BackButton"].firstMatch.tap()
         XCTAssertTrue(twentieth.waitForExistence(timeout: 5))
         let shelfRestored = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: twentieth)
         XCTAssertEqual(XCTWaiter.wait(for: [shelfRestored], timeout: 10), .completed,
@@ -1132,6 +1136,8 @@ final class HarborUITests: XCTestCase {
             if showAll.exists && showAll.isHittable { break }
             app.scrollViews["posterShelves"].swipeDown()
         }
+        XCTAssertGreaterThanOrEqual(showAll.frame.minY, app.searchFields.firstMatch.frame.maxY,
+            "Restored category controls must remain below the fixed search field")
         showAll.tap()
         waitForGridNeighborhood(app, identifiers: priorVisibleIDs)
         let previousGridPage = app.buttons["posterLoadPrevious"]
@@ -1141,7 +1147,7 @@ final class HarborUITests: XCTestCase {
         }
         XCTAssertTrue(previousGridPage.isHittable, "Cold launch must open the bookmarked page with access to earlier records")
         capture(app, "movieColdGridBookmark")
-        app.navigationBars.buttons["Movies"].firstMatch.tap()
+        app.navigationBars.buttons["BackButton"].firstMatch.tap()
         let empty = app.descendants(matching: .any)["showAll-provider:empty"]
         for _ in 0..<8 {
             if empty.exists && empty.isHittable { break }
@@ -1149,7 +1155,7 @@ final class HarborUITests: XCTestCase {
         }
         empty.tap()
         XCTAssertTrue(app.staticTexts["Nothing here yet"].waitForExistence(timeout: 5))
-        app.navigationBars.buttons["Movies"].firstMatch.tap()
+        app.navigationBars.buttons["BackButton"].firstMatch.tap()
         removeConnection(app)
     }
 

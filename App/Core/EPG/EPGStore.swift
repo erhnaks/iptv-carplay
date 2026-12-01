@@ -82,8 +82,8 @@ final class EPGStore {
         return EPGSnapshot(generation: generation, savedAt: now, channels: guide.channels)
     }
 
-    /// One indexed batch for visible rows. Window functions select current/next
-    /// before decryption, rather than reading days of guide payloads per row.
+    /// One indexed batch for visible rows. Select at most two ordinals per channel
+    /// before reading payloads; future days never enter a payload-ranking sort.
     func programmes(_ ids: Set<String>, snapshot: EPGSnapshot, at now: Date) throws -> [String: EPGNowNext] {
         guard !ids.isEmpty else { return [:] }
         let pairs = ids.map { ($0, token($0)) }
@@ -92,16 +92,10 @@ final class EPGStore {
         // Bound SQLite parameters even if a future caller requests a large batch.
         for offset in stride(from: 0, to: pairs.count, by: 100) {
             let batch = pairs[offset..<min(offset + 100, pairs.count)]
-            let placeholders = Array(repeating: "?", count: batch.count).joined(separator: ",")
-            let sql = """
-                WITH ranked AS (
-                  SELECT ordinal,channel,payload,start,
-                    ROW_NUMBER() OVER (PARTITION BY channel,(start>?) ORDER BY start,ordinal) AS rank
-                  FROM programmes WHERE generation=? AND channel IN (\(placeholders)) AND end>?
-                ) SELECT ordinal,channel,payload,start FROM ranked WHERE rank=1
-                """
-            try database.statement(sql) { statement in
-                try database.bind([.real(now.timeIntervalSince1970), .text(snapshot.generation)] + batch.map { .text($0.1) } + [.real(now.timeIntervalSince1970)], to: statement)
+            let time = CatalogValue.real(now.timeIntervalSince1970)
+            try database.statement(Self.programmeQuery(count: batch.count)) { statement in
+                try database.bind(batch.map { .text($0.1) } + [.text(snapshot.generation), time, time,
+                    .text(snapshot.generation), time, time, .text(snapshot.generation)], to: statement)
                 while try database.step(statement) {
                     guard let id = originals[CatalogDatabase.string(statement, 1)] else { continue }
                     let ordinal = sqlite3_column_int64(statement, 0)
@@ -112,6 +106,20 @@ final class EPGStore {
             }
         }
         return result
+    }
+
+    static func programmeQuery(count: Int) -> String {
+        let rows = Array(repeating: "(?)", count: count).joined(separator: ",")
+        return """
+            WITH wanted(channel) AS (VALUES \(rows)), selected AS (
+              SELECT (SELECT ordinal FROM programmes WHERE generation=? AND channel=w.channel
+                AND start<=? AND end>? ORDER BY start,ordinal LIMIT 1) AS ordinal FROM wanted w
+              UNION ALL
+              SELECT (SELECT ordinal FROM programmes WHERE generation=? AND channel=w.channel
+                AND start>? AND end>? ORDER BY start,ordinal LIMIT 1) AS ordinal FROM wanted w
+            ) SELECT p.ordinal,p.channel,p.payload,p.start FROM selected s
+              JOIN programmes p ON p.generation=? AND p.ordinal=s.ordinal
+            """
     }
 
     func remove(_ connection: PlaylistConnection) throws {
