@@ -168,3 +168,23 @@
 "Close player" = "Player schließen";
 
 "Pause" = "Pause";
+
+"Refresh" = "Aktualisieren";
+
+"Refresh EPG" = "EPG aktualisieren";
+
+"Refreshing EPG…" = "EPG wird aktualisiert…";
+
+"Last EPG refresh" = "Letzte EPG-Aktualisierung";
+
+"EPG couldn't be refreshed. Your saved guide is still available." = "EPG konnte nicht aktualisiert werden. Dein gespeicherter Programmführer ist weiterhin verfügbar.";
+
+"EPG couldn't be downloaded. Check your connection and provider access." = "EPG konnte nicht geladen werden. Prüfe deine Verbindung und den Anbieterzugang.";
+
+"No EPG source supplied by this playlist." = "Diese Playlist enthält keine EPG-Quelle.";
+
+"Programme guide" = "Programmführer";
+
+"EPG refresh updates programme information. Playlist refresh updates channels and categories." = "EPG-Aktualisierung lädt Programminformationen. Playlist-Aktualisierung lädt Sender und Kategorien.";
+
+"Next: %@" = "Danach: %@";

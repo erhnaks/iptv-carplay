@@ -216,3 +216,23 @@
 "Subtitles" = "Altyazılar";
 
 "Off" = "Kapalı";
+
+"Refresh" = "Yenile";
+
+"Refresh EPG" = "EPG’yi yenile";
+
+"Refreshing EPG…" = "EPG yenileniyor…";
+
+"Last EPG refresh" = "Son EPG yenilemesi";
+
+"EPG couldn't be refreshed. Your saved guide is still available." = "EPG yenilenemedi. Kayıtlı rehberiniz kullanılabilir durumda.";
+
+"EPG couldn't be downloaded. Check your connection and provider access." = "EPG indirilemedi. Bağlantınızı ve sağlayıcı erişiminizi kontrol edin.";
+
+"No EPG source supplied by this playlist." = "Bu oynatma listesi EPG kaynağı sağlamıyor.";
+
+"Programme guide" = "Yayın akışı";
+
+"EPG refresh updates programme information. Playlist refresh updates channels and categories." = "EPG yenilemesi program bilgilerini günceller. Liste yenilemesi kanalları ve kategorileri günceller.";
+
+"Next: %@" = "Sıradaki: %@";

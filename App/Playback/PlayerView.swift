@@ -18,6 +18,10 @@ struct PlayerView: View {
         engine = playback.vlc
     }
 
+    private var displayedPosition: TimeInterval {
+        scrubPosition ?? (playback.state == .paused ? engine.controls.seekTarget : nil) ?? engine.controls.elapsed
+    }
+
     private var showsPause: Bool { playback.state == .playing || playback.state == .opening }
 
     var body: some View {
@@ -133,21 +137,18 @@ struct PlayerView: View {
             }
             .labelStyle(.iconOnly).buttonStyle(.bordered).controlSize(.large)
             .frame(minHeight: 44)
-            Slider(value: Binding(get: {
-                scrubPosition ?? min(engine.controls.elapsed, max(engine.controls.duration, 1))
-            }, set: { scrubPosition = $0 }), in: 0...max(engine.controls.duration, 1), onEditingChanged: { editing in
-                if editing { scrubPosition = engine.controls.elapsed }
-                else {
-                    if let scrubPosition { engine.seek(to: scrubPosition) }
-                    scrubPosition = nil
-                }
+            PlaybackSeekSlider(position: displayedPosition, duration: engine.controls.duration,
+                               canSeek: engine.controls.canSeek, onPreview: { value in
+                scrubPosition = value
+                interaction = UUID()
+            }, onSeek: { target in
+                engine.seek(to: target)
                 interaction = UUID()
             })
-            .disabled(!engine.controls.canSeek)
-            .accessibilityLabel("Playback position")
-            .accessibilityIdentifier("playbackPosition")
+            .frame(minHeight: 44)
             HStack {
-                Text(verbatim: timestamp(scrubPosition ?? engine.controls.elapsed))
+                Text(verbatim: timestamp(displayedPosition))
+                    .accessibilityIdentifier("playbackElapsed")
                 Spacer()
                 if engine.controls.duration > 0 { Text(verbatim: timestamp(engine.controls.duration)) }
             }.font(.caption.monospacedDigit())

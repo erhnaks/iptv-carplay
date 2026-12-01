@@ -168,3 +168,23 @@
 "Close player" = "إغلاق المشغل";
 
 "Pause" = "إيقاف مؤقت";
+
+"Refresh" = "تحديث";
+
+"Refresh EPG" = "تحديث دليل البرامج";
+
+"Refreshing EPG…" = "جارٍ تحديث دليل البرامج…";
+
+"Last EPG refresh" = "آخر تحديث لدليل البرامج";
+
+"EPG couldn't be refreshed. Your saved guide is still available." = "تعذر تحديث دليل البرامج. الدليل المحفوظ لا يزال متاحًا.";
+
+"EPG couldn't be downloaded. Check your connection and provider access." = "تعذر تنزيل دليل البرامج. تحقق من الاتصال وإمكانية الوصول إلى مزود الخدمة.";
+
+"No EPG source supplied by this playlist." = "لا توفر قائمة التشغيل هذه مصدرًا لدليل البرامج.";
+
+"Programme guide" = "دليل البرامج";
+
+"EPG refresh updates programme information. Playlist refresh updates channels and categories." = "يحدّث تحديث الدليل معلومات البرامج. ويحدّث تحديث قائمة التشغيل القنوات والفئات.";
+
+"Next: %@" = "التالي: %@";

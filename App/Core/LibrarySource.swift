@@ -18,6 +18,9 @@ enum LibrarySource: Sendable {
     var warningCount: Int {
         switch self { case .stored(let value): value.warningCount; case .memory(let value): value.warningCount }
     }
+    var headerAttributes: [String: String] {
+        switch self { case .stored(let value): value.headerAttributes; case .memory(let value): value.headerAttributes }
+    }
     var detailMetadata: Data? {
         switch self { case .stored(let value): value.detailMetadata; case .memory(let value): value.detailMetadata }
     }

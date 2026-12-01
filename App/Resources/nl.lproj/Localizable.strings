@@ -168,3 +168,23 @@
 "Close player" = "Speler sluiten";
 
 "Pause" = "Pauzeren";
+
+"Refresh" = "Vernieuwen";
+
+"Refresh EPG" = "EPG vernieuwen";
+
+"Refreshing EPG…" = "EPG vernieuwen…";
+
+"Last EPG refresh" = "Laatste EPG-vernieuwing";
+
+"EPG couldn't be refreshed. Your saved guide is still available." = "EPG kon niet worden vernieuwd. De opgeslagen gids blijft beschikbaar.";
+
+"EPG couldn't be downloaded. Check your connection and provider access." = "EPG kon niet worden gedownload. Controleer je verbinding en toegang tot de aanbieder.";
+
+"No EPG source supplied by this playlist." = "Deze afspeellijst bevat geen EPG-bron.";
+
+"Programme guide" = "Programmagids";
+
+"EPG refresh updates programme information. Playlist refresh updates channels and categories." = "EPG vernieuwen werkt programma’s bij. Afspeellijst vernieuwen werkt zenders en categorieën bij.";
+
+"Next: %@" = "Hierna: %@";

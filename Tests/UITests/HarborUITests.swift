@@ -3,6 +3,113 @@ import UIKit
 
 final class HarborUITests: XCTestCase {
     @MainActor
+    func testFiniteVideoSeekingKeepsTransportAndClock() {
+        continueAfterFailure = false
+        let app = cleanApp()
+        openSetup(app, url: "http://127.0.0.1:18770/seek/playlist.m3u")
+        app.buttons["connectPlaylist"].tap()
+        finishImport(app)
+        app.buttons["channel-0"].tap()
+        let state = app.staticTexts["playbackState"]
+        let slider = app.sliders["playbackPosition"]
+        let elapsed = app.staticTexts["playbackElapsed"]
+        func waitState(_ text: String) {
+            let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in state.exists && state.label == text }, object: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 15), .completed)
+        }
+        func seconds() -> Int {
+            guard elapsed.exists else {
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.30)).tap()
+                return -1
+            }
+            let values = elapsed.label.split(separator: ":").compactMap { Int($0) }
+            return values.reduce(0) { $0 * 60 + $1 }
+        }
+        waitState("Playing")
+        XCTAssertTrue(slider.isEnabled)
+        // Real touch drag, rather than only the accessibility setter.
+        let start = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: 0.5))
+        let middle = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.5))
+        start.press(forDuration: 0.1, thenDragTo: middle)
+        waitState("Playing")
+        let advancing = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in seconds() >= 18 && seconds() < 25 && state.label == "Playing" }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [advancing], timeout: 8), .completed)
+        if !app.buttons["Pause"].exists {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.30)).tap()
+        }
+        app.buttons["Pause"].tap()
+        waitState("Paused")
+        slider.adjust(toNormalizedSliderPosition: 0.25)
+        let pausedSeek = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in seconds() >= 6 && seconds() <= 9 && state.label == "Paused" }, object: nil)
+        let pausedResult = XCTWaiter.wait(for: [pausedSeek], timeout: 8)
+        capture(app, "pausedSeekObservation")
+        XCTAssertEqual(pausedResult, .completed, "After paused seek: elapsed=\(elapsed.label), state=\(state.label), slider=\(slider.value ?? "nil")")
+        app.buttons["Play"].tap()
+        waitState("Playing")
+        let resumedClock = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in seconds() >= 9 && seconds() < 15 && state.label == "Playing" }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [resumedClock], timeout: 6), .completed)
+        app.buttons["Forward 10 seconds"].tap()
+        waitState("Playing")
+        app.buttons["Back 10 seconds"].tap()
+        waitState("Playing")
+        capture(app, "finiteVideoSeekControls")
+        app.buttons["closePlayer"].tap()
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testEPGMatchingIndependentRefreshAndOfflineRestart() async throws {
+        continueAfterFailure = false
+        let app = cleanApp()
+        let caseID = UUID().uuidString
+        let base = "http://127.0.0.1:18769/epg/\(caseID)"
+        func counts(_ fail: Bool = false) async throws -> [String: Any] {
+            let (data, _) = try await URLSession.shared.data(from: URL(string: base + "/control" + (fail ? "?fail=1" : ""))!)
+            return try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        }
+        func reveal(_ identifier: String, up: Bool = true) {
+            for _ in 0..<6 where !app.buttons[identifier].isHittable {
+                if up { app.swipeUp() } else { app.swipeDown() }
+            }
+            XCTAssertTrue(app.buttons[identifier].isHittable)
+        }
+        openSetup(app, url: base + "/playlist.m3u")
+        app.buttons["connectPlaylist"].tap()
+        finishImport(app)
+        XCTAssertTrue(app.staticTexts["Current EPG fixture"].firstMatch.waitForExistence(timeout: 20))
+        XCTAssertTrue(app.staticTexts["Next: Next EPG fixture"].firstMatch.exists)
+        let initial = try await counts()
+        tab("Settings", in: app).tap()
+        reveal("refreshEPG")
+        app.buttons["refreshEPG"].tap()
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in app.buttons["refreshEPG"].isEnabled }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 15), .completed)
+        let epgOnly = try await counts()
+        XCTAssertEqual(epgOnly["guide"] as? Int, (initial["guide"] as? Int ?? 0) + 1)
+        XCTAssertEqual(epgOnly["playlist"] as? Int, initial["playlist"] as? Int)
+        reveal("refreshPlaylist", up: false)
+        app.buttons["refreshPlaylist"].tap()
+        let playlistReady = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in app.buttons["refreshPlaylist"].isEnabled }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [playlistReady], timeout: 15), .completed)
+        let playlistOnly = try await counts()
+        XCTAssertEqual(playlistOnly["playlist"] as? Int, (initial["playlist"] as? Int ?? 0) + 1)
+        XCTAssertEqual(playlistOnly["guide"] as? Int, epgOnly["guide"] as? Int)
+        _ = try await counts(true)
+        reveal("refreshEPG")
+        app.buttons["refreshEPG"].tap()
+        XCTAssertTrue(app.staticTexts["EPG couldn't be refreshed. Your saved guide is still available."].waitForExistence(timeout: 15))
+        let failed = try await counts()
+        tab("Live TV", in: app).tap()
+        XCTAssertTrue(app.staticTexts["Current EPG fixture"].firstMatch.waitForExistence(timeout: 10))
+        capture(app, "EPGNowNext")
+        app.terminate(); app.launch()
+        XCTAssertTrue(app.staticTexts["Current EPG fixture"].firstMatch.waitForExistence(timeout: 10))
+        let restarted = try await counts()
+        XCTAssertEqual(restarted["guide"] as? Int, failed["guide"] as? Int)
+        XCTAssertEqual(restarted["playlist"] as? Int, failed["playlist"] as? Int)
+    }
+
+    @MainActor
     func testSettingsEditM3URenameOfflineFailureRollbackAndRemoval() async throws {
         continueAfterFailure = false
         let app = cleanApp()

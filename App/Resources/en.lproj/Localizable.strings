@@ -216,3 +216,23 @@
 "Subtitles" = "Subtitles";
 
 "Off" = "Off";
+
+"Refresh" = "Refresh";
+
+"Refresh EPG" = "Refresh EPG";
+
+"Refreshing EPG…" = "Refreshing EPG…";
+
+"Last EPG refresh" = "Last EPG refresh";
+
+"EPG couldn't be refreshed. Your saved guide is still available." = "EPG couldn't be refreshed. Your saved guide is still available.";
+
+"EPG couldn't be downloaded. Check your connection and provider access." = "EPG couldn't be downloaded. Check your connection and provider access.";
+
+"No EPG source supplied by this playlist." = "No EPG source supplied by this playlist.";
+
+"Programme guide" = "Programme guide";
+
+"EPG refresh updates programme information. Playlist refresh updates channels and categories." = "EPG refresh updates programme information. Playlist refresh updates channels and categories.";
+
+"Next: %@" = "Next: %@";

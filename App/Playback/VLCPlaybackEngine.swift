@@ -11,6 +11,7 @@ struct PlaybackControls: Equatable {
     var elapsed: TimeInterval = 0
     var duration: TimeInterval = 0
     var canSeek = false
+    var seekTarget: TimeInterval?
     var audio: [PlaybackTrack] = []
     var subtitles: [PlaybackTrack] = []
     var selectedAudio: Int32 = -1
@@ -23,6 +24,7 @@ final class VLCPlaybackEngine: NSObject, ObservableObject, @preconcurrency VLCMe
     let videoView = UIView()
     private(set) var state: PlaybackState = .idle
     @Published private(set) var controls = PlaybackControls()
+    private var wantsToPlay = false
     private var pendingSeek: (target: TimeInterval, deadline: TimeInterval)?
     var onChange: (() -> Void)?
     var elapsed: TimeInterval { Double(player.time.intValue) / 1_000 }
@@ -40,6 +42,7 @@ final class VLCPlaybackEngine: NSObject, ObservableObject, @preconcurrency VLCMe
         if player.media != nil { stop() }
         player.drawable = videoView
         player.media = VLCMedia(url: url)
+        wantsToPlay = true
         state = .opening
         onChange?()
         player.play()
@@ -48,8 +51,11 @@ final class VLCPlaybackEngine: NSObject, ObservableObject, @preconcurrency VLCMe
     func seek(to target: TimeInterval) {
         guard player.isSeekable, duration.isFinite, duration > 0, target.isFinite else { return }
         let target = min(max(0, target), duration)
-        pendingSeek = (target, ProcessInfo.processInfo.systemUptime + 1)
-        player.position = Float(target / duration)
+        pendingSeek = (target, ProcessInfo.processInfo.systemUptime + 5)
+        playbackTrace("seek target=\(target) elapsed=\(elapsed) duration=\(duration) wantsPlay=\(wantsToPlay)")
+        // Send the requested timestamp, avoiding percentage rounding and the
+        // demuxer's interpretation of a normalized byte/position seek.
+        player.time = VLCTime(number: NSNumber(value: Int64((target * 1_000).rounded())))
         publishControls()
     }
 
@@ -71,12 +77,19 @@ final class VLCPlaybackEngine: NSObject, ObservableObject, @preconcurrency VLCMe
     }
 
     private var seekPosition: TimeInterval {
-        if let pendingSeek {
-            if ProcessInfo.processInfo.systemUptime < pendingSeek.deadline,
-               abs(elapsed - pendingSeek.target) > 1 { return pendingSeek.target }
+        reconcilePendingSeek()
+        return pendingSeek?.target ?? max(0, elapsed)
+    }
+
+    private func reconcilePendingSeek() {
+        guard let pendingSeek else { return }
+        // VLC's public clock is event-cached and may remain at the old time
+        // while paused. Keep the requested paused position separate from that
+        // clock until a native acknowledgement, resume timeout or terminal state.
+        if abs(elapsed - pendingSeek.target) <= 1 ||
+           (wantsToPlay && ProcessInfo.processInfo.systemUptime >= pendingSeek.deadline) {
             self.pendingSeek = nil
         }
-        return max(0, elapsed)
     }
 
     private func tracks(indexes: [Any]?, names: [Any]?) -> [PlaybackTrack] {
@@ -88,10 +101,12 @@ final class VLCPlaybackEngine: NSObject, ObservableObject, @preconcurrency VLCMe
     }
 
     private func publishControls() {
+        reconcilePendingSeek()
         let duration = self.duration.isFinite ? max(0, self.duration) : 0
         let next = PlaybackControls(
-            elapsed: seekPosition.rounded(.down), duration: duration,
+            elapsed: max(0, elapsed).rounded(.down), duration: duration,
             canSeek: player.isSeekable && duration.isFinite && duration > 0,
+            seekTarget: pendingSeek?.target,
             audio: tracks(indexes: player.audioTrackIndexes, names: player.audioTrackNames),
             subtitles: tracks(indexes: player.videoSubTitlesIndexes, names: player.videoSubTitlesNames),
             selectedAudio: player.currentAudioTrackIndex,
@@ -99,9 +114,20 @@ final class VLCPlaybackEngine: NSObject, ObservableObject, @preconcurrency VLCMe
         if next != controls { controls = next }
     }
 
-    func resume() { player.play() }
-    func pause() { player.pause() }
+    func resume() {
+        wantsToPlay = true
+        if let pendingSeek { self.pendingSeek = (pendingSeek.target, ProcessInfo.processInfo.systemUptime + 5) }
+        player.play()
+    }
+    func pause() {
+        wantsToPlay = false
+        player.pause()
+        state = .paused
+        publishControls()
+        onChange?()
+    }
     func stop() {
+        wantsToPlay = false
         pendingSeek = nil
         player.stop()
         player.drawable = nil
@@ -112,17 +138,21 @@ final class VLCPlaybackEngine: NSObject, ObservableObject, @preconcurrency VLCMe
     }
 
     func mediaPlayerStateChanged(_ aNotification: Notification) {
-        playbackTrace("vlc state=\(player.state.rawValue) playing=\(player.isPlaying) video=\(player.hasVideoOut) bytes=\(player.media?.statistics.readBytes ?? 0)")
+        playbackTrace("vlc state=\(player.state.rawValue) playing=\(player.isPlaying) video=\(player.hasVideoOut) elapsed=\(elapsed) duration=\(duration) seekable=\(player.isSeekable) bytes=\(player.media?.statistics.readBytes ?? 0)")
         switch player.state {
-        case .opening, .buffering: state = .opening
-        case .playing: state = .playing
+        case .opening, .buffering: state = wantsToPlay ? .opening : .paused
+        case .playing: state = wantsToPlay ? .playing : .paused
         case .paused: state = .paused
-        case .ended: state = .ended
-        case .error: state = .failed
-        case .stopped: state = .idle
+        case .ended: pendingSeek = nil; state = .ended
+        case .error: pendingSeek = nil; state = .failed
+        case .stopped:
+            pendingSeek = nil
+            // VLC may follow its end/error event with stopped. Keep that useful
+            // outcome until a new play, rather than overwriting it with idle.
+            if state != .ended && state != .failed { state = .idle }
         case .esAdded:
             // Track discovery is a transient event, not a stopped transport.
-            if player.isPlaying { state = .playing }
+            if player.isPlaying { state = wantsToPlay ? .playing : .paused }
         @unknown default: break
         }
         publishControls()
@@ -130,7 +160,7 @@ final class VLCPlaybackEngine: NSObject, ObservableObject, @preconcurrency VLCMe
     }
 
     func mediaPlayerTimeChanged(_ aNotification: Notification) {
-        if player.isPlaying { state = .playing }
+        if player.isPlaying { state = wantsToPlay ? .playing : .paused }
         publishControls()
         onChange?()
     }

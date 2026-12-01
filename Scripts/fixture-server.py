@@ -96,6 +96,8 @@ def artwork_png(width, height):
     return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b"")
 
 class Fixture(BaseHTTPRequestHandler):
+    video_fixture = None
+    epg_cases = {}
     integrity_counts = {}
     integrity_lock = threading.Lock()
     cache_cases = {}
@@ -104,6 +106,75 @@ class Fixture(BaseHTTPRequestHandler):
     def do_GET(self):
         parsed = urlparse(self.path)
         parts = parsed.path.split("/")
+        if parsed.path == "/seek/playlist.m3u" and self.video_fixture:
+            payload = (f'#EXTM3U\n#EXTINF:-1,Synthetic seek video\nhttp://127.0.0.1:{self.server.server_port}/seek/video.mp4\n').encode()
+            self.send_response(200); self.send_header("Content-Length", str(len(payload)))
+            self.end_headers(); self.wfile.write(payload); return
+        if parsed.path == "/seek/video.mp4" and self.video_fixture:
+            from pathlib import Path
+            path = Path(self.video_fixture)
+            size = path.stat().st_size
+            start, end = 0, size - 1
+            requested = self.headers.get("Range", "")
+            if requested:
+                import re
+                match = re.fullmatch(r"bytes=(\d+)-(\d*)", requested)
+                if not match:
+                    self.send_response(416); self.end_headers(); return
+                start = int(match[1]); end = min(int(match[2]) if match[2] else end, end)
+                if start > end:
+                    self.send_response(416); self.send_header("Content-Range", f"bytes */{size}")
+                    self.end_headers(); return
+            self.send_response(206 if requested else 200)
+            self.send_header("Content-Type", "video/mp4")
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Length", str(end - start + 1))
+            if requested: self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+            self.end_headers()
+            try:
+                with path.open("rb") as source:
+                    source.seek(start)
+                    remaining = end - start + 1
+                    while remaining:
+                        chunk = source.read(min(64 * 1024, remaining))
+                        if not chunk: break
+                        self.wfile.write(chunk); remaining -= len(chunk)
+            except (BrokenPipeError, ConnectionResetError): pass
+            return
+        if len(parts) == 4 and parts[1] == "epg":
+            case, endpoint = parts[2], parts[3]
+            with self.integrity_lock:
+                state = self.epg_cases.setdefault(case, {"playlist": 0, "guide": 0, "fail": False})
+                if endpoint == "control":
+                    if parse_qs(parsed.query).get("fail") == ["1"]:
+                        state["fail"] = True
+                    payload = json.dumps(state).encode()
+                elif endpoint == "playlist.m3u":
+                    state["playlist"] += 1
+                    guide = f"http://127.0.0.1:{self.server.server_port}/epg/{case}/guide.xml"
+                    payload = (f'#EXTM3U url-tvg="{guide}"\n'
+                               f'#EXTINF:-1 tvg-id="exact.uk" group-title="Fixture",EPG channel one\n{SAMPLE}\n'
+                               f'#EXTINF:-1 tvg-name="Alias TV" group-title="Fixture",EPG channel two\n{SAMPLE}\n').encode()
+                elif endpoint == "guide.xml":
+                    state["guide"] += 1
+                    if state["fail"]:
+                        payload = b"<tv><channel"
+                    else:
+                        from datetime import datetime, timedelta, timezone
+                        now = datetime.now(timezone.utc)
+                        stamp = lambda delta: (now + timedelta(seconds=delta)).strftime("%Y%m%d%H%M%S +0000")
+                        payload = ('<tv><channel id="exact.uk"><display-name>Exact TV</display-name></channel>'
+                                   '<channel id="alias.uk"><display-name>Alias TV</display-name></channel>' +
+                                   ''.join(f'<programme channel="{id}" start="{stamp(a)}" stop="{stamp(b)}"><title>{title}</title></programme>'
+                                           for id in ["exact.uk", "alias.uk"]
+                                           for a,b,title in [(-600, 600, "Current EPG fixture"), (600, 1200, "Next EPG fixture")]) + '</tv>').encode()
+                else:
+                    self.send_response(404); self.end_headers(); return
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers(); self.wfile.write(payload)
+            return
         if len(parts) == 4 and parts[1] == "artwork-scope" and parts[3] == "player_api.php":
             query = parse_qs(parsed.query)
             action = query.get("action", [None])[0]
@@ -262,5 +333,7 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=18761)
+    parser.add_argument("--video-fixture")
     args = parser.parse_args()
+    Fixture.video_fixture = args.video_fixture
     ThreadingHTTPServer(("127.0.0.1", args.port), Fixture).serve_forever()

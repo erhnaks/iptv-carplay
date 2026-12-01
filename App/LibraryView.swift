@@ -169,13 +169,13 @@ private struct LibraryBrowser: View {
                         if channel.seriesID != nil, let connection = model.connection {
                             NavigationLink {
                                 MediaDetailView(model: model, channel: channel, connection: connection, generation: model.source?.generation ?? "")
-                            } label: { LibraryRow(channel: channel, connection: loadedConnection) }
+                            } label: { LibraryRow(channel: channel, connection: loadedConnection, epg: model.epg) }
                                 .accessibilityIdentifier("channel-\(channel.id)")
                         } else {
                             Button {
                                 guard let url = channel.url else { return }
                                 model.playback.play(url: url, title: channel.displayTitle)
-                            } label: { LibraryRow(channel: channel, connection: loadedConnection) }
+                            } label: { LibraryRow(channel: channel, connection: loadedConnection, epg: model.epg) }
                                 .buttonStyle(.plain).disabled(channel.url == nil)
                                 .accessibilityIdentifier("channel-\(channel.id)")
                         }
@@ -228,6 +228,15 @@ private struct LibraryBrowser: View {
         .navigationTitle(kind.title)
         .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search titles or categories")
         .refreshable { await model.refreshAndWait() }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu("Refresh", systemImage: "arrow.clockwise") {
+                    Button("Refresh playlist", systemImage: "list.bullet") { model.refresh() }
+                        .disabled(model.loading)
+                    EPGRefreshAction(epg: model.epg)
+                }
+            }
+        }
         .sheet(isPresented: $choosingCategory) {
             CategorySelector(categories: model.categories, total: model.channelCount, revision: model.libraryRevision,
                              selected: Binding(get: { categoryID }, set: { value in
@@ -382,11 +391,13 @@ private struct LibraryBrowser: View {
 private struct LibraryRow: View {
     let channel: Channel
     let connection: PlaylistConnection?
+    let epg: EPGModel
     var body: some View {
         HStack(spacing: 14) {
             ChannelArtwork(channel: channel, connection: connection).frame(width: 58, height: 58)
             VStack(alignment: .leading, spacing: 5) {
                 Text(verbatim: channel.displayTitle).font(.body.weight(.medium)).foregroundStyle(.primary).lineLimit(2)
+                if channel.kind == .live { LiveEPGInfo(channel: channel, connection: connection, epg: epg) }
                 if let group = channel.group {
                     Text(verbatim: group).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
@@ -457,6 +468,7 @@ private struct SettingsView: View {
             } header: { Text("Playlist") }
             footer: { Text("Your current connection stays saved until a new one connects successfully.") }
             if model.loading { Section { HStack { ProgressView(); Text("Loading playlist…"); Spacer(); Button("Cancel") { model.cancelImport() } } } }
+            EPGRefreshSection(epg: model.epg)
             SubscriptionSection()
             Section {
                 Picker(selection: $appearance) {

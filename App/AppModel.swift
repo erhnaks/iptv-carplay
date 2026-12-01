@@ -17,6 +17,7 @@ final class AppModel: ObservableObject {
     private(set) var source: LibrarySource?
     @Published var errorMessage: String?
     let playback = PlaybackCoordinator()
+    let epg = EPGModel()
     private let store = ConnectionStore()
     private let service = PlaylistService()
     private let repository = LibraryRepository()
@@ -158,6 +159,7 @@ final class AppModel: ObservableObject {
         cancelImport()
         playback.stop()
         if let connection {
+            epg.remove(connection)
             if let identity = try? PlaylistIdentity.data(for: connection) { browseMemory[identity] = nil }
             browseSequence += 1
             let sequence = browseSequence
@@ -239,6 +241,7 @@ final class AppModel: ObservableObject {
 
     private func apply(_ snapshot: LibrarySource) {
         source = snapshot
+        if selectedKind == .live, let connection { epg.configure(connection, headers: snapshot.headerAttributes) }
         channelCount = snapshot.count
         categories = snapshot.categories
         warningCount = snapshot.warningCount

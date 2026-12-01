@@ -178,3 +178,68 @@ blocked by the locked device; owner must unlock and open EAZY IPTV for testing.
 Remaining acceptance: inspect portrait/landscape player on device, scrub and use
 repeated skips on seekable VOD, switch supplied audio/subtitle tracks, disable
 subtitles, verify pause/resume/close and disabled seeking on non-seekable Live TV.
+
+## Seekbar regression — 1 December 2026
+
+Owner reported that seeking into the middle of a provider video ended/stopped
+playback. Investigation inspected the current player, installed VLCKit 3.6
+headers and the native NextGen seek/transport-intent implementation. The original
+slider reset its draft when editing began, committed only through SwiftUI's
+editing callback, and sent normalized position requests. A one-second pending
+request also appeared as playback time before native acknowledgement.
+
+Changes are contained to playback presentation/engine, source registration,
+localization coverage and focused UI fixture/tests:
+
+- `PlaybackSeekSlider` uses native UISlider tracking events. Touch drag previews
+  remain local; release commits, cancellation discards, a touch without movement
+  does not seek, and accessibility changes commit without requiring touch-up.
+  Final identical value-change/release events submit only one seek.
+- VLC receives absolute millisecond timestamps. Bounds and actual seekability
+  remain enforced; stream URLs, formats and provider data are untouched.
+- Pause intent survives VLC buffering callbacks. The native clock remains
+  separate from the requested position; while paused, the slider can retain its
+  requested position until acknowledgement. Rapid ±10-second commands retain
+  their target for up to five seconds while playing, or while paused until
+  acknowledgement/resume. Engine elapsed time remains native clock data.
+- End/error status is retained if VLC subsequently emits stopped, until explicit
+  cleanup or a new play. Diagnostics contain only numeric seek/transport values;
+  raw VLC logging stays disabled and Release tracing requires the existing
+  diagnostics environment flag.
+
+Evidence: original finite-video UI test failed after a paused 25% seek. A later
+instrumented observation showed 0:19 / 63% instead of the requested quarter
+position, despite Paused status. This established a timeline regression; it did
+not establish the provider-specific middle-seek failure on the synthetic clip.
+The public [VLCKit 3.x source](https://github.com/videolan/vlckit/blob/3.0/Sources/VLCMediaPlayer.m)
+confirms that public time/position getters are event-cached, supporting the
+separation between requested paused position and actual clock acknowledgement.
+
+The owner tested the installed absolute-timestamp/native-slider fix on the paired
+iPhone 14 Pro and reported “perfecto working”. Safe device capture showed middle
+seek targets followed by active video/playing state, including a later second
+position, with no stop/end event observed for those attempts. This is one owner
+stream/session acceptance, not a promise that all provider endpoints seek.
+
+External engine/coordinator harnesses exercised actual source with stubbed VLC
+and UISlider: timestamp units, bounds, delayed repeated skips, actual-vs-requested
+progress, paused buffering/resume, non-seekable guard, terminal outcomes, reset,
+release-only commit, duplicate suppression, no-op touch, cancellation and
+accessibility adjustment passed. These are logic checks, not native playback.
+Native UI regression uses a finite 30-second synthetic MP4 supplied outside the
+checkout to `Scripts/fixture-server.py --port 18770 --video-fixture <file>`; its
+HTTP handler supports byte ranges. Build/results/capture artifacts stay outside
+the checkout under `HarborBuilds/2026-12-01/seekbar`. No real credentials enter
+fixtures, tests or this report. Earlier EPG/App Store work remains independent.
+
+Final acceptance: native finite-video UI regression passed in 45.2 seconds,
+covering touch mid-seek followed by advancing playback, paused quarter-position
+seek, resume with native clock in the new range, ±10 seconds and dismissal.
+Exported paused/playing overlays were inspected. A preliminary check was also
+corrected to reveal auto-hidden controls before reading their accessibility
+labels; test artifacts retain the earlier failures. Final Debug/Release device
+builds and strict signature/profile validation passed; only the existing
+AppIntents metadata-extraction warning remained. Localization check covered 121
+keys across ten languages. Final Release installed on the same iPhone 14 Pro,
+including the paused-position and duplicate-submission refinements. The earlier
+owner device retest established that the middle-seek fix worked on their stream.

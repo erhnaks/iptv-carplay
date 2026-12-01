@@ -168,3 +168,23 @@
 "Close player" = "Fermer le lecteur";
 
 "Pause" = "Pause";
+
+"Refresh" = "Actualiser";
+
+"Refresh EPG" = "Actualiser le guide TV";
+
+"Refreshing EPG…" = "Actualisation du guide TV…";
+
+"Last EPG refresh" = "Dernière actualisation du guide TV";
+
+"EPG couldn't be refreshed. Your saved guide is still available." = "Le guide TV n’a pas pu être actualisé. Le guide enregistré reste disponible.";
+
+"EPG couldn't be downloaded. Check your connection and provider access." = "Le guide TV n’a pas pu être téléchargé. Vérifiez la connexion et l’accès au fournisseur.";
+
+"No EPG source supplied by this playlist." = "Cette playlist ne fournit aucune source de guide TV.";
+
+"Programme guide" = "Guide des programmes";
+
+"EPG refresh updates programme information. Playlist refresh updates channels and categories." = "L’actualisation du guide TV met à jour les programmes. Celle de la playlist met à jour les chaînes et catégories.";
+
+"Next: %@" = "Ensuite : %@";

@@ -158,22 +158,26 @@ enum RemoteLoader {
     }
 
     static func withFile<Result: Sendable>(_ url: URL, progress: ImportProgressHandler? = nil,
+                                           maximumBytes: Int64? = nil,
+                                           accept: String = "application/json, application/x-mpegURL, audio/x-mpegurl, text/plain",
                                            process: (URL, URL) throws -> Result) async throws -> Result {
         let config = URLSessionConfiguration.ephemeral
         config.httpCookieStorage = nil
         config.urlCredentialStorage = nil
+        if maximumBytes != nil { config.timeoutIntervalForResource = 180 }
         let session = URLSession(configuration: config)
         defer { session.invalidateAndCancel() }
         var request = URLRequest(url: url)
-        request.setValue("application/json, application/x-mpegURL, audio/x-mpegurl, text/plain", forHTTPHeaderField: "Accept")
+        request.setValue(accept, forHTTPHeaderField: "Accept")
         do {
-            let (file, response) = try await session.download(for: request, delegate: NetworkDelegate(progress: progress))
+            let (file, response) = try await session.download(for: request, delegate: NetworkDelegate(progress: progress, maximumBytes: maximumBytes))
             defer { try? FileManager.default.removeItem(at: file) }
             try Task.checkCancellation()
             if let http = response as? HTTPURLResponse, [401, 403].contains(http.statusCode) { throw PlaylistError.authentication }
             guard let http = response as? HTTPURLResponse, (200...299).contains(http.statusCode),
                   let finalURL = response.url,
                   ["http", "https"].contains(finalURL.scheme?.lowercased() ?? "") else { throw PlaylistError.network }
+            if let maximumBytes, (try file.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0) > maximumBytes { throw PlaylistError.network }
             return try process(file, finalURL)
         } catch is CancellationError { throw CancellationError() }
         catch let error as PlaylistError { throw error }
@@ -186,10 +190,12 @@ enum RemoteLoader {
 
 private final class NetworkDelegate: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
     private let progress: ImportProgressHandler?
-    init(progress: ImportProgressHandler?) { self.progress = progress }
+    private let maximumBytes: Int64?
+    init(progress: ImportProgressHandler?, maximumBytes: Int64?) { self.progress = progress; self.maximumBytes = maximumBytes }
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {}
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask,
                     didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
+        if let maximumBytes, totalBytesWritten > maximumBytes || totalBytesExpectedToWrite > maximumBytes { downloadTask.cancel(); return }
         progress?(ImportProgress(stage: .downloading, receivedBytes: totalBytesWritten,
                                  expectedBytes: totalBytesExpectedToWrite > 0 ? totalBytesExpectedToWrite : nil))
     }
