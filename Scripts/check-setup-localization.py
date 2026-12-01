@@ -21,7 +21,7 @@ source += library[library.index('private struct SettingsView:'):library.index('p
 literals = set(re.findall(r'"((?:[^"\\]|\\.)*)"', source))
 required = literals.intersection(english)
 required.update(('Untitled item', 'Show previous', 'Show All', 'Close categories', 'No items in this category', 'Try again'))
-detail = (ROOT / 'App/MediaDetailView.swift').read_text() + (ROOT / 'App/MediaDetailState.swift').read_text()
+detail = (ROOT / 'App/DetailMetadataView.swift').read_text() + (ROOT / 'App/MediaDetailView.swift').read_text() + (ROOT / 'App/MediaDetailState.swift').read_text()
 required.update(set(re.findall(r'"([^"\\]*)"', detail)).intersection(english))
 required.update(('Play', 'Overview', 'Episodes', 'Loading details…', 'Release date', 'Duration', 'Genre', 'Cast', 'Director', 'Rating', 'Country', 'Language', 'Video', 'Audio', 'Season %@', 'Episode %@', "Details couldn't be refreshed. Your saved information is still available.", "More episodes couldn't be loaded. Try again."))
 format_pattern = re.compile(r'%(?:\d+\$)?(?:\.\d+)?[@dfu]')

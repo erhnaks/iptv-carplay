@@ -21,3 +21,5 @@ The dated 29 November JSON records and `metadata.json` capture the previous App 
 On 1 December 2026 the owner removed CarPlay from the source project. These older drafts and the concepts under `output/app-store/luxury-v1` still contain the previous name and CarPlay claims. Do not submit or reuse them as current marketing. No App Store Connect metadata, App ID capabilities, uploaded builds or live subscriptions were changed by the local source cleanup.
 
 See [current source scope and validation](../PLAYER-SIMPLIFICATION.md). New store copy and screenshots must reflect the iPhone/iPad player before a future submission.
+
+On the owner’s follow-up, the iPad set was expanded to six ordered images per localization at 2064 × 2752. All 13 localized iPad sets were reloaded and verified. The downloadable package and editable renderer include the full iPad sequence.

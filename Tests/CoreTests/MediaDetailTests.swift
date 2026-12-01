@@ -5,6 +5,20 @@ import XCTest
 @testable import HarborCore
 
 final class MediaDetailTests: XCTestCase {
+    func testRatingDisplayUsesOneDecimalWithoutChangingProviderValue() {
+        let locale = Locale(identifier: "en_US")
+        for (raw, expected) in [("4.85", "4.8"), ("4.859", "4.8"), ("4.89", "4.8"), ("5", "5.0"), ("0.09", "0.0"), ("4,85", "4.8")] {
+            let field = MediaMetadata.Field(label: "Rating", value: raw)
+            XCTAssertEqual(field.displayValue(locale: locale), expected)
+            XCTAssertEqual(field.value, raw)
+        }
+        XCTAssertEqual(MediaMetadata.Field(label: "Rating", value: "4.85").displayValue(locale: Locale(identifier: "tr_TR")), "4,8")
+        for raw in ["4.85 / 5", "85%", "Unknown", "4.8.5"] {
+            XCTAssertEqual(MediaMetadata.Field(label: "Rating", value: raw).displayValue(locale: locale), raw)
+        }
+        XCTAssertEqual(MediaMetadata.Field(label: "Duration", value: "4.85").displayValue(locale: locale), "4.85")
+    }
+
     private let key = Data(repeating: 23, count: 32)
     private var connection: PlaylistConnection {
         PlaylistConnection(url: URL(string: "https://example.com/panel")!, xtream: XtreamLogin(username: "fixture-user", password: "fixture-secret"))

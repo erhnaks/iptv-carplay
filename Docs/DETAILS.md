@@ -64,3 +64,57 @@ This task's temporary build outputs and this project's older reusable build/evid
 - Integration/evidence: Xcode source references, ten localized resources, core/UI regression tests, fixture/validation/localization scripts and repository documentation. The project generator already discovers these Swift sources.
 
 The principal regression risks remain provider-specific metadata aliases, disposable-cache storage failures, optional-header compatibility and UI state during asynchronous scope changes. Focused synthetic checks cover those boundaries; they do not establish every provider's behavior, actual App Store purchases, physical receiver delivery or long-duration device resource use. Phase 6 performance/final regression remains unstarted.
+
+## Metadata presentation — 1 December 2026
+
+Owner requested organized metadata with common chips/pills, plus one decimal for
+ratings with the explicit example `4.85 → 4.8`. Inspected the available native
+NextGen `Apps/iOS/ContentDetailViews.swift` rating capsules and metadata panels
+before adapting the presentation to this app's existing safe fields.
+
+`DetailMetadataView` is shared by the existing Movie/Series destination. Supplied
+release date, duration, genre, rating, country and language appear in compact
+wrapping pills above Overview. Cast/Director remain complete, selectable text in
+a grouped Cast & crew section. Video/Audio descriptions remain available inside
+a native Technical details disclosure. Empty groups are omitted; an unknown
+future safe field retains a normal row rather than being discarded. The original
+title and ordered episode presentation remain in the existing detail owner.
+
+Pills use system typography, semantic primary/secondary styling and a subtle
+rounded background. Content-sized layout wraps rows and long values within the
+available width; placement explicitly handles right-to-left layout. Accessibility
+labels retain localized field names and their values even where the visible pill
+uses an icon. All values remain selectable, and credits/technical descriptions
+have no truncation limit. No new network request, storage schema, artwork source,
+provider URL or playback path is introduced.
+
+`MediaMetadata.Field.displayValue(locale:)` formats plain numeric ratings with
+one localized decimal using Decimal/NumberFormatter and downward rounding, as
+explicitly requested (`4.85` and `4.859` display as `4.8`). Integer values display
+one decimal. The original field value stays untouched. No denominator/rating
+scale is invented, and compound/non-numeric provider values stay as supplied.
+All other metadata values retain their existing display text.
+
+Focused metadata tests cover the requested decimal example, longer fractions,
+integers, small values, comma-decimal input, Turkish display locale, compound
+ratings, unchanged raw values and unchanged non-rating fields. All 14 focused
+metadata tests passed. The two new section names are translated across all ten
+interface languages; localization validation checks 123 keys with matching
+format arguments. Build/test/screenshots are outside the checkout under
+`HarborBuilds/2026-12-01/metadata-pills`.
+
+Both existing phone UI scenarios passed: detail metadata/cache/failure/restart/
+browse return, and Light/Dark/rotation/accessibility text-size navigation. Added
+screenshots were inspected for the compact Light/Dark pills and full credit text;
+large-text overview/credits remained readable and scrollable. Manual VoiceOver,
+right-to-left visual inspection and a physical iPad check are not claimed here.
+Final Debug/Release device builds and strict signature/profile checks passed.
+The initial Text-concatenation deprecation was removed from accessibility labels;
+only the pre-existing AppIntents metadata-extraction warning remains in the final
+builds. Text selection is preserved; the technical disclosure label also has a
+minimum 44-point height. No performance improvement is claimed by this cosmetic
+change.
+
+Final Release installed on the paired iPhone 14 Pro for owner testing. No uninstall
+or reset was performed. The task-only simulator and synthetic fixture server were
+removed/stopped after verification.

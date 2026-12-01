@@ -99,21 +99,9 @@ struct MediaDetailView: View {
         if let original = state.metadata.originalTitle, original != title {
             Text(verbatim: original).font(.title3).foregroundStyle(.secondary).textSelection(.enabled)
         }
-        if let plot = state.metadata.plot {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Overview").font(.headline).accessibilityAddTraits(.isHeader)
-                Text(verbatim: plot).textSelection(.enabled)
-            }.accessibilityIdentifier("detailOverview")
-        }
-        if !state.metadata.fields.isEmpty {
-            VStack(alignment: .leading, spacing: 14) {
-                ForEach(state.metadata.fields, id: \.label) { field in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(LocalizedStringKey(field.label)).font(.subheadline).foregroundStyle(.secondary)
-                        Text(verbatim: field.value).textSelection(.enabled)
-                    }.accessibilityElement(children: .combine)
-                }
-            }.accessibilityIdentifier("detailMetadata")
+        if state.metadata.plot != nil || !state.metadata.fields.isEmpty {
+            DetailMetadataView(fields: state.metadata.fields, overview: state.metadata.plot)
+                .accessibilityIdentifier("detailMetadata")
         }
     }
 

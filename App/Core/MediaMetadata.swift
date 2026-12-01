@@ -5,6 +5,25 @@ struct MediaMetadata: Equatable, Sendable {
     struct Field: Equatable, Sendable {
         let label: String
         let value: String
+
+        /// Display-only formatting. Retained provider values and rating scales
+        /// remain unchanged; compound/non-numeric ratings stay as supplied.
+        func displayValue(locale: Locale = .current) -> String {
+            guard label == "Rating" else { return value }
+            let numeric = value.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard numeric.range(of: "^[0-9]+(?:[.,][0-9]+)?$", options: .regularExpression) != nil,
+                  let number = Decimal(string: numeric.replacingOccurrences(of: ",", with: "."),
+                                       locale: Locale(identifier: "en_US_POSIX")), !number.isNaN else { return value }
+            let formatter = NumberFormatter()
+            formatter.locale = locale
+            formatter.numberStyle = .decimal
+            formatter.usesGroupingSeparator = false
+            formatter.minimumFractionDigits = 1
+            formatter.maximumFractionDigits = 1
+            // Owner requested 4.85 → 4.8 rather than rounding upward.
+            formatter.roundingMode = .down
+            return formatter.string(from: NSDecimalNumber(decimal: number)) ?? value
+        }
     }
     struct Season: Equatable, Sendable {
         let number: String?

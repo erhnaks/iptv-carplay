@@ -1108,6 +1108,8 @@ final class HarborUITests: XCTestCase {
             XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 15)); app.buttons["channel-0"].tap()
             XCTAssertTrue(app.buttons["detailPlay"].waitForExistence(timeout: 15))
             capture(app, "detail" + appearance)
+            for _ in 0..<4 where !app.staticTexts["Provider Director"].isHittable { app.scrollViews.firstMatch.swipeUp() }
+            capture(app, "metadataPills" + appearance)
             XCUIDevice.shared.orientation = .landscapeLeft
             XCTAssertTrue(app.buttons["detailPlay"].waitForExistence(timeout: 5))
             capture(app, "detailLandscape" + appearance)
@@ -1122,6 +1124,8 @@ final class HarborUITests: XCTestCase {
         for _ in 0..<8 { if play.exists && play.isHittable { break }; app.swipeUp() }
         XCTAssertTrue(play.isHittable)
         capture(app, "detailAccessibilityText")
+        for _ in 0..<6 where !app.staticTexts["Cast & crew"].isHittable { app.scrollViews.firstMatch.swipeUp() }
+        capture(app, "metadataPillsAccessibilityText")
         app.navigationBars.buttons["Movies"].firstMatch.tap()
         removeConnection(app)
     }
