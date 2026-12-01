@@ -53,6 +53,28 @@ final class AppModel: ObservableObject {
         fetch(candidate, persist: true, kind: .live)
     }
 
+    /// Name-only edits keep their cache and work offline. Source/account edits
+    /// use the existing validated replacement flow before changing Keychain.
+    @discardableResult
+    func updateConnection(_ candidate: PlaylistConnection) -> Bool {
+        guard let current = connection else { connect(candidate); return false }
+        do {
+            guard try PlaylistIdentity.data(for: current) == PlaylistIdentity.data(for: candidate) else {
+                connect(candidate)
+                return false
+            }
+            if current != candidate {
+                try store.save(candidate)
+                connection = candidate
+            }
+            errorMessage = nil
+            return true
+        } catch {
+            errorMessage = Self.message(for: error)
+            return false
+        }
+    }
+
     func selectKind(_ kind: ContentKind) {
         guard selectedKind != kind, let connection else { return }
         cancelImport()

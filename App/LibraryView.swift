@@ -56,6 +56,7 @@ struct LibraryView: View {
     @ObservedObject var model: AppModel
     @State private var tab = LibraryTab.live
     @State private var adding = false
+    @State private var editing = false
     @State private var licenses = false
     @AppStorage("settings.appearance") private var appearance = AppAppearance.system
     @Environment(\.scenePhase) private var phase
@@ -65,14 +66,14 @@ struct LibraryView: View {
             if !model.startupResolved {
                 ProgressView()
             } else if model.needsPlaylistSetup || model.connection == nil {
-                AddPlaylistView(model: model, canCancel: false)
+                PlaylistSetupView(model: model, canCancel: false)
             } else {
                 TabView(selection: $tab) {
                     ForEach(LibraryTab.allCases, id: \.self) { item in
                         Tab(item.title, systemImage: item.symbol, value: item) {
                             NavigationStack {
                                 if item == .settings {
-                                    SettingsView(model: model, adding: $adding, licenses: $licenses)
+                                    SettingsView(model: model, adding: $adding, editing: $editing, licenses: $licenses)
                                 } else if item == tab, let kind = item.kind {
                                     if kind == .live { LibraryBrowser(model: model, kind: kind) }
                                     else { PosterLibraryView(model: model, kind: kind) }
@@ -89,12 +90,17 @@ struct LibraryView: View {
         }
         .tint(HarborStyle.accent)
         .preferredColorScheme(appearance.colorScheme)
-        .sheet(isPresented: $adding) { AddPlaylistView(model: model) }
+        .sheet(isPresented: $adding) { PlaylistSetupView(model: model) }
+        .sheet(isPresented: $editing) {
+            if let connection = model.connection { PlaylistSetupView(model: model, editing: connection) }
+        }
         .sheet(isPresented: $licenses) { LicensesView() }
-        .alert("Couldn't continue", isPresented: Binding(get: { model.errorMessage != nil && !adding && !model.needsPlaylistSetup }, set: { if !$0 && !adding { model.errorMessage = nil } })) {
+        .alert("Couldn't continue", isPresented: Binding(get: { model.errorMessage != nil && !adding && !editing && !model.needsPlaylistSetup }, set: { if !$0 && !adding && !editing { model.errorMessage = nil } })) {
             Button("OK", role: .cancel) { model.errorMessage = nil }
         } message: { Text(verbatim: model.errorMessage ?? "") }
-        .onChange(of: model.connection) { _, _ in tab = .live }
+        .onChange(of: model.connection) { old, new in
+            if old?.url != new?.url || old?.xtream != new?.xtream { tab = .live }
+        }
         .onChange(of: model.connectionRevision) { _, _ in tab = .live }
         .modifier(PlayerPresentation(playback: model.playback))
         .onChange(of: phase) { _, value in
@@ -409,6 +415,7 @@ private struct ChannelArtwork: View {
 private struct SettingsView: View {
     @ObservedObject var model: AppModel
     @Binding var adding: Bool
+    @Binding var editing: Bool
     @Binding var licenses: Bool
     @State private var removing = false
     @State private var upgrade = false
@@ -433,12 +440,20 @@ private struct SettingsView: View {
                 }.padding(.vertical, 6)
                 Button("Add playlist", systemImage: "plus") { adding = true }
                     .accessibilityIdentifier("settingsAddPlaylist")
+                Button("Edit playlist", systemImage: "pencil") { editing = true }
+                    .disabled(model.loading).accessibilityIdentifier("settingsEditPlaylist")
                 Button("Refresh playlist", systemImage: "arrow.clockwise") { model.refresh() }
                     .disabled(model.loading).accessibilityIdentifier("refreshPlaylist")
                 if let connection = model.connection, !connection.isXtream,
                    let suggestion = try? PlaylistInput(connection.url.absoluteString), suggestion.suggestedXtream != nil {
                     Button("Use Xtream", systemImage: "sparkles") { upgrade = true }
                 }
+                Button("Remove playlist", systemImage: "trash", role: .destructive) { removing = true }
+                    .accessibilityIdentifier("settingsRemovePlaylist")
+                    .alert("Remove this saved connection?", isPresented: $removing) {
+                        Button("Remove playlist", role: .destructive) { model.removeConnection() }
+                        Button("Cancel", role: .cancel) {}
+                    }
             } header: { Text("Playlist") }
             footer: { Text("Your current connection stays saved until a new one connects successfully.") }
             if model.loading { Section { HStack { ProgressView(); Text("Loading playlist…"); Spacer(); Button("Cancel") { model.cancelImport() } } } }
@@ -467,15 +482,8 @@ private struct SettingsView: View {
                 Label("Connection details are stored securely in this iPhone’s Keychain.", systemImage: "lock.shield")
                     .font(.footnote).foregroundStyle(.secondary)
             } header: { Text("About") }
-            Section {
-                Button("Remove playlist", systemImage: "trash", role: .destructive) { removing = true }
-                    .tint(.red)
-            }
         }
         .navigationTitle("Settings")
-        .confirmationDialog("Remove this saved connection?", isPresented: $removing, titleVisibility: .visible) {
-            Button("Remove playlist", role: .destructive) { model.removeConnection() }
-        }
         .alert("Use Xtream instead?", isPresented: $upgrade) {
             Button("Use Xtream") {
                 if let connection = model.connection,

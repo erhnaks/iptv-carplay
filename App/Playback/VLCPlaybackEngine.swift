@@ -38,6 +38,7 @@ final class VLCPlaybackEngine: NSObject, @preconcurrency VLCMediaPlayerDelegate 
     }
 
     func mediaPlayerStateChanged(_ aNotification: Notification) {
+        playbackTrace("vlc state=\(player.state.rawValue) playing=\(player.isPlaying) video=\(player.hasVideoOut) bytes=\(player.media?.statistics.readBytes ?? 0)")
         switch player.state {
         case .opening, .buffering: state = .opening
         case .playing: state = .playing

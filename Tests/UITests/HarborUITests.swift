@@ -3,6 +3,134 @@ import UIKit
 
 final class HarborUITests: XCTestCase {
     @MainActor
+    func testSettingsEditM3URenameOfflineFailureRollbackAndRemoval() async throws {
+        continueAfterFailure = false
+        let app = cleanApp()
+        let caseID = UUID().uuidString
+        let originalURL = "http://127.0.0.1:18761/cache-panel/\(caseID)/get.php?username=demo&password=demo"
+        openSetup(app, url: originalURL)
+        app.buttons["connectPlaylist"].tap()
+        XCTAssertTrue(app.alerts["Use Xtream instead?"].waitForExistence(timeout: 5))
+        app.alerts.buttons["Keep M3U"].firstMatch.tap()
+        finishImport(app)
+        let control = URL(string: "http://127.0.0.1:18761/cache-control?case=\(caseID)&offline=1")!
+        let (beforeData, _) = try await URLSession.shared.data(from: control)
+        let before = try XCTUnwrap(try JSONSerialization.jsonObject(with: beforeData) as? [String: Any])
+
+        tab("Settings", in: app).tap()
+        XCTAssertTrue(app.buttons["settingsEditPlaylist"].isHittable)
+        XCTAssertTrue(app.buttons["Remove playlist"].isHittable)
+        app.buttons["settingsEditPlaylist"].tap()
+        XCTAssertEqual(app.textFields["playlistName"].value as? String, "My test playlist")
+        XCTAssertEqual(app.textFields["playlistURL"].value as? String, originalURL)
+        XCTAssertTrue(app.segmentedControls["sourceType"].buttons["M3U"].isSelected)
+        replacePlaylistField(app.textFields["playlistName"], with: "Renamed offline", in: app)
+        app.buttons["connectPlaylist"].tap()
+        XCTAssertTrue(app.staticTexts["Renamed offline"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.alerts["Use Xtream instead?"].exists)
+        let (afterData, _) = try await URLSession.shared.data(from: control)
+        let after = try XCTUnwrap(try JSONSerialization.jsonObject(with: afterData) as? [String: Any])
+        XCTAssertEqual(after["requests"] as? Int, before["requests"] as? Int)
+
+        app.buttons["settingsEditPlaylist"].tap()
+        replacePlaylistField(app.textFields["playlistName"], with: "Discard this name", in: app)
+        app.buttons["Cancel"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Renamed offline"].exists)
+        app.buttons["settingsEditPlaylist"].tap()
+        replacePlaylistField(app.textFields["playlistURL"], with: "http://127.0.0.1:18761/missing-playlist.m3u", in: app)
+        app.buttons["connectPlaylist"].tap()
+        XCTAssertTrue(app.staticTexts["Let’s check that connection"].waitForExistence(timeout: 20))
+        app.buttons["Cancel"].firstMatch.tap()
+        app.terminate(); app.launch()
+        XCTAssertTrue(app.staticTexts["Harbor test channel"].waitForExistence(timeout: 10))
+        tab("Settings", in: app).tap()
+        XCTAssertTrue(app.staticTexts["Renamed offline"].exists)
+        app.buttons["settingsEditPlaylist"].tap()
+        XCTAssertEqual(app.textFields["playlistURL"].value as? String, originalURL)
+        replacePlaylistField(app.textFields["playlistURL"], with: "http://127.0.0.1:18761/playlist.m3u", in: app)
+        app.buttons["connectPlaylist"].tap()
+        finishImport(app)
+        tab("Settings", in: app).tap()
+        app.buttons["settingsEditPlaylist"].tap()
+        XCTAssertEqual(app.textFields["playlistURL"].value as? String, "http://127.0.0.1:18761/playlist.m3u")
+        app.buttons["Cancel"].firstMatch.tap()
+        capture(app, "settingsEditAndRemovePlaylist")
+        app.buttons["settingsRemovePlaylist"].tap()
+        XCTAssertTrue(app.alerts["Remove this saved connection?"].waitForExistence(timeout: 5))
+        app.alerts.buttons["Cancel"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Renamed offline"].exists)
+        removeConnection(app)
+        app.terminate(); app.launch()
+        XCTAssertTrue(app.textFields["playlistName"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testSettingsEditXtreamPrefillRejectsBadCredentialsAndSavesChanges() {
+        continueAfterFailure = false
+        let app = cleanApp()
+        openSetup(app, url: "http://127.0.0.1:18761/panel/get.php?username=demo&password=demo&output=m3u8")
+        app.buttons["connectPlaylist"].tap()
+        XCTAssertTrue(app.alerts["Use Xtream instead?"].waitForExistence(timeout: 5))
+        app.alerts.buttons["Use Xtream"].firstMatch.tap()
+        finishImport(app)
+        tab("Settings", in: app).tap()
+        app.buttons["settingsEditPlaylist"].tap()
+        XCTAssertTrue(app.segmentedControls["sourceType"].buttons["Xtream"].isSelected)
+        XCTAssertEqual(app.textFields["playlistURL"].value as? String, "http://127.0.0.1:18761/panel")
+        XCTAssertEqual(app.textFields["xtreamUsername"].value as? String, "demo")
+        XCTAssertTrue(app.secureTextFields["xtreamPassword"].exists)
+        app.buttons["Show password"].tap()
+        XCTAssertEqual(app.textFields["xtreamPassword"].value as? String, "demo")
+        replacePlaylistField(app.textFields["xtreamPassword"], with: "wrong-fixture", in: app)
+        XCTAssertEqual(app.textFields["xtreamPassword"].value as? String, "wrong-fixture")
+        app.buttons["connectPlaylist"].tap()
+        XCTAssertTrue(app.buttons["connectPlaylist"].waitForExistence(timeout: 20))
+        let rejected = app.staticTexts["Your provider reports that this account is disabled or inactive."]
+        for _ in 0..<3 where !rejected.exists { app.swipeUp() }
+        XCTAssertTrue(rejected.waitForExistence(timeout: 10))
+        app.buttons["Cancel"].firstMatch.tap()
+        app.terminate(); app.launch()
+        XCTAssertTrue(app.staticTexts["Xtream news"].waitForExistence(timeout: 10))
+        tab("Settings", in: app).tap()
+        app.buttons["settingsEditPlaylist"].tap()
+        app.buttons["Show password"].tap()
+        XCTAssertEqual(app.textFields["xtreamPassword"].value as? String, "demo")
+        replacePlaylistField(app.textFields["playlistName"], with: "Edited Xtream", in: app)
+        XCTAssertEqual(app.textFields["playlistName"].value as? String, "Edited Xtream")
+        // A supplied output query explicitly replaces the old declaration.
+        replacePlaylistField(app.textFields["playlistURL"], with: "http://127.0.0.1:18761/panel?output=TS", in: app)
+        app.buttons["connectPlaylist"].tap()
+        finishImport(app)
+        app.terminate(); app.launch()
+        XCTAssertTrue(app.staticTexts["Xtream news"].waitForExistence(timeout: 10))
+        tab("Settings", in: app).tap()
+        capture(app, "xtreamNameAfterEditedRestart")
+        XCTAssertTrue(app.staticTexts["Edited Xtream"].exists)
+        app.buttons["settingsEditPlaylist"].tap()
+        XCTAssertEqual(app.textFields["playlistURL"].value as? String, "http://127.0.0.1:18761/panel")
+        XCTAssertTrue(app.secureTextFields["xtreamPassword"].exists)
+        capture(app, "editSavedXtreamPlaylist")
+        app.buttons["Cancel"].firstMatch.tap()
+        removeConnection(app)
+    }
+
+    @MainActor
+    private func replacePlaylistField(_ field: XCUIElement, with value: String, in app: XCUIApplication) {
+        field.tap()
+        // Keyboard shortcuts and contextual menus vary across simulator keyboards.
+        // Reposition to the visible right edge and delete; repeat for long scrolled URLs.
+        for _ in 0..<5 {
+            let current = field.value as? String ?? ""
+            if current.isEmpty || current == field.placeholderValue { break }
+            field.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count))
+        }
+        let cleared = field.value as? String ?? ""
+        XCTAssertTrue(cleared.isEmpty || cleared == field.placeholderValue)
+        field.typeText(value + "\n")
+    }
+
+    @MainActor
     func testIPTVPlaybackControlsAndLicenses() {
         continueAfterFailure = false
         let app = cleanApp()
@@ -1016,13 +1144,14 @@ final class HarborUITests: XCTestCase {
         // Relaunch before fixture teardown if no Settings destination is exposed.
         if !tab("Settings", in: app).exists { app.terminate(); app.launch() }
         tab("Settings", in: app).tap()
-        let remove = app.buttons["Remove playlist"].firstMatch
+        let remove = app.buttons["settingsRemovePlaylist"]
         for _ in 0..<5 {
             if remove.exists && remove.isHittable { break }
             app.swipeUp()
         }
         remove.tap()
-        app.buttons["Remove playlist"].firstMatch.tap()
+        XCTAssertTrue(app.alerts["Remove this saved connection?"].waitForExistence(timeout: 5))
+        app.alerts.buttons["Remove playlist"].firstMatch.tap()
         XCTAssertTrue(app.textFields["playlistName"].waitForExistence(timeout: 5))
     }
 

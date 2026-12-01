@@ -110,3 +110,32 @@ The native builds report no app-source compiler warnings. The cloned external De
 Evidence lives outside the checkout at `/Volumes/Predator_Storage_1TB/Development/HarborBuilds/2026-12-01/player-efficiency`. It includes the actual before/after source snapshots, `Harness.swift`, result bundle, screenshots, logs and `source-manifest.json`. Disposable phone/iPad simulators were removed after validation. No user device, saved connection, uploaded build, App Store setting or billing product was changed.
 
 Existing synchronous audio-session activation/deactivation remains; this slice reduces unnecessary calls without changing its concurrency contract. Full physical-device performance acceptance and the previously observed cached-browsing runtime warning are not resolved or reclassified by this cleanup. No earlier test count is presented as a new run.
+
+
+## Saved playlist editing — 1 December 2026
+
+The owner requested Edit and Remove for the saved playlist in Settings. The existing Remove action was already implemented with confirmation, but lived below all other settings. Add/replace used one form and saved to the same Keychain record only after successful import. The native reference's `Apps/iOS/PlaylistManagementViews.swift` was inspected for its editor-sheet and delete-confirmation interaction; no reference database, account or service was copied.
+
+### Delivered behavior
+
+Edit and Remove now sit together in the Playlist section. Edit reuses the renamed `PlaylistSetupView` and existing validation/progress/cancellation UI. The form prefills the saved name, mode, exact M3U/base URL and Xtream credentials, with the password masked initially. The primary action becomes Save changes. Cancel and interactive dismissal discard the transient form values.
+
+`PlaylistSetupDraft` moved from the view into the core module so its prefill and URL/output-preservation policy can be tested directly. An unchanged Xtream base retains its exact saved URL; editing credentials/server retains the saved output declaration unless a new pasted address explicitly supplies another output. A name-only edit of a saved credential-bearing M3U does not re-prompt for Xtream or switch its mode.
+
+`AppModel.updateConnection` compares the existing provider identity, which already excludes display names. Name-only edits update Keychain without a provider request, cache import, generation replacement or playback stop; Settings stays selected. URL, account, mode or output changes use the existing validated replacement pipeline. Failed/cancelled requests retain the old Keychain connection and catalogue. No database schema, billing, provider parsing, stream construction or cache policy changes are included.
+
+Remove uses the existing delete operation and native destructive styling, now beside the saved connection. Confirmation includes Cancel; cancel keeps the playlist. Confirming returns to the connection form and removes the saved connection through its established owner.
+
+Changed production files: `App/SetupView.swift`, `App/AppModel.swift`, `App/LibraryView.swift`, new `App/Core/PlaylistSetupDraft.swift`, localized Edit/Save strings and the Xcode source reference. Supporting changes cover six draft-policy tests, two end-to-end Settings scenarios, localization validation inputs, `Scripts/validate.sh` and this documentation. Risk concentrates in prefilled credentials/output preservation, offline rename identity, replacement rollback and shared add/edit form routing.
+
+### Validation
+
+115 core tests pass, including six new draft/prefill/output-preservation tests. `PhoneVerified.xcresult` passes both new edit scenarios: offline M3U rename with unchanged provider-request count, cancellation, failed replacement rollback, successful URL replacement, restart, removal cancellation/confirmation; and Xtream prefill, password masking/reveal, failed credentials with retained saved connection, successful source/output edit and restart. The native Settings/appearance regression also passed in `PhoneFinal.xcresult` before the final test text-entry stabilization. No failures in older bundles are counted as acceptance.
+
+Intermediate UI runs exposed duplicated native alert accessibility nodes, a segmented-control assertion that needed `isSelected`, contextual/keyboard selection differences and a test expectation that did not match the fixture's explicitly disabled account status. Test selectors/text entry were corrected. Removal now uses a native alert attached to its button so Cancel is visibly available on both layouts; the native popover hid its cancellation action. Playlist-name autocorrection is disabled so user labels remain as typed. Phone captures in `PhoneAttachments` were visually inspected.
+
+Debug build/test and the final development-signed Release device build pass. Strict code-signature and profile/identity checks pass. Localization validates 103 strings across ten languages; billing-key selection, regenerated-project source inclusion and `git diff --check` pass. Provider parsing/order, database schema, cache policy and subscription enforcement are unchanged.
+
+The owner then requested installing the iPhone 14 build for hands-on testing instead of waiting for further simulator work. The additional `IPadVerified.xcresult` run was stopped at that request; final iPad edit acceptance is not claimed. The earlier Settings/appearance scenario passed on iPad before the final confirmation/text-entry changes. Physical-device edit acceptance remains the owner's next check.
+
+Evidence is outside the checkout at `/Volumes/Predator_Storage_1TB/Development/HarborBuilds/2026-12-01/settings-playlist-edit`. Builds reuse existing external DerivedData/package caches rather than cloning their absolute paths. Device update evidence is recorded in `install.json`, `launch.json` and `signing-current.json`. The app is updated under the existing bundle identifier; no uninstall or user-data reset is part of deployment.

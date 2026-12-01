@@ -18,5 +18,11 @@ enum PlaybackState {
 func playbackTrace(_ message: @autoclosure () -> String) {
     #if DEBUG
     print("[HarborPlayback] " + message())
+    fflush(stdout)
+    #else
+    if ProcessInfo.processInfo.environment["HARBOR_PLAYBACK_DIAGNOSTICS"] == "1" {
+        print("[HarborPlayback] " + message())
+        fflush(stdout)
+    }
     #endif
 }

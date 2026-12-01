@@ -200,3 +200,7 @@
 "Details couldn't be refreshed. Your saved information is still available." = "Ayrıntılar yenilenemedi. Kayıtlı bilgileriniz hâlâ kullanılabilir.";
 "More episodes couldn't be loaded. Try again." = "Daha fazla bölüm yüklenemedi. Tekrar deneyin.";
 "Refresh details" = "Ayrıntıları yenile";
+
+"Edit playlist" = "Oynatma listesini düzenle";
+
+"Save changes" = "Değişiklikleri kaydet";

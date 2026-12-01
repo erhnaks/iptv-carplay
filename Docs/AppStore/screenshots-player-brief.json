@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-01",
+  "brand": "Easy IPTV Player",
+  "status": "Replacement production brief; no new screenshots captured or exported",
+  "creativeDirection": "Clean, readable, direct. One short headline above a large real app capture. Consistent system-style typography and restrained accent color. Actual UI stays legible at storefront thumbnail size.",
+  "globalFootnote": "Player only. Bring your own content.",
+  "shots": [
+    {
+      "order": 1,
+      "slug": "01-iptv-made-easy",
+      "headline": "IPTV made easy.",
+      "supportingText": "Your playlists. Simple playback.",
+      "capture": "Populated Live TV screen with readable channel names and category control; neutral synthetic library, no personal provider data."
+    },
+    {
+      "order": 2,
+      "slug": "02-connect-your-way",
+      "headline": "Xtream. M3U. M3U8.",
+      "supportingText": "Xtream connections. M3U playlists. M3U8 streams.",
+      "capture": "Real setup form in Xtream mode with its actual Xtream/M3U selector. Optional second real capture of M3U mode. Leave inputs blank; do not add a fake M3U8 tab or imply direct HLS import."
+    },
+    {
+      "order": 3,
+      "slug": "03-find-your-channel",
+      "headline": "Find your channel.",
+      "supportingText": "Search titles. Browse categories.",
+      "capture": "Real shared category selector or search results over a populated Live TV library."
+    },
+    {
+      "order": 4,
+      "slug": "04-browse-your-movies",
+      "headline": "Browse your movies.",
+      "supportingText": "Categories, artwork and movie details.",
+      "capture": "Real movie shelves or movie detail screen with creator-owned or rights-cleared demo artwork and meaningful metadata."
+    },
+    {
+      "order": 5,
+      "slug": "05-choose-your-episode",
+      "headline": "Choose your episode.",
+      "supportingText": "Browse seasons and episodes.",
+      "capture": "Real series detail screen showing supplied season/episode order and a visible Play action using rights-cleared demo content."
+    }
+  ],
+  "exportSets": [
+    { "deviceClass": "iPhone with Dynamic Island, medium", "width": 1206, "height": 2622, "role": "Required iPhone class in Apple's current specifications" },
+    { "deviceClass": "iPhone with Dynamic Island, large", "width": 1320, "height": 2868, "role": "Additional native large-screen set" },
+    { "deviceClass": "iPad 13-inch", "width": 2064, "height": 2752, "role": "Required because the app supports iPad; capture native iPad UI" }
+  ],
+  "workflow": [
+    "Complete visible brand alignment before final capture. Use a dedicated simulator and external build/output directories; preserve all existing user connections and data.",
+    "Import synthetic demo sources with rights-cleared artwork. Use existing fixture-server and UI-test attachment patterns where useful; existing fixture visuals may need marketing polish.",
+    "Capture the real screens at each target device resolution using Simulator screenshot export or XCUIScreen screenshot attachments. Use empty setup fields so no credentials or signed URLs appear.",
+    "Compose each capture on an exact-size canvas in a design tool or deterministic HTML/SVG renderer. Keep screen proportions, reserve space above for one headline, and make the actual product UI the focus. Do not generate replacement app UI with image models.",
+    "Export opaque RGB PNG or JPEG files without alpha. Store assets outside the checkout. Use identical shot ordering and localized headline text across device sets.",
+    "Inspect every image at full resolution and storefront scale for clipping, readability, inaccurate UI, personal data and artwork rights. Check pixel dimensions and alpha absence.",
+    "In App Store Connect version media, replace previous screenshots and previews for each device class, localization and applicable custom product page. Check the uploaded order and every final preview before submission."
+  ],
+  "appleRules": {
+    "minimumScreenshotsPerDeviceSize": 1,
+    "maximumScreenshotsPerDeviceSize": 10,
+    "formats": ["png", "jpg", "jpeg"],
+    "alphaAllowed": false,
+    "note": "Recheck Apple's requirements and the account's media slots at upload time. Marketing images must reflect the shipping app."
+  },
+  "sources": [
+    "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+    "https://developer.apple.com/help/app-store-connect/manage-app-information/upload-app-previews-and-screenshots/",
+    "https://developer.apple.com/app-store/review/guidelines/#accurate-metadata"
+  ]
+}

@@ -1,30 +1,31 @@
 import SwiftUI
 
-private enum SetupSource: String, CaseIterable {
-    case xtream, m3u
-    var title: String { self == .m3u ? "M3U" : "Xtream" }
+private typealias SetupSource = PlaylistSetupDraft.Source
+
+private extension SetupSource {
     var detail: LocalizedStringKey {
         self == .m3u ? "One playlist link from your provider." : "Server address, username and password."
     }
 }
 
-private struct PlaylistSetupDraft {
-    var source = SetupSource.xtream
-    var name = ""
-    var input = ""
-    var username = ""
-    var password = ""
-}
-
-struct AddPlaylistView: View {
+struct PlaylistSetupView: View {
     @ObservedObject var model: AppModel
-    var canCancel = true
-    @State private var draft = PlaylistSetupDraft()
+    var canCancel: Bool
+    let editing: PlaylistConnection?
+    @State private var draft: PlaylistSetupDraft
     @Environment(\.dismiss) private var dismiss
+
+    init(model: AppModel, canCancel: Bool = true, editing: PlaylistConnection? = nil) {
+        self.model = model
+        self.canCancel = canCancel
+        self.editing = editing
+        _draft = State(initialValue: PlaylistSetupDraft(connection: editing))
+    }
+
     var body: some View {
         NavigationStack {
-            PlaylistSetupForm(model: model, draft: $draft) { dismiss() }
-                .navigationTitle("Add playlist").navigationBarTitleDisplayMode(.inline)
+            PlaylistSetupForm(model: model, draft: $draft, editing: editing) { dismiss() }
+                .navigationTitle(editing == nil ? "Add playlist" : "Edit playlist").navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     if canCancel {
                         ToolbarItem(placement: .cancellationAction) {
@@ -33,12 +34,14 @@ struct AddPlaylistView: View {
                     }
                 }
         }.interactiveDismissDisabled(model.loading)
+            .onDisappear { if canCancel { model.errorMessage = nil } }
     }
 }
 
 private struct PlaylistSetupForm: View {
     @ObservedObject var model: AppModel
     @Binding var draft: PlaylistSetupDraft
+    let editing: PlaylistConnection?
     var onImported: () -> Void
     private var source: SetupSource { draft.source }
     private var name: String { draft.name }
@@ -107,7 +110,8 @@ private struct PlaylistSetupForm: View {
 
             Section {
                 TextField("e.g. My living room", text: $draft.name)
-                    .textInputAutocapitalization(.words).focused($focused, equals: .name).submitLabel(.next)
+                    .textInputAutocapitalization(.words).autocorrectionDisabled()
+                    .focused($focused, equals: .name).submitLabel(.next)
                     .onSubmit { focused = .address }.padding(.vertical, 6)
                     .accessibilityIdentifier("playlistName")
                 if nameError { Text("Enter a playlist name.").font(.footnote).foregroundStyle(.red) }
@@ -183,7 +187,7 @@ private struct PlaylistSetupForm: View {
         .background(HarborStyle.canvas)
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) {
-            primaryButton("Add playlist", identifier: "connectPlaylist", action: submit)
+            primaryButton(editing == nil ? "Add playlist" : "Save changes", identifier: "connectPlaylist", action: submit)
                 .disabled(input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 .frame(maxWidth: 640)
                 .frame(maxWidth: .infinity)
@@ -211,7 +215,11 @@ private struct PlaylistSetupForm: View {
         submitted = true
         var named = connection
         named.name = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        model.connect(named)
+        if editing != nil {
+            if model.updateConnection(named) { submitted = false; onImported() }
+        } else {
+            model.connect(named)
+        }
     }
 
     private func submit() {
@@ -222,8 +230,14 @@ private struct PlaylistSetupForm: View {
         do {
             if source == .xtream {
                 originalM3U = nil
-                start(try XtreamURLBuilder.connection(server: input, username: username, password: password))
+                start(try draft.xtreamConnection(editing: editing))
             } else {
+                // Renaming an already saved M3U never changes its mode or exact URL.
+                if let editing, !editing.isXtream, input == editing.url.absoluteString {
+                    originalM3U = nil
+                    start(editing)
+                    return
+                }
                 let draft = try PlaylistInput(input)
                 if draft.suggestedXtream != nil { pending = draft; choice = true }
                 else { originalM3U = nil; start(draft.m3u) }
