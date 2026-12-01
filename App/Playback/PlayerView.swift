@@ -2,14 +2,11 @@ import SwiftUI
 
 struct PlayerView: View {
     @ObservedObject var playback: PlaybackCoordinator
+    private var showsPause: Bool { playback.state == .playing || playback.state == .opening }
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(verbatim: playback.title).font(.headline).lineLimit(2)
-                    Text("VLC playback")
-                        .font(.caption).foregroundStyle(.secondary)
-                }
+                Text(verbatim: playback.title).font(.headline).lineLimit(2)
                 Spacer()
                 Button("Close player", systemImage: "xmark.circle.fill") { playback.stop() }
                     .labelStyle(.iconOnly).font(.title2)
@@ -24,8 +21,8 @@ struct PlayerView: View {
                 Text(verbatim: playback.state.text)
                     .accessibilityIdentifier("playbackState")
                 Spacer()
-                Button(playback.state == .playing ? "Pause" : "Play",
-                       systemImage: playback.state == .playing ? "pause.fill" : "play.fill") { playback.toggle() }
+                Button(showsPause ? "Pause" : "Play",
+                       systemImage: showsPause ? "pause.fill" : "play.fill") { playback.toggle() }
                     .buttonStyle(.bordered)
             }.padding()
             if playback.state == .failed {

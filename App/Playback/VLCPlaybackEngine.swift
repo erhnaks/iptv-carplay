@@ -2,7 +2,7 @@ import UIKit
 import VLCKitSPM
 
 @MainActor
-final class VLCPlaybackEngine: NSObject, PlaybackEngine, @preconcurrency VLCMediaPlayerDelegate {
+final class VLCPlaybackEngine: NSObject, @preconcurrency VLCMediaPlayerDelegate {
     private let player = VLCMediaPlayer()
     let videoView = UIView()
     private(set) var state: PlaybackState = .idle
@@ -19,7 +19,7 @@ final class VLCPlaybackEngine: NSObject, PlaybackEngine, @preconcurrency VLCMedi
     }
 
     func play(_ url: URL) {
-        stop()
+        if player.media != nil { stop() }
         player.drawable = videoView
         player.media = VLCMedia(url: url)
         state = .opening

@@ -6,6 +6,8 @@ Updated: 1 December 2026. The provider remains the source of truth. Each phase m
 
 The owner requested a simple iPhone/iPad IPTV player on 1 December 2026. CarPlay and its video experiments are removed; [current removal scope and validation](PLAYER-SIMPLIFICATION.md) supersede historical CarPlay acceptance below. Phases 1–5 remain the browsing/cache baseline.
 
+The 1 December follow-up prioritizes simple VLC playback before monetization. The owner intends a $5 lifetime purchase and explicitly deferred trial/pricing/billing work. The bounded maintenance slice removes eager VLC creation, redundant playback publications and duplicate cleanup within the existing owners; it does not complete Phase 6 device-performance acceptance. See [maintenance audit](PLAYER-SIMPLIFICATION.md#vlc-maintenance-follow-up--1-december-2026).
+
 Phases 1–5 are complete and validated. The owner requested Phase 5 continuation on 30 November 2026. Phase 6 (performance and final regression) has not started.
 
 | Phase | Status | Delivered scope / remaining work |

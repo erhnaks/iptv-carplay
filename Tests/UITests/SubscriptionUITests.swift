@@ -17,7 +17,7 @@ final class SubscriptionUITests: XCTestCase {
         app.buttons["channel-0"].tap()
         XCTAssertTrue(app.buttons["dismissSubscriptionPaywall"].waitForExistence(timeout: 10), "Dismiss/empty restore must not unlock")
         dismissUnavailablePaywall(app)
-        app.tabBars.buttons["Settings"].tap()
+        app.libraryTab("Settings").tap()
         assertStatus("Not subscribed", in: app)
     }
 
@@ -36,7 +36,7 @@ final class SubscriptionUITests: XCTestCase {
         let app = launch(state: "inactive")
         importFixture(app); dismissUnavailablePaywall(app)
         for (tab, id) in [("Movies", "channel-4"), ("Series", "channel-5")] {
-            app.tabBars.buttons[tab].tap()
+            app.libraryTab(tab).tap()
             XCTAssertTrue(app.buttons[id].waitForExistence(timeout: 10)); app.buttons[id].tap()
             let play = app.buttons["detailPlay"]
             XCTAssertTrue(play.waitForExistence(timeout: 10)); play.tap()
@@ -53,7 +53,7 @@ final class SubscriptionUITests: XCTestCase {
         let app = launch(state: "active")
         importFixture(app)
         XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 15))
-        app.tabBars.buttons["Movies"].tap()
+        app.libraryTab("Movies").tap()
         XCTAssertTrue(app.buttons["channel-4"].waitForExistence(timeout: 10)); app.buttons["channel-4"].tap()
         XCTAssertTrue(app.buttons["detailPlay"].waitForExistence(timeout: 10)); app.buttons["detailPlay"].tap()
         XCTAssertTrue(app.buttons["closePlayer"].waitForExistence(timeout: 15))
@@ -88,7 +88,7 @@ final class SubscriptionUITests: XCTestCase {
         XCTAssertTrue(purchase.waitForExistence(timeout: 10))
         purchase.buttons["Test valid purchase"].tap()
         XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 45), "Real Test Store Pro entitlement must dismiss paywall")
-        app.tabBars.buttons["Settings"].tap()
+        app.libraryTab("Settings").tap()
         assertStatus("Active", in: app)
         app.buttons["restorePurchases"].tap()
         XCTAssertTrue(app.alerts.staticTexts["Purchases restored."].waitForExistence(timeout: 30))

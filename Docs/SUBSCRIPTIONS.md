@@ -1,5 +1,7 @@
 # RevenueCat integration
 
+Commercial direction updated on 1 December 2026: the owner intends a $5 lifetime purchase instead of recurring subscriptions. The owner subsequently deferred trial/pricing/billing implementation to focus on a simple, efficient VLC player. The code described below is the current implementation, not the target commercial model. No lifetime product or trial is implemented by the player-maintenance pass, and existing access enforcement remains intact.
+
 Project `71ef2300`, entitlement `pro`, current offering `default`, paywall **EAZY Pro — Basic**. App Store bundle ID: `com.erhan.harboriptv`. Weekly, monthly and yearly subscriptions are $1.99, $3.99 and $29.99 USD in the US base storefront. No introductory offers. Matching RevenueCat Test Store products are attached to the same entitlement and packages. Apple subscriptions have Family Sharing enabled.
 
 ## Runtime behavior

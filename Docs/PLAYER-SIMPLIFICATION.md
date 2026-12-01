@@ -55,3 +55,58 @@ Evidence is outside the checkout at `/Volumes/Predator_Storage_1TB/Development/H
 Historical acceptance documents retain their dated results, with a current-scope notice. Prior App Store metadata, research and visual concepts remain historical artifacts; `Docs/AppStore/README.md` marks their old CarPlay name/claims as obsolete for submission. The existing untracked `Docs/CARPLAY-CASTING-AUDIT.md` was left untouched.
 
 No App Store Connect draft, uploaded/TestFlight build, App ID capability, provisioning profile or live subscription was modified. This change prepares the local source project. Store copy and screenshots must reflect the new iPhone/iPad scope before a future submission.
+
+
+## VLC maintenance follow-up — 1 December 2026
+
+The owner requested reuse of this version as a simple, fast VLC IPTV player, with a future $5 lifetime purchase instead of subscriptions. When asked about the trial, the owner explicitly deferred the monetization decision and asked to prioritize player simplicity and efficiency. This pass therefore preserves the working billing implementation and access checks. No trial, lifetime product, storefront price, purchase migration or external configuration change is included.
+
+### Audit and controlled scope
+
+The existing player was already one VLC engine. The provider, encrypted catalogue, lazy shelves, paged grids and artwork caches remain useful and were not removed merely to reduce file counts. Phases 1–5 remain the accepted data/browsing baseline. Read-only inspection covered the current coordinator, VLC wrapper, controls, subscription integration, library repository, artwork cache and persistence/roadmap documentation.
+
+The available native reference's `Sources/NextGenVLCPlayer/VLCPlaybackClockObservation.swift`, `VLCPlayerView.swift` and `Sources/NextGenPlayback/PlaybackViewSessionLifecycle.swift` were inspected. They retain separate clock and terminal-cleanup concerns for their larger player. This app needs no new lifecycle service or copied reference components for the bounded cleanup below.
+
+The concrete avoidable work was eager VLC initialization during `AppModel` creation; repeated identical `@Published` state writes on every clock callback; repeated Now Playing dictionary publication; duplicate audio deactivation from Close followed by the cover's dismissal callback; and an unused multi-engine protocol after CarPlay removal. The controls also showed the implementation label “VLC playback” and displayed Play while opening even though that action paused opening playback.
+
+The implemented slice changes only existing playback owners and the thin player header. It introduces no new browsing/storage architecture, decoder, dependency, cache policy or layout redesign. Further audio-threading, query/import changes and wider device performance work require their own audit, plan and validation before proceeding.
+
+### Changes
+
+- `PlaybackCoordinator.swift` lazily creates and configures VLC only when authorized playback needs it. Browsing and rejected playback do not initialize the player.
+- The coordinator uses its concrete VLC engine directly. The obsolete protocol was removed, and its remaining state/trace declarations moved from `PlaybackEngine.swift` to `PlaybackState.swift`; the checked-in project points to the new file, and the generator discovers it normally.
+- UI state publishes only on state changes. Now Playing clock-only updates publish when the whole elapsed second changes; state and duration changes still publish immediately. This follows [Apple's elapsed-playback-time contract](https://developer.apple.com/documentation/mediaplayer/mpnowplayinginfopropertyelapsedplaybacktime), under which the system calculates elapsed time from the previous time and rate without frequent refreshes.
+- Stop/dismiss cleanup is idempotent. Idle catalogue loads and repeated dismissals do not deactivate audio again. `VLCPlaybackEngine.play` avoids a second native stop when the coordinator already cleared its media.
+- `PlayerView.swift` retains title, close, video, loading state, status, Play/Pause and failure guidance. The redundant engine label and its unused English/Turkish strings are removed. Opening playback correctly shows Pause, matching the existing action.
+- The existing playback UI test now closes the first channel and starts a second channel, verifying reuse after dismissal. Playback and access tests share the existing phone/iPad tab-selection behavior through one test helper. Provider services, original URLs/container declarations, cache/data schema, shelf/detail behavior, preferences, supported OS versions and billing code are unchanged.
+
+### Comparable synthetic observations
+
+A desktop harness compiles the actual before/after coordinator source with the real Combine publisher and fake VLC, audio-session, Now Playing and billing owners. Only platform imports are substituted; source snapshots and harness are outside the checkout. The baseline includes the then-existing protocol conformance; the after build uses the concrete engine. Each run exercises the same operations and 100 unchanged-state clock callbacks across ten seconds of simulated media time.
+
+| Observation | Before | After |
+| --- | ---: | ---: |
+| VLC instances constructed before playback | 1 | 0 |
+| Audio deactivations for two idle cleanup calls | 2 | 0 |
+| UI state publications for 100 unchanged-state clock callbacks | 100 | 0 |
+| Now Playing updates for those 100 callbacks | 100 | 10 |
+| Audio deactivations for Close followed by dismissal | 2 | 1 |
+
+The harness also asserts successful start, Pause/resume and immediate Now Playing rates, close, rejected playback without Pro, and stopping an active player when access is revoked. These are call/publication counts with test doubles, not iPhone/iPad launch timings, frame rates, memory, video startup, battery or thermal measurements. Delaying VLC creation removes startup work but can move that initialization cost to the first playback request; no net first-play latency improvement is claimed.
+
+### Follow-up validation
+
+Completed on Xcode 27.2 / iOS 27.2 simulators:
+
+- `PlaybackAndAccess.xcresult` passes all three selected scenarios on both iPhone 18 Pro and iPad (A16): direct IPTV playback, Pause/resume, close and second-channel reuse, licenses; authorized movie-detail playback and return; and rejected playback/empty restore without access. This is three scenarios on two devices, six successful runs, zero failures or skips. `test-summary.json` records the per-device results.
+- Debug simulator build/test and the Release device-SDK build pass. Release uses `CODE_SIGNING_ALLOWED=NO`; this is compilation evidence, not a signed physical-device install or distribution build. Logs are `debug-tests.log` and `release-build.log`.
+- The synthetic before/after harness passes its lifecycle, access-revocation and immediate playback-rate assertions. `baseline-counts.json`, `after-counts.json` and `count-comparison.json` record the comparable counts above; `After/PlaybackCoordinator.swift` was checked against the current production source with only platform imports substituted.
+- The checked-in project and an externally regenerated project resolve every source file, include `PlaybackState.swift` and omit the obsolete engine protocol file. The generator itself is unchanged.
+- Setup/settings/detail localization still validates 101 strings across ten languages. Debug/Release billing-key selection and `git diff --check` pass. No core/provider/cache source changed, so the earlier 109-test core run is historical evidence rather than a repeated run in this slice.
+- `Attachments/manifest.json` identifies captured phone/iPad player screens. Both were visually inspected: video is visible, title/close and playback controls remain readable, and the implementation-only subtitle is gone.
+
+The native builds report no app-source compiler warnings. The cloned external DerivedData cache emitted stale absolute-path warnings while rebuilding dependencies; these are new build-environment warnings, not source diagnostics. The existing App Intents extraction notice remains. The result bundle reports the previously observed synchronous audio-session API warning, without a new runtime-warning class in these selected scenarios.
+
+Evidence lives outside the checkout at `/Volumes/Predator_Storage_1TB/Development/HarborBuilds/2026-12-01/player-efficiency`. It includes the actual before/after source snapshots, `Harness.swift`, result bundle, screenshots, logs and `source-manifest.json`. Disposable phone/iPad simulators were removed after validation. No user device, saved connection, uploaded build, App Store setting or billing product was changed.
+
+Existing synchronous audio-session activation/deactivation remains; this slice reduces unnecessary calls without changing its concurrency contract. Full physical-device performance acceptance and the previously observed cached-browsing runtime warning are not resolved or reclassified by this cleanup. No earlier test count is presented as a new run.

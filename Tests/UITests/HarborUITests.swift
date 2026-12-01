@@ -25,6 +25,13 @@ final class HarborUITests: XCTestCase {
         capture(app, "simpleIPTVPlayer")
         app.buttons["closePlayer"].tap()
         XCTAssertTrue(channel.waitForExistence(timeout: 5))
+        // Reuse the same player after dismissal; cleanup must not kill the next session.
+        app.buttons["channel-1"].tap()
+        XCTAssertTrue(state.waitForExistence(timeout: 10))
+        expectation(for: NSPredicate(format: "label == %@", "Playing"), evaluatedWith: state)
+        waitForExpectations(timeout: 45)
+        app.buttons["closePlayer"].tap()
+        XCTAssertTrue(channel.waitForExistence(timeout: 5))
         tab("Settings", in: app).tap()
         let licenses = app.buttons["licenses"]
         for _ in 0..<4 where !licenses.exists { app.swipeUp() }
@@ -950,10 +957,7 @@ final class HarborUITests: XCTestCase {
 
     @MainActor
     private func tab(_ title: String, in app: XCUIApplication) -> XCUIElement {
-        let phoneTab = app.tabBars.buttons[title]
-        if phoneTab.exists { return phoneTab }
-        // Native iPad floating tabs expose buttons outside XCUIElementTypeTabBar.
-        return app.buttons[title].firstMatch
+        app.libraryTab(title)
     }
 
     @MainActor
@@ -1028,4 +1032,15 @@ final class HarborUITests: XCTestCase {
         attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
     }
 
+}
+
+// Shared by importer, playback and access checks on phone and iPad.
+extension XCUIApplication {
+    @MainActor
+    func libraryTab(_ title: String) -> XCUIElement {
+        let phoneTab = tabBars.buttons[title]
+        if phoneTab.exists { return phoneTab }
+        // Native iPad floating tabs expose buttons outside XCUIElementTypeTabBar.
+        return buttons[title].firstMatch
+    }
 }

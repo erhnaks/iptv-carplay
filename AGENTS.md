@@ -13,6 +13,12 @@ local HLS delivery, remux/transcode probes or experimental routing controls.
 Preserve provider integrity, saved connections, caches, preferences and billing.
 See `Docs/PLAYER-SIMPLIFICATION.md` for removal scope and validation.
 
+The owner's next commercial target is a $5 lifetime purchase with no recurring
+subscription. The owner explicitly deferred trial/pricing/billing implementation
+while improving the player. Preserve the current access checks until that
+separate migration is implemented and validated; do not treat player cleanup as
+a payment unlock. Do not add new monetization flows during this maintenance pass.
+
 ## Provider data integrity
 
 The provider is the source of truth. Caching, pagination, persistence and UI

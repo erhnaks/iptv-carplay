@@ -7,9 +7,15 @@ final class PlaybackCoordinator: ObservableObject {
     @Published private(set) var title = ""
     @Published private(set) var state: PlaybackState = .idle
     @Published var presented = false
-    let vlc = VLCPlaybackEngine()
+    private(set) lazy var vlc: VLCPlaybackEngine = {
+        let player = VLCPlaybackEngine()
+        player.onChange = { [weak self] in self?.update() }
+        return player
+    }()
     private var lastTraceState: PlaybackState?
-    private var engine: (any PlaybackEngine)?
+    private var lastNowPlayingSecond: TimeInterval?
+    private var lastNowPlayingDuration: TimeInterval?
+    private var engine: VLCPlaybackEngine?
     private var remoteTargets: [(MPRemoteCommand, Any)] = []
     private var notifications: [NSObjectProtocol] = []
     private var subscriptionObservation: AnyCancellable?
@@ -20,7 +26,6 @@ final class PlaybackCoordinator: ObservableObject {
             guard !active, self?.engine != nil else { return }
             self?.stop(reason: "subscriptionExpired")
         }
-        vlc.onChange = { [weak self] in self?.update() }
         let center = NotificationCenter.default
         notifications.append(center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] note in
             let raw = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt
@@ -86,15 +91,20 @@ final class PlaybackCoordinator: ObservableObject {
     func stop(reason: String = "user") {
         subscriptionRefresh?.cancel()
         subscriptionRefresh = nil
+        guard let previous = engine else {
+            if presented { presented = false }
+            return
+        }
         playbackTrace("stop reason=\(reason)")
-        let previous = engine
         engine = nil
-        previous?.stop()
+        previous.stop()
         for (command, target) in remoteTargets { command.removeTarget(target) }
         remoteTargets.removeAll()
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
-        state = .idle
-        presented = false
+        lastNowPlayingSecond = nil
+        lastNowPlayingDuration = nil
+        if state != .idle { state = .idle }
+        if presented { presented = false }
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
@@ -131,16 +141,24 @@ final class PlaybackCoordinator: ObservableObject {
 
     private func update() {
         guard let engine else { return }
-        state = engine.state
+        let stateChanged = state != engine.state
+        if stateChanged { state = engine.state }
         if lastTraceState != state {
             playbackTrace("state=\(state)")
             lastTraceState = state
         }
+        let elapsed = engine.elapsed, duration = engine.duration
+        let second = elapsed.rounded(.down)
+        // The system advances its own playback clock between updates.
+        // State/duration changes still publish immediately, including Pause and resume.
+        guard stateChanged || second != lastNowPlayingSecond || duration != lastNowPlayingDuration else { return }
+        lastNowPlayingSecond = second
+        lastNowPlayingDuration = duration
         var info: [String: Any] = [MPMediaItemPropertyTitle: title,
                                   MPNowPlayingInfoPropertyMediaType: MPNowPlayingInfoMediaType.video.rawValue,
-                                  MPNowPlayingInfoPropertyElapsedPlaybackTime: engine.elapsed,
+                                  MPNowPlayingInfoPropertyElapsedPlaybackTime: elapsed,
                                   MPNowPlayingInfoPropertyPlaybackRate: state == .playing ? 1.0 : 0.0]
-        if engine.duration > 0 { info[MPMediaItemPropertyPlaybackDuration] = engine.duration }
+        if duration > 0 { info[MPMediaItemPropertyPlaybackDuration] = duration }
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info
     }
 }
