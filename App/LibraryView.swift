@@ -534,6 +534,10 @@ private struct SettingsView: View {
 
             Section {
                 LabeledContent("Version", value: appVersion).accessibilityIdentifier("appVersion")
+                Link("Privacy Policy", destination: URL(string: "https://nextgeniptvplayer.com/easy-iptv-player/privacy")!)
+                    .accessibilityIdentifier("privacyPolicy")
+                Link("Terms of Use", destination: URL(string: "https://nextgeniptvplayer.com/easy-iptv-player/terms")!)
+                    .accessibilityIdentifier("termsOfUse")
                 Text("IPTV player. Content is supplied by your provider.")
                     .font(.footnote).foregroundStyle(.secondary)
                 Label("Connection details are stored securely in this iPhone’s Keychain.", systemImage: "lock.shield")

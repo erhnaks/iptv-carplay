@@ -10,8 +10,7 @@
 "View plans" = "Planları görüntüle";
 "Manage subscription" = "Aboneliği yönet";
 "Subscription" = "Abonelik";
-"EAZY Pro is required for playback. You can browse your library without a subscription." = "Oynatma için EAZY Pro gereklidir. Abonelik olmadan kitaplığınıza göz atabilirsiniz.";
-"EAZY Pro is required for playback. Open the iPhone app when safely parked to subscribe or restore purchases." = "Oynatma için EAZY Pro gereklidir. Güvenli bir şekilde park ettikten sonra abone olmak veya satın alımları geri yüklemek için iPhone uygulamasını açın.";
+"Pro is required for playback. You can browse your library without a subscription." = "Oynatma için Pro gereklidir. Abonelik olmadan kitaplığınıza göz atabilirsiniz.";
 "No active subscription found." = "Etkin abonelik bulunamadı.";
 "Purchases restored." = "Satın alımlar geri yüklendi.";
 "Couldn't restore purchases. Please try again." = "Satın alımlar geri yüklenemedi. Tekrar deneyin.";

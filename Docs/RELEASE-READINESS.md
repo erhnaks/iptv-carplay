@@ -1,5 +1,7 @@
 # TestFlight readiness and v1 scope
 
+Current follow-up — 1 December 2026: [privacy/name cleanup](PRIVACY.md) fills app-owned required-reason declarations and publishes App Store purchase-history/paywall-interaction disclosures after the account owner completed Apple's publication agreement. The pinned VLC framework's missing privacy manifest remains a separate vendor-packaging gate. Local display labels and RevenueCat project/app metadata now use the current App Store name. The owner explicitly requested leaving the existing RevenueCat paywall/offers unchanged and deferring experiments; no lifetime-paywall migration is part of this follow-up. Earlier findings below remain dated audit evidence. The old `validate.sh` EPG-copy finding is already fixed in the current script.
+
 Initial review: 1 December 2026, against checkout `4dcb238` and the repository's dated acceptance/store records. This is a source/documentation review, not a new build, device run, archive validation, App Store Connect inspection or upload. Public Apple guidance and the linked support/legal pages were checked on this date. Existing passing results below remain their original recorded evidence.
 
 Subsequent approved implementation: favourites/order/history controls are now delivered in the working tree. New test/build evidence is recorded in [LIBRARY-CONTROLS.md](LIBRARY-CONTROLS.md); the initial review wording and external release gates below retain their original scope.

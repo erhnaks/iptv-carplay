@@ -1,4 +1,4 @@
-Harbor IPTV uses VLCKit, Copyright VideoLAN and its contributors.
+Easy IPTV Player Xtream & M3U uses VLCKit, Copyright VideoLAN and its contributors.
 VLCKit and libVLC are licensed under LGPL 2.1 or later. The license is included in VLCKit-LICENSE.txt.
 No changes have been made to VLCKit or libVLC.
 

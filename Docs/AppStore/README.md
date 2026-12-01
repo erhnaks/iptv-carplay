@@ -6,6 +6,8 @@ Release brand: **EASY IPTV Player**. This is a separate brand, with a fast, effi
 
 ## Current readiness review — 1 December 2026
 
+Latest follow-up: local app labels and RevenueCat project/app names now match **Easy IPTV Player Xtream & M3U**. [Privacy/name acceptance](../PRIVACY.md) records app-owned manifest completion, published App Store privacy answers verified after the owner completed the final agreement, the pinned VLC framework's remaining privacy-packaging gate, and focused validation. The owner requested leaving the published paywall/offers unchanged for later experiments. Earlier display-name/paywall observations below are historical checkpoints; affected screenshots and the EASY-specific policy URL still need their final release pass.
+
 See [release readiness](../RELEASE-READINESS.md) for source-level upload gaps, internal versus external TestFlight gates, billing/branding work and proposed v1 library controls. This is not a new App Store Connect verification. Dated JSON files retain the observations from their original tasks. The latest lifetime-product configuration is in [lifetime-pricing-2026-12-01.json](lifetime-pricing-2026-12-01.json); it does not establish a finished lifetime-only app.
 
 ## Player listing checkpoint — 1 December 2026

@@ -65,9 +65,9 @@ struct SubscriptionSection: View {
     @ObservedObject private var store = SubscriptionStore.shared
     var body: some View {
         Section {
-            LabeledContent("EAZY Pro", value: subscriptionText(store.hasPro ? "Active" : "Not subscribed"))
+            LabeledContent("Easy IPTV Player Xtream & M3U", value: subscriptionText(store.hasPro ? "Active" : "Not subscribed"))
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("EAZY Pro")
+                .accessibilityLabel("Easy IPTV Player Xtream & M3U")
                 .accessibilityValue(subscriptionText(store.hasPro ? "Active" : "Not subscribed"))
                 .accessibilityIdentifier("subscriptionStatus")
             if !store.hasPro {
@@ -82,7 +82,7 @@ struct SubscriptionSection: View {
             if RevenueCatConfiguration.usesTestStore { Text(subscriptionText("Test subscriptions use no real money.")).font(.footnote) }
             #endif
         } header: { Text(subscriptionText("Subscription")) }
-        footer: { Text(subscriptionText("EAZY Pro is required for playback. You can browse your library without a subscription.")) }
+        footer: { Text(subscriptionText("Pro is required for playback. You can browse your library without a subscription.")) }
     }
 }
 

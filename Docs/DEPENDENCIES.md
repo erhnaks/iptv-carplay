@@ -16,4 +16,6 @@ The reference's private KSPlayer/FFmpeg dependencies and localhost HLS bridge ar
 
 Playback uses VLC's normal player directly. The former compatibility producer, codec-selection policy, MPEG-TS segmenter, local HLS HTTP server, Objective-C bridge and AVPlayer experiment have been removed. The public VLC binary remains necessary for normal IPTV playback; its bundled codecs are not separate app experiments.
 
+The 1 December [privacy audit](PRIVACY.md) found that this pinned MobileVLCKit framework/artifact contains no privacy manifest despite importing covered API symbols. App-owned declarations do not replace framework-owned declarations. Exact vendor privacy reasons/packaging and the resulting distribution archive remain a release gate; no unsupported vendor declarations, binary edits or playback dependency upgrade are included in this follow-up.
+
 UI playback fixtures reference a public Apple HLS sample remotely. No sample video or conversion fixture is bundled in the app.

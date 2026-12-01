@@ -10,8 +10,7 @@
 "View plans" = "Ver planes";
 "Manage subscription" = "Gestionar suscripción";
 "Subscription" = "Suscripción";
-"EAZY Pro is required for playback. You can browse your library without a subscription." = "Se requiere EAZY Pro para reproducir. Puedes explorar tu biblioteca sin suscripción.";
-"EAZY Pro is required for playback. Open the iPhone app when safely parked to subscribe or restore purchases." = "Se requiere EAZY Pro para reproducir. Cuando estés aparcado de forma segura, abre la app del iPhone para suscribirte o restaurar compras.";
+"Pro is required for playback. You can browse your library without a subscription." = "Se requiere Pro para reproducir. Puedes explorar tu biblioteca sin suscripción.";
 "No active subscription found." = "No se ha encontrado ninguna suscripción activa.";
 "Purchases restored." = "Compras restauradas.";
 "Couldn't restore purchases. Please try again." = "No se han podido restaurar las compras. Inténtalo de nuevo.";

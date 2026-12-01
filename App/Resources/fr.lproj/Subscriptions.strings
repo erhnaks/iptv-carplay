@@ -10,8 +10,7 @@
 "View plans" = "Voir les forfaits";
 "Manage subscription" = "Gérer l’abonnement";
 "Subscription" = "Abonnement";
-"EAZY Pro is required for playback. You can browse your library without a subscription." = "EAZY Pro est requis pour la lecture. Vous pouvez parcourir votre bibliothèque sans abonnement.";
-"EAZY Pro is required for playback. Open the iPhone app when safely parked to subscribe or restore purchases." = "EAZY Pro est requis pour la lecture. Une fois garé en sécurité, ouvrez l’app iPhone pour vous abonner ou restaurer vos achats.";
+"Pro is required for playback. You can browse your library without a subscription." = "Pro est requis pour la lecture. Vous pouvez parcourir votre bibliothèque sans abonnement.";
 "No active subscription found." = "Aucun abonnement actif trouvé.";
 "Purchases restored." = "Achats restaurés.";
 "Couldn't restore purchases. Please try again." = "Impossible de restaurer les achats. Réessayez.";

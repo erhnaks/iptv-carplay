@@ -144,7 +144,13 @@ final class SubscriptionUITests: XCTestCase {
     @MainActor
     private func assertStatus(_ value: String, in app: XCUIApplication) {
         let status = app.descendants(matching: .any)["subscriptionStatus"].firstMatch
+        // History/EPG sections can leave this lazy Settings row below the viewport.
+        for _ in 0..<6 {
+            if status.exists && status.isHittable { break }
+            app.swipeUp()
+        }
         XCTAssertTrue(status.waitForExistence(timeout: 10))
+        XCTAssertTrue(status.label.contains("Easy IPTV Player Xtream & M3U"))
         XCTAssertEqual(status.value as? String, value)
     }
 }
