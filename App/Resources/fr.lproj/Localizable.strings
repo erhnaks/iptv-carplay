@@ -152,3 +152,19 @@
 "Edit playlist" = "Modifier la playlist";
 
 "Save changes" = "Enregistrer les modifications";
+
+"Show playback controls" = "Afficher les commandes";
+
+"Back 10 seconds" = "Reculer de 10 secondes";
+
+"Forward 10 seconds" = "Avancer de 10 secondes";
+
+"Playback position" = "Position de lecture";
+
+"Subtitles" = "Sous-titres";
+
+"Off" = "Désactivés";
+
+"Close player" = "Fermer le lecteur";
+
+"Pause" = "Pause";

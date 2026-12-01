@@ -14,7 +14,7 @@ def catalog(language):
     return json.loads(subprocess.check_output(['plutil', '-convert', 'json', '-o', '-', str(path)]))
 
 english = catalog('en')
-source = '\n'.join((ROOT / path).read_text() for path in ('App/SetupView.swift', 'App/Core/PlaylistSetupDraft.swift', 'App/AppModel.swift', 'App/CategorySelector.swift'))
+source = '\n'.join((ROOT / path).read_text() for path in ('App/SetupView.swift', 'App/Core/PlaylistSetupDraft.swift', 'App/AppModel.swift', 'App/CategorySelector.swift', 'App/Playback/PlayerView.swift'))
 library = (ROOT / 'App/LibraryView.swift').read_text()
 source += library[library.index('private enum AppAppearance:'):library.index('struct LibraryView:')]
 source += library[library.index('private struct SettingsView:'):library.index('private struct PlayerPresentation:')]

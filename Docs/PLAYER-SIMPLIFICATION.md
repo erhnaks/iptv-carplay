@@ -139,3 +139,42 @@ Debug build/test and the final development-signed Release device build pass. Str
 The owner then requested installing the iPhone 14 build for hands-on testing instead of waiting for further simulator work. The additional `IPadVerified.xcresult` run was stopped at that request; final iPad edit acceptance is not claimed. The earlier Settings/appearance scenario passed on iPad before the final confirmation/text-entry changes. Physical-device edit acceptance remains the owner's next check.
 
 Evidence is outside the checkout at `/Volumes/Predator_Storage_1TB/Development/HarborBuilds/2026-12-01/settings-playlist-edit`. Builds reuse existing external DerivedData/package caches rather than cloning their absolute paths. Device update evidence is recorded in `install.json`, `launch.json` and `signing-current.json`. The app is updated under the existing bundle identifier; no uninstall or user-data reset is part of deployment.
+
+## Fullscreen playback controls — 1 December 2026
+
+Owner requested removal of white player chrome, overlay transport controls,
+playing-item information, timeline, ten-second skips and audio/subtitle selection.
+Inspected existing player/coordinator and the available native reference's VLC
+seek and track mapping before changing the two existing playback owners.
+
+- `PlayerView` now uses an edge-to-edge black video surface with safe-area-aware
+  white controls over dark gradients. Title, close, Play/Pause, timeline/time,
+  ten-second skips and audio/subtitle selectors remain in the player.
+- Tap the video to show/hide controls. Controls hide after five seconds of
+  playback, remain visible when paused/failed, and do not auto-hide while
+  scrubbing, choosing tracks or using VoiceOver.
+- `VLCPlaybackEngine` exposes an equatable controls snapshot, updating the player
+  without publishing progress through the application-wide coordinator. Time is
+  rounded to whole seconds. Seek targets clamp to VLC's supplied duration;
+  unknown-duration/non-seekable streams disable seek controls. Rapid skip taps
+  accumulate against a short-lived pending target. Seeking never calls Play.
+- Track names/order/IDs come directly from VLC. Selection uses actual track IDs;
+  subtitle Off uses VLC's documented `-1`. Missing track types disable selectors.
+- Player strings checked across all ten supported interface languages. Existing
+  provider construction, saved connections, caches and billing were not changed.
+
+Validation: Debug and Release device builds succeeded; signature/profile checks
+passed. Only the existing AppIntents metadata-extraction warning appeared.
+External desktop harness exercised the actual engine source with stubbed VLC:
+seek bounds, repeated skips, non-finite targets, paused seeking, non-seekable guard,
+track ID mapping/selection, subtitle Off and reset passed. This is logic evidence,
+not native decoding, physical-device interaction or performance evidence.
+Translation validation passed (112 checked strings across ten languages), as did
+`git diff --check`. Build logs and the harness live outside the checkout under
+`HarborBuilds/2026-12-01/player-controls`.
+
+Release installation on the paired iPhone 14 Pro succeeded. Automatic launch was
+blocked by the locked device; owner must unlock and open EAZY IPTV for testing.
+Remaining acceptance: inspect portrait/landscape player on device, scrub and use
+repeated skips on seekable VOD, switch supplied audio/subtitle tracks, disable
+subtitles, verify pause/resume/close and disabled seeking on non-seekable Live TV.
