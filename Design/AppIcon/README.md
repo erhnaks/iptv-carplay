@@ -1,4 +1,4 @@
-# Easy Peasy IPTV Player app icon
+# EASY IPTV Player app icon
 
 On 1 December 2026 the owner selected the Classic TV concept: an ivory rounded television with two small feet and a play opening over a deep green background. This replaces the previous C-wheel mark. The name is a metaphor for simplicity; do not add peas, pods or leaf imagery.
 

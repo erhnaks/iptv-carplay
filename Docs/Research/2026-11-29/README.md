@@ -1,5 +1,7 @@
 # IPTV player naming and App Store research
 
+Historical naming/store research from 29 November 2026. Names, CarPlay claims and draft status below are superseded. See [current release status](../../RELEASE-READINESS.md) and [current store records](../../AppStore/README.md).
+
 Research date: **29 November 2026**, Europe/London. Internal research and preparation record. App Store draft updated; not submitted.
 
 **Selected name: EAZY CarPlay - IPTV Player** — **26/30 characters**, preserving owner's spelling and hyphen. Owner's proposed English subtitle **Live TV, Xtream & M3U** uses **21/30 characters**. Recommended expansion: **Live TV, Xtream, M3U & Video** — **28/30 characters**. Keep selected title identical across localizations; localize subtitle and supporting keywords.
@@ -12,7 +14,7 @@ Selected title was accepted when saving the draft. App Review acceptance remains
 
 [App Store Connect version 1.0](https://appstoreconnect.apple.com/apps/6840588035/distribution/ios/version/inflight) now contains the selected title and 13 localizations: English (UK/US), German, French, Spanish (Spain/Mexico), Italian, Portuguese (Portugal), Dutch, Polish, Swedish, Arabic and Turkish. Names, subtitles, descriptions, promotional text, keywords, support/marketing links and privacy URLs were reloaded and verified. Bundle ID remains `com.erhan.harboriptv`. Primary category is Entertainment; secondary is Photo & Video. Copyright is 2026 Erhan Aksu.
 
-Latest keyword pass contains **75 refreshed/expanded observations** across 13 countries. [Refresh evidence](Docs/Research/2026-11-29/mobileaction-refresh.json) supplements the original 82 observations below. Metadata package and save status: [store metadata](Docs/AppStore/metadata.json).
+Latest keyword pass contains **75 refreshed/expanded observations** across 13 countries. [Refresh evidence](mobileaction-refresh.json) supplements the original 82 observations below. Metadata package and save status: [store metadata](../../AppStore/metadata.json).
 
 Requested links saved: [Privacy](https://nextgeniptvplayer.com/privacy), [Support](https://nextgeniptvplayer.com/support), [Marketing](https://nextgeniptvplayer.com/). [Terms](https://nextgeniptvplayer.com/terms) appears in every description; existing Apple standard EULA retained. Website privacy/terms currently identify **NextGen**, including services absent from EAZY. Their scope must explicitly cover EAZY and its actual processing before launch; saving links does not resolve that mismatch.
 
@@ -26,7 +28,7 @@ Draft is **Prepare for Submission**, not review-ready: no build selected or scre
 - Competitor facts come from live Apple listing pages and Apple iTunes Lookup API. Apple Search API order is a discovery sample, not a verified on-device App Store rank. MobileAction organic ranks are identified separately below.
 - Volume is relative popularity, **not monthly searches**. Higher volume indicates more interest within a storefront; difficulty is a separate competitive signal. **5 is a floor/low-score observation, not proof of zero demand. N/A means unavailable, not zero.** MobileAction may estimate scores; captured UI did not identify which were estimated. [Volume methodology](https://helpcenter.mobileaction.co/en/how-mobileaction-determines-keyword-volume-data), [API metric definitions](https://docs.mobileaction.co/app-store/keyword-services)
 
-Full observations and source URLs: [MobileAction keywords](Docs/Research/2026-11-29/mobileaction-keywords.json). Competitor facts: [Apple lookup evidence](Docs/Research/2026-11-29/app-store-competitors.json). Name screening: [short-name checks](Docs/Research/2026-11-29/short-name-screen.json), [earlier Vistuno screening](Docs/Research/2026-11-29/name-screen.json), [US search samples](Docs/Research/2026-11-29/apple-search-us.json).
+Full observations and source URLs: [MobileAction keywords](mobileaction-keywords.json). Competitor facts: [Apple lookup evidence](app-store-competitors.json). Name screening: [short-name checks](short-name-screen.json), [earlier Vistuno screening](name-screen.json), [US search samples](apple-search-us.json).
 
 ## Naming decision
 
@@ -35,7 +37,7 @@ Full observations and source URLs: [MobileAction keywords](Docs/Research/2026-11
 | **EAZY CarPlay - IPTV Player** | Explicit car-platform and IPTV purpose; 26 characters. Owner selected EAZY spelling and separator. | **Selected and saved.** App Review acceptance unverified. |
 | **Tivzo** | Five letters, two syllables. Earlier four-storefront screening found no exact-name match; unrelated retail use exists. | Earlier proposal; superseded by owner selection. |
 | **Vistuno** | Seven letters and three syllables. Earlier screening found no exact-name app match in 12 storefronts. | Rejected for this brief: distinct, but too long and no obvious meaning. |
-| **Harbor** | Already project identity and registered draft, per [README](README.md). Another [Harbor media player](https://github.com/Harborofficial/Harbor) supports IPTV, and [IPTV Harbor](https://iptvharbor.com/) sells subscriptions. | Retain only if avoiding rename matters more than category confusion. “Harbor Player” alone hides IPTV purpose. |
+| **Harbor** | Already project identity and registered draft, per [repository README](../../../README.md). Another [Harbor media player](https://github.com/Harborofficial/Harbor) supports IPTV, and [IPTV Harbor](https://iptvharbor.com/) sells subscriptions. | Retain only if avoiding rename matters more than category confusion. “Harbor Player” alone hides IPTV purpose. |
 | **CarTV / Car TV / APTV** | Multiple unrelated sellers use these names; see competitor IDs below. | Avoid. Easy category recognition, weak brand separation. |
 | **Tivelo** | Existing [IPTV media player](https://tivelo.app/). | Reject category conflict. |
 | **Parkora** | Existing [parking product](https://parkora.net/en); US search also returned Parkora parkour game. | Reject for this car-focused product. |
@@ -141,11 +143,11 @@ English `carplay video` measured **26 / 15 in UK**, but **5 / 30 in Germany**, *
 | US Spanish | `reproductor iptv`; `tv en vivo` | N/A; 5 / 27 | Localization serves comprehension; no proven volume advantage. |
 | Türkiye | `canlı tv` | 5 / 27 | Bonus localization aligned with existing Turkish app strings. |
 
-All phrases above appear in [observations with individual source links](Docs/Research/2026-11-29/mobileaction-keywords.json). Other suggested words below are **relevance candidates, not measured popular keywords**.
+All phrases above appear in [observations with individual source links](mobileaction-keywords.json). Other suggested words below are **relevance candidates, not measured popular keywords**.
 
 ## Localized titles and subtitles
 
-Title below records owner's selection exactly. CarPlay positioning assumes validated release. **Current standard Harbor build has no CarPlay scene; experimental HarborCarPlay receiver delivery remains unproven**, per [README](README.md) and [receiver procedure](Docs/CARPLAY.md). CarPlay wording should describe the actual release build.
+Title below records owner's selection exactly. CarPlay positioning assumes validated release. **Current standard Harbor build has no CarPlay scene; experimental HarborCarPlay receiver delivery remains unproven**, per [repository README](../../../README.md) and the former receiver procedure (`Docs/CARPLAY.md`, subsequently removed; see [removal record](../../PLAYER-SIMPLIFICATION.md)). CarPlay wording should describe the actual release build.
 
 Counts include spaces and punctuation. Each title/subtitle is within Apple's 30-character limit. Native-language editorial review, especially Arabic mixed-direction rendering, remains before submission. App UI language support and App Store metadata localization are separate. [Apple metadata limits](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/)
 
@@ -220,4 +222,4 @@ Never promise every CarPlay car, every stream format, video while driving or gua
 5. Test one metadata hypothesis at a time across versions. Apple's Product Page Optimization can test supported visual assets; it is not a title/subtitle A/B-testing mechanism. [Apple testing reference](https://developer.apple.com/app-store/product-page-optimization/)
 6. When a MobileAction API token becomes available, refresh same country/keyword pairs through read-only keyword metadata endpoint, retain estimation flags and actual response dates, then compare with this UI baseline. No tracking mutations or account upgrade needed for this report.
 
-Machine-readable localization drafts, character counts and keyword byte counts: [localized metadata](Docs/Research/2026-11-29/localized-metadata.json).
+Machine-readable localization drafts, character counts and keyword byte counts: [localized metadata](localized-metadata.json).

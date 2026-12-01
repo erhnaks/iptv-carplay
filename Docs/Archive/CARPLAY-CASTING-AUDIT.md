@@ -1,5 +1,7 @@
 # CarPlay casting and screen capture audit
 
+Historical investigation. CarPlay and receiver experiments were subsequently removed at the owner’s request; this proposal is superseded and is not authorization to restore them. See [player simplification](../PLAYER-SIMPLIFICATION.md).
+
 Date: 1 December 2026. Status: investigation and proposed work for owner review.
 No production implementation, entitlement change, installation or release is
 authorized by this document. This does not start roadmap Phase 6.

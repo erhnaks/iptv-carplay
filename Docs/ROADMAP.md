@@ -8,13 +8,15 @@ Release as **EASY IPTV Player**, an independent brand. Fast startup, efficient r
 
 ## Current status
 
+The owner reports submission for App Review on 1 December 2026. This does not establish approval or complete Phase 6 device acceptance; see [release status](RELEASE-READINESS.md).
+
 The owner requested a simple iPhone/iPad IPTV player on 1 December 2026. CarPlay and its video experiments are removed; [current removal scope and validation](PLAYER-SIMPLIFICATION.md) supersede historical CarPlay acceptance below. Phases 1–5 remain the browsing/cache baseline.
 
 The 1 December follow-up prioritizes simple VLC playback. The later [commerce record](SUBSCRIPTIONS.md) configures a $24.99 lifetime product, while the runtime/paywall migration remains unfinished and existing access checks remain in force. The bounded maintenance slice removes eager VLC creation, redundant playback publications and duplicate cleanup within the existing owners; it does not complete Phase 6 device-performance acceptance. See [maintenance audit](PLAYER-SIMPLIFICATION.md#vlc-maintenance-follow-up--1-december-2026).
 
 Phases 1–5 are complete and validated. The owner requested Phase 5 continuation on 30 November 2026. Full Phase 6 device-performance/release acceptance remains open; focused EPG/watch-progress regressions do not complete it.
 
-EPG and watch progress were subsequently delivered on 1 December; their recorded checkpoint was **171 core tests** with focused phone/iPad simulator checks. See [EPG](EPG.md), [watch progress](WATCH-PROGRESS.md) and [TestFlight/v1 readiness](RELEASE-READINESS.md). Favourites, saved favourite ordering, context menus and scoped history removal were subsequently approved and implemented; see [library controls](LIBRARY-CONTROLS.md) for current acceptance and limits.
+EPG and watch progress were subsequently delivered on 1 December; their recorded checkpoint was **171 core tests** with focused phone/iPad simulator checks. See [EPG](EPG.md), [watch progress](WATCH-PROGRESS.md) and [release status](RELEASE-READINESS.md). Favourites, saved favourite ordering, context menus and scoped history removal were subsequently approved and implemented; see [library controls](LIBRARY-CONTROLS.md) for current acceptance and limits.
 
 | Phase | Status | Delivered scope / remaining work |
 | --- | --- | --- |
@@ -24,6 +26,8 @@ EPG and watch progress were subsequently delivered on 1 December; their recorded
 | 4. Native browsing layouts | Complete | Live TV list; all Movie/Series categories in a lazy vertical list; horizontal previews capped at 20; complete-category grids in 100-item pages; 2:3 posters; bounded artwork reuse; removed playlist-name row; circular category control with X dismissal and scroll-to-category selection. Prominent system-blue styling replaces the faint outline and has passed Light/Dark verification. |
 | 5. Premium details and artwork | Complete | Shared provider-artwork details, safe supplied metadata, original-source playback, ordered paged episodes, six-hour encrypted movie details, shared series-info snapshots and bounded account-scoped artwork reuse. |
 | 6. Performance and final regression | Open | Comparable device measurements, large-provider stress tests, slow/offline/failure recovery, cache limits and isolation, cancellation, iPhone/iPad playback regressions, and final iPhone/iPad Light/Dark, rotation, accessibility and localization checks. |
+
+Latest bounded performance maintenance records **186 core tests** and focused phone/iPad simulator regressions; see [PERFORMANCE.md](PERFORMANCE.md). These supersede the earlier suite counts as the latest full-core checkpoint, while physical-device performance remains open.
 
 ## Historical Phase 5 acceptance
 

@@ -52,7 +52,7 @@ Evidence is outside the checkout at `/Volumes/Predator_Storage_1TB/Development/H
 
 ## Historical records and external services
 
-Historical acceptance documents retain their dated results, with a current-scope notice. Prior App Store metadata, research and visual concepts remain historical artifacts; `Docs/AppStore/README.md` marks their old CarPlay name/claims as obsolete for submission. The existing untracked `Docs/CARPLAY-CASTING-AUDIT.md` was left untouched.
+Historical acceptance documents retain their dated results, with a current-scope notice. Prior App Store metadata and research remain historical artifacts; `Docs/AppStore/README.md` marks their old CarPlay name/claims as obsolete for submission. The obsolete CarPlay visual concepts were subsequently removed at the owner's request during documentation cleanup. The then-untracked CarPlay investigation was left untouched by that implementation; it is now preserved in the [historical archive](Archive/CARPLAY-CASTING-AUDIT.md).
 
 No App Store Connect draft, uploaded/TestFlight build, App ID capability, provisioning profile or live subscription was modified. This change prepares the local source project. Store copy and screenshots must reflect the new iPhone/iPad scope before a future submission.
 

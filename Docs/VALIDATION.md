@@ -1,8 +1,12 @@
 # Validation record
 
-## Current readiness checkpoint — 1 December 2026
+## Latest recorded acceptance — 1 December 2026
 
-Current library-control acceptance is **179 core tests** (147 XCTest + 32 Swift Testing), five distinct phone and three distinct iPad simulator scenarios, plus signed Debug/Release device builds. Favourites/order, native content actions, Play from beginning and scoped history deletion are implemented; [LIBRARY-CONTROLS.md](LIBRARY-CONTROLS.md) records schema/retention/epoch safety, changed owners, acceptance and limitations. The default validation script now includes nested EPG sources in fresh core packages. Prior watch-progress acceptance was 171 checks; [WATCH-PROGRESS.md](WATCH-PROGRESS.md) and [EPG.md](EPG.md) retain their original evidence. Distribution archive acceptance, lifetime Apple purchase validation and final physical-device performance remain open; see [release readiness](RELEASE-READINESS.md).
+[Performance maintenance](PERFORMANCE.md) records the latest full core suite: **186 tests** (154 XCTest + 32 Swift Testing), focused phone/iPad simulator checks, Debug build and unsigned Release compilation. [Privacy/name acceptance](PRIVACY.md) also records focused resource/build/UI checks. The owner now reports App Review submission; this documentation cleanup reruns no app tests and does not identify the submitted archive. See [release status](RELEASE-READINESS.md).
+
+## Library-control checkpoint — 1 December 2026
+
+Library-control acceptance at that checkpoint was **179 core tests** (147 XCTest + 32 Swift Testing), five distinct phone and three distinct iPad simulator scenarios, plus signed Debug/Release device builds. Favourites/order, native content actions, Play from beginning and scoped history deletion are implemented; [LIBRARY-CONTROLS.md](LIBRARY-CONTROLS.md) records schema/retention/epoch safety, changed owners, acceptance and limitations. The default validation script now includes nested EPG sources in fresh core packages. Prior watch-progress acceptance was 171 checks; [WATCH-PROGRESS.md](WATCH-PROGRESS.md) and [EPG.md](EPG.md) retain their original evidence. At that checkpoint, distribution archive acceptance, lifetime Apple purchase validation and final physical-device performance were not established. See [current release status](RELEASE-READINESS.md) for later submission context.
 
 The following sections are historical checkpoints, including superseded branding and removed CarPlay configurations. Their build/test counts must not be used as current release clearance.
 
