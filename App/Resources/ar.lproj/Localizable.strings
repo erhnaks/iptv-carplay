@@ -192,3 +192,10 @@
 "Cast & crew" = "الممثلون وطاقم العمل";
 
 "Technical details" = "التفاصيل التقنية";
+
+// Watch progress
+"Watch progress" = "تقدم المشاهدة";
+"Episode progress" = "تقدم الحلقة";
+"Watched" = "تمت المشاهدة";
+"Episode watched" = "تمت مشاهدة الحلقة";
+"Watch progress couldn't be saved or loaded on this device." = "تعذر حفظ تقدم المشاهدة أو تحميله على هذا الجهاز.";

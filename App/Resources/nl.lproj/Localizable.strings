@@ -192,3 +192,10 @@
 "Cast & crew" = "Cast en crew";
 
 "Technical details" = "Technische details";
+
+// Watch progress
+"Watch progress" = "Kijkvoortgang";
+"Episode progress" = "Voortgang aflevering";
+"Watched" = "Bekeken";
+"Episode watched" = "Aflevering bekeken";
+"Watch progress couldn't be saved or loaded on this device." = "De kijkvoortgang kon niet worden opgeslagen of geladen op dit apparaat.";

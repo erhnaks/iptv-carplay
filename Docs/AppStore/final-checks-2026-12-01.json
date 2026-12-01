@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-01",
+  "appId": "6840588035",
+  "version": "1.0",
+  "scope": "Read-only final App Store listing/media and submission-readiness checks; no submission or production-code changes.",
+  "metadata": {
+    "localizations": 13,
+    "title": "Easy IPTV Player Xtream & M3U",
+    "titleCharacters": 29,
+    "subtitleCharactersEach": 30,
+    "descriptionPromotionalTextKeywordLimits": "pass",
+    "obsoleteCarPlayOrEAZYInLocalizedText": false
+  },
+  "media": {
+    "localizations": 13,
+    "iPhoneScreenshotsEach": 6,
+    "iPadScreenshotsEach": 6,
+    "order": "verified in current App Store Connect UI",
+    "headerEach": 1,
+    "searchEach": 1,
+    "exportPngs": 169,
+    "pngSizesAndOpaqueRGB": "pass",
+    "exportSha256MatchesManifest": "pass",
+    "zipIntegrityAndContents": "pass",
+    "customProductPages": 0
+  },
+  "submissionReadiness": "incomplete",
+  "observedGaps": [
+    "No build attached to version 1.0.",
+    "App Review contact fields and review notes blank; sign-in required checked but demo sign-in fields blank.",
+    "Content rights information not configured.",
+    "Age ratings not configured.",
+    "App Privacy questionnaire shows Get Started and Publish disabled.",
+    "Source display name remains EAZY IPTV; subscription UI remains EAZY Pro. iPad captures retain native EAZY IPTV status-bar branding.",
+    "Linked privacy, terms and support pages describe NextGen rather than explicitly covering Easy IPTV Player; privacy/terms include features outside this app scope."
+  ],
+  "commercialNote": "Current subscription disclosure retained. Lifetime purchase migration remains separately deferred.",
+  "websiteChecks": [
+    "https://nextgeniptvplayer.com/privacy",
+    "https://nextgeniptvplayer.com/terms",
+    "https://nextgeniptvplayer.com/support"
+  ],
+  "reviewSubmitted": false
+}

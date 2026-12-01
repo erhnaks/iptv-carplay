@@ -240,3 +240,10 @@
 "Cast & crew" = "Cast & crew";
 
 "Technical details" = "Technical details";
+
+// Watch progress
+"Watch progress" = "Watch progress";
+"Episode progress" = "Episode progress";
+"Watched" = "Watched";
+"Episode watched" = "Episode watched";
+"Watch progress couldn't be saved or loaded on this device." = "Watch progress couldn't be saved or loaded on this device.";

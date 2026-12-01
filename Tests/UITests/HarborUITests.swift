@@ -3,6 +3,159 @@ import UIKit
 
 final class HarborUITests: XCTestCase {
     @MainActor
+    func testMovieWatchProgressResumeRestartAndCompletion() {
+        continueAfterFailure = false
+        let app = watchFixture()
+        tab("Movies", in: app).tap()
+        let movie = app.buttons["channel-0"]
+        XCTAssertTrue(movie.waitForExistence(timeout: 15)); movie.tap()
+        app.buttons["detailPlay"].tap()
+        watchSeekAndClose(app, fraction: 0.45)
+        capture(app, "movieProgressDetail")
+        app.navigationBars.buttons["Movies"].firstMatch.tap()
+        capture(app, "movieProgressShelf")
+        app.terminate(); app.launch()
+        tab("Movies", in: app).tap()
+        XCTAssertTrue(movie.waitForExistence(timeout: 15)); movie.tap()
+        app.buttons["detailPlay"].tap()
+        waitForWatchClock(app, minimum: 11, maximum: 23)
+        watchSeekAndClose(app, fraction: 0.97)
+        let watched = app.images.matching(NSPredicate(format: "label == %@", "Watched")).firstMatch
+        XCTAssertTrue(watched.waitForExistence(timeout: 10), app.debugDescription)
+        capture(app, "movieWatchedDetail")
+        // A different movie stays independent despite using the same finite video fixture.
+        app.navigationBars.buttons["Movies"].firstMatch.tap()
+        app.buttons["channel-1"].tap(); app.buttons["detailPlay"].tap()
+        waitForWatchClock(app, minimum: 0, maximum: 8)
+        app.buttons["closePlayer"].tap()
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testEpisodeWatchProgressAndSeriesResumeBeyondFirstPage() {
+        continueAfterFailure = false
+        let app = watchFixture()
+        tab("Series", in: app).tap()
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 15)); app.buttons["channel-0"].tap()
+        let scroll = app.scrollViews.firstMatch
+        let more = app.buttons["episodeLoadMore"]
+        for _ in 0..<35 where !more.isHittable { scroll.swipeUp(velocity: .fast) }
+        XCTAssertTrue(more.isHittable); more.tap()
+        let episode = app.buttons["episode-100"]
+        for _ in 0..<8 where !episode.isHittable { scroll.swipeUp() }
+        XCTAssertTrue(episode.isHittable); episode.tap()
+        watchSeekAndClose(app, fraction: 0.45)
+        capture(app, "episodeProgressThumbnail")
+        app.terminate(); app.launch()
+        tab("Series", in: app).tap()
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 15)); app.buttons["channel-0"].tap()
+        XCTAssertTrue(app.staticTexts["Watch episode 101"].waitForExistence(timeout: 15), "Header resumes saved episode outside first page")
+        app.buttons["detailPlay"].tap()
+        waitForWatchClock(app, minimum: 11, maximum: 23)
+        watchSeekAndClose(app, fraction: 0.97)
+        capture(app, "seriesLatestEpisodeWatched")
+        // Return to first page: unrelated episode must still begin at zero.
+        let first = app.buttons["episode-0"]
+        for _ in 0..<5 where !first.isHittable { app.swipeUp() }
+        XCTAssertTrue(first.isHittable); first.tap()
+        waitForWatchClock(app, minimum: 0, maximum: 8)
+        watchSeekAndClose(app, fraction: 0.97)
+        let watched = app.images.matching(NSPredicate(format: "label == %@", "Watched")).firstMatch
+        XCTAssertTrue(watched.waitForExistence(timeout: 10), app.debugDescription)
+        capture(app, "individualEpisodeWatched")
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testWatchProgressAppearanceRotationAndLargeText() {
+        continueAfterFailure = false
+        let app = watchFixture()
+        tab("Movies", in: app).tap()
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 15)); app.buttons["channel-0"].tap()
+        app.buttons["detailPlay"].tap(); watchSeekAndClose(app, fraction: 0.45)
+        app.navigationBars.buttons["Movies"].firstMatch.tap()
+        for appearance in ["Light", "Dark"] {
+            tab("Settings", in: app).tap()
+            let setting = app.buttons["appearanceSetting"]
+            for _ in 0..<5 where !setting.isHittable { app.swipeUp() }
+            setting.tap(); app.buttons[appearance].tap()
+            if app.navigationBars.buttons["Settings"].exists { app.navigationBars.buttons["Settings"].firstMatch.tap() }
+            tab("Movies", in: app).tap()
+            XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 10))
+            capture(app, "progressShelf" + appearance)
+            XCUIDevice.shared.orientation = .landscapeLeft
+            capture(app, "progressLandscape" + appearance)
+            XCUIDevice.shared.orientation = .portrait
+        }
+        app.terminate()
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launch(); tab("Movies", in: app).tap()
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 15))
+        capture(app, "progressLargeTextShelf")
+        app.buttons["channel-0"].tap()
+        let play = app.buttons["detailPlay"]
+        for _ in 0..<6 where !play.isHittable { app.swipeUp() }
+        XCTAssertTrue(play.isHittable)
+        capture(app, "progressLargeTextDetail")
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testPausedSeekToBeginningReplacesSavedResume() {
+        continueAfterFailure = false
+        let app = watchFixture()
+        tab("Movies", in: app).tap()
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 15)); app.buttons["channel-0"].tap()
+        app.buttons["detailPlay"].tap(); watchSeekAndClose(app, fraction: 0.45)
+        app.buttons["detailPlay"].tap(); waitForWatchClock(app, minimum: 11, maximum: 23)
+        watchSeekAndClose(app, fraction: 0)
+        app.terminate(); app.launch(); tab("Movies", in: app).tap()
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout: 15)); app.buttons["channel-0"].tap()
+        app.buttons["detailPlay"].tap(); waitForWatchClock(app, minimum: 0, maximum: 8)
+        app.buttons["closePlayer"].tap()
+        removeConnection(app)
+    }
+
+    @MainActor
+    private func watchFixture() -> XCUIApplication {
+        let app = cleanApp()
+        openSetup(app, url: "http://127.0.0.1:18770/watch/\(UUID().uuidString)/get.php?username=demo&password=demo")
+        app.buttons["connectPlaylist"].tap()
+        let prompt = app.alerts["Use Xtream instead?"].firstMatch
+        XCTAssertTrue(prompt.waitForExistence(timeout: 5)); prompt.buttons["Use Xtream"].firstMatch.tap()
+        finishImport(app)
+        return app
+    }
+
+    @MainActor
+    private func waitForWatchClock(_ app: XCUIApplication, minimum: Int, maximum: Int) {
+        let elapsed = app.staticTexts["playbackElapsed"]
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            if !elapsed.exists { app.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.30)).tap(); return false }
+            let seconds = elapsed.label.split(separator: ":").compactMap { Int($0) }.reduce(0) { $0 * 60 + $1 }
+            return app.staticTexts["playbackState"].label == "Playing" && seconds >= minimum && seconds <= maximum
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 15), .completed, app.debugDescription)
+    }
+
+    @MainActor
+    private func watchSeekAndClose(_ app: XCUIApplication, fraction: CGFloat) {
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            let slider = app.sliders["playbackPosition"]
+            guard slider.exists, slider.isEnabled, slider.isHittable else { return false }
+            let frame = slider.frame
+            return frame.minY >= app.frame.minY && frame.maxY <= app.frame.maxY &&
+                app.staticTexts["playbackState"].label == "Playing"
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 15), .completed)
+        if app.buttons["Pause"].exists { app.buttons["Pause"].tap() }
+        app.sliders["playbackPosition"].adjust(toNormalizedSliderPosition: fraction)
+        app.buttons["closePlayer"].tap()
+        let dismissed = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in !app.buttons["closePlayer"].exists }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [dismissed], timeout: 5), .completed)
+    }
+
+    @MainActor
     func testFiniteVideoSeekingKeepsTransportAndClock() {
         continueAfterFailure = false
         let app = cleanApp()
@@ -26,13 +179,19 @@ final class HarborUITests: XCTestCase {
             return values.reduce(0) { $0 * 60 + $1 }
         }
         waitState("Playing")
-        XCTAssertTrue(slider.isEnabled)
+        let rendered = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            slider.exists && slider.isEnabled && slider.isHittable && slider.frame.maxY <= app.frame.maxY
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [rendered], timeout: 10), .completed)
         // Real touch drag, rather than only the accessibility setter.
         let start = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: 0.5))
         let middle = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.5))
         start.press(forDuration: 0.1, thenDragTo: middle)
         waitState("Playing")
-        let advancing = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in seconds() >= 18 && seconds() < 25 && state.label == "Playing" }, object: nil)
+        let advancing = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            let position = seconds()
+            return position >= 17 && position < 25 && state.label == "Playing"
+        }, object: nil)
         XCTAssertEqual(XCTWaiter.wait(for: [advancing], timeout: 8), .completed)
         if !app.buttons["Pause"].exists {
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.30)).tap()

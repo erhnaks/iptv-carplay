@@ -3,11 +3,13 @@ import SwiftUI
 struct PosterCard: View {
     let channel: Channel
     let connection: PlaylistConnection
+    let progress: WatchProgressModel
     @Environment(\.dynamicTypeSize) private var textSize
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             ArtworkImage(url: channel.artworkURL, symbol: channel.kind.symbol, pixels: 720, connection: connection)
                 .aspectRatio(2.0 / 3.0, contentMode: .fit)
+                .overlay(alignment: .bottom) { WatchProgressOverlay(progress: progress, channel: channel, connection: connection) }
                 .clipShape(RoundedRectangle(cornerRadius: 12))
             Text(verbatim: channel.displayTitle).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
                 .lineLimit(textSize.isAccessibilitySize ? 3 : 2, reservesSpace: true)
@@ -24,7 +26,7 @@ struct PosterItemLink: View {
     var body: some View {
         NavigationLink {
             MediaDetailView(model: model, channel: channel, connection: connection, generation: generation)
-        } label: { PosterCard(channel: channel, connection: connection) }
+        } label: { PosterCard(channel: channel, connection: connection, progress: model.playback.progress) }
         .buttonStyle(.plain).accessibilityIdentifier("channel-\(channel.id)")
     }
 }

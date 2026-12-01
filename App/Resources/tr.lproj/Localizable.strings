@@ -240,3 +240,10 @@
 "Cast & crew" = "Oyuncular ve ekip";
 
 "Technical details" = "Teknik ayrıntılar";
+
+// Watch progress
+"Watch progress" = "İzleme ilerlemesi";
+"Episode progress" = "Bölüm ilerlemesi";
+"Watched" = "İzlendi";
+"Episode watched" = "Bölüm izlendi";
+"Watch progress couldn't be saved or loaded on this device." = "İzleme ilerlemesi bu aygıtta kaydedilemedi veya yüklenemedi.";

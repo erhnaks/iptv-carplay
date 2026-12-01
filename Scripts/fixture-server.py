@@ -141,6 +141,33 @@ class Fixture(BaseHTTPRequestHandler):
                         self.wfile.write(chunk); remaining -= len(chunk)
             except (BrokenPipeError, ConnectionResetError): pass
             return
+        if len(parts) == 4 and parts[1] == "watch" and parts[3] == "player_api.php" and self.video_fixture:
+            query = parse_qs(parsed.query)
+            action = query.get("action", [None])[0]
+            base = f"http://127.0.0.1:{self.server.server_port}"
+            source = lambda id: base + "/seek/video.mp4?item=" + id
+            art = base + "/artwork/" + parts[2] + "/portrait.png"
+            if not action:
+                result = {"user_info": {"auth": 1, "status": "Active"}}
+            elif action.endswith("categories"):
+                result = [{"category_id": "1", "category_name": "Watch fixture"}]
+            elif action == "get_live_streams":
+                result = [{"stream_id": "1", "name": "Live fixture", "category_id": "1", "direct_source": source("live")}]
+            elif action == "get_vod_streams":
+                result = [{"stream_id": str(i), "name": "Watch movie " + str(i), "category_id": "1", "direct_source": source("movie" + str(i)), "stream_icon": art} for i in [1, 2]]
+            elif action == "get_vod_info":
+                result = {"info": {"name": "Watch movie " + query.get("vod_id", ["1"])[0], "cover_big": art}}
+            elif action == "get_series":
+                result = [{"series_id": "900", "name": "Watch series", "category_id": "1", "cover": art}]
+            elif action == "get_series_info":
+                result = {"info": {"name": "Watch series", "cover": art},
+                          "episodes": {"1": [{"id": str(i), "title": "Watch episode " + str(i), "episode_num": str(i), "direct_source": source("episode" + str(i)), "info": {"movie_image": art}} for i in range(1, 102)]}}
+            else:
+                result = []
+            payload = json.dumps(result).encode()
+            self.send_response(200); self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(payload))); self.end_headers(); self.wfile.write(payload)
+            return
         if len(parts) == 4 and parts[1] == "epg":
             case, endpoint = parts[2], parts[3]
             with self.integrity_lock:

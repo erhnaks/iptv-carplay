@@ -97,26 +97,35 @@ struct PlayerView: View {
         HStack(alignment: .top, spacing: 16) {
             Text(verbatim: playback.title).font(.headline).lineLimit(3)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            Button("Close player", systemImage: "xmark") { playback.stop() }
-                .labelStyle(.iconOnly).font(.title2).frame(minWidth: 44, minHeight: 44)
+            transportButton("Close player", symbol: "xmark") { playback.stop() }
+                .font(.title2)
                 .accessibilityIdentifier("closePlayer")
         }
     }
 
     private var transport: some View {
         HStack(spacing: 32) {
-            Button("Back 10 seconds", systemImage: "gobackward.10") {
+            transportButton("Back 10 seconds", symbol: "gobackward.10") {
                 engine.skip(by: -10); interaction = UUID()
             }.disabled(!engine.controls.canSeek)
-            Button(showsPause ? "Pause" : "Play", systemImage: showsPause ? "pause.fill" : "play.fill") {
+            transportButton(showsPause ? "Pause" : "Play", symbol: showsPause ? "pause.fill" : "play.fill") {
                 playback.toggle(); interaction = UUID()
             }.font(.largeTitle)
-            Button("Forward 10 seconds", systemImage: "goforward.10") {
+            transportButton("Forward 10 seconds", symbol: "goforward.10") {
                 engine.skip(by: 10); interaction = UUID()
             }.disabled(!engine.controls.canSeek)
         }
         .font(.title).labelStyle(.iconOnly).buttonStyle(.plain)
         .frame(minHeight: 60)
+    }
+
+    private func transportButton(_ title: LocalizedStringKey, symbol: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel(Text(title))
     }
 
     private var timeline: some View {

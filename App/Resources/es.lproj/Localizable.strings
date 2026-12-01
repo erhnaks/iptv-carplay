@@ -192,3 +192,10 @@
 "Cast & crew" = "Reparto y equipo";
 
 "Technical details" = "Detalles técnicos";
+
+// Watch progress
+"Watch progress" = "Progreso de reproducción";
+"Episode progress" = "Progreso del episodio";
+"Watched" = "Visto";
+"Episode watched" = "Episodio visto";
+"Watch progress couldn't be saved or loaded on this device." = "No se pudo guardar o cargar el progreso de reproducción en este dispositivo.";

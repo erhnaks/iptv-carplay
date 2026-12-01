@@ -1,0 +1,32 @@
+{
+  "verifiedDate": "2026-12-01",
+  "appId": "6840588035",
+  "productId": "com.erhan.harboriptv.lifetime",
+  "appleId": "6841524872",
+  "referenceName": "Easy IPTV Player Lifetime",
+  "type": "NON_CONSUMABLE",
+  "baseCountry": "USA",
+  "baseCurrency": "USD",
+  "basePrice": "24.99",
+  "regionalPrices": "Apple generated; may adjust automatically",
+  "availableStorefronts": 175,
+  "availableInFutureStorefronts": true,
+  "status": "PREPARE_FOR_SUBMISSION",
+  "localizations": ["ar-SA", "nl-NL", "en-GB", "en-US", "fr-FR", "de-DE", "it", "pl", "pt-PT", "es-MX", "es-ES", "sv", "tr"],
+  "revenueCat": {
+    "project": "71ef2300",
+    "product": "prod566e0cb1af",
+    "entitlement": "pro",
+    "offering": "default",
+    "package": "$rc_lifetime"
+  },
+  "remainingReleaseWork": [
+    "Replace recurring-plan paywall with lifetime purchase layout and matching app wording",
+    "Provide accurate in-app purchase review screenshot",
+    "Validate Apple Sandbox purchase, entitlement, restore and relaunch",
+    "Submit initial non-consumable with app version for Apple review"
+  ],
+  "submittedForReview": false,
+  "productionCodeChanged": false,
+  "existingSubscriptionProductsPreserved": true
+}

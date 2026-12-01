@@ -10,8 +10,18 @@ final class PlaybackCoordinator: ObservableObject {
     private(set) lazy var vlc: VLCPlaybackEngine = {
         let player = VLCPlaybackEngine()
         player.onChange = { [weak self] in self?.update() }
+        player.onSeek = { [weak self] in self?.seekRequested($0) }
         return player
     }()
+    let progress = WatchProgressModel()
+    private var playTask: Task<Void, Never>?
+    private var progressRequest: WatchProgressRequest?
+    private var resumePosition: TimeInterval?
+    private var resumeSubmitted = false
+    private var restoringSeek = false
+    private var lastProgress: WatchProgress?
+    private var lastSavedProgress: WatchProgress?
+    private var lastProgressWrite: TimeInterval = 0
     private var lastTraceState: PlaybackState?
     private var lastNowPlayingSecond: TimeInterval?
     private var lastNowPlayingDuration: TimeInterval?
@@ -23,8 +33,8 @@ final class PlaybackCoordinator: ObservableObject {
 
     init() {
         subscriptionObservation = SubscriptionStore.shared.$hasPro.removeDuplicates().sink { [weak self] active in
-            guard !active, self?.engine != nil else { return }
-            self?.stop(reason: "subscriptionExpired")
+            guard !active, let self, self.engine != nil || self.presented else { return }
+            self.stop(reason: "subscriptionExpired")
         }
         let center = NotificationCenter.default
         notifications.append(center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] note in
@@ -45,25 +55,45 @@ final class PlaybackCoordinator: ObservableObject {
         })
     }
 
-    func play(url: URL, title: String) {
+    func play(url: URL, title: String, progress request: WatchProgressRequest? = nil) {
         guard authorizePlayback(showPaywall: true) else { return }
         stop(reason: "replacePlayback")
         self.title = title
-        engine = vlc
-        do {
-            let audio = AVAudioSession.sharedInstance()
-            try audio.setCategory(.playback, mode: .moviePlayback, policy: .longFormVideo)
-            try audio.setActive(true)
-        } catch {
-            let failure = error as NSError
-            playbackTrace("audio session failed domain=\(failure.domain) code=\(failure.code)")
-            state = .failed
+        state = .opening
+        playTask = Task {
+            var saved: WatchProgress?
+            var readable = true
+            if let request {
+                do { saved = try await progress.loadForPlayback(request) }
+                catch { readable = false }
+            }
+            guard !Task.isCancelled, authorizePlayback(showPaywall: true) else { return }
+            // An unreadable history must not be overwritten by playback starting at zero.
+            progressRequest = readable ? request : nil
+            resumePosition = saved?.resumePosition
+            resumeSubmitted = false
+            lastProgress = saved
+            lastSavedProgress = saved
+            engine = vlc
+            do {
+                let audio = AVAudioSession.sharedInstance()
+                try audio.setCategory(.playback, mode: .moviePlayback, policy: .longFormVideo)
+                try audio.setActive(true)
+            } catch {
+                let failure = error as NSError
+                playbackTrace("audio session failed domain=\(failure.domain) code=\(failure.code)")
+                state = .failed
+                presented = true
+                return
+            }
+            installRemoteCommands()
+            engine?.play(url)
             presented = true
-            return
+            startAccessRefresh()
         }
-        installRemoteCommands()
-        engine?.play(url)
-        presented = true
+    }
+
+    private func startAccessRefresh() {
         subscriptionRefresh = Task {
             // Refresh access during long playback sessions.
             while !Task.isCancelled {
@@ -81,7 +111,7 @@ final class PlaybackCoordinator: ObservableObject {
 
     private func authorizePlayback(showPaywall: Bool) -> Bool {
         guard SubscriptionStore.shared.canPlay else {
-            if engine != nil { stop(reason: "subscriptionRequired") }
+            if engine != nil || presented { stop(reason: "subscriptionRequired") }
             if showPaywall { SubscriptionStore.shared.paywallRequested = true }
             return false
         }
@@ -89,9 +119,14 @@ final class PlaybackCoordinator: ObservableObject {
     }
 
     func stop(reason: String = "user") {
+        playTask?.cancel(); playTask = nil
+        checkpoint(force: true)
+        progressRequest = nil; resumePosition = nil; resumeSubmitted = false; restoringSeek = false
+        lastProgress = nil; lastSavedProgress = nil; lastProgressWrite = 0
         subscriptionRefresh?.cancel()
         subscriptionRefresh = nil
         guard let previous = engine else {
+            state = .idle
             if presented { presented = false }
             return
         }
@@ -113,7 +148,9 @@ final class PlaybackCoordinator: ObservableObject {
     }
 
     func phoneBackgrounded() {
-        engine?.pause()
+        guard let engine else { stop(reason: "backgroundBeforeStart"); return }
+        engine.pause()
+        checkpoint(force: true)
     }
 
     var failureMessage: String {
@@ -139,9 +176,59 @@ final class PlaybackCoordinator: ObservableObject {
         }
     }
 
+    private func seekRequested(_ target: TimeInterval) {
+        guard !restoringSeek, let request = progressRequest, let engine else { return }
+        // Explicit intent survives even if VLC immediately acknowledges zero or a nearby timestamp.
+        resumePosition = nil
+        lastProgress = WatchProgress.recording(position: target, duration: engine.duration,
+                                               request: request, intentionalSeek: true)
+        checkpoint(force: engine.state == .paused)
+    }
+
+    private func restoreProgressIfReady(_ engine: VLCPlaybackEngine) {
+        guard let target = resumePosition else { return }
+        if resumeSubmitted {
+            // Do not replace saved history with VLC's opening clock or an unacknowledged seek.
+            if engine.controls.seekTarget == nil, abs(engine.elapsed - target) < 3 {
+                resumePosition = nil
+            }
+        } else if engine.controls.canSeek, engine.state == .playing || engine.state == .paused {
+            resumeSubmitted = true
+            let clamped = min(target, max(0, engine.duration - 1))
+            resumePosition = clamped
+            restoringSeek = true
+            defer { restoringSeek = false }
+            engine.seek(to: clamped)
+        }
+    }
+
+    private func checkpoint(force: Bool) {
+        guard let request = progressRequest, let engine else { return }
+        if resumePosition == nil, engine.controls.canSeek,
+           engine.state == .playing || engine.state == .paused,
+           let sample = WatchProgress.recording(position: engine.controls.seekTarget ?? engine.elapsed,
+                                                duration: engine.duration, request: request,
+                                                intentionalSeek: engine.controls.seekTarget != nil) {
+            lastProgress = sample
+        }
+        if engine.state == .ended, resumePosition == nil, let last = lastProgress, last.fraction >= 0.9 {
+            lastProgress = WatchProgress.recording(position: last.duration, duration: last.duration, request: request)
+        }
+        guard let lastProgress, lastProgress != lastSavedProgress else { return }
+        let now = ProcessInfo.processInfo.systemUptime
+        guard force || now - lastProgressWrite >= 15 else { return }
+        // No writes for startup/failure before any new valid clock has been observed.
+        guard resumePosition == nil else { return }
+        progress.save(lastProgress, request: request)
+        lastSavedProgress = lastProgress; lastProgressWrite = now
+    }
+
     private func update() {
         guard let engine else { return }
         let stateChanged = state != engine.state
+        restoreProgressIfReady(engine)
+        let boundary = stateChanged && (engine.state == .paused || engine.state == .ended || engine.state == .failed)
+        checkpoint(force: boundary || (engine.state == .paused && engine.controls.seekTarget != nil))
         if stateChanged { state = engine.state }
         if lastTraceState != state {
             playbackTrace("state=\(state)")

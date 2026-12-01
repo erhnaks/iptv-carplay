@@ -27,6 +27,7 @@ final class VLCPlaybackEngine: NSObject, ObservableObject, @preconcurrency VLCMe
     private var wantsToPlay = false
     private var pendingSeek: (target: TimeInterval, deadline: TimeInterval)?
     var onChange: (() -> Void)?
+    var onSeek: ((TimeInterval) -> Void)?
     var elapsed: TimeInterval { Double(player.time.intValue) / 1_000 }
     var duration: TimeInterval { Double(player.media?.length.intValue ?? 0) / 1_000 }
 
@@ -57,6 +58,8 @@ final class VLCPlaybackEngine: NSObject, ObservableObject, @preconcurrency VLCMe
         // demuxer's interpretation of a normalized byte/position seek.
         player.time = VLCTime(number: NSNumber(value: Int64((target * 1_000).rounded())))
         publishControls()
+        onSeek?(target)
+        onChange?()
     }
 
     func skip(by interval: TimeInterval) {
