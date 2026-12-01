@@ -1,0 +1,38 @@
+{
+  "appId": "6840588035",
+  "bundleId": "com.erhan.harboriptv",
+  "date": "2026-12-01",
+  "status": "English copy saved to App Store Connect version 1.0 draft; all 13 localized listings updated and verified after reload; not submitted for review",
+  "name": "Easy IPTV Player Xtream & M3U",
+  "nameAvailability": "Saved successfully in App Store Connect for all 13 existing localizations; verified after reload on 2026-12-01",
+  "subtitle": "Simple setup. Tap play. Watch.",
+  "promotionalText": "Your playlists. Simple playback. Connect with Xtream or add an M3U playlist. Watch live TV, movies and series on iPhone and iPad, with M3U8 stream support.",
+  "locales": [
+    {
+      "locale": "en-US",
+      "keywords": "m3u8,live,playlist,streaming,channels,movies,series,video,hls,vod,television",
+      "description": "Your playlists. Simple playback.\n\nEasy IPTV Player brings your own live TV, movies and series to iPhone and iPad. Connect your source, browse your library and choose what to watch.\n\nXTREAM, M3U AND M3U8\n- Connect with your Xtream server address, username and password.\n- Add an M3U playlist using your provider's playlist URL.\n- Play M3U8 (HLS) streams supplied through your playlist or Xtream connection.\n\nFIND WHAT YOU WANT\nBrowse Live TV, Movies and Series. Search by title or category. Open movie details or choose a series episode, with artwork and information when your provider supplies them. Available content and sections depend on your source.\n\nKEEP IT SIMPLE\nKeep your connection saved for your next visit. Refresh your library when needed. Choose Light, Dark or System appearance.\n\nBRING YOUR OWN CONTENT\nEasy IPTV Player is a player only. No channels, movies, series, playlists or provider accounts are included. Use sources you are authorized to access. Streaming requires an internet connection; availability and playback quality depend on your source and network.\n\nPLAYER ACCESS\nAn active Pro subscription is currently required for playback. Browsing remains available without playback access. Available plans and prices appear in the app. Subscriptions renew automatically unless canceled through your App Store account. Restore purchases or manage your subscription from Settings. A player subscription does not include an IPTV service or content.\n\nSupport: https://nextgeniptvplayer.com/support\nPrivacy: https://nextgeniptvplayer.com/privacy\nTerms: https://nextgeniptvplayer.com/terms"
+    },
+    {
+      "locale": "en-GB",
+      "keywords": "m3u8,live,playlist,streaming,channels,films,movies,series,video,hls,vod,television",
+      "description": "Your playlists. Simple playback.\n\nEasy IPTV Player brings your own live TV, films and series to iPhone and iPad. Connect your source, browse your library and choose what to watch.\n\nXTREAM, M3U AND M3U8\n- Connect with your Xtream server address, username and password.\n- Add an M3U playlist using your provider's playlist URL.\n- Play M3U8 (HLS) streams supplied through your playlist or Xtream connection.\n\nFIND WHAT YOU WANT\nBrowse Live TV, Movies and Series. Search by title or category. Open film details or choose a series episode, with artwork and information when your provider supplies them. Available content and sections depend on your source.\n\nKEEP IT SIMPLE\nKeep your connection saved for your next visit. Refresh your library when needed. Choose Light, Dark or System appearance.\n\nBRING YOUR OWN CONTENT\nEasy IPTV Player is a player only. No channels, films, series, playlists or provider accounts are included. Use sources you are authorised to access. Streaming requires an internet connection; availability and playback quality depend on your source and network.\n\nPLAYER ACCESS\nAn active Pro subscription is currently required for playback. Browsing remains available without playback access. Available plans and prices appear in the app. Subscriptions renew automatically unless cancelled through your App Store account. Restore purchases or manage your subscription from Settings. A player subscription does not include an IPTV service or content.\n\nSupport: https://nextgeniptvplayer.com/support\nPrivacy: https://nextgeniptvplayer.com/privacy\nTerms: https://nextgeniptvplayer.com/terms"
+    }
+  ],
+  "releaseConditions": [
+    "Replace previous screenshots, app previews and applicable header/custom product page assets before submission. Localized listing text is updated; this task did not change media.",
+    "Align visible app, icon and paywall branding with the selected store name before capturing release screenshots.",
+    "Confirm linked support, privacy and terms pages cover Easy IPTV Player.",
+    "Preserve current playback access enforcement. Rework the PLAYER ACCESS paragraph only after a separate lifetime-purchase migration is implemented and validated."
+  ],
+  "claimsPolicy": [
+    "M3U8 means provider stream playback, not direct HLS-manifest import as a channel library.",
+    "No claims of instant imports, universal format support, device performance gains, EPG, downloads, picture-in-picture or multiple saved playlist switching.",
+    "No price, cheapest, lifetime or no-subscription marketing claims in this draft."
+  ],
+  "sources": [
+    "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information",
+    "https://developer.apple.com/app-store/product-page/",
+    "https://developer.apple.com/app-store/review/guidelines/#accurate-metadata"
+  ]
+}

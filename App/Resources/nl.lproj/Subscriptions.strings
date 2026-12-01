@@ -1,0 +1,18 @@
+// Subscription UI. Remote paywall copy is managed in RevenueCat.
+"Loading plans…" = "Abonnementen laden…";
+"Plans unavailable" = "Abonnementen niet beschikbaar";
+"Please check your connection and try again. Your playlist stays saved." = "Controleer je verbinding en probeer opnieuw. Je afspeellijst blijft opgeslagen.";
+"Try again" = "Opnieuw proberen";
+"Restore purchases" = "Aankopen herstellen";
+"Continue browsing" = "Verder bladeren";
+"Active" = "Actief";
+"Not subscribed" = "Geen abonnement";
+"View plans" = "Abonnementen bekijken";
+"Manage subscription" = "Abonnement beheren";
+"Subscription" = "Abonnement";
+"Pro is required for playback. You can browse your library without a subscription." = "Pro is vereist voor afspelen. Je kunt zonder abonnement door je bibliotheek bladeren.";
+"No active subscription found." = "Geen actief abonnement gevonden.";
+"Purchases restored." = "Aankopen hersteld.";
+"Couldn't restore purchases. Please try again." = "Aankopen herstellen mislukt. Probeer opnieuw.";
+"Test subscriptions use no real money." = "Testabonnementen kosten geen echt geld.";
+"Couldn't open subscriptions. Please try again." = "Abonnementen openen mislukt. Probeer opnieuw.";

@@ -36,9 +36,6 @@
 "Playback failed" = "Playback failed";
 "Play" = "Play";
 "Pause" = "Pause";
-"Choose playback destination" = "Choose playback destination";
-"VLC playback" = "VLC playback";
-"Native HLS playback" = "Native HLS playback";
 "Close the player and try again. Check your connection, provider access, and stream format." = "Close the player and try again. Check your connection, provider access, and stream format.";
 "Live TV" = "Live TV";
 "Movies" = "Movies";
@@ -62,34 +59,8 @@
 "Loading episodes…" = "Loading episodes…";
 "No episodes available" = "No episodes available";
 "Your provider hasn't supplied playable episodes for this series." = "Your provider hasn't supplied playable episodes for this series.";
-"Playback checks" = "Playback checks";
-"Playback controls" = "Playback controls";
-"Play native HLS sample" = "Play native HLS sample";
-"Play sample with VLC" = "Play sample with VLC";
-"BipBop · Apple HLS sample" = "BipBop · Apple HLS sample";
-"Both controls use the same public HTTPS HLS sample from Apple." = "Both controls use the same public HTTPS HLS sample from Apple.";
-"Current signals" = "Current signals";
-"CarPlay connected" = "CarPlay connected";
-"Vehicle video capability" = "Vehicle video capability";
-"Native external playback" = "Native external playback";
-"VLC local video output" = "VLC local video output";
-"Audio port types" = "Audio port types";
-"No active playback" = "No active playback";
-"Yes" = "Yes";
-"No" = "No";
-"The native HLS control diagnoses routing on supported hardware. It doesn't establish general IPTV format support. External playback status alone doesn't prove picture and sound." = "The native HLS control diagnoses routing on supported hardware. It doesn't establish general IPTV format support. External playback status alone doesn't prove picture and sound.";
-"VLC-to-CarPlay video is unproven. Phone video, an audio route, AirPlay audio, and screen mirroring do not establish receiver video delivery. Confirm picture and sound on supported physical hardware." = "VLC-to-CarPlay video is unproven. Phone video, an audio route, AirPlay audio, and screen mirroring do not establish receiver video delivery. Confirm picture and sound on supported physical hardware.";
-"Video needs a compatible vehicle and the system's permission while parked. Ordinary CarPlay support, including in a Honda, doesn't establish video support." = "Video needs a compatible vehicle and the system's permission while parked. Ordinary CarPlay support, including in a Honda, doesn't establish video support.";
-"CarPlay developer information" = "CarPlay developer information";
 "Open-source licenses" = "Open-source licenses";
-"Video isn't supported in this session." = "Video isn't supported in this session.";
-"Add or reload a playlist on your iPhone." = "Add or reload a playlist on your iPhone.";
-"Routing control · Apple HTTPS HLS" = "Routing control · Apple HTTPS HLS";
 "Native playback · format support varies" = "Native playback · format support varies";
-"VLC receiver probe · unproven" = "VLC receiver probe · unproven";
-"Physical picture and sound verification required" = "Physical picture and sound verification required";
-"Previous channels" = "Previous channels";
-"More channels" = "More channels";
 "Your TV.\nA calmer place." = "Your TV.\nA calmer place.";
 "Live channels, movies, and series. Your library, beautifully within reach." = "Live channels, movies, and series. Your library, beautifully within reach.";
 "Set up in a moment" = "Set up in a moment";
@@ -119,7 +90,6 @@
 "Ready when you are." = "Ready when you are.";
 "Show more" = "Show more";
 "Connection" = "Connection";
-"Help and playback checks" = "Help and playback checks";
 "Connection saved" = "Connection saved";
 "Xtream account · stored on this iPhone" = "Xtream account · stored on this iPhone";
 "M3U playlist · stored on this iPhone" = "M3U playlist · stored on this iPhone";
@@ -127,33 +97,176 @@
 "Your current connection stays saved until a new one connects successfully." = "Your current connection stays saved until a new one connects successfully.";
 "Choose an episode to watch" = "Choose an episode to watch";
 
-/* On-iPhone CarPlay preparation */
-"Video preparation was interrupted. Open Harbor on iPhone and try again." = "Video preparation was interrupted. Open Harbor on iPhone and try again.";
-"Connect iPhone and receiver to a reachable local network, then try again." = "Connect iPhone and receiver to a reachable local network, then try again.";
-"Convert to H.264 on iPhone" = "Convert to H.264 on iPhone";
 "Converted playback seeks within the prepared portion of the stream." = "Converted playback seeks within the prepared portion of the stream.";
-"Delivery address for next stream" = "Delivery address for next stream";
 "Native playback could not open this stream. Try an on-iPhone playback mode or another stream." = "Native playback could not open this stream. Try an on-iPhone playback mode or another stream.";
-"Native · prefer provider HLS" = "Native · prefer provider HLS";
-"Playback mode" = "Playback mode";
-"Playing video prepared on iPhone" = "Playing video prepared on iPhone";
-"Playlist requests" = "Playlist requests";
 "Prepared on iPhone" = "Prepared on iPhone";
-"Prepared segments" = "Prepared segments";
-"Preparing video on iPhone…" = "Preparing video on iPhone…";
-"Repackage on iPhone" = "Repackage on iPhone";
-"Repackage preserves codecs. Convert prepares H.264 video and AAC audio on iPhone." = "Repackage preserves codecs. Convert prepares H.264 video and AAC audio on iPhone.";
-"Segment requests" = "Segment requests";
-"This video needs conversion. Choose Convert to H.264, then select it again." = "This video needs conversion. Choose Convert to H.264, then select it again.";
-"Unable to package this stream. Try Convert to H.264 or another stream." = "Unable to package this stream. Try Convert to H.264 or another stream.";
-"Unable to prepare video on iPhone. Try another playback mode." = "Unable to prepare video on iPhone. Try another playback mode.";
-"Video preparation timed out. Try another playback mode or stream." = "Video preparation timed out. Try another playback mode or stream.";
-"Video prepared. Connecting to receiver…" = "Video prepared. Connecting to receiver…";
-"Video was prepared, but native playback failed. Check receiver connectivity or try Convert to H.264." = "Video was prepared, but native playback failed. Check receiver connectivity or try Convert to H.264.";
-"Video was prepared, but the receiver is not loading it. Check the delivery address and local network." = "Video was prepared, but the receiver is not loading it. Check the delivery address and local network.";
-"iPhone conversion failed. Try Repackage or Native mode." = "iPhone conversion failed. Try Repackage or Native mode.";
-"No stream data arrived. Check that this title plays on iPhone, then try again." = "No stream data arrived. Check that this title plays on iPhone, then try again.";
-"Source returned HTTP %d. Try this title on iPhone." = "Source returned HTTP %d. Try this title on iPhone.";
-"Stream preparation failed. Try this title on iPhone or another playback mode." = "Stream preparation failed. Try this title on iPhone or another playback mode.";
-"Resolving stream address on iPhone…" = "Resolving stream address on iPhone…";
-"The stream address could not be resolved. Check your connection or try another title." = "The stream address could not be resolved. Check your connection or try another title.";
+
+/* iPhone onboarding */
+"Get started" = "Get started";
+"Continue" = "Continue";
+"Skip for now" = "Skip for now";
+"Back" = "Back";
+"Step %1$d of %2$d" = "Step %1$d of %2$d";
+"Your TV. Your way." = "Your TV. Your way.";
+"Bring your playlist. We’ll make it feel at home on iPhone." = "Bring your playlist. We’ll make it feel at home on iPhone.";
+"A few steps, then you’re in" = "A few steps, then you’re in";
+"Choose your connection and give your library a name." = "Choose your connection and give your library a name.";
+"Private by design" = "Private by design";
+"Your provider details stay in this iPhone’s Keychain." = "Your provider details stay in this iPhone’s Keychain.";
+"Make Harbor yours." = "Make Harbor yours.";
+"A little about you. Both answers are optional." = "A little about you. Both answers are optional.";
+"What’s your favourite?" = "What’s your favourite?";
+"A bit of everything" = "A bit of everything";
+"A preference for future personalisation. All library sections remain available." = "A preference for future personalisation. All library sections remain available.";
+"How do you connect?" = "How do you connect?";
+"Use the details supplied by your IPTV provider." = "Use the details supplied by your IPTV provider.";
+"One playlist link from your provider." = "One playlist link from your provider.";
+"Server address, username and password." = "Server address, username and password.";
+"Not sure? A single long link is usually M3U. A server with a login is usually Xtream." = "Not sure? A single long link is usually M3U. A server with a login is usually Xtream.";
+"Playlist imported" = "Playlist imported";
+"Your library is ready." = "Your library is ready.";
+"You’re all set. Your TV is one tap away." = "You’re all set. Your TV is one tap away.";
+"Live TV is ready. Movies and series load when opened." = "Live TV is ready. Movies and series load when opened.";
+"Your channels, movies and series are organised and ready." = "Your channels, movies and series are organised and ready.";
+"Plans are coming soon" = "Plans are coming soon";
+"This space is reserved for subscription plans. No payment is required and no purchase will be made." = "This space is reserved for subscription plans. No payment is required and no purchase will be made.";
+"Explore my library" = "Explore my library";
+"Meet your new library." = "Meet your new library.";
+"Name your playlist, then add your provider’s connection details." = "Name your playlist, then add your provider’s connection details.";
+"Playlist name" = "Playlist name";
+"e.g. My living room" = "e.g. My living room";
+"Enter a playlist name." = "Enter a playlist name.";
+"Provider username" = "Provider username";
+"Provider password" = "Provider password";
+"Import playlist" = "Import playlist";
+"Making room for your TV." = "Making room for your TV.";
+"Keep Harbor open while we prepare your library." = "Keep Harbor open while we prepare your library.";
+"%@ downloaded" = "%@ downloaded";
+"Large libraries can take a little longer. You can cancel and try again." = "Large libraries can take a little longer. You can cancel and try again.";
+"Cancel import" = "Cancel import";
+"Checking connection" = "Checking connection";
+"Fetching your playlist" = "Fetching your playlist";
+"Reading your channels" = "Reading your channels";
+"Organising your library" = "Organising your library";
+"Saving securely" = "Saving securely";
+"Harbor Pro" = "Harbor Pro";
+"M3U" = "M3U";
+"Xtream" = "Xtream";
+"Show password" = "Show password";
+"Hide password" = "Hide password";
+
+/* iPhone settings */
+"Settings" = "Settings";
+"General" = "General";
+"Appearance" = "Appearance";
+"System" = "System";
+"Light" = "Light";
+"Dark" = "Dark";
+"App language" = "App language";
+"Change the app language in iPhone Settings." = "Change the app language in iPhone Settings.";
+"About" = "About";
+"Version" = "Version";
+"IPTV player. Content is supplied by your provider." = "IPTV player. Content is supplied by your provider.";
+"Playlist" = "Playlist";
+
+"Untitled item" = "Untitled item";
+
+"Your library couldn't be saved on this device. You can keep browsing, but reopening may need an internet connection." = "Your library couldn't be saved on this device. You can keep browsing, but reopening may need an internet connection.";
+
+"Show previous" = "Show previous";
+
+/* Shared poster shelves and category grids */
+"Show All" = "Show All";
+"No items in this category" = "No items in this category";
+"Try again" = "Try again";
+"Close categories" = "Close categories";
+
+/* Movie and series details */
+"Overview" = "Overview";
+"Episodes" = "Episodes";
+"Loading details…" = "Loading details…";
+"Release date" = "Release date";
+"Duration" = "Duration";
+"Genre" = "Genre";
+"Cast" = "Cast";
+"Director" = "Director";
+"Rating" = "Rating";
+"Country" = "Country";
+"Language" = "Language";
+"Video" = "Video";
+"Audio" = "Audio";
+"Season %@" = "Season %@";
+"Episode %@" = "Episode %@";
+"Details couldn't be refreshed. Your saved information is still available." = "Details couldn't be refreshed. Your saved information is still available.";
+"More episodes couldn't be loaded. Try again." = "More episodes couldn't be loaded. Try again.";
+"Refresh details" = "Refresh details";
+
+"Edit playlist" = "Edit playlist";
+
+"Save changes" = "Save changes";
+
+"Show playback controls" = "Show playback controls";
+
+"Back 10 seconds" = "Back 10 seconds";
+
+"Forward 10 seconds" = "Forward 10 seconds";
+
+"Playback position" = "Playback position";
+
+"Subtitles" = "Subtitles";
+
+"Off" = "Off";
+
+"Refresh" = "Refresh";
+
+"Refresh EPG" = "Refresh EPG";
+
+"Refreshing EPG…" = "Refreshing EPG…";
+
+"Last EPG refresh" = "Last EPG refresh";
+
+"EPG couldn't be refreshed. Your saved guide is still available." = "EPG couldn't be refreshed. Your saved guide is still available.";
+
+"EPG couldn't be downloaded. Check your connection and provider access." = "EPG couldn't be downloaded. Check your connection and provider access.";
+
+"No EPG source supplied by this playlist." = "No EPG source supplied by this playlist.";
+
+"Programme guide" = "Programme guide";
+
+"EPG refresh updates programme information. Playlist refresh updates channels and categories." = "EPG refresh updates programme information. Playlist refresh updates channels and categories.";
+
+"Next: %@" = "Next: %@";
+
+"Cast & crew" = "Cast & crew";
+
+"Technical details" = "Technical details";
+
+// Watch progress
+"Watch progress" = "Watch progress";
+"Episode progress" = "Episode progress";
+"Watched" = "Watched";
+"Episode watched" = "Episode watched";
+"Watch progress couldn't be saved or loaded on this device." = "Watch progress couldn't be saved or loaded on this device.";
+
+// Favourites and history controls
+"Favourites" = "Favourites";
+"Add favourite" = "Add favourite";
+"Remove favourite" = "Remove favourite";
+"Play from beginning" = "Play from beginning";
+"Remove watch history" = "Remove watch history";
+"Remove last episode history" = "Remove last episode history";
+"Content actions" = "Content actions";
+"Unavailable in current library" = "Unavailable in current library";
+"No favourites yet" = "No favourites yet";
+"Clear watch history" = "Clear watch history";
+"Clear watch history for this playlist?" = "Clear watch history for this playlist?";
+"Favourites, connections and library content will be kept." = "Favourites, connections and library content will be kept.";
+"Watch history" = "Watch history";
+"Library changes couldn't be saved. Try again." = "Library changes couldn't be saved. Try again.";
+
+"Recently watched" = "Recently watched";
+
+"No recently watched items yet" = "No recently watched items yet";
+
+"Privacy Policy" = "Privacy Policy";
+"Terms of Use" = "Terms of Use";

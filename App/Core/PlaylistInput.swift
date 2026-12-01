@@ -1,7 +1,7 @@
 import Foundation
 
 /// Focused adaptation of NextGen's PlaylistInputClassifier and
-/// PlaylistImportService.offersXtreamChoice on codex-apple-carplay-trial.
+/// PlaylistImportService.offersXtreamChoice in the native reference project.
 /// Detection is syntactic: the provider API is contacted only after consent.
 struct PlaylistInput: Sendable {
     let m3u: PlaylistConnection

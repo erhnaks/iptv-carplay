@@ -2,6 +2,38 @@ import XCTest
 @testable import HarborCore
 
 final class LibraryCatalogTests: XCTestCase {
+    func testFallbackPagesMatchFilteringWithoutLosingOrderOrBounds() throws {
+        let rows = (0..<1203).map { id in
+            Channel(id: 2000 - id, name: id.isMultiple(of: 3) ? "Café \(id)" : "Title \(id)", group: "Group \(id % 4)",
+                    url: URL(string: "https://fixture.invalid/\(id).MKV?x=%2f"), categoryID: id.isMultiple(of: 2) ? "z" : "a")
+        }
+        let section = try LibrarySection(channels: rows, categories: [LibraryCategory(id: "alias", name: "Alias", count: 0, contentID: "z")])
+        for category in [nil, "z", "alias", "missing"] as [String?] {
+            for query in ["", "   ", " cafe ", "Group 2", "absent"] {
+                let expected = try section.matching(categoryID: category, query: query)
+                for offset in [-1, 0, 20, 500, 2000, Int.max] {
+                    let page = try section.page(categoryID: category, query: query, offset: offset, limit: 20)
+                    XCTAssertEqual(page.channels, Array(expected.dropFirst(min(max(0, offset), expected.count)).prefix(20)))
+                    XCTAssertEqual(page.total, expected.count)
+                    let end = min(max(0, offset), expected.count) + page.channels.count
+                    XCTAssertEqual(page.nextOffset, end < expected.count ? end : nil)
+                }
+            }
+        }
+        XCTAssertEqual(try section.page(categoryID: nil, query: "", offset: 0, limit: Int.max).channels.count, 500)
+        XCTAssertEqual(try section.page(categoryID: nil, query: "", offset: 0, limit: 0).channels.count, 1)
+    }
+
+    func testFallbackPageHonoursCancellation() async throws {
+        let section = try LibrarySection(channels: [], categories: [])
+        let task = Task {
+            while !Task.isCancelled { await Task.yield() }
+            return try section.page(categoryID: nil, query: "", offset: 0, limit: 20)
+        }
+        task.cancel()
+        do { _ = try await task.value; XCTFail("Cancelled page returned") } catch is CancellationError {}
+    }
+
     func testLargeCatalogueCategoriesSearchAndKindsStayReachable() throws {
         let channels = (0..<65_536).map { id in
             Channel(id: id, name: "Title \(id)", group: id == 65_535 ? "Last group" : "News",

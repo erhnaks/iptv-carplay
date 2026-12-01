@@ -1,0 +1,151 @@
+{
+  "appId": "6840588035",
+  "date": "2026-12-01",
+  "version": "1.0",
+  "status": "Prepare for Submission",
+  "title": "Easy IPTV Player Xtream & M3U",
+  "titleCharacters": 29,
+  "updatedFields": [
+    "name",
+    "subtitle",
+    "promotionalText",
+    "description",
+    "keywords"
+  ],
+  "verification": "Reloaded App Store Connect version and app-information pages, then compared each localization field exactly with intended text using visible UI field values. All match. No CarPlay or EAZY strings remain in these public text fields.",
+  "mediaUpdated": false,
+  "reviewSubmitted": false,
+  "billingChanged": false,
+  "locales": [
+    {
+      "locale": "en-GB",
+      "storeLabel": "English (U.K.)",
+      "subtitle": "Simple setup. Tap play. Watch.",
+      "subtitleCharacters": 30,
+      "descriptionCharacters": 1601,
+      "promotionalTextCharacters": 155,
+      "keywordUtf8Bytes": 82,
+      "allFiveFieldsVerifiedAfterReload": true
+    },
+    {
+      "locale": "en-US",
+      "storeLabel": "English (U.S.)",
+      "subtitle": "Simple setup. Tap play. Watch.",
+      "subtitleCharacters": 30,
+      "descriptionCharacters": 1603,
+      "promotionalTextCharacters": 155,
+      "keywordUtf8Bytes": 76,
+      "allFiveFieldsVerifiedAfterReload": true
+    },
+    {
+      "locale": "fr-FR",
+      "storeLabel": "French",
+      "subtitle": "Réglez. Lancez. Regardez la TV",
+      "subtitleCharacters": 30,
+      "descriptionCharacters": 1854,
+      "promotionalTextCharacters": 156,
+      "keywordUtf8Bytes": 81,
+      "allFiveFieldsVerifiedAfterReload": true
+    },
+    {
+      "locale": "de-DE",
+      "storeLabel": "German",
+      "subtitle": "Einrichten. Starten. Genießen.",
+      "subtitleCharacters": 30,
+      "descriptionCharacters": 1793,
+      "promotionalTextCharacters": 147,
+      "keywordUtf8Bytes": 67,
+      "allFiveFieldsVerifiedAfterReload": true
+    },
+    {
+      "locale": "es-MX",
+      "storeLabel": "Spanish (Mexico)",
+      "subtitle": "Configura. Dale al play y mira",
+      "subtitleCharacters": 30,
+      "descriptionCharacters": 1743,
+      "promotionalTextCharacters": 151,
+      "keywordUtf8Bytes": 81,
+      "allFiveFieldsVerifiedAfterReload": true
+    },
+    {
+      "locale": "es-ES",
+      "storeLabel": "Spanish (Spain)",
+      "subtitle": "Configura. Dale al play y mira",
+      "subtitleCharacters": 30,
+      "descriptionCharacters": 1739,
+      "promotionalTextCharacters": 153,
+      "keywordUtf8Bytes": 82,
+      "allFiveFieldsVerifiedAfterReload": true
+    },
+    {
+      "locale": "it",
+      "storeLabel": "Italian",
+      "subtitle": "Configura. Premi play. Guarda.",
+      "subtitleCharacters": 30,
+      "descriptionCharacters": 1703,
+      "promotionalTextCharacters": 144,
+      "keywordUtf8Bytes": 75,
+      "allFiveFieldsVerifiedAfterReload": true
+    },
+    {
+      "locale": "pt-PT",
+      "storeLabel": "Portuguese (Portugal)",
+      "subtitle": "Configure. Reproduza. Veja TV.",
+      "subtitleCharacters": 30,
+      "descriptionCharacters": 1708,
+      "promotionalTextCharacters": 146,
+      "keywordUtf8Bytes": 76,
+      "allFiveFieldsVerifiedAfterReload": true
+    },
+    {
+      "locale": "nl-NL",
+      "storeLabel": "Dutch",
+      "subtitle": "Stel in. Druk op play. Kijk TV",
+      "subtitleCharacters": 30,
+      "descriptionCharacters": 1685,
+      "promotionalTextCharacters": 144,
+      "keywordUtf8Bytes": 72,
+      "allFiveFieldsVerifiedAfterReload": true
+    },
+    {
+      "locale": "pl",
+      "storeLabel": "Polish",
+      "subtitle": "Ustaw, włącz i oglądaj kanały.",
+      "subtitleCharacters": 30,
+      "descriptionCharacters": 1664,
+      "promotionalTextCharacters": 144,
+      "keywordUtf8Bytes": 70,
+      "allFiveFieldsVerifiedAfterReload": true
+    },
+    {
+      "locale": "sv",
+      "storeLabel": "Swedish",
+      "subtitle": "Enkel start. Tryck play. Titta",
+      "subtitleCharacters": 30,
+      "descriptionCharacters": 1678,
+      "promotionalTextCharacters": 150,
+      "keywordUtf8Bytes": 71,
+      "allFiveFieldsVerifiedAfterReload": true
+    },
+    {
+      "locale": "ar-SA",
+      "storeLabel": "Arabic",
+      "subtitle": "إعداد بسيط. شغّل واستمتع الآن.",
+      "subtitleCharacters": 30,
+      "descriptionCharacters": 1367,
+      "promotionalTextCharacters": 125,
+      "keywordUtf8Bytes": 69,
+      "allFiveFieldsVerifiedAfterReload": true
+    },
+    {
+      "locale": "tr",
+      "storeLabel": "Turkish",
+      "subtitle": "Kolay kurulum. Oynat. İzle TV.",
+      "subtitleCharacters": 30,
+      "descriptionCharacters": 1597,
+      "promotionalTextCharacters": 134,
+      "keywordUtf8Bytes": 65,
+      "allFiveFieldsVerifiedAfterReload": true
+    }
+  ]
+}

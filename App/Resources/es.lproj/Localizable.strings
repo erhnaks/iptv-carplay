@@ -1,0 +1,224 @@
+
+/* iPhone onboarding */
+"Get started" = "Empezar";
+"Continue" = "Continuar";
+"Skip for now" = "Omitir por ahora";
+"Back" = "Atrás";
+"Step %1$d of %2$d" = "Paso %1$d de %2$d";
+"Your TV. Your way." = "Tu tele. A tu manera.";
+"Bring your playlist. We’ll make it feel at home on iPhone." = "Trae tu lista. La haremos sentir como en casa en tu iPhone.";
+"A few steps, then you’re in" = "Unos pasos y listo";
+"Choose your connection and give your library a name." = "Elige tu conexión y pon nombre a tu biblioteca.";
+"Private by design" = "Privacidad desde el diseño";
+"Your provider details stay in this iPhone’s Keychain." = "Los datos de tu proveedor se guardan en el llavero de este iPhone.";
+"Make Harbor yours." = "Haz Harbor tuyo.";
+"A little about you. Both answers are optional." = "Un poco sobre ti. Ambas respuestas son opcionales.";
+"What’s your favourite?" = "¿Qué prefieres ver?";
+"A bit of everything" = "Un poco de todo";
+"A preference for future personalisation. All library sections remain available." = "Una preferencia para futuras personalizaciones. Todas las secciones seguirán disponibles.";
+"How do you connect?" = "¿Cómo te conectas?";
+"Use the details supplied by your IPTV provider." = "Usa los datos de tu proveedor de IPTV.";
+"One playlist link from your provider." = "Un enlace de lista de tu proveedor.";
+"Server address, username and password." = "Dirección del servidor, usuario y contraseña.";
+"Not sure? A single long link is usually M3U. A server with a login is usually Xtream." = "¿Dudas? Un enlace largo suele ser M3U. Un servidor con acceso suele ser Xtream.";
+"Playlist imported" = "Lista importada";
+"Your library is ready." = "Tu biblioteca está lista.";
+"You’re all set. Your TV is one tap away." = "Todo listo. Tu tele está a un toque.";
+"Live TV is ready. Movies and series load when opened." = "La TV en directo está lista. Películas y series se cargan al abrirlas.";
+"Your channels, movies and series are organised and ready." = "Tus canales, películas y series están organizados y listos.";
+"Plans are coming soon" = "Los planes llegarán pronto";
+"This space is reserved for subscription plans. No payment is required and no purchase will be made." = "Este espacio está reservado para suscripciones. No se requiere pago ni se realizará ninguna compra.";
+"Explore my library" = "Explorar mi biblioteca";
+"Meet your new library." = "Conoce tu nueva biblioteca.";
+"Name your playlist, then add your provider’s connection details." = "Pon nombre a tu lista y añade los datos de conexión de tu proveedor.";
+"Playlist name" = "Nombre de la lista";
+"e.g. My living room" = "p. ej. Mi salón";
+"Enter a playlist name." = "Introduce un nombre para la lista.";
+"Provider username" = "Usuario del proveedor";
+"Provider password" = "Contraseña del proveedor";
+"Import playlist" = "Importar lista";
+"Making room for your TV." = "Preparando tu tele.";
+"Keep Harbor open while we prepare your library." = "Mantén Harbor abierto mientras preparamos tu biblioteca.";
+"%@ downloaded" = "%@ descargados";
+"Large libraries can take a little longer. You can cancel and try again." = "Las bibliotecas grandes pueden tardar más. Puedes cancelar y volver a intentarlo.";
+"Cancel import" = "Cancelar importación";
+"Checking connection" = "Comprobando conexión";
+"Fetching your playlist" = "Descargando tu lista";
+"Reading your channels" = "Leyendo tus canales";
+"Organising your library" = "Organizando tu biblioteca";
+"Saving securely" = "Guardando de forma segura";
+"Add playlist" = "Añadir lista";
+"Live TV" = "TV en directo";
+"Movies" = "Películas";
+"Series" = "Series";
+"Cancel" = "Cancelar";
+"Connection type" = "Tipo de conexión";
+"Server URL" = "URL del servidor";
+"Playlist URL" = "URL de la lista";
+"Username" = "Usuario";
+"Password" = "Contraseña";
+"Use Xtream instead?" = "¿Usar Xtream en su lugar?";
+"Use Xtream" = "Usar Xtream";
+"Keep M3U" = "Mantener M3U";
+"Try original M3U playlist" = "Probar la lista M3U original";
+"Let’s check that connection" = "Revisemos esa conexión";
+"Connection details are stored securely in this iPhone’s Keychain." = "Los datos de conexión se guardan de forma segura en el llavero de este iPhone.";
+"You can also paste a full provider link containing your username and password; leave these fields empty." = "También puedes pegar un enlace completo con usuario y contraseña y dejar estos campos vacíos.";
+"Harbor is a player. A playlist or provider account is required; no content is included." = "Harbor es un reproductor. Se requiere una lista o cuenta de proveedor; no incluye contenido.";
+"HTTPS is recommended. HTTP connections send playlist addresses and stream data without transport encryption." = "Se recomienda HTTPS. HTTP envía las direcciones y los datos de transmisión sin cifrado de transporte.";
+"This link contains Xtream sign-in details. Xtream can provide separate live, movie, and series libraries with provider categories and episode lists. Your provider must support its API. You can keep the original M3U playlist instead." = "Este enlace contiene datos de Xtream. Xtream ofrece bibliotecas separadas de TV, películas y series con categorías y episodios. Tu proveedor debe admitir su API. Puedes mantener la lista M3U original.";
+"Enter a complete HTTP or HTTPS address." = "Introduce una dirección HTTP o HTTPS completa.";
+"Use a playlist encoded as UTF-8." = "Usa una lista codificada en UTF-8.";
+"No playable channel entries were found. Check that this is an extended M3U playlist." = "No se encontraron canales reproducibles. Comprueba que sea una lista M3U extendida.";
+"This is a single HLS stream. Add an M3U channel playlist instead." = "Es una transmisión HLS única. Añade una lista M3U de canales.";
+"The playlist couldn't be downloaded. Check the address, connection, and provider access, then try again." = "No se pudo descargar la lista. Revisa la dirección, conexión y acceso al proveedor e inténtalo de nuevo.";
+"Enter your Xtream username and password, or paste a provider get.php URL containing both." = "Introduce tu usuario y contraseña Xtream o pega una URL get.php que incluya ambos.";
+"Access was rejected. Check your address, username, password, and provider permissions." = "Acceso rechazado. Revisa dirección, usuario, contraseña y permisos del proveedor.";
+"Your provider reports that this account has expired." = "Tu proveedor indica que esta cuenta ha caducado.";
+"Your provider reports that this account is disabled or inactive." = "Tu proveedor indica que esta cuenta está desactivada o inactiva.";
+"The provider returned an unsupported response. Check the server address and try again." = "El proveedor devolvió una respuesta no compatible. Revisa la dirección del servidor e inténtalo de nuevo.";
+"The saved connection couldn't be read or updated on this device." = "No se pudo leer o actualizar la conexión guardada en este dispositivo.";
+"Harbor Pro" = "Harbor Pro";
+"M3U" = "M3U";
+"Xtream" = "Xtream";
+"https://provider.com:8080" = "https://provider.com:8080";
+"https://provider.com/playlist.m3u" = "https://provider.com/playlist.m3u";
+"Show password" = "Mostrar contraseña";
+"Hide password" = "Ocultar contraseña";
+
+/* iPhone settings */
+"Settings" = "Ajustes";
+"General" = "General";
+"Appearance" = "Apariencia";
+"System" = "Sistema";
+"Light" = "Claro";
+"Dark" = "Oscuro";
+"App language" = "Idioma de la app";
+"Change the app language in iPhone Settings." = "Cambia el idioma de la app en los ajustes del iPhone.";
+"About" = "Acerca de";
+"Version" = "Versión";
+"IPTV player. Content is supplied by your provider." = "Reproductor IPTV. Tu proveedor suministra el contenido.";
+"Playlist" = "Lista de reproducción";
+"Connection saved" = "Conexión guardada";
+"Xtream account · stored on this iPhone" = "Cuenta Xtream · guardada en este iPhone";
+"M3U playlist · stored on this iPhone" = "Lista M3U · guardada en este iPhone";
+"Refresh playlist" = "Actualizar lista";
+"Your current connection stays saved until a new one connects successfully." = "Tu conexión se mantiene guardada hasta que una nueva se conecte correctamente.";
+"Loading playlist…" = "Cargando lista…";
+"Remove playlist" = "Eliminar lista";
+"Remove this saved connection?" = "¿Eliminar esta conexión guardada?";
+
+"Untitled item" = "Elemento sin título";
+
+"Your library couldn't be saved on this device. You can keep browsing, but reopening may need an internet connection." = "No se pudo guardar tu biblioteca en este dispositivo. Puedes seguir explorándola, pero quizá necesites conexión a internet al volver a abrirla.";
+
+"Show previous" = "Mostrar anteriores";
+"Categories" = "Categorías";
+"All categories" = "Todas las categorías";
+"Search categories" = "Buscar categorías";
+"Show more" = "Mostrar más";
+"Done" = "Listo";
+"Uncategorized" = "Sin categoría";
+
+/* Shared poster shelves and category grids */
+"Show All" = "Ver todo";
+"No items in this category" = "No hay contenido en esta categoría";
+"Try again" = "Reintentar";
+"Close categories" = "Cerrar categorías";
+
+/* Movie and series details */
+"Play" = "Reproducir";
+"Overview" = "Sinopsis";
+"Episodes" = "Episodios";
+"Loading details…" = "Cargando detalles…";
+"Release date" = "Fecha de estreno";
+"Duration" = "Duración";
+"Genre" = "Género";
+"Cast" = "Reparto";
+"Director" = "Dirección";
+"Rating" = "Valoración";
+"Country" = "País";
+"Language" = "Idioma";
+"Video" = "Vídeo";
+"Audio" = "Audio";
+"Season %@" = "Temporada %@";
+"Episode %@" = "Episodio %@";
+"Details couldn't be refreshed. Your saved information is still available." = "No se pudieron actualizar los detalles. La información guardada sigue disponible.";
+"More episodes couldn't be loaded. Try again." = "No se pudieron cargar más episodios. Inténtalo de nuevo.";
+"Refresh details" = "Actualizar detalles";
+
+"Open-source licenses" = "Licencias de código abierto";
+
+"Edit playlist" = "Editar lista";
+
+"Save changes" = "Guardar cambios";
+
+"Show playback controls" = "Mostrar controles";
+
+"Back 10 seconds" = "Retroceder 10 segundos";
+
+"Forward 10 seconds" = "Avanzar 10 segundos";
+
+"Playback position" = "Posición de reproducción";
+
+"Subtitles" = "Subtítulos";
+
+"Off" = "Desactivados";
+
+"Close player" = "Cerrar reproductor";
+
+"Pause" = "Pausa";
+
+"Refresh" = "Actualizar";
+
+"Refresh EPG" = "Actualizar EPG";
+
+"Refreshing EPG…" = "Actualizando EPG…";
+
+"Last EPG refresh" = "Última actualización de EPG";
+
+"EPG couldn't be refreshed. Your saved guide is still available." = "No se pudo actualizar la EPG. La guía guardada sigue disponible.";
+
+"EPG couldn't be downloaded. Check your connection and provider access." = "No se pudo descargar la EPG. Comprueba la conexión y el acceso al proveedor.";
+
+"No EPG source supplied by this playlist." = "Esta lista no proporciona una fuente de EPG.";
+
+"Programme guide" = "Guía de programación";
+
+"EPG refresh updates programme information. Playlist refresh updates channels and categories." = "Actualizar EPG renueva los programas. Actualizar la lista renueva los canales y categorías.";
+
+"Next: %@" = "Después: %@";
+
+"Cast & crew" = "Reparto y equipo";
+
+"Technical details" = "Detalles técnicos";
+
+// Watch progress
+"Watch progress" = "Progreso de reproducción";
+"Episode progress" = "Progreso del episodio";
+"Watched" = "Visto";
+"Episode watched" = "Episodio visto";
+"Watch progress couldn't be saved or loaded on this device." = "No se pudo guardar o cargar el progreso de reproducción en este dispositivo.";
+
+// Favourites and history controls
+"Favourites" = "Favoritos";
+"Add favourite" = "Añadir a favoritos";
+"Remove favourite" = "Quitar de favoritos";
+"Play from beginning" = "Reproducir desde el principio";
+"Remove watch history" = "Eliminar historial de reproducción";
+"Remove last episode history" = "Eliminar historial del último episodio";
+"Content actions" = "Acciones del contenido";
+"Unavailable in current library" = "No disponible en la biblioteca actual";
+"No favourites yet" = "Todavía no hay favoritos";
+"Clear watch history" = "Borrar historial de reproducción";
+"Clear watch history for this playlist?" = "¿Borrar el historial de esta lista?";
+"Favourites, connections and library content will be kept." = "Se conservarán los favoritos, las conexiones y el contenido de la biblioteca.";
+"Watch history" = "Historial de reproducción";
+"Library changes couldn't be saved. Try again." = "No se pudieron guardar los cambios de la biblioteca. Inténtalo de nuevo.";
+
+"Recently watched" = "Vistos recientemente";
+
+"No recently watched items yet" = "Aún no hay contenido visto recientemente";
+
+"Privacy Policy" = "Política de privacidad";
+"Terms of Use" = "Condiciones de uso";

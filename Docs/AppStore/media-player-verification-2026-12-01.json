@@ -1,0 +1,175 @@
+{
+  "appId": "6840588035",
+  "version": "1.0",
+  "date": "2026-12-01",
+  "status": "Prepare for Submission",
+  "submittedForReview": false,
+  "phoneSize": [
+    1206,
+    2622
+  ],
+  "ipadSize": [
+    2064,
+    2752
+  ],
+  "universalCreativeSize": [
+    5244,
+    2950
+  ],
+  "screenshotsPerLocale": 6,
+  "ipadScreenshotsPerLocale": 6,
+  "localizedTextOnly": true,
+  "capturedUILanguage": "English",
+  "sourceCodeModified": false,
+  "billingModified": false,
+  "outputRoot": "/Volumes/Predator_Storage_1TB/Development/HarborBuilds/2026-12-01/store-media-v2",
+  "downloadPackage": "/Volumes/Predator_Storage_1TB/Development/HarborBuilds/2026-12-01/store-media-v2/Easy-IPTV-AppStore-Media.zip",
+  "verification": "All 13 locales checked after reload for six ordered screenshot filenames, iPad placement, and creative placements. Final centered creative asset IDs verified after a further reload. Primary English header and search device previews visually inspected. Arabic and Turkish explicit legacy sets were removed and replaced after verification caught their old filenames. Optional iPhone sizes in primary Media Manager had zero explicit screenshots and inherit the required set.",
+  "locales": [
+    {
+      "locale": "en-GB",
+      "phone": 6,
+      "ipad": 6,
+      "headerAssetId": "d1400019-7bb1-8703-8f09-878fcaf0af67",
+      "searchAssetId": "5dc00019-7bb1-8703-8f01-35d88d8ef35c",
+      "verifiedAfterReload": true,
+      "phoneAndIPadInheritedFromPrimary": false,
+      "iPadInheritedFromPrimary": false,
+      "phoneInheritedFromPrimary": false
+    },
+    {
+      "locale": "en-US",
+      "phone": 6,
+      "ipad": 6,
+      "headerAssetId": "13800019-7bb1-8703-8f21-7e494db32e18",
+      "searchAssetId": "94400019-7bb1-8703-8f02-00850e1c1e09",
+      "verifiedAfterReload": true,
+      "phoneAndIPadInheritedFromPrimary": false,
+      "iPadInheritedFromPrimary": false,
+      "phoneInheritedFromPrimary": true
+    },
+    {
+      "locale": "fr-FR",
+      "phone": 6,
+      "ipad": 6,
+      "headerAssetId": "01c00019-7bb1-8703-8f12-3456d7e4d062",
+      "searchAssetId": "a6400019-7bb1-8703-8f1e-e9d6e0e18d12",
+      "verifiedAfterReload": true,
+      "phoneAndIPadInheritedFromPrimary": false,
+      "iPadInheritedFromPrimary": false,
+      "phoneInheritedFromPrimary": false
+    },
+    {
+      "locale": "de-DE",
+      "phone": 6,
+      "ipad": 6,
+      "headerAssetId": "0ac00019-7bb1-8703-8f1f-357b4f5e8b9c",
+      "searchAssetId": "5fc00019-7bb1-8703-8f2b-a07940d110a6",
+      "verifiedAfterReload": true,
+      "phoneAndIPadInheritedFromPrimary": false,
+      "iPadInheritedFromPrimary": false,
+      "phoneInheritedFromPrimary": false
+    },
+    {
+      "locale": "es-MX",
+      "phone": 6,
+      "ipad": 6,
+      "headerAssetId": "86800019-7bb1-8703-8f17-ca65eaa2a14c",
+      "searchAssetId": "c9800019-7bb1-8703-8f2d-a307874dc39b",
+      "verifiedAfterReload": true,
+      "phoneAndIPadInheritedFromPrimary": false,
+      "iPadInheritedFromPrimary": false,
+      "phoneInheritedFromPrimary": false
+    },
+    {
+      "locale": "es-ES",
+      "phone": 6,
+      "ipad": 6,
+      "headerAssetId": "7f800019-7bb1-8703-8f0d-1d2f7ad25c22",
+      "searchAssetId": "cb400019-7bb1-8703-8f32-469429777223",
+      "verifiedAfterReload": true,
+      "phoneAndIPadInheritedFromPrimary": false,
+      "iPadInheritedFromPrimary": false,
+      "phoneInheritedFromPrimary": false
+    },
+    {
+      "locale": "it",
+      "phone": 6,
+      "ipad": 6,
+      "headerAssetId": "26c00019-7bb1-8703-8f0c-5e76b444b9c1",
+      "searchAssetId": "9f000019-7bb1-8703-8f36-90cf24db901d",
+      "verifiedAfterReload": true,
+      "phoneAndIPadInheritedFromPrimary": false,
+      "iPadInheritedFromPrimary": false,
+      "phoneInheritedFromPrimary": false
+    },
+    {
+      "locale": "pt-PT",
+      "phone": 6,
+      "ipad": 6,
+      "headerAssetId": "12400019-7bb1-8703-8f38-69b1a811716b",
+      "searchAssetId": "16400019-7bb1-8703-8f1d-17d1db0b1296",
+      "verifiedAfterReload": true,
+      "phoneAndIPadInheritedFromPrimary": false,
+      "iPadInheritedFromPrimary": false,
+      "phoneInheritedFromPrimary": false
+    },
+    {
+      "locale": "nl-NL",
+      "phone": 6,
+      "ipad": 6,
+      "headerAssetId": "e7400019-7bb1-8703-8f2c-2b06d3fccb77",
+      "searchAssetId": "7e000019-7bb1-8703-8f19-cb39df98c7e6",
+      "verifiedAfterReload": true,
+      "phoneAndIPadInheritedFromPrimary": false,
+      "iPadInheritedFromPrimary": false,
+      "phoneInheritedFromPrimary": false
+    },
+    {
+      "locale": "pl",
+      "phone": 6,
+      "ipad": 6,
+      "headerAssetId": "44400019-7bb1-8703-8f29-979e2102099f",
+      "searchAssetId": "f6400019-7bb1-8703-8f1b-91f4317c68ea",
+      "verifiedAfterReload": true,
+      "phoneAndIPadInheritedFromPrimary": false,
+      "iPadInheritedFromPrimary": false,
+      "phoneInheritedFromPrimary": false
+    },
+    {
+      "locale": "sv",
+      "phone": 6,
+      "ipad": 6,
+      "headerAssetId": "e9800019-7bb1-8703-8f15-8778519115a3",
+      "searchAssetId": "7d800019-7bb1-8703-8f23-a25ae7cba93b",
+      "verifiedAfterReload": true,
+      "phoneAndIPadInheritedFromPrimary": false,
+      "iPadInheritedFromPrimary": false,
+      "phoneInheritedFromPrimary": false
+    },
+    {
+      "locale": "ar-SA",
+      "phone": 6,
+      "ipad": 6,
+      "headerAssetId": "69000019-7bb1-8703-8f0c-8bebd97ad440",
+      "searchAssetId": "27c00019-7bb1-8703-8f38-e966836ee218",
+      "verifiedAfterReload": true,
+      "phoneAndIPadInheritedFromPrimary": false,
+      "iPadInheritedFromPrimary": false,
+      "phoneInheritedFromPrimary": false
+    },
+    {
+      "locale": "tr",
+      "phone": 6,
+      "ipad": 6,
+      "headerAssetId": "0ac00019-7bb1-8703-8f37-9a858ad0b4e5",
+      "searchAssetId": "30800019-7bb1-8703-8f23-ff8f7c2de998",
+      "verifiedAfterReload": true,
+      "phoneAndIPadInheritedFromPrimary": false,
+      "iPadInheritedFromPrimary": false,
+      "phoneInheritedFromPrimary": false
+    }
+  ],
+  "validatedPngFiles": 169,
+  "ipadExpansion": "Six ordered iPad screenshots per locale saved and verified after reload across all 13 localizations on 1 December 2026."
+}

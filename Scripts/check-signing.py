@@ -9,7 +9,6 @@ import subprocess
 
 parser = argparse.ArgumentParser()
 parser.add_argument("app", type=pathlib.Path)
-parser.add_argument("--require-carplay", action="store_true")
 args = parser.parse_args()
 info = plistlib.loads((args.app / "Info.plist").read_bytes())
 result = subprocess.run(["security", "cms", "-D", "-i", str(args.app / "embedded.mobileprovision")], capture_output=True, check=True)
@@ -23,7 +22,6 @@ profile_id = allowed.get("application-identifier", "")
 identity_matches = app_id.endswith("." + bundle) and (app_id == profile_id or (profile_id.endswith(".*") and app_id.startswith(profile_id[:-1])))
 expiry = profile["ExpirationDate"].replace(tzinfo=datetime.timezone.utc)
 valid = expiry > datetime.datetime.now(datetime.timezone.utc)
-video = entitlements.get("com.apple.developer.carplay-video") is True and allowed.get("com.apple.developer.carplay-video") is True
 print(json.dumps({"bundleID": bundle, "identityMatchesProfile": identity_matches,
-                  "profileUnexpired": valid, "signedAndProvisionedCarPlayVideo": video}, indent=2))
-raise SystemExit(0 if identity_matches and valid and (not args.require_carplay or video) else 1)
+                  "profileUnexpired": valid}, indent=2))
+raise SystemExit(0 if identity_matches and valid else 1)

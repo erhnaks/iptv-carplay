@@ -1,0 +1,224 @@
+
+/* iPhone onboarding */
+"Get started" = "ابدأ";
+"Continue" = "متابعة";
+"Skip for now" = "تخطّ الآن";
+"Back" = "رجوع";
+"Step %1$d of %2$d" = "الخطوة %1$d من %2$d";
+"Your TV. Your way." = "تلفزيونك. على طريقتك.";
+"Bring your playlist. We’ll make it feel at home on iPhone." = "أحضر قائمة تشغيلك. سنجعلها في مكانها على iPhone.";
+"A few steps, then you’re in" = "بضع خطوات وتصبح جاهزًا";
+"Choose your connection and give your library a name." = "اختر اتصالك وسمّ مكتبتك.";
+"Private by design" = "الخصوصية أساس التصميم";
+"Your provider details stay in this iPhone’s Keychain." = "تبقى بيانات مزوّدك في سلسلة مفاتيح هذا الـ iPhone.";
+"Make Harbor yours." = "اجعل Harbor مناسبًا لك.";
+"A little about you. Both answers are optional." = "القليل عنك. الإجابتان اختياريتان.";
+"What’s your favourite?" = "ماذا تفضّل مشاهدته؟";
+"A bit of everything" = "قليل من كل شيء";
+"A preference for future personalisation. All library sections remain available." = "تفضيل للتخصيص مستقبلًا. تبقى جميع أقسام المكتبة متاحة.";
+"How do you connect?" = "كيف تتصل؟";
+"Use the details supplied by your IPTV provider." = "استخدم البيانات التي قدّمها مزوّد IPTV.";
+"One playlist link from your provider." = "رابط قائمة تشغيل واحد من مزوّدك.";
+"Server address, username and password." = "عنوان الخادم واسم المستخدم وكلمة المرور.";
+"Not sure? A single long link is usually M3U. A server with a login is usually Xtream." = "غير متأكد؟ الرابط الطويل غالبًا M3U. والخادم مع بيانات تسجيل الدخول غالبًا Xtream.";
+"Playlist imported" = "تم استيراد قائمة التشغيل";
+"Your library is ready." = "مكتبتك جاهزة.";
+"You’re all set. Your TV is one tap away." = "كل شيء جاهز. تلفزيونك على بُعد نقرة.";
+"Live TV is ready. Movies and series load when opened." = "البث المباشر جاهز. تُحمّل الأفلام والمسلسلات عند فتحها.";
+"Your channels, movies and series are organised and ready." = "قنواتك وأفلامك ومسلسلاتك منظّمة وجاهزة.";
+"Plans are coming soon" = "الباقات قريبًا";
+"This space is reserved for subscription plans. No payment is required and no purchase will be made." = "هذه المساحة مخصّصة لباقات الاشتراك. لا يلزم دفع أي مبلغ ولن تُجرى أي عملية شراء.";
+"Explore my library" = "استكشف مكتبتي";
+"Meet your new library." = "تعرّف على مكتبتك الجديدة.";
+"Name your playlist, then add your provider’s connection details." = "سمّ قائمة تشغيلك ثم أضف بيانات اتصال مزوّدك.";
+"Playlist name" = "اسم قائمة التشغيل";
+"e.g. My living room" = "مثال: غرفة معيشتي";
+"Enter a playlist name." = "أدخل اسم قائمة التشغيل.";
+"Provider username" = "اسم المستخدم لدى المزوّد";
+"Provider password" = "كلمة المرور لدى المزوّد";
+"Import playlist" = "استيراد قائمة التشغيل";
+"Making room for your TV." = "نجهّز مكانًا لتلفزيونك.";
+"Keep Harbor open while we prepare your library." = "أبقِ Harbor مفتوحًا أثناء تجهيز مكتبتك.";
+"%@ downloaded" = "تم تنزيل %@";
+"Large libraries can take a little longer. You can cancel and try again." = "قد تستغرق المكتبات الكبيرة وقتًا أطول. يمكنك الإلغاء والمحاولة مجددًا.";
+"Cancel import" = "إلغاء الاستيراد";
+"Checking connection" = "جارٍ التحقّق من الاتصال";
+"Fetching your playlist" = "جارٍ جلب قائمة تشغيلك";
+"Reading your channels" = "جارٍ قراءة قنواتك";
+"Organising your library" = "جارٍ تنظيم مكتبتك";
+"Saving securely" = "جارٍ الحفظ بأمان";
+"Add playlist" = "إضافة قائمة تشغيل";
+"Live TV" = "البث المباشر";
+"Movies" = "الأفلام";
+"Series" = "المسلسلات";
+"Cancel" = "إلغاء";
+"Connection type" = "نوع الاتصال";
+"Server URL" = "رابط الخادم";
+"Playlist URL" = "رابط قائمة التشغيل";
+"Username" = "اسم المستخدم";
+"Password" = "كلمة المرور";
+"Use Xtream instead?" = "هل تريد استخدام Xtream بدلًا من ذلك؟";
+"Use Xtream" = "استخدام Xtream";
+"Keep M3U" = "الإبقاء على M3U";
+"Try original M3U playlist" = "جرّب قائمة M3U الأصلية";
+"Let’s check that connection" = "لنتحقّق من هذا الاتصال";
+"Connection details are stored securely in this iPhone’s Keychain." = "تُحفظ بيانات الاتصال بأمان في سلسلة مفاتيح هذا الـ iPhone.";
+"You can also paste a full provider link containing your username and password; leave these fields empty." = "يمكنك أيضًا لصق رابط مزوّد كامل يحتوي على اسم المستخدم وكلمة المرور وترك هذين الحقلين فارغين.";
+"Harbor is a player. A playlist or provider account is required; no content is included." = "Harbor مشغّل. يلزم رابط قائمة تشغيل أو حساب مزوّد، ولا يتضمّن أي محتوى.";
+"HTTPS is recommended. HTTP connections send playlist addresses and stream data without transport encryption." = "يُنصح باستخدام HTTPS. يرسل HTTP روابط القوائم وبيانات البث دون تشفير النقل.";
+"This link contains Xtream sign-in details. Xtream can provide separate live, movie, and series libraries with provider categories and episode lists. Your provider must support its API. You can keep the original M3U playlist instead." = "يحتوي الرابط على بيانات دخول Xtream. يتيح Xtream مكتبات منفصلة للبث والأفلام والمسلسلات مع التصنيفات والحلقات. يجب أن يدعم مزوّدك واجهته. يمكنك الإبقاء على قائمة M3U الأصلية.";
+"Enter a complete HTTP or HTTPS address." = "أدخل عنوان HTTP أو HTTPS كاملًا.";
+"Use a playlist encoded as UTF-8." = "استخدم قائمة تشغيل بترميز UTF-8.";
+"No playable channel entries were found. Check that this is an extended M3U playlist." = "لم تُعثر على قنوات قابلة للتشغيل. تأكّد أنها قائمة M3U موسّعة.";
+"This is a single HLS stream. Add an M3U channel playlist instead." = "هذا بث HLS منفرد. أضف قائمة قنوات M3U بدلًا منه.";
+"The playlist couldn't be downloaded. Check the address, connection, and provider access, then try again." = "تعذّر تنزيل القائمة. تحقّق من العنوان والاتصال وإمكانية الوصول إلى المزوّد ثم حاول مجددًا.";
+"Enter your Xtream username and password, or paste a provider get.php URL containing both." = "أدخل اسم المستخدم وكلمة مرور Xtream أو الصق رابط get.php يحتوي عليهما.";
+"Access was rejected. Check your address, username, password, and provider permissions." = "رُفض الوصول. تحقّق من العنوان واسم المستخدم وكلمة المرور وأذونات المزوّد.";
+"Your provider reports that this account has expired." = "يفيد مزوّدك بأن هذا الحساب منتهي الصلاحية.";
+"Your provider reports that this account is disabled or inactive." = "يفيد مزوّدك بأن هذا الحساب معطّل أو غير نشط.";
+"The provider returned an unsupported response. Check the server address and try again." = "أعاد المزوّد استجابة غير مدعومة. تحقّق من عنوان الخادم وحاول مجددًا.";
+"The saved connection couldn't be read or updated on this device." = "تعذّرت قراءة الاتصال المحفوظ أو تحديثه على هذا الجهاز.";
+"Harbor Pro" = "Harbor Pro";
+"M3U" = "M3U";
+"Xtream" = "Xtream";
+"https://provider.com:8080" = "https://provider.com:8080";
+"https://provider.com/playlist.m3u" = "https://provider.com/playlist.m3u";
+"Show password" = "إظهار كلمة المرور";
+"Hide password" = "إخفاء كلمة المرور";
+
+/* iPhone settings */
+"Settings" = "الإعدادات";
+"General" = "عام";
+"Appearance" = "المظهر";
+"System" = "النظام";
+"Light" = "فاتح";
+"Dark" = "داكن";
+"App language" = "لغة التطبيق";
+"Change the app language in iPhone Settings." = "غيّر لغة التطبيق من إعدادات iPhone.";
+"About" = "حول التطبيق";
+"Version" = "الإصدار";
+"IPTV player. Content is supplied by your provider." = "مشغّل IPTV. يوفّر مزوّدك المحتوى.";
+"Playlist" = "قائمة التشغيل";
+"Connection saved" = "تم حفظ الاتصال";
+"Xtream account · stored on this iPhone" = "حساب Xtream · محفوظ على هذا الـ iPhone";
+"M3U playlist · stored on this iPhone" = "قائمة M3U · محفوظة على هذا الـ iPhone";
+"Refresh playlist" = "تحديث قائمة التشغيل";
+"Your current connection stays saved until a new one connects successfully." = "يبقى اتصالك الحالي محفوظًا حتى ينجح اتصال جديد.";
+"Loading playlist…" = "جارٍ تحميل قائمة التشغيل…";
+"Remove playlist" = "إزالة قائمة التشغيل";
+"Remove this saved connection?" = "هل تريد إزالة هذا الاتصال المحفوظ؟";
+
+"Untitled item" = "عنصر بلا عنوان";
+
+"Your library couldn't be saved on this device. You can keep browsing, but reopening may need an internet connection." = "تعذّر حفظ مكتبتك على هذا الجهاز. يمكنك متابعة التصفح، لكن قد تحتاج إلى اتصال بالإنترنت عند إعادة فتحها.";
+
+"Show previous" = "عرض السابق";
+"Categories" = "الفئات";
+"All categories" = "جميع الفئات";
+"Search categories" = "البحث في الفئات";
+"Show more" = "عرض المزيد";
+"Done" = "تم";
+"Uncategorized" = "غير مصنّف";
+
+/* Shared poster shelves and category grids */
+"Show All" = "عرض الكل";
+"No items in this category" = "لا يوجد محتوى في هذه الفئة";
+"Try again" = "إعادة المحاولة";
+"Close categories" = "إغلاق الفئات";
+
+/* Movie and series details */
+"Play" = "تشغيل";
+"Overview" = "نبذة";
+"Episodes" = "الحلقات";
+"Loading details…" = "جارٍ تحميل التفاصيل…";
+"Release date" = "تاريخ الإصدار";
+"Duration" = "المدة";
+"Genre" = "النوع";
+"Cast" = "طاقم التمثيل";
+"Director" = "الإخراج";
+"Rating" = "التقييم";
+"Country" = "البلد";
+"Language" = "اللغة";
+"Video" = "الفيديو";
+"Audio" = "الصوت";
+"Season %@" = "الموسم %@";
+"Episode %@" = "الحلقة %@";
+"Details couldn't be refreshed. Your saved information is still available." = "تعذر تحديث التفاصيل. لا تزال المعلومات المحفوظة متاحة.";
+"More episodes couldn't be loaded. Try again." = "تعذر تحميل المزيد من الحلقات. حاول مجددًا.";
+"Refresh details" = "تحديث التفاصيل";
+
+"Open-source licenses" = "تراخيص المصادر المفتوحة";
+
+"Edit playlist" = "تعديل قائمة التشغيل";
+
+"Save changes" = "حفظ التغييرات";
+
+"Show playback controls" = "إظهار عناصر التحكم";
+
+"Back 10 seconds" = "رجوع 10 ثوانٍ";
+
+"Forward 10 seconds" = "تقديم 10 ثوانٍ";
+
+"Playback position" = "موضع التشغيل";
+
+"Subtitles" = "الترجمة";
+
+"Off" = "إيقاف";
+
+"Close player" = "إغلاق المشغل";
+
+"Pause" = "إيقاف مؤقت";
+
+"Refresh" = "تحديث";
+
+"Refresh EPG" = "تحديث دليل البرامج";
+
+"Refreshing EPG…" = "جارٍ تحديث دليل البرامج…";
+
+"Last EPG refresh" = "آخر تحديث لدليل البرامج";
+
+"EPG couldn't be refreshed. Your saved guide is still available." = "تعذر تحديث دليل البرامج. الدليل المحفوظ لا يزال متاحًا.";
+
+"EPG couldn't be downloaded. Check your connection and provider access." = "تعذر تنزيل دليل البرامج. تحقق من الاتصال وإمكانية الوصول إلى مزود الخدمة.";
+
+"No EPG source supplied by this playlist." = "لا توفر قائمة التشغيل هذه مصدرًا لدليل البرامج.";
+
+"Programme guide" = "دليل البرامج";
+
+"EPG refresh updates programme information. Playlist refresh updates channels and categories." = "يحدّث تحديث الدليل معلومات البرامج. ويحدّث تحديث قائمة التشغيل القنوات والفئات.";
+
+"Next: %@" = "التالي: %@";
+
+"Cast & crew" = "الممثلون وطاقم العمل";
+
+"Technical details" = "التفاصيل التقنية";
+
+// Watch progress
+"Watch progress" = "تقدم المشاهدة";
+"Episode progress" = "تقدم الحلقة";
+"Watched" = "تمت المشاهدة";
+"Episode watched" = "تمت مشاهدة الحلقة";
+"Watch progress couldn't be saved or loaded on this device." = "تعذر حفظ تقدم المشاهدة أو تحميله على هذا الجهاز.";
+
+// Favourites and history controls
+"Favourites" = "المفضلة";
+"Add favourite" = "إضافة إلى المفضلة";
+"Remove favourite" = "إزالة من المفضلة";
+"Play from beginning" = "تشغيل من البداية";
+"Remove watch history" = "إزالة سجل المشاهدة";
+"Remove last episode history" = "إزالة سجل الحلقة الأخيرة";
+"Content actions" = "إجراءات المحتوى";
+"Unavailable in current library" = "غير متوفر في المكتبة الحالية";
+"No favourites yet" = "لا توجد مفضلة بعد";
+"Clear watch history" = "مسح سجل المشاهدة";
+"Clear watch history for this playlist?" = "هل تريد مسح سجل المشاهدة لقائمة التشغيل هذه؟";
+"Favourites, connections and library content will be kept." = "سيتم الاحتفاظ بالمفضلة والاتصالات ومحتوى المكتبة.";
+"Watch history" = "سجل المشاهدة";
+"Library changes couldn't be saved. Try again." = "تعذر حفظ تغييرات المكتبة. حاول مرة أخرى.";
+
+"Recently watched" = "شوهدت مؤخرًا";
+
+"No recently watched items yet" = "لا توجد عناصر شوهدت مؤخرًا بعد";
+
+"Privacy Policy" = "سياسة الخصوصية";
+"Terms of Use" = "شروط الاستخدام";

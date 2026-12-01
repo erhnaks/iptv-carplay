@@ -12,9 +12,6 @@ project.root_object.attributes['LastUpgradeCheck'] = '2720'
 app = project.new_target(:application, 'Harbor', :ios, '26.4')
 tests = project.new_target(:ui_test_bundle, 'HarborUITests', :ios, '26.4')
 tests.add_dependency(app)
-project.add_build_configuration('CarPlay', :debug)
-app.add_build_configuration('CarPlay', :debug)
-tests.add_build_configuration('CarPlay', :debug)
 
 project.build_configurations.each do |config|
   config.build_settings['SWIFT_VERSION'] = '5.0'
@@ -25,13 +22,15 @@ app.build_configurations.each do |config|
     'PRODUCT_BUNDLE_IDENTIFIER' => 'com.erhan.harboriptv',
     'PRODUCT_NAME' => 'Harbor',
     'INFOPLIST_FILE' => 'App/Info.plist',
+    'INFOPLIST_KEY_CFBundleDisplayName' => 'Easy IPTV Player Xtream & M3U',
+    'INFOPLIST_KEY_LSApplicationCategoryType' => 'public.app-category.entertainment',
     'CODE_SIGN_STYLE' => 'Automatic',
+    'DEVELOPMENT_TEAM' => '3PXBS44WX7',
     'CODE_SIGN_ENTITLEMENTS' => 'App/Harbor.entitlements',
-    'TARGETED_DEVICE_FAMILY' => '1',
-    'MARKETING_VERSION' => '0.1.0',
-    'CURRENT_PROJECT_VERSION' => '1',
+    'TARGETED_DEVICE_FAMILY' => '1,2',
+    'MARKETING_VERSION' => '1.0',
+    'CURRENT_PROJECT_VERSION' => '2',
     'SWIFT_EMIT_LOC_STRINGS' => 'NO',
-    'SWIFT_OBJC_BRIDGING_HEADER' => 'App/Harbor-Bridging-Header.h',
     'ENABLE_USER_SCRIPT_SANDBOXING' => 'YES',
     'SUPPORTS_MACCATALYST' => 'NO',
     'SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD' => 'NO',
@@ -40,16 +39,17 @@ app.build_configurations.each do |config|
     'CLANG_ENABLE_OBJC_ARC' => 'YES'
   })
 end
-app.build_configurations.find { |c| c.name == 'CarPlay' }.build_settings['CODE_SIGN_ENTITLEMENTS'] = 'App/HarborCarPlay.entitlements'
-app.build_configurations.find { |c| c.name == 'CarPlay' }.build_settings['INFOPLIST_FILE'] = 'App/CarPlay/Info.plist'
-app.build_configurations.find { |c| c.name == 'CarPlay' }.build_settings['SWIFT_ACTIVE_COMPILATION_CONDITIONS'] = '$(inherited) DEBUG HARBOR_CARPLAY'
 app.build_configurations.each { |c| c.build_settings['ASSETCATALOG_COMPILER_APPICON_NAME'] = 'AppIcon' }
+project.root_object.attributes['TargetAttributes'] ||= {}
+project.root_object.attributes['TargetAttributes'][app.uuid] ||= {}
+project.root_object.attributes['TargetAttributes'][app.uuid]['SystemCapabilities'] ||= {}
+project.root_object.attributes['TargetAttributes'][app.uuid]['SystemCapabilities']['com.apple.InAppPurchase'] = { 'enabled' => 1 }
 tests.build_configurations.each do |config|
   config.build_settings.merge!({
     'PRODUCT_BUNDLE_IDENTIFIER' => 'com.erhan.harboriptv.uitests',
     'GENERATE_INFOPLIST_FILE' => 'YES',
     'CODE_SIGN_STYLE' => 'Automatic',
-    'TARGETED_DEVICE_FAMILY' => '1',
+    'TARGETED_DEVICE_FAMILY' => '1,2',
     'TEST_TARGET_NAME' => 'Harbor',
     'SWIFT_VERSION' => '5.0'
   })
@@ -61,14 +61,18 @@ Dir.glob(File.join(root, 'App/**/*.{swift,m}')).sort.each do |path|
 end
 resources = sources.new_group('Resources', 'Resources')
 app.resources_build_phase.add_file_reference(sources.new_file('Assets.xcassets'))
+icon = sources.new_file('AppIcon.icon')
+icon.last_known_file_type = 'folder.iconcomposer.icon'
+app.resources_build_phase.add_file_reference(icon)
 strings = resources.new_variant_group('Localizable.strings')
-%w[en tr].each do |language|
+languages = Dir.glob(File.join(root, 'App/Resources/*.lproj/Localizable.strings')).map { |path| File.basename(File.dirname(path), '.lproj') }.sort
+languages.each do |language|
   ref = strings.new_file("#{language}.lproj/Localizable.strings")
   ref.name = language
 end
 app.resources_build_phase.add_file_reference(strings)
 info_strings = resources.new_variant_group('InfoPlist.strings')
-%w[en tr].each do |language|
+languages.each do |language|
   ref = info_strings.new_file("#{language}.lproj/InfoPlist.strings")
   ref.name = language
 end
@@ -93,19 +97,34 @@ build_file = project.new(Xcodeproj::Project::Object::PBXBuildFile)
 build_file.product_ref = product
 app.frameworks_build_phase.files << build_file
 
+revenuecat = project.new(Xcodeproj::Project::Object::XCRemoteSwiftPackageReference)
+revenuecat.repositoryURL = 'https://github.com/RevenueCat/purchases-ios.git'
+revenuecat.requirement = { 'kind' => 'exactVersion', 'version' => '5.105.0' }
+project.root_object.package_references << revenuecat
+%w[RevenueCat RevenueCatUI].each do |name|
+  dependency = project.new(Xcodeproj::Project::Object::XCSwiftPackageProductDependency)
+  dependency.package = revenuecat
+  dependency.product_name = name
+  app.package_product_dependencies << dependency
+  linkage = project.new(Xcodeproj::Project::Object::PBXBuildFile)
+  linkage.product_ref = dependency
+  app.frameworks_build_phase.files << linkage
+end
+subscription_strings = resources.new_variant_group('Subscriptions.strings')
+Dir.glob(File.join(root, 'App/Resources/*.lproj/Subscriptions.strings')).sort.each do |path|
+  language = File.basename(File.dirname(path), '.lproj')
+  ref = subscription_strings.new_file("#{language}.lproj/Subscriptions.strings")
+  ref.name = language
+end
+app.resources_build_phase.add_file_reference(subscription_strings)
+app.resources_build_phase.add_file_reference(resources.new_file('RevenueCat-LICENSE.txt'))
+
 scheme = Xcodeproj::XCScheme.new
 scheme.add_build_target(app)
 scheme.set_launch_target(app)
 scheme.add_test_target(tests)
 scheme.save_as(project_path, 'Harbor', true)
-car_scheme = Xcodeproj::XCScheme.new
-car_scheme.add_build_target(app)
-car_scheme.set_launch_target(app)
-car_scheme.launch_action.build_configuration = 'CarPlay'
-car_scheme.profile_action.build_configuration = 'CarPlay'
-car_scheme.archive_action.build_configuration = 'CarPlay'
-car_scheme.save_as(project_path, 'HarborCarPlay', true)
-project.root_object.known_regions = %w[en tr Base]
+project.root_object.known_regions = (languages + subscription_strings.children.map(&:name) + ['Base']).uniq
 project.save
 if resolved
   FileUtils.mkdir_p(File.dirname(resolved_path))

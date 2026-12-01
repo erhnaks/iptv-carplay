@@ -8,3 +8,8 @@ xcuserdata/
 __pycache__/
 *.pyc
 
+# Generated output and temporary work stay outside the checkout.
+/output/
+/tmp/
+/temp/
+/build/

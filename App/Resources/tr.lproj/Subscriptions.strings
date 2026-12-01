@@ -1,0 +1,18 @@
+// Subscription UI. Remote paywall copy is managed in RevenueCat.
+"Loading plans…" = "Planlar yükleniyor…";
+"Plans unavailable" = "Planlar kullanılamıyor";
+"Please check your connection and try again. Your playlist stays saved." = "Bağlantınızı kontrol edip tekrar deneyin. Oynatma listeniz kayıtlı kalır.";
+"Try again" = "Tekrar dene";
+"Restore purchases" = "Satın alımları geri yükle";
+"Continue browsing" = "Göz atmaya devam et";
+"Active" = "Etkin";
+"Not subscribed" = "Abonelik yok";
+"View plans" = "Planları görüntüle";
+"Manage subscription" = "Aboneliği yönet";
+"Subscription" = "Abonelik";
+"Pro is required for playback. You can browse your library without a subscription." = "Oynatma için Pro gereklidir. Abonelik olmadan kitaplığınıza göz atabilirsiniz.";
+"No active subscription found." = "Etkin abonelik bulunamadı.";
+"Purchases restored." = "Satın alımlar geri yüklendi.";
+"Couldn't restore purchases. Please try again." = "Satın alımlar geri yüklenemedi. Tekrar deneyin.";
+"Test subscriptions use no real money." = "Test aboneliklerinde gerçek para kullanılmaz.";
+"Couldn't open subscriptions. Please try again." = "Abonelikler açılamadı. Tekrar deneyin.";
