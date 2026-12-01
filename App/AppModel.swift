@@ -104,6 +104,10 @@ final class AppModel: ObservableObject {
         try await repository.cachedEpisodes(series, connection: connection)
     }
 
+    func resolveFavourites(_ identities: [WatchProgressIdentity], source: LibrarySource) async throws -> [Channel?] {
+        try await repository.resolveFavourites(identities,source:source)
+    }
+
     func page(_ source: LibrarySource, categoryID: String? = nil, query: String = "", offset: Int = 0, limit: Int = 100) async throws -> CatalogPage {
         try await repository.page(source, categoryID: categoryID, query: query, offset: offset, limit: limit)
     }

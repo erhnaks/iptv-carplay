@@ -79,3 +79,11 @@ SQLite references: [transactions and rollback](https://www.sqlite.org/lang_trans
 ## Durable watch progress — 1 December 2026
 
 Movie/episode progress now uses a separate protected `Application Support/WatchHistory/progress-v1.sqlite` database. Catalogue generation replacement, refresh, retention and removal do not touch it. No catalogue schema migration or connection/preference rewrite is introduced. See [watch progress](WATCH-PROGRESS.md) for identity, checkpoint, capacity and local-history policy.
+
+## Favourites and current-resource resolution — 1 December 2026
+
+Durable user-state schema 2 adds encrypted favourite bookmarks and indexed account/kind/rank ordering to the existing watch-history database. Authenticated transactional upgrade preserves schema-1 history. Deletion epochs reject pre-clear playback checkpoints; account history clear never deletes favourites or catalogue data.
+
+Disposable catalogue schema 1 gains additive `resource_lookup(generation,item,ordinal)` and `resource_indexed(generation)` tables. New imports build keyed resource lookup entries in the promotion transaction with reused prepared inserts. Existing generations receive a cancellable one-time atomic backfill when favourites first need resolution. Requested identities resolve in SQL batches of at most 100, using the resource and item primary keys and first matching source ordinal. No per-favourite full catalogue scan or provider/detail request is added. Generation deletion cascades only disposable lookup records. The in-memory storage fallback scans once per bounded requested batch.
+
+Favourite snapshots retain original provenance encrypted, but playback/navigation resolves the current provider row. Missing items stay as removable unavailable bookmarks; their saved URLs are never played. User ranking never changes provider catalogue/category/episode order. Favourite paging uses indexed LIMIT/OFFSET (100 plus one sentinel); deep offsets traverse preceding rank index entries. Native List retains the explicitly loaded favourite prefix, not the provider catalogue. See [library controls](LIBRARY-CONTROLS.md).

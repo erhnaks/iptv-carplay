@@ -247,3 +247,23 @@
 "Watched" = "İzlendi";
 "Episode watched" = "Bölüm izlendi";
 "Watch progress couldn't be saved or loaded on this device." = "İzleme ilerlemesi bu aygıtta kaydedilemedi veya yüklenemedi.";
+
+// Favourites and history controls
+"Favourites" = "Favoriler";
+"Add favourite" = "Favorilere ekle";
+"Remove favourite" = "Favorilerden kaldır";
+"Play from beginning" = "Baştan oynat";
+"Remove watch history" = "İzleme geçmişini kaldır";
+"Remove last episode history" = "Son bölüm geçmişini kaldır";
+"Content actions" = "İçerik işlemleri";
+"Unavailable in current library" = "Geçerli kitaplıkta kullanılamıyor";
+"No favourites yet" = "Henüz favori yok";
+"Clear watch history" = "İzleme geçmişini temizle";
+"Clear watch history for this playlist?" = "Bu oynatma listesinin izleme geçmişi temizlensin mi?";
+"Favourites, connections and library content will be kept." = "Favoriler, bağlantılar ve kitaplık içeriği korunacak.";
+"Watch history" = "İzleme geçmişi";
+"Library changes couldn't be saved. Try again." = "Kitaplık değişiklikleri kaydedilemedi. Yeniden deneyin.";
+
+"Recently watched" = "Son izlenenler";
+
+"No recently watched items yet" = "Henüz son izlenen içerik yok";

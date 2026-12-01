@@ -41,3 +41,7 @@ Historical integration evidence (before CarPlay removal), verified on 29 Novembe
 Artifacts: `/tmp/harbor-revenuecat-build/SubscriptionsVerified.xcresult`, `/tmp/harbor-revenuecat-core-tests.log`, `/tmp/harbor-revenuecat-release-build.log`. These establish SDK/Test Store behavior and compilation, not Apple Sandbox billing or physical vehicle behavior.
 
 References: [RevenueCat SDK](https://github.com/RevenueCat/purchases-ios/tree/5.105.0), [paywall callbacks](https://www.revenuecat.com/docs/tools/paywalls/displaying-paywalls), [Test Store vs. Apple Sandbox](https://www.revenuecat.com/docs/test-and-launch/sandbox).
+
+## Release-readiness follow-up — 1 December 2026
+
+[Release readiness](RELEASE-READINESS.md) distinguishes the configured $24.99 lifetime product from the unfinished runtime/paywall migration and Apple purchase validation. The current documentation review changes no products, offerings, access checks or purchase UI. Older engineering-rule text still records a $5/deferred target; reconcile the commercial scope explicitly when starting that migration.

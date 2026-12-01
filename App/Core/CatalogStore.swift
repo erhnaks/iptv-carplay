@@ -70,6 +70,8 @@ actor CatalogStore {
                 try database.execute("PRAGMA user_version=1")
             }
         }
+        try database.execute("CREATE TABLE IF NOT EXISTS resource_lookup(generation TEXT NOT NULL,item TEXT NOT NULL,ordinal INTEGER NOT NULL,PRIMARY KEY(generation,item,ordinal),FOREIGN KEY(generation,ordinal) REFERENCES items(generation,ordinal) ON DELETE CASCADE) WITHOUT ROWID")
+        try database.execute("CREATE TABLE IF NOT EXISTS resource_indexed(generation TEXT PRIMARY KEY REFERENCES snapshots(generation) ON DELETE CASCADE) WITHOUT ROWID")
         self.database = database
     }
 
@@ -170,6 +172,7 @@ actor CatalogStore {
             .integer(Int64(section.channels.count)), .real(now.timeIntervalSince1970), .blob(try seal(header, context: generation + ":header"))])
         try database.statement("INSERT INTO items VALUES(?,?,?,?,?)") { itemStatement in
             try database.statement("INSERT INTO memberships VALUES(?,?,?)") { memberStatement in
+                try database.statement("INSERT INTO resource_lookup VALUES(?,?,?)") { resourceStatement in
                 for (ordinal, channel) in section.channels.enumerated() {
                     try Task.checkCancellation()
                     try autoreleasepool {
@@ -177,6 +180,8 @@ actor CatalogStore {
                         try database.bind([.text(generation), .integer(Int64(ordinal)), .text(channel.name),
                             .text(channel.group ?? ""), .blob(payload)], to: itemStatement)
                         _ = try database.step(itemStatement)
+                        try database.bind([.text(generation), .text(try WatchProgressIdentity.key(WatchProgressIdentity(channel), key: key)), .integer(Int64(ordinal))],to:resourceStatement)
+                        _ = try database.step(resourceStatement)
                         for category in Set(channel.categoryIDs.isEmpty ? [CategoryOrganizer.uncategorized] : channel.categoryIDs) {
                             try database.bind([.text(generation), .text(category), .integer(Int64(ordinal))], to: memberStatement)
                             _ = try database.step(memberStatement)
@@ -185,6 +190,8 @@ actor CatalogStore {
                 }
             }
         }
+        }
+        try database.execute("INSERT INTO resource_indexed VALUES(?)", [.text(generation)])
         guard try database.scalar("SELECT count(*) FROM items WHERE generation=?", [.text(generation)]) == section.channels.count else {
             throw CatalogStoreError.corrupt
         }
@@ -229,6 +236,43 @@ actor CatalogStore {
         guard channels.count == min(limit, max(0, total - offset)) else { throw CatalogStoreError.corrupt }
         let next = offset + channels.count
         return CatalogPage(channels: channels, total: total, nextOffset: next < total ? next : nil)
+    }
+
+    func resolve(_ identities: [WatchProgressIdentity], snapshot: CatalogSnapshot) throws -> [Channel?] {
+        if identities.isEmpty { return [] }
+        guard try database.scalar("SELECT count(*) FROM active WHERE scope=? AND kind=? AND generation=?", [.text(snapshot.scope), .text(snapshot.kind), .text(snapshot.generation)]) == 1 else { throw CatalogStoreError.staleSnapshot }
+        if try database.scalar("SELECT count(*) FROM resource_indexed WHERE generation=?", [.text(snapshot.generation)]) == 0 {
+            try database.transaction {
+                try database.statement("INSERT OR IGNORE INTO resource_lookup VALUES(?,?,?)") { insert in
+                try database.statement("SELECT ordinal,payload FROM items WHERE generation=? ORDER BY ordinal") { statement in
+                    try database.bind([.text(snapshot.generation)],to:statement)
+                    while try database.step(statement) {
+                        let ordinal = sqlite3_column_int64(statement,0)
+                        let channel: Channel = try open(CatalogDatabase.data(statement,1),context:snapshot.generation + ":\(ordinal)")
+                        try database.bind([.text(snapshot.generation),.text(try WatchProgressIdentity.key(WatchProgressIdentity(channel),key:key)),.integer(ordinal)],to:insert)
+                        _ = try database.step(insert)
+                    }
+                }
+                }
+                try database.execute("INSERT INTO resource_indexed VALUES(?)",[.text(snapshot.generation)])
+            }
+        }
+        var result=[Channel?](repeating:nil,count:identities.count)
+        for start in stride(from:0,to:identities.count,by:100) {
+            let end=min(start+100,identities.count)
+            var values:[CatalogValue]=[]
+            for index in start..<end { values += [.integer(Int64(index)),.text(try WatchProgressIdentity.key(identities[index],key:key))] }
+            let rows=Array(repeating:"(?,?)",count:end-start).joined(separator:",")
+            try database.statement("WITH wanted(slot,item) AS(VALUES \(rows)) SELECT w.slot,i.ordinal,i.payload FROM wanted w LEFT JOIN items i ON i.generation=? AND i.ordinal=(SELECT r.ordinal FROM resource_lookup r WHERE r.generation=? AND r.item=w.item ORDER BY r.ordinal LIMIT 1)") { statement in
+                try database.bind(values+[.text(snapshot.generation),.text(snapshot.generation)],to:statement)
+                while try database.step(statement) {
+                    if sqlite3_column_type(statement,2) == SQLITE_NULL { continue }
+                    let ordinal=sqlite3_column_int64(statement,1)
+                    result[Int(sqlite3_column_int64(statement,0))] = try open(CatalogDatabase.data(statement,2),context:snapshot.generation + ":\(ordinal)")
+                }
+            }
+        }
+        return result
     }
 
     func remove(connection: PlaylistConnection) throws {

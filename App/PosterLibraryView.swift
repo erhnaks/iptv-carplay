@@ -7,6 +7,8 @@ struct PosterLibraryView: View {
     @State private var categoryID: String?
     @State private var search = ""
     @State private var choosingCategory = false
+    @State private var pendingCollection: LibraryCollection?
+    @State private var collectionDestination: LibraryCollection?
     @State private var restored = false
     @State private var loadedGeneration: String?
     @State private var source: LibrarySource?
@@ -45,21 +47,34 @@ struct PosterLibraryView: View {
         }
         .background(HarborStyle.canvas)
         .navigationTitle(kind.title)
+        .toolbar {
+            if let source, let connection {
+                ToolbarItem(placement:.topBarLeading) {
+                    FavouriteDestinationLink(model:model,connection:connection,kind:kind,source:source)
+                }
+            }
+        }
         .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search titles or categories")
         .safeAreaInset(edge: .bottom, alignment: .trailing, spacing: 0) {
             CategorySelectorButton(title: categoryTitle) { choosingCategory = true }.padding(16)
         }
+        .navigationDestination(item: $collectionDestination) { collection in
+            if let source, let connection {
+                LibraryCollectionView(model: model, connection: connection, kind: kind, source: source, collection: collection)
+            }
+        }
         .sheet(isPresented: $choosingCategory, onDismiss: {
-            if let pendingShelf { scrollTarget = ShelfTarget(id: pendingShelf) }
+            if let pendingCollection { collectionDestination = pendingCollection; self.pendingCollection = nil }
+            else if let pendingShelf { scrollTarget = ShelfTarget(id: pendingShelf) }
         }) {
-            CategorySelector(categories: source?.categories ?? [], total: source?.count ?? 0,
-                             revision: model.libraryRevision, selected: Binding(get: { categoryID }, set: { value in
+            LibraryCategorySelector(model: model, kind: kind, source: source, connection: connection,
+                                    selected: Binding(get: { categoryID }, set: { value in
                 categoryID = value; search = ""
                 let target = value ?? categories.first?.id
                 pendingShelf = target; shelfAnchor = target
                 scrollTarget = target.map { ShelfTarget(id: $0) }
                 remember()
-            }))
+            }), openCollection: { pendingCollection = $0 })
         }
         .task(id: model.libraryRevision) {
             guard model.selectedKind == kind, let fresh = model.source, let account = model.connection else { return }

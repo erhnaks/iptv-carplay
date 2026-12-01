@@ -1,8 +1,12 @@
-# Harbor IPTV
+# EASY IPTV Player — engineering
+
+Release identity: **EASY IPTV Player**, an independent brand focused on fast, efficient playback and restrained native UI. No decorative feature expansion. Existing EAZY labels and inherited public links still require release cleanup; technical reference provenance does not define product branding.
 
 A self-contained iPhone and iPad MVP for one saved **M3U or Xtream** source, Live TV / Movies / Series browsing, categories, search, and VLC playback. SwiftUI screens sit over small import/provider services, a device-only Keychain connection store, an encrypted SQLite catalogue cache, and a single VLC playback engine. English source strings provide readable fallback text for every app-owned label. Connection forms, category controls, import errors and progress are translated into English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Turkish and Arabic. Other library labels retain their existing English/Turkish coverage. System colors and semantic backgrounds follow light/dark appearance. The native iPad layout supports all four orientations, adaptive tabs/sidebar, and a centered connection form with bounded reading width. Settings retains System/Light/Dark appearance. Deployment target: iOS 26.4+, using Xcode 27.2.
 
-Current direction: a simple VLC player with a future $5 lifetime purchase. Trial/pricing/billing changes are deferred at the owner's request; the current RevenueCat access checks remain until a separate billing migration. Player maintenance now defers VLC creation until playback, avoids duplicate UI/lock-screen updates and makes close/dismiss cleanup idempotent. See the [maintenance audit and evidence](Docs/PLAYER-SIMPLIFICATION.md#vlc-maintenance-follow-up--1-december-2026).
+Current direction: a simple VLC player. The latest [commerce configuration record](Docs/SUBSCRIPTIONS.md) describes a $24.99 lifetime product, but the lifetime-only runtime/paywall migration is not complete; existing RevenueCat access checks remain in force. Player maintenance now defers VLC creation until playback, avoids duplicate UI/lock-screen updates and makes close/dismiss cleanup idempotent. See the [maintenance audit and evidence](Docs/PLAYER-SIMPLIFICATION.md#vlc-maintenance-follow-up--1-december-2026).
+
+Favourites, saved manual ordering and history controls: [library controls](Docs/LIBRARY-CONTROLS.md). Remaining TestFlight/v1 gaps: [release readiness](Docs/RELEASE-READINESS.md).
 
 Refactoring status and remaining phases: [iOS roadmap](Docs/ROADMAP.md). Implementation evidence and limits: [validation](Docs/VALIDATION.md).
 
@@ -44,4 +48,4 @@ For device signing, select your own team in Xcode. To inspect an actual signed b
 python3 Scripts/check-signing.py /path/to/Harbor.app
 ```
 
-See [validation results](Docs/VALIDATION.md), [player simplification](Docs/PLAYER-SIMPLIFICATION.md), [subscription integration](Docs/SUBSCRIPTIONS.md), and [dependency/license provenance](Docs/DEPENDENCIES.md). RevenueCat presents the published paywall after the first import and requires active Pro access for all playback; browsing remains available. Debug builds use Test Store, while Release uses Apple billing. CloudKit, EPG, downloads, and migration code are not included.
+See [validation results](Docs/VALIDATION.md), [player simplification](Docs/PLAYER-SIMPLIFICATION.md), [subscription integration](Docs/SUBSCRIPTIONS.md), and [dependency/license provenance](Docs/DEPENDENCIES.md). RevenueCat presents the published paywall after the first import and requires active Pro access for all playback; browsing remains available. Debug builds use Test Store, while Release uses Apple billing. EPG current/next and independent refresh are included; see [EPG](Docs/EPG.md). Local Live/Movie/Series favourites, native Edit ordering, content menus, Play from beginning and scoped history deletion are included. CloudKit sync, offline downloads and multi-connection management are not included.

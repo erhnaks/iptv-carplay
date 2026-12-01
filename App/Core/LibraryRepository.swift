@@ -79,6 +79,22 @@ actor LibraryRepository {
         }
     }
 
+    func resolveFavourites(_ identities: [WatchProgressIdentity], source: LibrarySource) async throws -> [Channel?] {
+        switch source {
+        case .stored(let snapshot): return try await catalogStore().resolve(identities,snapshot:snapshot)
+        case .memory(let section):
+            let wanted=Set(identities)
+            var matches:[WatchProgressIdentity:Channel]=[:]
+            for (index,channel) in section.channels.enumerated() {
+                if index.isMultiple(of:128) { try Task.checkCancellation() }
+                let identity=WatchProgressIdentity(channel)
+                if wanted.contains(identity), matches[identity] == nil { matches[identity]=channel }
+                if matches.count == wanted.count { break }
+            }
+            return identities.map { matches[$0] }
+        }
+    }
+
     func page(_ source: LibrarySource, categoryID: String? = nil, query: String = "", offset: Int = 0, limit: Int = 100) async throws -> CatalogPage {
         switch source {
         case .stored(let snapshot): return try await catalogStore().page(snapshot, categoryID: categoryID, query: query, offset: offset, limit: limit)

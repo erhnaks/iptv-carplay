@@ -199,3 +199,23 @@
 "Watched" = "Angesehen";
 "Episode watched" = "Folge angesehen";
 "Watch progress couldn't be saved or loaded on this device." = "Der Wiedergabefortschritt konnte auf diesem Gerät nicht gespeichert oder geladen werden.";
+
+// Favourites and history controls
+"Favourites" = "Favoriten";
+"Add favourite" = "Zu Favoriten hinzufügen";
+"Remove favourite" = "Aus Favoriten entfernen";
+"Play from beginning" = "Von Anfang an abspielen";
+"Remove watch history" = "Wiedergabeverlauf entfernen";
+"Remove last episode history" = "Verlauf der letzten Folge entfernen";
+"Content actions" = "Inhaltsaktionen";
+"Unavailable in current library" = "In der aktuellen Mediathek nicht verfügbar";
+"No favourites yet" = "Noch keine Favoriten";
+"Clear watch history" = "Wiedergabeverlauf löschen";
+"Clear watch history for this playlist?" = "Wiedergabeverlauf für diese Wiedergabeliste löschen?";
+"Favourites, connections and library content will be kept." = "Favoriten, Verbindungen und Mediatheksinhalte bleiben erhalten.";
+"Watch history" = "Wiedergabeverlauf";
+"Library changes couldn't be saved. Try again." = "Änderungen an der Mediathek konnten nicht gespeichert werden. Bitte erneut versuchen.";
+
+"Recently watched" = "Zuletzt angesehen";
+
+"No recently watched items yet" = "Noch keine zuletzt angesehenen Inhalte";

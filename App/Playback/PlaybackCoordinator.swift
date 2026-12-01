@@ -15,7 +15,9 @@ final class PlaybackCoordinator: ObservableObject {
     }()
     let progress = WatchProgressModel()
     private var playTask: Task<Void, Never>?
+    private var historyTicket: HistoryTicket?
     private var progressRequest: WatchProgressRequest?
+    private var recordedRecent = false
     private var resumePosition: TimeInterval?
     private var resumeSubmitted = false
     private var restoringSeek = false
@@ -55,7 +57,7 @@ final class PlaybackCoordinator: ObservableObject {
         })
     }
 
-    func play(url: URL, title: String, progress request: WatchProgressRequest? = nil) {
+    func play(url: URL, title: String, progress request: WatchProgressRequest? = nil, fromBeginning: Bool = false) {
         guard authorizePlayback(showPaywall: true) else { return }
         stop(reason: "replacePlayback")
         self.title = title
@@ -63,14 +65,19 @@ final class PlaybackCoordinator: ObservableObject {
         playTask = Task {
             var saved: WatchProgress?
             var readable = true
+            var ticket: HistoryTicket?
             if let request {
-                do { saved = try await progress.loadForPlayback(request) }
+                do {
+                    let session = try await progress.beginPlayback(request)
+                    saved = session.0; ticket = session.1
+                }
                 catch { readable = false }
             }
             guard !Task.isCancelled, authorizePlayback(showPaywall: true) else { return }
             // An unreadable history must not be overwritten by playback starting at zero.
             progressRequest = readable ? request : nil
-            resumePosition = saved?.resumePosition
+            historyTicket = ticket
+            resumePosition = fromBeginning ? nil : saved?.resumePosition
             resumeSubmitted = false
             lastProgress = saved
             lastSavedProgress = saved
@@ -121,7 +128,8 @@ final class PlaybackCoordinator: ObservableObject {
     func stop(reason: String = "user") {
         playTask?.cancel(); playTask = nil
         checkpoint(force: true)
-        progressRequest = nil; resumePosition = nil; resumeSubmitted = false; restoringSeek = false
+        historyTicket = nil; progressRequest = nil; resumePosition = nil; resumeSubmitted = false; restoringSeek = false
+        recordedRecent = false
         lastProgress = nil; lastSavedProgress = nil; lastProgressWrite = 0
         subscriptionRefresh?.cancel()
         subscriptionRefresh = nil
@@ -203,7 +211,7 @@ final class PlaybackCoordinator: ObservableObject {
     }
 
     private func checkpoint(force: Bool) {
-        guard let request = progressRequest, let engine else { return }
+        guard let request = progressRequest, let engine, let ticket = historyTicket else { return }
         if resumePosition == nil, engine.controls.canSeek,
            engine.state == .playing || engine.state == .paused,
            let sample = WatchProgress.recording(position: engine.controls.seekTarget ?? engine.elapsed,
@@ -219,12 +227,16 @@ final class PlaybackCoordinator: ObservableObject {
         guard force || now - lastProgressWrite >= 15 else { return }
         // No writes for startup/failure before any new valid clock has been observed.
         guard resumePosition == nil else { return }
-        progress.save(lastProgress, request: request)
+        progress.save(lastProgress, request: request, ticket: ticket)
         lastSavedProgress = lastProgress; lastProgressWrite = now
     }
 
     private func update() {
         guard let engine else { return }
+        if engine.state == .playing, !recordedRecent, let request = progressRequest, let ticket = historyTicket {
+            recordedRecent = true
+            progress.recordRecent(request, ticket: ticket)
+        }
         let stateChanged = state != engine.state
         restoreProgressIfReady(engine)
         let boundary = stateChanged && (engine.state == .paused || engine.state == .ended || engine.state == .failed)

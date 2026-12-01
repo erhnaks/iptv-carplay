@@ -70,6 +70,9 @@ struct MediaDetailView: View {
         .navigationTitle(title).navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
+                ContentActions(model:model,channel:state.channel,connection:state.connection).accessibilityIdentifier("detailContentActions")
+            }
+            ToolbarItem(placement: .topBarTrailing) {
                 Button("Refresh details", systemImage: "arrow.clockwise") { retry += 1 }
                     .disabled(state.loading).accessibilityIdentifier("refreshDetails")
             }
@@ -147,11 +150,14 @@ struct MediaDetailView: View {
                 Text("Season \(season)").font(.headline).accessibilityAddTraits(.isHeader)
                     .padding(.horizontal, 20)
             }
+            HStack(alignment:.top) {
             DetailEpisodeRow(episode: episode, connection: state.connection, series: state.channel, progress: progress) {
                 guard let url = episode.channel.url else { return }
                 model.playback.play(url: url, title: episode.metadata.title ?? String(localized: "Untitled item"), progress: request(for: episode.channel))
             }
-            .padding(.horizontal, 20)
+            .modifier(ContentContext(model:model,channel:episode.channel,connection:state.connection,series:state.channel))
+            ContentActions(model:model,channel:episode.channel,connection:state.connection,series:state.channel)
+            }.padding(.horizontal,20)
         }
         if state.nextOffset != nil {
             Button("Show more") { state.loadMore(model: model) }

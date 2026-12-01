@@ -1,5 +1,18 @@
 import SwiftUI
 
+struct PosterArtwork: View {
+    let channel: Channel
+    let connection: PlaylistConnection
+    let progress: WatchProgressModel
+    var body: some View {
+        ArtworkImage(url: channel.artworkURL, symbol: channel.kind.symbol, pixels: 720, connection: connection)
+            .aspectRatio(2.0 / 3.0, contentMode: .fit)
+            .overlay(alignment: .bottom) { WatchProgressOverlay(progress: progress, channel: channel, connection: connection) }
+            .overlay(alignment: .topTrailing) { FavouriteBadge(progress: progress, channel: channel, connection: connection).padding(5) }
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+}
+
 struct PosterCard: View {
     let channel: Channel
     let connection: PlaylistConnection
@@ -7,10 +20,7 @@ struct PosterCard: View {
     @Environment(\.dynamicTypeSize) private var textSize
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            ArtworkImage(url: channel.artworkURL, symbol: channel.kind.symbol, pixels: 720, connection: connection)
-                .aspectRatio(2.0 / 3.0, contentMode: .fit)
-                .overlay(alignment: .bottom) { WatchProgressOverlay(progress: progress, channel: channel, connection: connection) }
-                .clipShape(RoundedRectangle(cornerRadius: 12))
+            PosterArtwork(channel: channel, connection: connection, progress: progress)
             Text(verbatim: channel.displayTitle).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
                 .lineLimit(textSize.isAccessibilitySize ? 3 : 2, reservesSpace: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -23,11 +33,13 @@ struct PosterItemLink: View {
     let channel: Channel
     let connection: PlaylistConnection
     let generation: String
+    var removeRecent: (() -> Void)? = nil
     var body: some View {
         NavigationLink {
             MediaDetailView(model: model, channel: channel, connection: connection, generation: generation)
         } label: { PosterCard(channel: channel, connection: connection, progress: model.playback.progress) }
         .buttonStyle(.plain).accessibilityIdentifier("channel-\(channel.id)")
+        .modifier(ContentContext(model:model,channel:channel,connection:connection,removeRecent:removeRecent))
     }
 }
 

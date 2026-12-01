@@ -199,3 +199,23 @@
 "Watched" = "تمت المشاهدة";
 "Episode watched" = "تمت مشاهدة الحلقة";
 "Watch progress couldn't be saved or loaded on this device." = "تعذر حفظ تقدم المشاهدة أو تحميله على هذا الجهاز.";
+
+// Favourites and history controls
+"Favourites" = "المفضلة";
+"Add favourite" = "إضافة إلى المفضلة";
+"Remove favourite" = "إزالة من المفضلة";
+"Play from beginning" = "تشغيل من البداية";
+"Remove watch history" = "إزالة سجل المشاهدة";
+"Remove last episode history" = "إزالة سجل الحلقة الأخيرة";
+"Content actions" = "إجراءات المحتوى";
+"Unavailable in current library" = "غير متوفر في المكتبة الحالية";
+"No favourites yet" = "لا توجد مفضلة بعد";
+"Clear watch history" = "مسح سجل المشاهدة";
+"Clear watch history for this playlist?" = "هل تريد مسح سجل المشاهدة لقائمة التشغيل هذه؟";
+"Favourites, connections and library content will be kept." = "سيتم الاحتفاظ بالمفضلة والاتصالات ومحتوى المكتبة.";
+"Watch history" = "سجل المشاهدة";
+"Library changes couldn't be saved. Try again." = "تعذر حفظ تغييرات المكتبة. حاول مرة أخرى.";
+
+"Recently watched" = "شوهدت مؤخرًا";
+
+"No recently watched items yet" = "لا توجد عناصر شوهدت مؤخرًا بعد";

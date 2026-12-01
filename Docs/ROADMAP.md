@@ -2,13 +2,19 @@
 
 Updated: 1 December 2026. The provider remains the source of truth. Each phase must be validated before starting the next.
 
+## Product direction
+
+Release as **EASY IPTV Player**, an independent brand. Fast startup, efficient resource use, stable playback and clear native controls come first. Keep favourites/history additions compact; do not add decorative effects or expand into an ornate media hub. Native reference code is engineering evidence, not release branding or permission to reuse another product's public promises/pages.
+
 ## Current status
 
 The owner requested a simple iPhone/iPad IPTV player on 1 December 2026. CarPlay and its video experiments are removed; [current removal scope and validation](PLAYER-SIMPLIFICATION.md) supersede historical CarPlay acceptance below. Phases 1–5 remain the browsing/cache baseline.
 
-The 1 December follow-up prioritizes simple VLC playback before monetization. The owner intends a $5 lifetime purchase and explicitly deferred trial/pricing/billing work. The bounded maintenance slice removes eager VLC creation, redundant playback publications and duplicate cleanup within the existing owners; it does not complete Phase 6 device-performance acceptance. See [maintenance audit](PLAYER-SIMPLIFICATION.md#vlc-maintenance-follow-up--1-december-2026).
+The 1 December follow-up prioritizes simple VLC playback. The later [commerce record](SUBSCRIPTIONS.md) configures a $24.99 lifetime product, while the runtime/paywall migration remains unfinished and existing access checks remain in force. The bounded maintenance slice removes eager VLC creation, redundant playback publications and duplicate cleanup within the existing owners; it does not complete Phase 6 device-performance acceptance. See [maintenance audit](PLAYER-SIMPLIFICATION.md#vlc-maintenance-follow-up--1-december-2026).
 
-Phases 1–5 are complete and validated. The owner requested Phase 5 continuation on 30 November 2026. Phase 6 (performance and final regression) has not started.
+Phases 1–5 are complete and validated. The owner requested Phase 5 continuation on 30 November 2026. Full Phase 6 device-performance/release acceptance remains open; focused EPG/watch-progress regressions do not complete it.
+
+EPG and watch progress were subsequently delivered on 1 December; their recorded checkpoint was **171 core tests** with focused phone/iPad simulator checks. See [EPG](EPG.md), [watch progress](WATCH-PROGRESS.md) and [TestFlight/v1 readiness](RELEASE-READINESS.md). Favourites, saved favourite ordering, context menus and scoped history removal were subsequently approved and implemented; see [library controls](LIBRARY-CONTROLS.md) for current acceptance and limits.
 
 | Phase | Status | Delivered scope / remaining work |
 | --- | --- | --- |
@@ -17,9 +23,9 @@ Phases 1–5 are complete and validated. The owner requested Phase 5 continuatio
 | 3. Shared category navigation and state | Complete | One reusable searchable selector for Live TV, Movies and Series; scoped selection/query/row bookmarks; restart recovery and cancellable category search. Phase 4 subsequently refines the selector's presentation. |
 | 4. Native browsing layouts | Complete | Live TV list; all Movie/Series categories in a lazy vertical list; horizontal previews capped at 20; complete-category grids in 100-item pages; 2:3 posters; bounded artwork reuse; removed playlist-name row; circular category control with X dismissal and scroll-to-category selection. Prominent system-blue styling replaces the faint outline and has passed Light/Dark verification. |
 | 5. Premium details and artwork | Complete | Shared provider-artwork details, safe supplied metadata, original-source playback, ordered paged episodes, six-hour encrypted movie details, shared series-info snapshots and bounded account-scoped artwork reuse. |
-| 6. Performance and final regression | Not started | Comparable device measurements, large-provider stress tests, slow/offline/failure recovery, cache limits and isolation, cancellation, iPhone/iPad playback regressions, and final iPhone/iPad Light/Dark, rotation, accessibility and localization checks. |
+| 6. Performance and final regression | Open | Comparable device measurements, large-provider stress tests, slow/offline/failure recovery, cache limits and isolation, cancellation, iPhone/iPad playback regressions, and final iPhone/iPad Light/Dark, rotation, accessibility and localization checks. |
 
-## Phase 5 acceptance
+## Historical Phase 5 acceptance
 
 137 core tests pass. Focused runs establish seven distinct phone and six distinct iPad scenarios, including safe details, failure/offline retention, all 205 ordered episodes through one provider response, deep-grid return, artwork reuse/isolation, appearance/rotation/Dynamic Type and subscription gates. Debug, Release, CarPlay and CarPlayRelease pass; all signed device variants pass strict signing/profile checks and both CarPlay variants retain video entitlement. See [DETAILS.md](DETAILS.md) and [VALIDATION.md](VALIDATION.md) for exact bundles, intermediate failures and practical limits. The phase remains local; TestFlight 1.0 (1) is the earlier build.
 
@@ -39,7 +45,7 @@ At the Phase 4 checkpoint, completed checks included **121 core tests** and **se
 
 Debug, CarPlay, Release and CarPlayRelease builds passed for the browsing implementation. The final contrast-only change also passes Debug and CarPlay builds and Light/Dark visual inspection. A signed circular-control build was installed and launched over Wi-Fi on iPhone 12 Pro without uninstalling or resetting saved data; the stronger-blue signed update has also been installed and launched without resetting saved data.
 
-There is no EPG service yet. EPG fetching/display/caching must be explicitly planned rather than described as completed. Initial imports still materialize a requested content kind; scoped substring search and deep database OFFSET traversal retain the limits documented in [PERSISTENCE.md](PERSISTENCE.md). The current product manages one saved connection; isolation tests do not imply a new multi-playlist management UI. Simulator/signature checks do not establish physical vehicle video/audio playback. Synthetic desktop timings do not establish iOS FPS, startup-time or device-memory improvements.
+At the Phase 4 checkpoint EPG was not implemented. It has since been delivered with independent guide refresh; see [EPG.md](EPG.md). Initial imports still materialize a requested content kind; scoped substring search and deep database OFFSET traversal retain the limits documented in [PERSISTENCE.md](PERSISTENCE.md). The current product manages one saved connection; isolation tests do not imply a new multi-playlist management UI. Simulator/signature checks do not establish physical-device playback or resource performance. Removed-platform results above remain historical. Synthetic desktop timings do not establish iOS FPS, startup-time or device-memory improvements.
 
 Architecture: [persistence](PERSISTENCE.md), [shared browsing state](BROWSING.md), [native layouts](LAYOUTS.md). Detailed results, known warnings and temporary evidence paths: [validation](VALIDATION.md).
 

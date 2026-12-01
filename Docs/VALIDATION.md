@@ -1,5 +1,11 @@
 # Validation record
 
+## Current readiness checkpoint — 1 December 2026
+
+Current library-control acceptance is **179 core tests** (147 XCTest + 32 Swift Testing), five distinct phone and three distinct iPad simulator scenarios, plus signed Debug/Release device builds. Favourites/order, native content actions, Play from beginning and scoped history deletion are implemented; [LIBRARY-CONTROLS.md](LIBRARY-CONTROLS.md) records schema/retention/epoch safety, changed owners, acceptance and limitations. The default validation script now includes nested EPG sources in fresh core packages. Prior watch-progress acceptance was 171 checks; [WATCH-PROGRESS.md](WATCH-PROGRESS.md) and [EPG.md](EPG.md) retain their original evidence. Distribution archive acceptance, lifetime Apple purchase validation and final physical-device performance remain open; see [release readiness](RELEASE-READINESS.md).
+
+The following sections are historical checkpoints, including superseded branding and removed CarPlay configurations. Their build/test counts must not be used as current release clearance.
+
 Historical acceptance record. CarPlay scope was subsequently removed on 1 December 2026; see [current player simplification](PLAYER-SIMPLIFICATION.md). Earlier build/configuration results below describe their original checkpoints.
 
 Harbor IPTV is an independent iPhone app, bundle ID `com.erhan.harboriptv`. Current MVP accepts one saved M3U or Xtream source and provides Live TV, Movies, Series, categories, search, and VLC playback. Xtream series preserves provider season and episode ordering. On 29 November 2026, **Harbor Player** was registered in App Store Connect (Apple ID `6840588035`) and CarPlay Video was enabled on this app's explicit App ID. The separate HarborCarPlay configuration now has a verified signed development build and matching video-entitled profile. The signed CarPlay build is installed on iPhone 12 Pro. Apple’s standalone simulator connects and displays Harbor’s native list and playlist browsing. Following the on-iPhone HLS compatibility implementation and lifecycle corrections, the user confirmed successful manual playback and switching. Physical vehicle validation remains pending.

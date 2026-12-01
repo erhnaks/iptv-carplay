@@ -199,3 +199,23 @@
 "Watched" = "Bekeken";
 "Episode watched" = "Aflevering bekeken";
 "Watch progress couldn't be saved or loaded on this device." = "De kijkvoortgang kon niet worden opgeslagen of geladen op dit apparaat.";
+
+// Favourites and history controls
+"Favourites" = "Favorieten";
+"Add favourite" = "Toevoegen aan favorieten";
+"Remove favourite" = "Verwijderen uit favorieten";
+"Play from beginning" = "Vanaf het begin afspelen";
+"Remove watch history" = "Kijkgeschiedenis verwijderen";
+"Remove last episode history" = "Geschiedenis laatste aflevering verwijderen";
+"Content actions" = "Inhoudsacties";
+"Unavailable in current library" = "Niet beschikbaar in huidige bibliotheek";
+"No favourites yet" = "Nog geen favorieten";
+"Clear watch history" = "Kijkgeschiedenis wissen";
+"Clear watch history for this playlist?" = "Kijkgeschiedenis voor deze afspeellijst wissen?";
+"Favourites, connections and library content will be kept." = "Favorieten, verbindingen en bibliotheekinhoud blijven behouden.";
+"Watch history" = "Kijkgeschiedenis";
+"Library changes couldn't be saved. Try again." = "Bibliotheekwijzigingen konden niet worden opgeslagen. Probeer opnieuw.";
+
+"Recently watched" = "Recent bekeken";
+
+"No recently watched items yet" = "Nog geen recent bekeken items";

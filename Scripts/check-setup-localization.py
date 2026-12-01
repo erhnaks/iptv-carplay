@@ -20,7 +20,9 @@ source += library[library.index('private enum AppAppearance:'):library.index('st
 source += library[library.index('private struct SettingsView:'):library.index('private struct PlayerPresentation:')]
 literals = set(re.findall(r'"((?:[^"\\]|\\.)*)"', source))
 required = literals.intersection(english)
+required.update(('Favourites', 'Add favourite', 'Remove favourite', 'Play from beginning', 'Remove watch history', 'Remove last episode history', 'Content actions', 'Unavailable in current library', 'No favourites yet', 'Clear watch history', 'Clear watch history for this playlist?', 'Favourites, connections and library content will be kept.', 'Watch history', "Library changes couldn't be saved. Try again."))
 required.update(('Untitled item', 'Show previous', 'Show All', 'Close categories', 'No items in this category', 'Try again'))
+required.update(('Recently watched', 'No recently watched items yet'))
 detail = (ROOT / 'App/DetailMetadataView.swift').read_text() + (ROOT / 'App/MediaDetailView.swift').read_text() + (ROOT / 'App/MediaDetailState.swift').read_text()
 required.update(set(re.findall(r'"([^"\\]*)"', detail)).intersection(english))
 required.update(('Watch progress', 'Episode progress', 'Watched', 'Episode watched', "Watch progress couldn't be saved or loaded on this device.", 'Play', 'Overview', 'Episodes', 'Loading details…', 'Release date', 'Duration', 'Genre', 'Cast', 'Director', 'Rating', 'Country', 'Language', 'Video', 'Audio', 'Season %@', 'Episode %@', "Details couldn't be refreshed. Your saved information is still available.", "More episodes couldn't be loaded. Try again."))

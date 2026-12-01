@@ -44,6 +44,12 @@ final class SubscriptionUITests: XCTestCase {
             XCTAssertFalse(app.buttons["closePlayer"].exists, "Detail Play must retain the shared subscription gate")
             app.buttons["dismissSubscriptionPaywall"].tap()
             XCTAssertTrue(play.waitForExistence(timeout: 5))
+            app.buttons["detailContentActions"].tap()
+            XCTAssertTrue(app.buttons["playFromBeginning"].waitForExistence(timeout: 5))
+            app.buttons["playFromBeginning"].tap()
+            XCTAssertTrue(app.buttons["dismissSubscriptionPaywall"].waitForExistence(timeout: 10))
+            XCTAssertFalse(app.buttons["closePlayer"].exists, "Play from beginning must retain the shared subscription gate")
+            app.buttons["dismissSubscriptionPaywall"].tap()
             app.navigationBars.buttons[tab].firstMatch.tap()
         }
     }

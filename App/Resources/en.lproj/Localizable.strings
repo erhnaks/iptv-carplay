@@ -247,3 +247,23 @@
 "Watched" = "Watched";
 "Episode watched" = "Episode watched";
 "Watch progress couldn't be saved or loaded on this device." = "Watch progress couldn't be saved or loaded on this device.";
+
+// Favourites and history controls
+"Favourites" = "Favourites";
+"Add favourite" = "Add favourite";
+"Remove favourite" = "Remove favourite";
+"Play from beginning" = "Play from beginning";
+"Remove watch history" = "Remove watch history";
+"Remove last episode history" = "Remove last episode history";
+"Content actions" = "Content actions";
+"Unavailable in current library" = "Unavailable in current library";
+"No favourites yet" = "No favourites yet";
+"Clear watch history" = "Clear watch history";
+"Clear watch history for this playlist?" = "Clear watch history for this playlist?";
+"Favourites, connections and library content will be kept." = "Favourites, connections and library content will be kept.";
+"Watch history" = "Watch history";
+"Library changes couldn't be saved. Try again." = "Library changes couldn't be saved. Try again.";
+
+"Recently watched" = "Recently watched";
+
+"No recently watched items yet" = "No recently watched items yet";

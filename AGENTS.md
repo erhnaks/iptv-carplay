@@ -1,6 +1,12 @@
-# Easy IPTV Player engineering rules
+# EASY IPTV Player engineering rules
 
 These owner-required rules apply to all future development in this repository.
+
+## Brand and product direction — 1 December 2026
+
+The release brand is **EASY IPTV Player**, a separate product and brand. Product priorities are fast startup, efficient browsing/playback, stability and clear native controls. Keep presentation restrained: no decorative effects, gratuitous animation, ornamental panels or unrelated feature expansion. Favourites and history controls should improve everyday use without complicating the player.
+
+Do not present EASY as NextGen, a NextGen edition or a rebrand of NextGen. The native reference remains a read-only engineering reference where required; its branding, marketing and product promises are not this app's identity. A separate EASY-specific privacy page may be hosted on the existing NextGen IPTV Player website; a new domain is not required. Historical reference/provenance records remain intact. Existing EAZY/NextGen-facing labels and links are release-cleanup gaps, not approved EASY branding. Preserve the technical bundle identifier and user-data/keychain identities unless a separately validated migration is explicitly requested.
 
 ## Current product scope — 1 December 2026
 
@@ -196,3 +202,11 @@ presentation must preserve the provider's content and ordering.
 Priority: provider integrity, stability, responsiveness, persistence/caching,
 maintainable architecture, then premium presentation. Never trade compatibility
 or stability for visual changes.
+
+## Approved library controls — 1 December 2026
+
+The owner approved local favourites for Live/Movies/Series, manual ordering within
+favourites, native content/visible menus, Play from beginning and scoped history
+removal. Preserve provider order and playback authorization. See
+`Docs/LIBRARY-CONTROLS.md` for storage policy, implementation and acceptance.
+This approval does not include billing, branding or privacy-site changes.

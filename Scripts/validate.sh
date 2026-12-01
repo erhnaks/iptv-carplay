@@ -22,6 +22,9 @@ mkdir -p "$build_root/CorePackage/Sources/HarborCore" "$build_root/CorePackage/T
 rm -f "$build_root/CorePackage/Sources/HarborCore/"*.swift "$build_root/CorePackage/Tests/HarborCoreTests/"*.swift
 cp Scripts/CoreTests.Package.swift "$build_root/CorePackage/Package.swift"
 cp App/Core/*.swift "$build_root/CorePackage/Sources/HarborCore/"
+mkdir -p "$build_root/CorePackage/Sources/HarborCore/EPG"
+rm -f "$build_root/CorePackage/Sources/HarborCore/EPG/"*.swift
+cp App/Core/EPG/*.swift "$build_root/CorePackage/Sources/HarborCore/EPG/"
 cp Tests/CoreTests/*.swift "$build_root/CorePackage/Tests/HarborCoreTests/"
 swift test --package-path "$build_root/CorePackage" --scratch-path "$build_root/CoreTests"
 python3 Scripts/fixture-server.py &

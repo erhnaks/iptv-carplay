@@ -102,6 +102,9 @@ struct LibraryView: View {
             if old?.url != new?.url || old?.xtream != new?.xtream { tab = .live }
         }
         .onChange(of: model.connectionRevision) { _, _ in tab = .live }
+        .onReceive(model.playback.progress.$libraryError) { value in
+            if let value { model.errorMessage = value }
+        }
         .modifier(PlayerPresentation(playback: model.playback))
         .onChange(of: phase) { _, value in
             if value == .background { model.playback.phoneBackgrounded() }
@@ -122,6 +125,8 @@ private struct LibraryBrowser: View {
     @State private var categoryID: String?
     @State private var search = ""
     @State private var choosingCategory = false
+    @State private var pendingCollection: LibraryCollection?
+    @State private var collectionDestination: LibraryCollection?
     @State private var categoryTitle = String(localized: "All categories")
     @State private var matches: [Channel] = []
     @State private var nextOffset: Int?
@@ -169,17 +174,20 @@ private struct LibraryBrowser: View {
                         if channel.seriesID != nil, let connection = model.connection {
                             NavigationLink {
                                 MediaDetailView(model: model, channel: channel, connection: connection, generation: model.source?.generation ?? "")
-                            } label: { LibraryRow(channel: channel, connection: loadedConnection, epg: model.epg) }
+                            } label: { LibraryRow(channel: channel, connection: loadedConnection, epg: model.epg, progress: model.playback.progress) }
                                 .accessibilityIdentifier("channel-\(channel.id)")
                         } else {
                             Button {
                                 guard let url = channel.url else { return }
-                                model.playback.play(url: url, title: channel.displayTitle)
-                            } label: { LibraryRow(channel: channel, connection: loadedConnection, epg: model.epg) }
+                                model.playback.play(url: url, title: channel.displayTitle,
+                                    progress: loadedConnection.map { WatchProgressRequest(channel: channel, connection: $0) })
+                            } label: { LibraryRow(channel: channel, connection: loadedConnection, epg: model.epg, progress: model.playback.progress) }
                                 .buttonStyle(.plain).disabled(channel.url == nil)
                                 .accessibilityIdentifier("channel-\(channel.id)")
                         }
                         }
+                        .modifier(OptionalContentContext(model:model,channel:channel,connection:loadedConnection))
+                        .listRowBackground(Color.clear)
                         .id(channel.id)
                         .onAppear {
                             if scrollTarget?.id == channel.id { scrollTarget = nil }
@@ -221,11 +229,16 @@ private struct LibraryBrowser: View {
             }
         }
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { viewport = $0 }
-        .listStyle(.insetGrouped).scrollContentBackground(.hidden).background(HarborStyle.canvas)
+        .listStyle(.plain).scrollContentBackground(.hidden).background(Color(uiColor: .systemBackground))
         .safeAreaInset(edge: .bottom, alignment: .trailing, spacing: 0) {
             CategorySelectorButton(title: categoryTitle) { choosingCategory = true }.padding(16)
         }
         .navigationTitle(kind.title)
+        .toolbar {
+            if let connection = loadedConnection, let source = model.source {
+                ToolbarItem(placement:.topBarLeading) { FavouriteDestinationLink(model:model,connection:connection,kind:kind,source:source) }
+            }
+        }
         .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search titles or categories")
         .refreshable { await model.refreshAndWait() }
         .toolbar {
@@ -237,15 +250,22 @@ private struct LibraryBrowser: View {
                 }
             }
         }
-        .sheet(isPresented: $choosingCategory) {
-            CategorySelector(categories: model.categories, total: model.channelCount, revision: model.libraryRevision,
-                             selected: Binding(get: { categoryID }, set: { value in
+        .navigationDestination(item: $collectionDestination) { collection in
+            if let connection = loadedConnection, let source = model.source {
+                LibraryCollectionView(model: model, connection: connection, kind: kind, source: source, collection: collection)
+            }
+        }
+        .sheet(isPresented: $choosingCategory, onDismiss: {
+            if let pendingCollection { collectionDestination = pendingCollection; self.pendingCollection = nil }
+        }) {
+            LibraryCategorySelector(model: model, kind: kind, source: model.source, connection: loadedConnection,
+                                    selected: Binding(get: { categoryID }, set: { value in
                 remember()
                 categoryID = value
                 categoryTitle = value.flatMap { id in model.categories.first { $0.id == id }?.name }
                     ?? String(localized: value == nil ? "All categories" : "Uncategorized")
                 restoration = BrowseState(categoryID: value, query: search, generation: model.source?.generation)
-            }))
+            }), openCollection: { pendingCollection = $0 })
         }
         .task(id: request) {
             let current = request
@@ -388,13 +408,15 @@ private struct LibraryBrowser: View {
     }
 }
 
-private struct LibraryRow: View {
+struct LibraryRow: View {
     let channel: Channel
     let connection: PlaylistConnection?
     let epg: EPGModel
+    let progress: WatchProgressModel
     var body: some View {
         HStack(spacing: 14) {
             ChannelArtwork(channel: channel, connection: connection).frame(width: 58, height: 58)
+                .overlay(alignment: .topTrailing) { FavouriteBadge(progress: progress, channel: channel, connection: connection).padding(3) }
             VStack(alignment: .leading, spacing: 5) {
                 Text(verbatim: channel.displayTitle).font(.body.weight(.medium)).foregroundStyle(.primary).lineLimit(2)
                 if channel.kind == .live { LiveEPGInfo(channel: channel, connection: connection, epg: epg) }
@@ -403,10 +425,6 @@ private struct LibraryRow: View {
                 }
             }
             Spacer(minLength: 0)
-            if channel.seriesID == nil {
-                Image(systemName: "play.circle.fill").font(.title2).foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
-            }
         }.padding(.vertical, 5).contentShape(Rectangle())
     }
 }
@@ -468,6 +486,7 @@ private struct SettingsView: View {
             } header: { Text("Playlist") }
             footer: { Text("Your current connection stays saved until a new one connects successfully.") }
             if model.loading { Section { HStack { ProgressView(); Text("Loading playlist…"); Spacer(); Button("Cancel") { model.cancelImport() } } } }
+            if let connection = model.connection { HistorySettingsSection(progress:model.playback.progress,connection:connection) }
             EPGRefreshSection(epg: model.epg)
             SubscriptionSection()
             Section {

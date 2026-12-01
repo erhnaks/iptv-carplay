@@ -3,6 +3,89 @@ import UIKit
 
 final class HarborUITests: XCTestCase {
     @MainActor
+    func testFavouritesMenusOrderingAndRestart() {
+        continueAfterFailure=false
+        let app=watchFixture()
+        tab("Movies",in:app).tap()
+        for id in [0,1] {
+            let poster=app.buttons["channel-\(id)"]
+            XCTAssertTrue(poster.waitForExistence(timeout:15)); poster.press(forDuration:1)
+            let add=app.buttons["Add favourite"]
+            XCTAssertTrue(add.waitForExistence(timeout:5)); add.tap()
+        }
+        app.buttons["openFavourites"].tap()
+        let first=app.descendants(matching:.any)["favourite-0"].firstMatch
+        let second=app.descendants(matching:.any)["favourite-1"].firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout:10)); XCTAssertTrue(second.exists)
+        XCTAssertLessThan(first.frame.minY,second.frame.minY)
+        app.buttons["Edit"].tap()
+        let handles=app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Reorder'"))
+        XCTAssertEqual(handles.count,2,app.debugDescription)
+        handles.element(boundBy:0).press(forDuration:0.5,thenDragTo:handles.element(boundBy:1))
+        let reordered=XCTNSPredicateExpectation(predicate:NSPredicate { _,_ in first.frame.minY > second.frame.minY },object:nil)
+        XCTAssertEqual(XCTWaiter.wait(for:[reordered],timeout:8),.completed,app.debugDescription)
+        app.buttons["Done"].tap(); capture(app,"favouritesManualOrder")
+        app.terminate(); app.launch(); tab("Movies",in:app).tap()
+        XCTAssertTrue(app.buttons["openFavourites"].waitForExistence(timeout:15)); app.buttons["openFavourites"].tap()
+        XCTAssertTrue(first.waitForExistence(timeout:10)); XCTAssertGreaterThan(first.frame.minY,second.frame.minY)
+        app.buttons["favouriteActions-1"].tap(); app.buttons["Remove favourite"].tap()
+        let removed=XCTNSPredicateExpectation(predicate:NSPredicate { _,_ in !second.exists },object:nil)
+        XCTAssertEqual(XCTWaiter.wait(for:[removed],timeout:8),.completed)
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testHistoryActionsResetAndAccountClear() {
+        continueAfterFailure=false
+        let app=watchFixture()
+        tab("Movies",in:app).tap()
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout:15)); app.buttons["channel-0"].tap()
+        app.buttons["detailContentActions"].tap(); app.buttons["Add favourite"].tap()
+        app.buttons["detailPlay"].tap(); watchSeekAndClose(app,fraction:0.45)
+        app.buttons["detailContentActions"].tap()
+        XCTAssertTrue(app.buttons["Remove watch history"].waitForExistence(timeout:5)); app.buttons["Remove watch history"].tap()
+        app.buttons["detailPlay"].tap(); waitForWatchClock(app,minimum:0,maximum:8)
+        watchSeekAndClose(app,fraction:0.45)
+        app.buttons["detailContentActions"].tap(); app.buttons["Play from beginning"].tap()
+        waitForWatchClock(app,minimum:0,maximum:8)
+        watchSeekAndClose(app,fraction:0.45)
+        app.navigationBars.buttons["Movies"].firstMatch.tap()
+        tab("Settings",in:app).tap()
+        let clear=app.buttons["clearWatchHistory"]
+        for _ in 0..<6 where !clear.isHittable { app.swipeUp() }
+        XCTAssertTrue(clear.isHittable); clear.tap()
+        let confirm=app.alerts.buttons["confirmClearWatchHistory"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout:5)); confirm.tap()
+        app.terminate(); app.launch(); tab("Movies",in:app).tap()
+        XCTAssertTrue(app.buttons["openFavourites"].waitForExistence(timeout:15)); app.buttons["openFavourites"].tap()
+        XCTAssertTrue(app.descendants(matching:.any)["favourite-0"].firstMatch.waitForExistence(timeout:10))
+        app.buttons["favourite-0"].firstMatch.tap(); app.buttons["detailPlay"].tap()
+        waitForWatchClock(app,minimum:0,maximum:8); app.buttons["closePlayer"].tap()
+        capture(app,"historyClearKeepsFavourite")
+        removeConnection(app)
+    }
+
+    @MainActor
+    func testLiveAndSeriesFavouriteScopes() {
+        continueAfterFailure=false
+        let app=watchFixture()
+        let actions=app.buttons["Content actions"].firstMatch
+        XCTAssertTrue(actions.waitForExistence(timeout:10)); actions.tap(); app.buttons["Add favourite"].tap()
+        app.buttons["openFavourites"].tap()
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format:"label == %@","Live fixture")).firstMatch.waitForExistence(timeout:10))
+        tab("Series",in:app).tap()
+        XCTAssertTrue(app.buttons["channel-0"].waitForExistence(timeout:15)); app.buttons["channel-0"].tap()
+        XCTAssertTrue(app.buttons["detailContentActions"].waitForExistence(timeout:10))
+        app.buttons["detailContentActions"].tap(); app.buttons["Add favourite"].tap()
+        app.navigationBars.buttons["Series"].firstMatch.tap()
+        app.buttons["openFavourites"].tap()
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format:"label == %@","Watch series")).firstMatch.waitForExistence(timeout:10))
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format:"label == %@","Live fixture")).firstMatch.exists)
+        capture(app,"seriesFavouritesScope")
+        removeConnection(app)
+    }
+
+    @MainActor
     func testMovieWatchProgressResumeRestartAndCompletion() {
         continueAfterFailure = false
         let app = watchFixture()
@@ -148,7 +231,7 @@ final class HarborUITests: XCTestCase {
                 app.staticTexts["playbackState"].label == "Playing"
         }, object: nil)
         XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 15), .completed)
-        if app.buttons["Pause"].exists { app.buttons["Pause"].tap() }
+        // Seek while playing, as a user can. A separate Pause lookup can race the auto-hide timer.
         app.sliders["playbackPosition"].adjust(toNormalizedSliderPosition: fraction)
         app.buttons["closePlayer"].tap()
         let dismissed = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in !app.buttons["closePlayer"].exists }, object: nil)
