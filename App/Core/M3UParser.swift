@@ -8,6 +8,7 @@ public struct M3UPlaylist: Equatable, Sendable {
     public var warnings: [M3UParseWarning]
     public var warningCounts: [M3UParseWarningReason: Int]
     public var isHLSManifest = false
+    public var unannotatedEntryCount = 0
 
     public init(
         headerAttributes: [String: String] = [:],
@@ -28,6 +29,7 @@ public struct M3UStreamingParseResult: Equatable, Sendable {
     public var warnings: [M3UParseWarning]
     public var warningCounts: [M3UParseWarningReason: Int]
     public var isHLSManifest = false
+    public var unannotatedEntryCount = 0
 
     public init(
         headerAttributes: [String: String] = [:],
@@ -47,21 +49,28 @@ public struct M3UEntry: Equatable, Sendable {
     public var streamURL: URL
     public var duration: Double?
     public var attributes: [String: String]
+    public var originalURL: String
 
     public init(
         title: String,
         streamURL: URL,
         duration: Double? = nil,
-        attributes: [String: String] = [:]
+        attributes: [String: String] = [:],
+        originalURL: String? = nil
     ) {
         self.title = title
         self.streamURL = streamURL
         self.duration = duration
         self.attributes = attributes
+        self.originalURL = originalURL ?? streamURL.absoluteString
     }
 
     public var tvgID: String? {
         attributeValue(matching: ["tvg-id", "tvg_id", "tvgid"])
+    }
+
+    public var tvgType: String? {
+        attributeValue(matching: ["tvg-type", "tvg_type", "tvgtype"])
     }
 
     public var tvgName: String? {
@@ -338,6 +347,7 @@ public enum M3UParser {
         var sawHeader = false
         var isHLSManifest = false
         var entryCount = 0
+        var unannotatedEntryCount = 0
         var entryHandler: ((M3UEntry) -> Void)?
 
         mutating func consume(_ line: String) {
@@ -383,9 +393,17 @@ public enum M3UParser {
                 return
             }
 
-            guard let extinf = pendingExtinf else {
+            let extinf: PendingExtinf
+            if let pendingExtinf {
+                extinf = pendingExtinf
+            } else {
                 recordWarning(.init(line: lineNumber, reason: .orphanURL))
-                return
+                // Plain M3U URLs are valid content without optional EXTINF.
+                // Require an explicit scheme here so HTML/error text cannot
+                // become an invented relative stream URL.
+                guard let supplied = URL(string: trimmed), supplied.scheme != nil, supplied.host != nil else { return }
+                extinf = PendingExtinf(line: lineNumber, title: "", duration: nil, attributes: [:])
+                unannotatedEntryCount += 1
             }
 
             guard let streamURL = M3UParser.resolvedURL(
@@ -407,7 +425,8 @@ public enum M3UParser {
                 title: extinf.title,
                 streamURL: streamURL,
                 duration: extinf.duration,
-                attributes: extinf.attributes
+                attributes: extinf.attributes,
+                originalURL: trimmed
             )
             entryCount += 1
             if let entryHandler {
@@ -438,6 +457,7 @@ public enum M3UParser {
                 warningCounts: warningCounts
             )
             playlist.isHLSManifest = isHLSManifest
+            playlist.unannotatedEntryCount = unannotatedEntryCount
             return playlist
         }
 
@@ -450,6 +470,7 @@ public enum M3UParser {
                 warningCounts: playlist.warningCounts
             )
             result.isHLSManifest = playlist.isHLSManifest
+            result.unannotatedEntryCount = playlist.unannotatedEntryCount
             return result
         }
     }
@@ -533,9 +554,11 @@ private enum BufferedUTF8LineReader {
         _ data: some DataProtocol,
         _ body: (String) throws -> Void
     ) throws {
-        guard let line = String(data: Data(data), encoding: .utf8) else {
-            throw M3UFileParseError.invalidUTF8
+        try autoreleasepool {
+            guard let line = String(data: Data(data), encoding: .utf8) else {
+                throw M3UFileParseError.invalidUTF8
+            }
+            try body(line)
         }
-        try body(line)
     }
 }

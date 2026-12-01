@@ -1,4 +1,4 @@
-Harbor IPTV uses VLCKit, Copyright VideoLAN and its contributors.
+Easy IPTV Player Xtream & M3U uses VLCKit, Copyright VideoLAN and its contributors.
 VLCKit and libVLC are licensed under LGPL 2.1 or later. The license is included in VLCKit-LICENSE.txt.
 No changes have been made to VLCKit or libVLC.
 
@@ -12,5 +12,6 @@ https://github.com/tylerjonesio/vlckit-spm/blob/3.6.0/generate.sh
 
 You have the rights granted by the LGPL, including modification and reverse engineering for debugging modifications to the library. This build embeds MobileVLCKit as a dynamic framework. Source revisions and distribution preparation are described in Docs/DEPENDENCIES.md in the project.
 
-The public HLS diagnostic is Apple's BipBop streaming example. Harbor references it remotely and does not redistribute the media:
-https://developer.apple.com/streaming/examples/
+RevenueCat and RevenueCatUI 5.105.0, Copyright RevenueCat Inc.
+Licensed under the MIT License, included in RevenueCat-LICENSE.txt.
+Source: https://github.com/RevenueCat/purchases-ios/tree/5.105.0

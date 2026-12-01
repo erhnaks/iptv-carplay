@@ -1,0 +1,91 @@
+{
+  "researchDate": "2026-11-29",
+  "proposedName": "Tivzo",
+  "status": "Proposed only; no reservation or trademark clearance",
+  "appleSearch": [
+    {
+      "country": "us",
+      "url": "https://itunes.apple.com/search?term=Tivzo&country=us&entity=software&limit=50",
+      "resultCount": 39,
+      "exactNameMatches": []
+    },
+    {
+      "country": "gb",
+      "url": "https://itunes.apple.com/search?term=Tivzo&country=gb&entity=software&limit=50",
+      "resultCount": 37,
+      "exactNameMatches": []
+    },
+    {
+      "country": "de",
+      "url": "https://itunes.apple.com/search?term=Tivzo&country=de&entity=software&limit=50",
+      "resultCount": 0,
+      "exactNameMatches": []
+    },
+    {
+      "country": "sa",
+      "url": "https://itunes.apple.com/search?term=Tivzo&country=sa&entity=software&limit=50",
+      "resultCount": 0,
+      "exactNameMatches": []
+    }
+  ],
+  "otherCandidates": [
+    {
+      "name": "Tivzo",
+      "url": "https://itunes.apple.com/search?term=Tivzo&country=us&entity=software&limit=50",
+      "results": 39,
+      "matches": [],
+      "top3": [
+        "משוב תלמידים והורים",
+        "חמ״ל - חדשות מתפרצות בזמן אמת",
+        "zap השוואת מחירים וקניה ישירה"
+      ]
+    },
+    {
+      "name": "Ruvy",
+      "url": "https://itunes.apple.com/search?term=Ruvy&country=us&entity=software&limit=50",
+      "results": 41,
+      "matches": [
+        {
+          "name": "RuvyTalk - Friends & AI Chat",
+          "id": 6450856213
+        }
+      ],
+      "top3": [
+        "RuvyTalk - Friends & AI Chat",
+        "Ruvi Beadbust",
+        "Удаленная Работа.ру・подработка"
+      ]
+    },
+    {
+      "name": "Zyvu",
+      "url": "https://itunes.apple.com/search?term=Zyvu&country=us&entity=software&limit=50",
+      "results": 45,
+      "matches": [],
+      "top3": [
+        "Ukrainian Railways",
+        "24 Channel: News from Ukraine",
+        "Puzzles games for toddler kids"
+      ]
+    },
+    {
+      "name": "Vezio",
+      "url": "https://itunes.apple.com/search?term=Vezio&country=us&entity=software&limit=50",
+      "results": 47,
+      "matches": [
+        {
+          "name": "Vezio Lite",
+          "id": 6758369673
+        }
+      ],
+      "top3": [
+        "VIZIO Remote (Official)",
+        "TV Remote & Smartcast TV Hub",
+        "Vizio TV Remote: VizCast"
+      ]
+    }
+  ],
+  "webFinding": {
+    "url": "https://tivzo.shop/terms-of-service/",
+    "summary": "Existing Tivzo handbag retail site; name is not globally unused. No software clearance inferred."
+  }
+}

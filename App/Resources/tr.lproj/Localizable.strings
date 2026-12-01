@@ -36,9 +36,6 @@
 "Playback failed" = "Oynatma başarısız";
 "Play" = "Oynat";
 "Pause" = "Duraklat";
-"Choose playback destination" = "Oynatma hedefini seç";
-"VLC playback" = "VLC oynatma";
-"Native HLS playback" = "Yerel HLS oynatma";
 "Close the player and try again. Check your connection, provider access, and stream format." = "Oynatıcıyı kapatıp yeniden deneyin. Bağlantınızı, sağlayıcı erişimini ve yayın biçimini kontrol edin.";
 "Live TV" = "Canlı TV";
 "Movies" = "Filmler";
@@ -62,34 +59,8 @@
 "Loading episodes…" = "Bölümler yükleniyor…";
 "No episodes available" = "Bölüm bulunamadı";
 "Your provider hasn't supplied playable episodes for this series." = "Sağlayıcınız bu dizi için oynatılabilir bölüm sağlamadı.";
-"Playback checks" = "Oynatma kontrolleri";
-"Playback controls" = "Oynatma kontrolleri";
-"Play native HLS sample" = "Yerel HLS örneğini oynat";
-"Play sample with VLC" = "Örneği VLC ile oynat";
-"BipBop · Apple HLS sample" = "BipBop · Apple HLS örneği";
-"Both controls use the same public HTTPS HLS sample from Apple." = "İki kontrol de Apple'ın aynı herkese açık HTTPS HLS örneğini kullanır.";
-"Current signals" = "Geçerli sinyaller";
-"CarPlay connected" = "CarPlay bağlı";
-"Vehicle video capability" = "Araç video desteği";
-"Native external playback" = "Yerel harici oynatma";
-"VLC local video output" = "VLC yerel video çıkışı";
-"Audio port types" = "Ses bağlantı türleri";
-"No active playback" = "Etkin oynatma yok";
-"Yes" = "Evet";
-"No" = "Hayır";
-"The native HLS control diagnoses routing on supported hardware. It doesn't establish general IPTV format support. External playback status alone doesn't prove picture and sound." = "Yerel HLS kontrolü, desteklenen donanımda yönlendirmeyi sınar. Genel IPTV biçim desteğini kanıtlamaz. Harici oynatma durumu tek başına görüntü ve sesi kanıtlamaz.";
-"VLC-to-CarPlay video is unproven. Phone video, an audio route, AirPlay audio, and screen mirroring do not establish receiver video delivery. Confirm picture and sound on supported physical hardware." = "VLC'den CarPlay'e video aktarımı henüz kanıtlanmadı. Telefonda video, ses yönlendirmesi, AirPlay sesi ve ekran yansıtma, alıcıya video aktarımını kanıtlamaz. Desteklenen fiziksel donanımda görüntü ve sesi doğrulayın.";
-"Video needs a compatible vehicle and the system's permission while parked. Ordinary CarPlay support, including in a Honda, doesn't establish video support." = "Video için uyumlu bir araç ve park halindeyken sistem izni gerekir. Honda dahil normal CarPlay desteği video desteğini kanıtlamaz.";
-"CarPlay developer information" = "CarPlay geliştirici bilgileri";
 "Open-source licenses" = "Açık kaynak lisansları";
-"Video isn't supported in this session." = "Bu oturumda video desteklenmiyor.";
-"Add or reload a playlist on your iPhone." = "iPhone'unuzda liste ekleyin veya yeniden yükleyin.";
-"Routing control · Apple HTTPS HLS" = "Yönlendirme kontrolü · Apple HTTPS HLS";
 "Native playback · format support varies" = "Yerel oynatma · biçim desteği değişir";
-"VLC receiver probe · unproven" = "VLC alıcı denemesi · kanıtlanmadı";
-"Physical picture and sound verification required" = "Fiziksel görüntü ve ses doğrulaması gerekli";
-"Previous channels" = "Önceki kanallar";
-"More channels" = "Diğer kanallar";
 "Your TV.\nA calmer place." = "Televizyonunuz.\nDaha sade bir deneyim.";
 "Live channels, movies, and series. Your library, beautifully within reach." = "Canlı kanallar, filmler ve diziler. Aradığınız her şey elinizin altında.";
 "Set up in a moment" = "Hemen başlayın";
@@ -119,7 +90,6 @@
 "Ready when you are." = "İstediğiniz an, hazır.";
 "Show more" = "Daha fazla göster";
 "Connection" = "Bağlantı";
-"Help and playback checks" = "Yardım ve oynatma kontrolleri";
 "Connection saved" = "Bağlantı kaydedildi";
 "Xtream account · stored on this iPhone" = "Xtream hesabı · bu iPhone’da kayıtlı";
 "M3U playlist · stored on this iPhone" = "M3U listesi · bu iPhone’da kayıtlı";
@@ -127,33 +97,176 @@
 "Your current connection stays saved until a new one connects successfully." = "Yeni bağlantı başarıyla kurulana kadar mevcut bağlantınız korunur.";
 "Choose an episode to watch" = "İzlemek için bölüm seçin";
 
-/* On-iPhone CarPlay preparation */
-"Video preparation was interrupted. Open Harbor on iPhone and try again." = "Video hazırlığı kesintiye uğradı. iPhone üzerinde Harbor'u açıp yeniden deneyin.";
-"Connect iPhone and receiver to a reachable local network, then try again." = "iPhone'u ve alıcıyı erişilebilir bir yerel ağa bağlayıp yeniden deneyin.";
-"Convert to H.264 on iPhone" = "iPhone üzerinde H.264'e dönüştür";
 "Converted playback seeks within the prepared portion of the stream." = "Dönüştürülmüş oynatmada yayının hazırlanan bölümü içinde ileri veya geri gidilebilir.";
-"Delivery address for next stream" = "Sonraki yayın için dağıtım adresi";
 "Native playback could not open this stream. Try an on-iPhone playback mode or another stream." = "Yerel oynatıcı bu yayını açamadı. iPhone üzerinde hazırlama modunu veya başka bir yayını deneyin.";
-"Native · prefer provider HLS" = "Yerel · sağlayıcının HLS yayınına öncelik ver";
-"Playback mode" = "Oynatma modu";
-"Playing video prepared on iPhone" = "iPhone üzerinde hazırlanan video oynatılıyor";
-"Playlist requests" = "Oynatma listesi istekleri";
 "Prepared on iPhone" = "iPhone üzerinde hazırlandı";
-"Prepared segments" = "Hazırlanan parçalar";
-"Preparing video on iPhone…" = "Video iPhone üzerinde hazırlanıyor…";
-"Repackage on iPhone" = "iPhone üzerinde yeniden paketle";
-"Repackage preserves codecs. Convert prepares H.264 video and AAC audio on iPhone." = "Yeniden paketleme kodekleri korur. Dönüştürme, iPhone üzerinde H.264 video ve AAC ses hazırlar.";
-"Segment requests" = "Parça istekleri";
-"This video needs conversion. Choose Convert to H.264, then select it again." = "Bu videonun dönüştürülmesi gerekiyor. H.264'e dönüştür seçeneğini seçip videoyu yeniden açın.";
-"Unable to package this stream. Try Convert to H.264 or another stream." = "Bu yayın paketlenemedi. H.264'e dönüştür seçeneğini veya başka bir yayını deneyin.";
-"Unable to prepare video on iPhone. Try another playback mode." = "Video iPhone üzerinde hazırlanamadı. Başka bir oynatma modu deneyin.";
-"Video preparation timed out. Try another playback mode or stream." = "Video hazırlığı zaman aşımına uğradı. Başka bir oynatma modu veya yayın deneyin.";
-"Video prepared. Connecting to receiver…" = "Video hazır. Alıcıya bağlanılıyor…";
-"Video was prepared, but native playback failed. Check receiver connectivity or try Convert to H.264." = "Video hazırlandı ancak yerel oynatma başarısız oldu. Alıcı bağlantısını kontrol edin veya H.264'e dönüştürmeyi deneyin.";
-"Video was prepared, but the receiver is not loading it. Check the delivery address and local network." = "Video hazırlandı ancak alıcı yüklemiyor. Dağıtım adresini ve yerel ağı kontrol edin.";
-"iPhone conversion failed. Try Repackage or Native mode." = "iPhone üzerinde dönüştürme başarısız oldu. Yeniden paketleme veya Yerel modu deneyin.";
-"No stream data arrived. Check that this title plays on iPhone, then try again." = "Yayın verisi alınamadı. Bu içeriğin iPhone'da oynatıldığını kontrol edip tekrar deneyin.";
-"Source returned HTTP %d. Try this title on iPhone." = "Kaynak HTTP %d hatası döndürdü. Bu içeriği iPhone'da deneyin.";
-"Stream preparation failed. Try this title on iPhone or another playback mode." = "Yayın hazırlanamadı. Bu içeriği iPhone'da veya başka bir oynatma modunda deneyin.";
-"Resolving stream address on iPhone…" = "Yayın adresi iPhone'da çözümleniyor…";
-"The stream address could not be resolved. Check your connection or try another title." = "Yayın adresi çözümlenemedi. Bağlantınızı kontrol edin veya başka bir içerik deneyin.";
+
+/* iPhone onboarding */
+"Get started" = "Başla";
+"Continue" = "Devam et";
+"Skip for now" = "Şimdilik atla";
+"Back" = "Geri";
+"Step %1$d of %2$d" = "Adım %1$d / %2$d";
+"Your TV. Your way." = "Senin TV’n. Senin tarzın.";
+"Bring your playlist. We’ll make it feel at home on iPhone." = "Oynatma listeni getir. iPhone’da kendini evinde hissetsin.";
+"A few steps, then you’re in" = "Birkaç adımda hazırsın";
+"Choose your connection and give your library a name." = "Bağlantını seç ve kitaplığına ad ver.";
+"Private by design" = "Gizlilik öncelikli";
+"Your provider details stay in this iPhone’s Keychain." = "Sağlayıcı bilgilerin bu iPhone’un Anahtar Zinciri’nde kalır.";
+"Make Harbor yours." = "Harbor’ı kişiselleştir.";
+"A little about you. Both answers are optional." = "Biraz seni tanıyalım. İki yanıt da isteğe bağlı.";
+"What’s your favourite?" = "En çok ne izlersin?";
+"A bit of everything" = "Her şeyden biraz";
+"A preference for future personalisation. All library sections remain available." = "Gelecekteki kişiselleştirme için bir tercih. Tüm bölümler kullanılabilir kalır.";
+"How do you connect?" = "Nasıl bağlanacaksın?";
+"Use the details supplied by your IPTV provider." = "IPTV sağlayıcının verdiği bilgileri kullan.";
+"One playlist link from your provider." = "Sağlayıcından bir oynatma listesi bağlantısı.";
+"Server address, username and password." = "Sunucu adresi, kullanıcı adı ve şifre.";
+"Not sure? A single long link is usually M3U. A server with a login is usually Xtream." = "Emin değil misin? Uzun bir bağlantı genelde M3U’dur. Giriş bilgili sunucu genelde Xtream’dir.";
+"Playlist imported" = "Oynatma listesi içe aktarıldı";
+"Your library is ready." = "Kitaplığın hazır.";
+"You’re all set. Your TV is one tap away." = "Her şey hazır. TV’n bir dokunuş uzağında.";
+"Live TV is ready. Movies and series load when opened." = "Canlı TV hazır. Filmler ve diziler açıldığında yüklenir.";
+"Your channels, movies and series are organised and ready." = "Kanalların, filmlerin ve dizilerin düzenlendi ve hazır.";
+"Plans are coming soon" = "Planlar yakında";
+"This space is reserved for subscription plans. No payment is required and no purchase will be made." = "Burası abonelik planları için ayrıldı. Ödeme gerekmez ve satın alma yapılmaz.";
+"Explore my library" = "Kitaplığımı keşfet";
+"Meet your new library." = "Yeni kitaplığınla tanış.";
+"Name your playlist, then add your provider’s connection details." = "Oynatma listene ad ver, ardından sağlayıcının bağlantı bilgilerini ekle.";
+"Playlist name" = "Oynatma listesi adı";
+"e.g. My living room" = "ör. Oturma odam";
+"Enter a playlist name." = "Oynatma listesi adı gir.";
+"Provider username" = "Sağlayıcı kullanıcı adı";
+"Provider password" = "Sağlayıcı şifresi";
+"Import playlist" = "Oynatma listesini içe aktar";
+"Making room for your TV." = "TV’n için yer açıyoruz.";
+"Keep Harbor open while we prepare your library." = "Kitaplığını hazırlarken Harbor’ı açık tut.";
+"%@ downloaded" = "%@ indirildi";
+"Large libraries can take a little longer. You can cancel and try again." = "Büyük kitaplıklar biraz uzun sürebilir. İptal edip tekrar deneyebilirsin.";
+"Cancel import" = "İçe aktarmayı iptal et";
+"Checking connection" = "Bağlantı denetleniyor";
+"Fetching your playlist" = "Oynatma listen alınıyor";
+"Reading your channels" = "Kanalların okunuyor";
+"Organising your library" = "Kitaplığın düzenleniyor";
+"Saving securely" = "Güvenle kaydediliyor";
+"Harbor Pro" = "Harbor Pro";
+"M3U" = "M3U";
+"Xtream" = "Xtream";
+"Show password" = "Şifreyi göster";
+"Hide password" = "Şifreyi gizle";
+
+/* iPhone settings */
+"Settings" = "Ayarlar";
+"General" = "Genel";
+"Appearance" = "Görünüm";
+"System" = "Sistem";
+"Light" = "Açık";
+"Dark" = "Koyu";
+"App language" = "Uygulama dili";
+"Change the app language in iPhone Settings." = "Uygulama dilini iPhone Ayarları’ndan değiştir.";
+"About" = "Hakkında";
+"Version" = "Sürüm";
+"IPTV player. Content is supplied by your provider." = "IPTV oynatıcı. İçerik sağlayıcın tarafından sunulur.";
+"Playlist" = "Oynatma listesi";
+
+"Untitled item" = "Başlıksız öğe";
+
+"Your library couldn't be saved on this device. You can keep browsing, but reopening may need an internet connection." = "Kitaplığınız bu aygıta kaydedilemedi. Göz atmaya devam edebilirsiniz ancak yeniden açarken internet bağlantısı gerekebilir.";
+
+"Show previous" = "Öncekileri göster";
+
+/* Shared poster shelves and category grids */
+"Show All" = "Tümünü göster";
+"No items in this category" = "Bu kategoride içerik yok";
+"Try again" = "Tekrar dene";
+"Close categories" = "Kategorileri kapat";
+
+/* Movie and series details */
+"Overview" = "Özet";
+"Episodes" = "Bölümler";
+"Loading details…" = "Ayrıntılar yükleniyor…";
+"Release date" = "Yayın tarihi";
+"Duration" = "Süre";
+"Genre" = "Tür";
+"Cast" = "Oyuncular";
+"Director" = "Yönetmen";
+"Rating" = "Puan";
+"Country" = "Ülke";
+"Language" = "Dil";
+"Video" = "Video";
+"Audio" = "Ses";
+"Season %@" = "Sezon %@";
+"Episode %@" = "Bölüm %@";
+"Details couldn't be refreshed. Your saved information is still available." = "Ayrıntılar yenilenemedi. Kayıtlı bilgileriniz hâlâ kullanılabilir.";
+"More episodes couldn't be loaded. Try again." = "Daha fazla bölüm yüklenemedi. Tekrar deneyin.";
+"Refresh details" = "Ayrıntıları yenile";
+
+"Edit playlist" = "Oynatma listesini düzenle";
+
+"Save changes" = "Değişiklikleri kaydet";
+
+"Show playback controls" = "Oynatma denetimlerini göster";
+
+"Back 10 seconds" = "10 saniye geri";
+
+"Forward 10 seconds" = "10 saniye ileri";
+
+"Playback position" = "Oynatma konumu";
+
+"Subtitles" = "Altyazılar";
+
+"Off" = "Kapalı";
+
+"Refresh" = "Yenile";
+
+"Refresh EPG" = "EPG’yi yenile";
+
+"Refreshing EPG…" = "EPG yenileniyor…";
+
+"Last EPG refresh" = "Son EPG yenilemesi";
+
+"EPG couldn't be refreshed. Your saved guide is still available." = "EPG yenilenemedi. Kayıtlı rehberiniz kullanılabilir durumda.";
+
+"EPG couldn't be downloaded. Check your connection and provider access." = "EPG indirilemedi. Bağlantınızı ve sağlayıcı erişiminizi kontrol edin.";
+
+"No EPG source supplied by this playlist." = "Bu oynatma listesi EPG kaynağı sağlamıyor.";
+
+"Programme guide" = "Yayın akışı";
+
+"EPG refresh updates programme information. Playlist refresh updates channels and categories." = "EPG yenilemesi program bilgilerini günceller. Liste yenilemesi kanalları ve kategorileri günceller.";
+
+"Next: %@" = "Sıradaki: %@";
+
+"Cast & crew" = "Oyuncular ve ekip";
+
+"Technical details" = "Teknik ayrıntılar";
+
+// Watch progress
+"Watch progress" = "İzleme ilerlemesi";
+"Episode progress" = "Bölüm ilerlemesi";
+"Watched" = "İzlendi";
+"Episode watched" = "Bölüm izlendi";
+"Watch progress couldn't be saved or loaded on this device." = "İzleme ilerlemesi bu aygıtta kaydedilemedi veya yüklenemedi.";
+
+// Favourites and history controls
+"Favourites" = "Favoriler";
+"Add favourite" = "Favorilere ekle";
+"Remove favourite" = "Favorilerden kaldır";
+"Play from beginning" = "Baştan oynat";
+"Remove watch history" = "İzleme geçmişini kaldır";
+"Remove last episode history" = "Son bölüm geçmişini kaldır";
+"Content actions" = "İçerik işlemleri";
+"Unavailable in current library" = "Geçerli kitaplıkta kullanılamıyor";
+"No favourites yet" = "Henüz favori yok";
+"Clear watch history" = "İzleme geçmişini temizle";
+"Clear watch history for this playlist?" = "Bu oynatma listesinin izleme geçmişi temizlensin mi?";
+"Favourites, connections and library content will be kept." = "Favoriler, bağlantılar ve kitaplık içeriği korunacak.";
+"Watch history" = "İzleme geçmişi";
+"Library changes couldn't be saved. Try again." = "Kitaplık değişiklikleri kaydedilemedi. Yeniden deneyin.";
+
+"Recently watched" = "Son izlenenler";
+
+"No recently watched items yet" = "Henüz son izlenen içerik yok";
+
+"Privacy Policy" = "Gizlilik Politikası";
+"Terms of Use" = "Kullanım Koşulları";

@@ -14,7 +14,7 @@ final class PlaylistTests: XCTestCase {
         XCTAssertEqual(result.warningCount, 0)
     }
 
-    func testUnsafeSchemesAreExcludedAndAliasesRetained() throws {
+    func testUnsafeSchemesStayUnplayableAndSourceRecordsAreRetained() throws {
         let text = """
         #EXTM3U
         #EXTINF:-1 TVG_NAME="Alias" GROUP_TITLE="Sport",
@@ -25,11 +25,13 @@ final class PlaylistTests: XCTestCase {
         javascript:alert(1)
         """
         let result = try PlaylistService.parse(Data(text.utf8), baseURL: base)
-        XCTAssertEqual(result.channels.count, 1)
+        XCTAssertEqual(result.channels.count, 3)
         XCTAssertEqual(result.channels[0].name, "Alias")
         XCTAssertEqual(result.channels[0].group, "Sport")
         XCTAssertEqual(result.channels[0].url?.query, "id=1&token=secret")
         XCTAssertEqual(result.warningCount, 2)
+        XCTAssertNil(result.channels[1].url)
+        XCTAssertNil(result.channels[2].url)
     }
 
     func testHeaderDirectivesCannotSilentlyClaimSupport() throws {
@@ -43,7 +45,8 @@ final class PlaylistTests: XCTestCase {
 
     func testBrokenMetadataCannotAttachToWrongURL() {
         let result = M3UParser.parse("#EXTM3U\n#EXTINF:-1,Old\n#EXTINF:broken\nhttps://example.com/1\n#EXTINF:-1,Good\nhttps://example.com/2")
-        XCTAssertEqual(result.entries.map(\.title), ["Good"])
+        XCTAssertEqual(result.entries.map(\.title), ["", "Good"])
+        XCTAssertEqual(result.entries[0].streamURL.absoluteString, "https://example.com/1")
         XCTAssertEqual(result.warningCounts[.malformedExtinf], 1)
         XCTAssertEqual(result.warningCounts[.orphanExtinf], 1)
         XCTAssertEqual(result.warningCounts[.orphanURL], 1)
@@ -66,6 +69,21 @@ final class PlaylistTests: XCTestCase {
         for value in ["file:///tmp/list.m3u", "example.com/list", "https:///", "https://example.com/#fragment"] {
             XCTAssertThrowsError(try PlaylistService.connection(from: value))
         }
+    }
+
+    func testNamedConnectionsRoundTripAndExistingSavedConnectionsStillDecode() throws {
+        let original = try PlaylistService.connection(from: "https://example.com/list.m3u?token=private")
+        let oldData = Data(#"{"url":"https://example.com/list.m3u?token=private"}"#.utf8)
+        let existing = try JSONDecoder().decode(PlaylistConnection.self, from: oldData)
+        XCTAssertEqual(existing, original)
+        XCTAssertEqual(existing.playlistName, "example.com")
+        var named = original
+        named.name = "My living room"
+        let restored = try JSONDecoder().decode(PlaylistConnection.self, from: JSONEncoder().encode(named))
+        XCTAssertEqual(restored.playlistName, "My living room")
+        XCTAssertEqual(restored.url, original.url)
+        // Vehicle-facing host display remains unchanged.
+        XCTAssertEqual(restored.displayName, original.displayName)
     }
 
     func testInvalidEncoding() {

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Easy Peasy IPTV Player Classic TV</title>
+  <!-- Opaque ivory foreground; the play opening reveals Icon Composer's native background.
+       Filled paths keep the silhouette and opening intact in dark and tinted appearances. -->
+  <g fill="#fff9eb">
+    <path d="M246 689 Q251 676 265 682 L294 696 Q307 703 301 717
+             L267 788 Q260 804 244 797 L224 788 Q209 781 216 766 Z"/>
+    <path d="M778 689 Q773 676 759 682 L730 696 Q717 703 723 717
+             L757 788 Q764 804 780 797 L800 788 Q815 781 808 766 Z"/>
+    <path fill-rule="evenodd"
+          d="M512 232 C655 232 787 241 831 277
+             C878 316 892 390 892 480 C892 577 880 650 835 691
+             C790 731 658 744 512 744 C366 744 234 731 189 691
+             C144 650 132 577 132 480 C132 390 146 316 193 277
+             C237 241 369 232 512 232 Z
+             M449 374 Q431 364 431 386 L431 590 Q431 612 449 602
+             L630 502 Q650 488 630 475 Z"/>
+  </g>
+</svg>

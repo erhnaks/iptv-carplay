@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-01",
+  "brand": "Easy IPTV Player",
+  "status": "Completed: localized media saved in App Store Connect for all 13 existing localizations; not submitted",
+  "creativeDirection": "Clean, readable, direct. One short headline above a large real app capture. Consistent system-style typography and restrained accent color. Actual UI stays legible at storefront thumbnail size.",
+  "globalFootnote": "Player only. Bring your own content.",
+  "shots": [
+    {
+      "order": 1,
+      "slug": "01-easy-123",
+      "headline": "Easy as 1, 2, 3.",
+      "supportingText": "Simple setup. Tap play. Watch.",
+      "capture": "live"
+    },
+    {
+      "order": 2,
+      "slug": "02-connect-xtream",
+      "headline": "1. Add your source.",
+      "supportingText": "Connect with Xtream.",
+      "capture": "xtream"
+    },
+    {
+      "order": 3,
+      "slug": "03-choose-content",
+      "headline": "2. Choose your content.",
+      "supportingText": "Live TV, movies and series.",
+      "capture": "movies"
+    },
+    {
+      "order": 4,
+      "slug": "04-press-play",
+      "headline": "3. Press play. Watch.",
+      "supportingText": "Simple playback on iPhone and iPad.",
+      "capture": "play"
+    },
+    {
+      "order": 5,
+      "slug": "05-m3u-m3u8",
+      "headline": "Your playlist. Your way.",
+      "supportingText": "M3U playlists. M3U8 streams.",
+      "capture": "m3u"
+    },
+    {
+      "order": 6,
+      "slug": "06-series-episodes",
+      "headline": "Your next episode.",
+      "supportingText": "Browse seasons. Pick an episode.",
+      "capture": "series"
+    }
+  ],
+  "exportSets": [
+    {
+      "deviceClass": "iPhone with Dynamic Island, medium",
+      "width": 1206,
+      "height": 2622,
+      "screenshots": 6
+    },
+    {
+      "deviceClass": "iPad 13-inch",
+      "width": 2064,
+      "height": 2752,
+      "screenshots": 6
+    },
+    {
+      "placement": "Universal header and search results",
+      "width": 5244,
+      "height": 2950,
+      "images": 1
+    }
+  ],
+  "workflow": [
+    "Complete visible brand alignment before final capture. Use a dedicated simulator and external build/output directories; preserve all existing user connections and data.",
+    "Import synthetic demo sources with rights-cleared artwork. Use existing fixture-server and UI-test attachment patterns where useful; existing fixture visuals may need marketing polish.",
+    "Capture the real screens at each target device resolution using Simulator screenshot export or XCUIScreen screenshot attachments. Use empty setup fields so no credentials or signed URLs appear.",
+    "Compose each capture on an exact-size canvas in a design tool or deterministic HTML/SVG renderer. Keep screen proportions, reserve space above for one headline, and make the actual product UI the focus. Do not generate replacement app UI with image models.",
+    "Export opaque RGB PNG or JPEG files without alpha. Store assets outside the checkout. Use identical shot ordering and localized headline text across device sets.",
+    "Inspect every image at full resolution and storefront scale for clipping, readability, inaccurate UI, personal data and artwork rights. Check pixel dimensions and alpha absence.",
+    "In App Store Connect version media, replace previous screenshots and previews for each device class, localization and applicable custom product page. Check the uploaded order and every final preview before submission."
+  ],
+  "appleRules": {
+    "minimumScreenshotsPerDeviceSize": 1,
+    "maximumScreenshotsPerDeviceSize": 10,
+    "formats": [
+      "png",
+      "jpg",
+      "jpeg"
+    ],
+    "alphaAllowed": false,
+    "note": "Recheck Apple's requirements and the account's media slots at upload time. Marketing images must reflect the shipping app."
+  },
+  "sources": [
+    "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+    "https://developer.apple.com/help/app-store-connect/manage-app-information/upload-app-previews-and-screenshots/",
+    "https://developer.apple.com/app-store/review/guidelines/#accurate-metadata"
+  ],
+  "delivery": {
+    "localizations": 13,
+    "verificationRecord": "media-player-verification-2026-12-01.json",
+    "captionSource": "/Volumes/Predator_Storage_1TB/Development/HarborBuilds/2026-12-01/store-media-v2/Easy-IPTV-AppStore-Media/copy.json",
+    "editableRenderer": "/Volumes/Predator_Storage_1TB/Development/HarborBuilds/2026-12-01/store-media-v2/Easy-IPTV-AppStore-Media/render.swift",
+    "note": "English app captures reused; marketing captions/footnotes localized. Header text centered after device-preview crop inspection."
+  }
+}

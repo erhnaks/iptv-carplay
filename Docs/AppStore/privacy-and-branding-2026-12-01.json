@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-01",
+  "appId": "6840588035",
+  "displayName": "Easy IPTV Player Xtream & M3U",
+  "revenueCat": {
+    "projectId": "71ef2300",
+    "appId": "app32c00cba91",
+    "projectAndAppNamesVerified": true,
+    "paywallChanged": false,
+    "offeringChanged": false,
+    "pricesChanged": false,
+    "activeIntegrations": 0
+  },
+  "appPrivacy": {
+    "state": "published_verified_in_app_store_connect",
+    "data": [
+      {
+        "type": "Purchase History",
+        "purposes": [
+          "App Functionality",
+          "Analytics"
+        ],
+        "linked": false,
+        "tracking": false
+      },
+      {
+        "type": "Product Interaction",
+        "purposes": [
+          "Analytics"
+        ],
+        "linked": false,
+        "tracking": false
+      }
+    ],
+    "publicationAgreementCompletedBy": "account owner in browser"
+  },
+  "appManifest": {
+    "sha256": "f71ae2830a08c0442e3c7561005f2e006d389f55412a0259392b1dd041f58e65",
+    "reasons": {
+      "NSPrivacyAccessedAPICategoryUserDefaults": [
+        "CA92.1"
+      ],
+      "NSPrivacyAccessedAPICategoryFileTimestamp": [
+        "C617.1"
+      ],
+      "NSPrivacyAccessedAPICategorySystemBootTime": [
+        "35F9.1"
+      ]
+    }
+  },
+  "validation": {
+    "resourceFiles": 23,
+    "debugBuild": "passed",
+    "releaseUnsignedCompile": "passed",
+    "nativeSettingsAndAppearance": "passed",
+    "nativePlaybackGateAndEmptyRestore": "passed"
+  },
+  "remaining": [
+    "EASY-specific public privacy page and final URL",
+    "Pinned MobileVLCKit framework privacy declarations/packaging",
+    "Final distribution archive validation"
+  ]
+}

@@ -1,0 +1,18 @@
+// Subscription UI. Remote paywall copy is managed in RevenueCat.
+"Loading plans…" = "جارٍ تحميل الخطط…";
+"Plans unavailable" = "الخطط غير متاحة";
+"Please check your connection and try again. Your playlist stays saved." = "تحقق من اتصالك وحاول مجددًا. ستبقى قائمة التشغيل محفوظة.";
+"Try again" = "حاول مجددًا";
+"Restore purchases" = "استعادة المشتريات";
+"Continue browsing" = "متابعة التصفح";
+"Active" = "نشط";
+"Not subscribed" = "غير مشترك";
+"View plans" = "عرض الخطط";
+"Manage subscription" = "إدارة الاشتراك";
+"Subscription" = "الاشتراك";
+"Pro is required for playback. You can browse your library without a subscription." = "يتطلب التشغيل Pro. يمكنك تصفح مكتبتك دون اشتراك.";
+"No active subscription found." = "لم يتم العثور على اشتراك نشط.";
+"Purchases restored." = "تمت استعادة المشتريات.";
+"Couldn't restore purchases. Please try again." = "تعذرت استعادة المشتريات. حاول مجددًا.";
+"Test subscriptions use no real money." = "لا تستخدم الاشتراكات التجريبية أموالًا حقيقية.";
+"Couldn't open subscriptions. Please try again." = "تعذر فتح الاشتراكات. حاول مجددًا.";

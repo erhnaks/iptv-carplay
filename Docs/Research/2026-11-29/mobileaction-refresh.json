@@ -1,0 +1,613 @@
+{
+  "researchDate": "2026-11-29",
+  "source": "Authenticated MobileAction Keyword Inspector UI",
+  "platform": "Apple App Store",
+  "organicResultsLastUpdated": "2026-11-28",
+  "apiUsed": false,
+  "nullMeaning": "N/A, not zero",
+  "scoreUnit": "Relative popularity, not monthly searches",
+  "estimationFlags": "Not exposed in captured UI",
+  "note": "Refreshed and expanded before saving store draft. Other relevant keyword candidates were not individually measured. US Spanish uses relevance candidates; no separate refresh sample.",
+  "rows": [
+    {
+      "country": "US",
+      "keyword": "iptv",
+      "volume": 57,
+      "difficulty": 25,
+      "rankedApps": 249,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=iptv&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "carplay video",
+      "volume": 39,
+      "difficulty": 18,
+      "rankedApps": 246,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=carplay+video&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "m3u8",
+      "volume": 32,
+      "difficulty": 10,
+      "rankedApps": 249,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=m3u8&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "playlist",
+      "volume": 43,
+      "difficulty": 56,
+      "rankedApps": 249,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=playlist&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "iptv playlist",
+      "volume": 5,
+      "difficulty": 11,
+      "rankedApps": 248,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=iptv+playlist&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "xtream codes",
+      "volume": 22,
+      "difficulty": 23,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=xtream+codes&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "streaming",
+      "volume": 49,
+      "difficulty": 53,
+      "rankedApps": 249,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=streaming&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "movies",
+      "volume": 20,
+      "difficulty": 52,
+      "rankedApps": 248,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=movies&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "channels",
+      "volume": 27,
+      "difficulty": 24,
+      "rankedApps": 236,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=channels&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "hls",
+      "volume": 22,
+      "difficulty": 12,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=hls&store=ios"
+    },
+    {
+      "country": "US",
+      "keyword": "series",
+      "volume": 42,
+      "difficulty": 38,
+      "rankedApps": 245,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=US&keyword=series&store=ios"
+    },
+    {
+      "country": "GB",
+      "keyword": "iptv",
+      "volume": 58,
+      "difficulty": 25,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=GB&keyword=iptv&store=ios"
+    },
+    {
+      "country": "GB",
+      "keyword": "m3u8",
+      "volume": 5,
+      "difficulty": 23,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=GB&keyword=m3u8&store=ios"
+    },
+    {
+      "country": "GB",
+      "keyword": "xtream codes",
+      "volume": 5,
+      "difficulty": 23,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=GB&keyword=xtream+codes&store=ios"
+    },
+    {
+      "country": "GB",
+      "keyword": "streaming",
+      "volume": 41,
+      "difficulty": 38,
+      "rankedApps": 249,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=GB&keyword=streaming&store=ios"
+    },
+    {
+      "country": "GB",
+      "keyword": "channels",
+      "volume": 5,
+      "difficulty": 19,
+      "rankedApps": 240,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=GB&keyword=channels&store=ios"
+    },
+    {
+      "country": "GB",
+      "keyword": "hls",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=GB&keyword=hls&store=ios"
+    },
+    {
+      "country": "DE",
+      "keyword": "iptv",
+      "volume": 64,
+      "difficulty": 29,
+      "rankedApps": 245,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=DE&keyword=iptv&store=ios"
+    },
+    {
+      "country": "DE",
+      "keyword": "m3u8",
+      "volume": 5,
+      "difficulty": 16,
+      "rankedApps": 248,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=DE&keyword=m3u8&store=ios"
+    },
+    {
+      "country": "DE",
+      "keyword": "fernsehen",
+      "volume": 35,
+      "difficulty": 35,
+      "rankedApps": 163,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=DE&keyword=fernsehen&store=ios"
+    },
+    {
+      "country": "DE",
+      "keyword": "sender",
+      "volume": 5,
+      "difficulty": 65,
+      "rankedApps": 244,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=DE&keyword=sender&store=ios"
+    },
+    {
+      "country": "DE",
+      "keyword": "filme",
+      "volume": 44,
+      "difficulty": 45,
+      "rankedApps": 231,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=DE&keyword=filme&store=ios"
+    },
+    {
+      "country": "DE",
+      "keyword": "serien",
+      "volume": 34,
+      "difficulty": 38,
+      "rankedApps": 233,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=DE&keyword=serien&store=ios"
+    },
+    {
+      "country": "FR",
+      "keyword": "iptv",
+      "volume": 65,
+      "difficulty": 34,
+      "rankedApps": 243,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=FR&keyword=iptv&store=ios"
+    },
+    {
+      "country": "FR",
+      "keyword": "m3u8",
+      "volume": 5,
+      "difficulty": 14,
+      "rankedApps": 248,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=FR&keyword=m3u8&store=ios"
+    },
+    {
+      "country": "FR",
+      "keyword": "chaînes",
+      "volume": 5,
+      "difficulty": 21,
+      "rankedApps": 234,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=FR&keyword=cha%C3%AEnes&store=ios"
+    },
+    {
+      "country": "FR",
+      "keyword": "films",
+      "volume": 38,
+      "difficulty": 42,
+      "rankedApps": 242,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=FR&keyword=films&store=ios"
+    },
+    {
+      "country": "FR",
+      "keyword": "séries",
+      "volume": 5,
+      "difficulty": 32,
+      "rankedApps": 239,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=FR&keyword=s%C3%A9ries&store=ios"
+    },
+    {
+      "country": "FR",
+      "keyword": "streaming",
+      "volume": 42,
+      "difficulty": 50,
+      "rankedApps": 235,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=FR&keyword=streaming&store=ios"
+    },
+    {
+      "country": "ES",
+      "keyword": "iptv",
+      "volume": 61,
+      "difficulty": 32,
+      "rankedApps": 245,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=ES&keyword=iptv&store=ios"
+    },
+    {
+      "country": "ES",
+      "keyword": "m3u8",
+      "volume": 5,
+      "difficulty": 14,
+      "rankedApps": 247,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=ES&keyword=m3u8&store=ios"
+    },
+    {
+      "country": "ES",
+      "keyword": "canales",
+      "volume": 26,
+      "difficulty": 38,
+      "rankedApps": 208,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=ES&keyword=canales&store=ios"
+    },
+    {
+      "country": "ES",
+      "keyword": "películas",
+      "volume": 25,
+      "difficulty": 46,
+      "rankedApps": 232,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=ES&keyword=pel%C3%ADculas&store=ios"
+    },
+    {
+      "country": "ES",
+      "keyword": "series",
+      "volume": 39,
+      "difficulty": 40,
+      "rankedApps": 246,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=ES&keyword=series&store=ios"
+    },
+    {
+      "country": "ES",
+      "keyword": "listas m3u",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=ES&keyword=listas+m3u&store=ios"
+    },
+    {
+      "country": "IT",
+      "keyword": "iptv",
+      "volume": 61,
+      "difficulty": 28,
+      "rankedApps": 247,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=IT&keyword=iptv&store=ios"
+    },
+    {
+      "country": "IT",
+      "keyword": "m3u8",
+      "volume": 5,
+      "difficulty": 16,
+      "rankedApps": 249,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=IT&keyword=m3u8&store=ios"
+    },
+    {
+      "country": "IT",
+      "keyword": "canali",
+      "volume": 5,
+      "difficulty": 62,
+      "rankedApps": 198,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=IT&keyword=canali&store=ios"
+    },
+    {
+      "country": "IT",
+      "keyword": "film",
+      "volume": 54,
+      "difficulty": 40,
+      "rankedApps": 243,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=IT&keyword=film&store=ios"
+    },
+    {
+      "country": "IT",
+      "keyword": "serie tv",
+      "volume": 42,
+      "difficulty": 33,
+      "rankedApps": 236,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=IT&keyword=serie+tv&store=ios"
+    },
+    {
+      "country": "IT",
+      "keyword": "streaming",
+      "volume": 44,
+      "difficulty": 41,
+      "rankedApps": 240,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=IT&keyword=streaming&store=ios"
+    },
+    {
+      "country": "PT",
+      "keyword": "iptv",
+      "volume": 62,
+      "difficulty": 29,
+      "rankedApps": 246,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PT&keyword=iptv&store=ios"
+    },
+    {
+      "country": "PT",
+      "keyword": "m3u8",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PT&keyword=m3u8&store=ios"
+    },
+    {
+      "country": "PT",
+      "keyword": "canais",
+      "volume": 5,
+      "difficulty": 50,
+      "rankedApps": 243,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PT&keyword=canais&store=ios"
+    },
+    {
+      "country": "PT",
+      "keyword": "filmes",
+      "volume": 46,
+      "difficulty": 36,
+      "rankedApps": 241,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PT&keyword=filmes&store=ios"
+    },
+    {
+      "country": "PT",
+      "keyword": "séries",
+      "volume": 5,
+      "difficulty": 30,
+      "rankedApps": 241,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PT&keyword=s%C3%A9ries&store=ios"
+    },
+    {
+      "country": "NL",
+      "keyword": "iptv",
+      "volume": 60,
+      "difficulty": 30,
+      "rankedApps": 248,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=NL&keyword=iptv&store=ios"
+    },
+    {
+      "country": "NL",
+      "keyword": "m3u8",
+      "volume": 5,
+      "difficulty": 17,
+      "rankedApps": 246,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=NL&keyword=m3u8&store=ios"
+    },
+    {
+      "country": "NL",
+      "keyword": "zenders",
+      "volume": 5,
+      "difficulty": 36,
+      "rankedApps": 222,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=NL&keyword=zenders&store=ios"
+    },
+    {
+      "country": "NL",
+      "keyword": "films",
+      "volume": 35,
+      "difficulty": 44,
+      "rankedApps": 235,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=NL&keyword=films&store=ios"
+    },
+    {
+      "country": "NL",
+      "keyword": "series",
+      "volume": 24,
+      "difficulty": 32,
+      "rankedApps": 242,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=NL&keyword=series&store=ios"
+    },
+    {
+      "country": "PL",
+      "keyword": "iptv",
+      "volume": 47,
+      "difficulty": 18,
+      "rankedApps": 245,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PL&keyword=iptv&store=ios"
+    },
+    {
+      "country": "PL",
+      "keyword": "filmy",
+      "volume": 40,
+      "difficulty": 48,
+      "rankedApps": 236,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PL&keyword=filmy&store=ios"
+    },
+    {
+      "country": "PL",
+      "keyword": "seriale",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PL&keyword=seriale&store=ios"
+    },
+    {
+      "country": "PL",
+      "keyword": "kanały",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=PL&keyword=kana%C5%82y&store=ios"
+    },
+    {
+      "country": "SE",
+      "keyword": "iptv",
+      "volume": 59,
+      "difficulty": 30,
+      "rankedApps": 245,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SE&keyword=iptv&store=ios"
+    },
+    {
+      "country": "SE",
+      "keyword": "filmer",
+      "volume": 5,
+      "difficulty": 45,
+      "rankedApps": 218,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SE&keyword=filmer&store=ios"
+    },
+    {
+      "country": "SE",
+      "keyword": "serier",
+      "volume": 5,
+      "difficulty": 35,
+      "rankedApps": 229,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SE&keyword=serier&store=ios"
+    },
+    {
+      "country": "SE",
+      "keyword": "kanaler",
+      "volume": null,
+      "difficulty": null,
+      "rankedApps": null,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SE&keyword=kanaler&store=ios"
+    },
+    {
+      "country": "SA",
+      "keyword": "iptv",
+      "volume": 64,
+      "difficulty": 35,
+      "rankedApps": 248,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=iptv&store=ios"
+    },
+    {
+      "country": "SA",
+      "keyword": "بث مباشر",
+      "volume": 57,
+      "difficulty": 45,
+      "rankedApps": 238,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=%D8%A8%D8%AB+%D9%85%D8%A8%D8%A7%D8%B4%D8%B1&store=ios"
+    },
+    {
+      "country": "SA",
+      "keyword": "كار بلاي",
+      "volume": 55,
+      "difficulty": 47,
+      "rankedApps": 245,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=%D9%83%D8%A7%D8%B1+%D8%A8%D9%84%D8%A7%D9%8A&store=ios"
+    },
+    {
+      "country": "SA",
+      "keyword": "مشغل iptv",
+      "volume": 24,
+      "difficulty": 16,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=%D9%85%D8%B4%D8%BA%D9%84+iptv&store=ios"
+    },
+    {
+      "country": "SA",
+      "keyword": "قنوات",
+      "volume": 24,
+      "difficulty": 26,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=%D9%82%D9%86%D9%88%D8%A7%D8%AA&store=ios"
+    },
+    {
+      "country": "SA",
+      "keyword": "فيديو",
+      "volume": 57,
+      "difficulty": 55,
+      "rankedApps": 248,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=%D9%81%D9%8A%D8%AF%D9%8A%D9%88&store=ios"
+    },
+    {
+      "country": "SA",
+      "keyword": "m3u8",
+      "volume": 5,
+      "difficulty": 9,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=SA&keyword=m3u8&store=ios"
+    },
+    {
+      "country": "AE",
+      "keyword": "iptv",
+      "volume": 55,
+      "difficulty": 22,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=AE&keyword=iptv&store=ios"
+    },
+    {
+      "country": "AE",
+      "keyword": "بث مباشر",
+      "volume": 43,
+      "difficulty": 27,
+      "rankedApps": 247,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=AE&keyword=%D8%A8%D8%AB+%D9%85%D8%A8%D8%A7%D8%B4%D8%B1&store=ios"
+    },
+    {
+      "country": "AE",
+      "keyword": "قنوات",
+      "volume": 5,
+      "difficulty": 23,
+      "rankedApps": 248,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=AE&keyword=%D9%82%D9%86%D9%88%D8%A7%D8%AA&store=ios"
+    },
+    {
+      "country": "AE",
+      "keyword": "فيديو",
+      "volume": 35,
+      "difficulty": 62,
+      "rankedApps": 248,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=AE&keyword=%D9%81%D9%8A%D8%AF%D9%8A%D9%88&store=ios"
+    },
+    {
+      "country": "TR",
+      "keyword": "iptv",
+      "volume": 57,
+      "difficulty": 24,
+      "rankedApps": 248,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=TR&keyword=iptv&store=ios"
+    },
+    {
+      "country": "TR",
+      "keyword": "kanal",
+      "volume": 5,
+      "difficulty": 24,
+      "rankedApps": 249,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=TR&keyword=kanal&store=ios"
+    },
+    {
+      "country": "TR",
+      "keyword": "film",
+      "volume": 52,
+      "difficulty": 39,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=TR&keyword=film&store=ios"
+    },
+    {
+      "country": "TR",
+      "keyword": "dizi",
+      "volume": 47,
+      "difficulty": 49,
+      "rankedApps": 250,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=TR&keyword=dizi&store=ios"
+    },
+    {
+      "country": "TR",
+      "keyword": "m3u8",
+      "volume": 5,
+      "difficulty": 10,
+      "rankedApps": 249,
+      "sourceUrl": "https://insights.mobileaction.co/aso-intelligence/keyword/keyword-inspector/keyword-analysis?countryFilter=TR&keyword=m3u8&store=ios"
+    }
+  ]
+}

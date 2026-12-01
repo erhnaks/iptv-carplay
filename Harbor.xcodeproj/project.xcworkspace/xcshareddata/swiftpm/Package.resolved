@@ -1,6 +1,15 @@
 {
-  "originHash" : "294b5443f2fd75dbed7a00528cc25cb27baf812b2346df53611fbd2af4f2803d",
+  "originHash" : "565da12533e8cab6b951403a5f17e1926677095a82445de25a709f462da1f627",
   "pins" : [
+    {
+      "identity" : "purchases-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/RevenueCat/purchases-ios.git",
+      "state" : {
+        "revision" : "351a5a8d3105398993d33a6e2794392973f63fbd",
+        "version" : "5.105.0"
+      }
+    },
     {
       "identity" : "vlckit-spm",
       "kind" : "remoteSourceControl",
