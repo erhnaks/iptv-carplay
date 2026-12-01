@@ -1,5 +1,7 @@
 # Validation record
 
+Historical acceptance record. CarPlay scope was subsequently removed on 1 December 2026; see [current player simplification](PLAYER-SIMPLIFICATION.md). Earlier build/configuration results below describe their original checkpoints.
+
 Harbor IPTV is an independent iPhone app, bundle ID `com.erhan.harboriptv`. Current MVP accepts one saved M3U or Xtream source and provides Live TV, Movies, Series, categories, search, and VLC playback. Xtream series preserves provider season and episode ordering. On 29 November 2026, **Harbor Player** was registered in App Store Connect (Apple ID `6840588035`) and CarPlay Video was enabled on this app's explicit App ID. The separate HarborCarPlay configuration now has a verified signed development build and matching video-entitled profile. The signed CarPlay build is installed on iPhone 12 Pro. Apple’s standalone simulator connects and displays Harbor’s native list and playlist browsing. Following the on-iPhone HLS compatibility implementation and lifecycle corrections, the user confirmed successful manual playback and switching. Physical vehicle validation remains pending.
 
 The signed Phase 3 build was installed and launched over Wi-Fi on **iPhone 12 Pro, iOS 27.2.1** (updated by the user from iOS 26.5.2). Its existing saved connection was not removed by device tests. No provider credentials were copied from NextGen. Initial automated checks used synthetic fixtures; subsequent opt-in verification of a user-supplied source is recorded below.

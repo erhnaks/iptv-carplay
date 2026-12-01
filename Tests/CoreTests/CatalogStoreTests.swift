@@ -19,7 +19,7 @@ final class CatalogStoreTests: XCTestCase {
 
     private func item(_ ordinal: Int, kind: ContentKind = .live, name: String? = nil) -> Channel {
         Channel(id: ordinal * 2, name: name ?? "Title \(ordinal)", group: "Źebra 002", url: URL(string: "https://example.com/a/\(ordinal).MKV?token=private-token&x=%2f"),
-            kind: kind, categoryID: "z", carPlayURL: URL(string: "https://example.com/alt.m3u8?token=private-token"),
+            kind: kind, categoryID: "z",
             provider: ProviderRecord(id: "009007199254740993", categoryIDs: ["z", "a"], container: "MKV", originalURL: "../source.MKV?token=private-token", order: ordinal,
                 season: "010", episode: "002", sourceKey: "raw-key", metadata: Data(#"{"unknown":{"secret":"private-token"},"null":null}"#.utf8)), categoryIDs: ["z", "a", "z"])
     }
@@ -29,6 +29,23 @@ final class CatalogStoreTests: XCTestCase {
         XCTAssertEqual(sqlite3_open(url.path, &db), SQLITE_OK)
         defer { sqlite3_close(db) }
         XCTAssertEqual(sqlite3_exec(db, sql, nil, nil, nil), SQLITE_OK)
+    }
+
+    func testLegacyCachedChannelRetainsProviderDataAfterRemovingAlternatePlaybackURL() async throws {
+        let original = item(7)
+        var legacy = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(original)) as? [String: Any])
+        // Previous catalogue payloads include an optional, derived alternate URL.
+        // Unknown fields must not invalidate the user's saved catalogue.
+        legacy["carPlayURL"] = "https://example.com/obsolete-alternate.m3u8"
+        let decoded = try JSONDecoder().decode(Channel.self, from: JSONSerialization.data(withJSONObject: legacy))
+        XCTAssertEqual(decoded, original)
+        let url = try location()
+        let store = try CatalogStore(url: url, keyData: key)
+        _ = try await store.save(PlaylistImport(channels: [decoded], warningCount: 0), connection: connection, kind: .live)
+        let reopened = try CatalogStore(url: url, keyData: key)
+        let snapshot = try unwrap(try await reopened.snapshot(connection: connection, kind: .live))
+        let page = try await reopened.page(snapshot)
+        XCTAssertEqual(page.channels, [original])
     }
 
     func testRoundTripPreservesAllRawFieldsDuplicatesHeadersAndEmptyCategories() async throws {

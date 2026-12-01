@@ -1,6 +1,17 @@
-# Easy CarPlay IPTV Player engineering rules
+# Easy IPTV Player engineering rules
 
 These owner-required rules apply to all future development in this repository.
+
+## Current product scope — 1 December 2026
+
+The owner explicitly requested removal of CarPlay and all related video,
+conversion, decoding and receiver experiments. The product is now a simple
+iPhone/iPad IPTV player using its existing VLC playback path. This direction
+supersedes earlier requirements to retain CarPlay contracts and receiver
+acceptance. Do not reintroduce CarPlay scenes, entitlements, configurations,
+local HLS delivery, remux/transcode probes or experimental routing controls.
+Preserve provider integrity, saved connections, caches, preferences and billing.
+See `Docs/PLAYER-SIMPLIFICATION.md` for removal scope and validation.
 
 ## Provider data integrity
 
@@ -60,7 +71,7 @@ presentation must preserve the provider's content and ordering.
   phase: Phase 5, movie/series details, safe provider metadata, ordered episodes
   and detail/artwork caching. Read `Docs/DETAILS.md` for its audit, controlled
   plan and acceptance record. Validate this slice before Phase 6; final device
-  performance and physical receiver acceptance remain later work.
+  performance remains later work.
 - Keep phases small and controlled. Complete and validate each phase before the
   next. Identify changed files, regression risks and acceptance evidence.
 - Follow SOLID and DRY where useful; maintain clear boundaries between network,
@@ -70,9 +81,8 @@ presentation must preserve the provider's content and ordering.
 - Remove obsolete code only after verifying it has no remaining users.
 - Preserve supported iOS versions, localization, light/dark/System appearance,
   Dynamic Type, iPad layouts, rotation and constrained window widths.
-- Do not regress CarPlay, playback, subscription enforcement, playlist
-  management or active playlist selection. The current refactor targets iOS;
-  shared changes must preserve CarPlay contracts.
+- Do not regress iPhone/iPad playback, subscription enforcement, playlist
+  management or active playlist selection.
 
 ## Category loading and state
 
@@ -167,8 +177,8 @@ presentation must preserve the provider's content and ordering.
 - Verify unchanged source URLs/container declarations, source ordering, shared
   selector, list responsiveness, 20-item shelf previews, complete paged Show All,
   safe useful details, stable artwork bounds, cache reuse and efficient queries.
-- Validate playback, CarPlay, playlist and subscription regressions proportionate
-  to each phase. Simulator playback is not proof of physical receiver playback.
+- Validate playback, playlist and subscription regressions proportionate
+  to each phase. Simulator playback does not establish physical-device performance.
 - Build supported configurations and distinguish pre-existing warnings from new
   warnings. Do not claim tests, device checks or performance gains without evidence.
 - Measure comparable before/after timings, memory, query/request counts and UI

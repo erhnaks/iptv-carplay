@@ -13,12 +13,6 @@
 "Your provider details stay in this iPhone’s Keychain." = "Vos identifiants restent dans le trousseau de cet iPhone.";
 "Make Harbor yours." = "Personnalisez Harbor.";
 "A little about you. Both answers are optional." = "Quelques mots sur vous. Les deux réponses sont facultatives.";
-"What do you drive?" = "Quelle voiture conduisez-vous ?";
-"Car brand" = "Marque de voiture";
-"Choose your car brand" = "Choisissez votre marque";
-"Other brand" = "Autre marque";
-"I don’t use a car" = "Je n’utilise pas de voiture";
-"Saved only on this iPhone. This won’t change your CarPlay settings or vehicle compatibility." = "Enregistré uniquement sur cet iPhone. Aucun changement des réglages CarPlay ou de la compatibilité du véhicule.";
 "What’s your favourite?" = "Que préférez-vous ?";
 "A bit of everything" = "Un peu de tout";
 "A preference for future personalisation. All library sections remain available." = "Une préférence pour la personnalisation future. Toutes les rubriques restent accessibles.";
@@ -84,7 +78,6 @@
 "Your provider reports that this account is disabled or inactive." = "Votre fournisseur indique que ce compte est désactivé ou inactif.";
 "The provider returned an unsupported response. Check the server address and try again." = "Le fournisseur a renvoyé une réponse non prise en charge. Vérifiez l’adresse du serveur et réessayez.";
 "The saved connection couldn't be read or updated on this device." = "Impossible de lire ou de mettre à jour la connexion enregistrée sur cet appareil.";
-"Harbor" = "Harbor";
 "Harbor Pro" = "Harbor Pro";
 "M3U" = "M3U";
 "Xtream" = "Xtream";
@@ -112,7 +105,6 @@
 "Refresh playlist" = "Actualiser la playlist";
 "Your current connection stays saved until a new one connects successfully." = "Votre connexion reste enregistrée jusqu’à ce qu’une nouvelle fonctionne.";
 "Loading playlist…" = "Chargement de la playlist…";
-"Playback checks" = "Tests de lecture";
 "Remove playlist" = "Supprimer la playlist";
 "Remove this saved connection?" = "Supprimer cette connexion enregistrée ?";
 
@@ -154,3 +146,5 @@
 "Details couldn't be refreshed. Your saved information is still available." = "Impossible d’actualiser les détails. Les informations enregistrées restent disponibles.";
 "More episodes couldn't be loaded. Try again." = "Impossible de charger d’autres épisodes. Réessayez.";
 "Refresh details" = "Actualiser les détails";
+
+"Open-source licenses" = "Licences open source";

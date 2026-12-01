@@ -13,12 +13,6 @@
 "Your provider details stay in this iPhone’s Keychain." = "تبقى بيانات مزوّدك في سلسلة مفاتيح هذا الـ iPhone.";
 "Make Harbor yours." = "اجعل Harbor مناسبًا لك.";
 "A little about you. Both answers are optional." = "القليل عنك. الإجابتان اختياريتان.";
-"What do you drive?" = "ما السيارة التي تقودها؟";
-"Car brand" = "ماركة السيارة";
-"Choose your car brand" = "اختر ماركة سيارتك";
-"Other brand" = "ماركة أخرى";
-"I don’t use a car" = "لا أستخدم سيارة";
-"Saved only on this iPhone. This won’t change your CarPlay settings or vehicle compatibility." = "تُحفظ على هذا الـ iPhone فقط. لن تغيّر إعدادات CarPlay أو توافق السيارة.";
 "What’s your favourite?" = "ماذا تفضّل مشاهدته؟";
 "A bit of everything" = "قليل من كل شيء";
 "A preference for future personalisation. All library sections remain available." = "تفضيل للتخصيص مستقبلًا. تبقى جميع أقسام المكتبة متاحة.";
@@ -84,7 +78,6 @@
 "Your provider reports that this account is disabled or inactive." = "يفيد مزوّدك بأن هذا الحساب معطّل أو غير نشط.";
 "The provider returned an unsupported response. Check the server address and try again." = "أعاد المزوّد استجابة غير مدعومة. تحقّق من عنوان الخادم وحاول مجددًا.";
 "The saved connection couldn't be read or updated on this device." = "تعذّرت قراءة الاتصال المحفوظ أو تحديثه على هذا الجهاز.";
-"Harbor" = "Harbor";
 "Harbor Pro" = "Harbor Pro";
 "M3U" = "M3U";
 "Xtream" = "Xtream";
@@ -112,7 +105,6 @@
 "Refresh playlist" = "تحديث قائمة التشغيل";
 "Your current connection stays saved until a new one connects successfully." = "يبقى اتصالك الحالي محفوظًا حتى ينجح اتصال جديد.";
 "Loading playlist…" = "جارٍ تحميل قائمة التشغيل…";
-"Playback checks" = "اختبارات التشغيل";
 "Remove playlist" = "إزالة قائمة التشغيل";
 "Remove this saved connection?" = "هل تريد إزالة هذا الاتصال المحفوظ؟";
 
@@ -154,3 +146,5 @@
 "Details couldn't be refreshed. Your saved information is still available." = "تعذر تحديث التفاصيل. لا تزال المعلومات المحفوظة متاحة.";
 "More episodes couldn't be loaded. Try again." = "تعذر تحميل المزيد من الحلقات. حاول مجددًا.";
 "Refresh details" = "تحديث التفاصيل";
+
+"Open-source licenses" = "تراخيص المصادر المفتوحة";

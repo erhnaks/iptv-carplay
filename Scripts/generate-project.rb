@@ -12,12 +12,6 @@ project.root_object.attributes['LastUpgradeCheck'] = '2720'
 app = project.new_target(:application, 'Harbor', :ios, '26.4')
 tests = project.new_target(:ui_test_bundle, 'HarborUITests', :ios, '26.4')
 tests.add_dependency(app)
-project.add_build_configuration('CarPlay', :debug)
-app.add_build_configuration('CarPlay', :debug)
-tests.add_build_configuration('CarPlay', :debug)
-project.add_build_configuration('CarPlayRelease', :release)
-app.add_build_configuration('CarPlayRelease', :release)
-tests.add_build_configuration('CarPlayRelease', :release)
 
 project.build_configurations.each do |config|
   config.build_settings['SWIFT_VERSION'] = '5.0'
@@ -34,7 +28,6 @@ app.build_configurations.each do |config|
     'MARKETING_VERSION' => '0.1.0',
     'CURRENT_PROJECT_VERSION' => '1',
     'SWIFT_EMIT_LOC_STRINGS' => 'NO',
-    'SWIFT_OBJC_BRIDGING_HEADER' => 'App/Harbor-Bridging-Header.h',
     'ENABLE_USER_SCRIPT_SANDBOXING' => 'YES',
     'SUPPORTS_MACCATALYST' => 'NO',
     'SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD' => 'NO',
@@ -43,14 +36,6 @@ app.build_configurations.each do |config|
     'CLANG_ENABLE_OBJC_ARC' => 'YES'
   })
 end
-app.build_configurations.find { |c| c.name == 'CarPlay' }.build_settings['CODE_SIGN_ENTITLEMENTS'] = 'App/HarborCarPlay.entitlements'
-app.build_configurations.find { |c| c.name == 'CarPlay' }.build_settings['INFOPLIST_FILE'] = 'App/CarPlay/Info.plist'
-app.build_configurations.find { |c| c.name == 'CarPlay' }.build_settings['SWIFT_ACTIVE_COMPILATION_CONDITIONS'] = '$(inherited) DEBUG HARBOR_CARPLAY'
-app.build_configurations.find { |c| c.name == 'CarPlayRelease' }.build_settings.merge!({
-  'CODE_SIGN_ENTITLEMENTS' => 'App/HarborCarPlay.entitlements',
-  'INFOPLIST_FILE' => 'App/CarPlay/Info.plist',
-  'SWIFT_ACTIVE_COMPILATION_CONDITIONS' => '$(inherited) HARBOR_CARPLAY'
-})
 app.build_configurations.each { |c| c.build_settings['ASSETCATALOG_COMPILER_APPICON_NAME'] = 'AppIcon' }
 project.root_object.attributes['TargetAttributes'] ||= {}
 project.root_object.attributes['TargetAttributes'][app.uuid] ||= {}
@@ -136,13 +121,6 @@ scheme.add_build_target(app)
 scheme.set_launch_target(app)
 scheme.add_test_target(tests)
 scheme.save_as(project_path, 'Harbor', true)
-car_scheme = Xcodeproj::XCScheme.new
-car_scheme.add_build_target(app)
-car_scheme.set_launch_target(app)
-car_scheme.launch_action.build_configuration = 'CarPlay'
-car_scheme.profile_action.build_configuration = 'CarPlayRelease'
-car_scheme.archive_action.build_configuration = 'CarPlayRelease'
-car_scheme.save_as(project_path, 'HarborCarPlay', true)
 project.root_object.known_regions = (languages + subscription_strings.children.map(&:name) + ['Base']).uniq
 project.save
 if resolved

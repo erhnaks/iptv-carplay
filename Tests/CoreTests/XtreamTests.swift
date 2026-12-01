@@ -67,23 +67,6 @@ final class XtreamTests: XCTestCase {
         XCTAssertNil(result.channels[2].group)
     }
 
-    func testCarPlayHLSAlternativeRequiresProviderDeclarationAndPreservesSource() throws {
-        let login = try connection()
-        XCTAssertFalse(XtreamService.advertisesHLS(connection: login, auth: [:]))
-        XCTAssertTrue(XtreamService.advertisesHLS(connection: login, auth: ["user_info": ["allowed_output_formats": ["ts", "m3u8"]]]))
-        let streams: [[String: Any]] = [["stream_id": 1, "container_extension": "ts"],
-            ["stream_id": 2, "direct_source": "https://cdn.example.com/original.ts"]]
-        let live = try XtreamService.catalog(streams: streams, categories: [], connection: login, kind: .live, output: "ts", carPlayHLS: true)
-        XCTAssertEqual(live.channels[0].url?.path, "/panel/live/demo/demo/1.ts")
-        XCTAssertEqual(live.channels[0].carPlayURL?.path, "/panel/live/demo/demo/1.m3u8")
-        XCTAssertEqual(live.channels[1].url?.absoluteString, "https://cdn.example.com/original.ts")
-        XCTAssertNil(live.channels[1].carPlayURL)
-        let unsupported = try XtreamService.catalog(streams: streams, categories: [], connection: login, kind: .live, output: "ts")
-        XCTAssertNil(unsupported.channels[0].carPlayURL)
-        let movies = try XtreamService.catalog(streams: [["stream_id": 3, "container_extension": "mkv"]], categories: [], connection: login, kind: .movie, output: nil, carPlayHLS: true)
-        XCTAssertNil(movies.channels[0].carPlayURL)
-    }
-
     func testVODDirectSourcesAndSeriesAreNotFakePlayableURLs() throws {
         let movie = try XtreamService.catalog(streams: [["stream_id": "7", "direct_source": "file:///etc/passwd", "container_extension": "mkv"]], categories: [], connection: try connection(), kind: .movie, output: nil)
         XCTAssertNil(movie.channels[0].url)

@@ -7,9 +7,7 @@ enum RevenueCatConfiguration {
     static let appleAPIKey = "appl_OJOMznCsPeCLkFhTGNpuDmYwSQQ"
 
     static var apiKey: String {
-        // SwiftPM compiles the SDK as Release for the custom CarPlay configuration.
-        // Its production guard rejects Test Store keys even though this app defines DEBUG.
-        #if DEBUG && !HARBOR_CARPLAY
+        #if DEBUG
         if ProcessInfo.processInfo.environment["HARBOR_REVENUECAT_STORE"] != "appstore" {
             return "test_DfNfOpbfibusHagcPeHvkungBPP"
         }

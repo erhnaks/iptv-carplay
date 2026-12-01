@@ -4,16 +4,11 @@ import VLCKitSPM
 @MainActor
 final class VLCPlaybackEngine: NSObject, PlaybackEngine, @preconcurrency VLCMediaPlayerDelegate {
     private let player = VLCMediaPlayer()
-    // A local drawable only. Never attach arbitrary video UI to a CarPlay template window.
     let videoView = UIView()
     private(set) var state: PlaybackState = .idle
     var onChange: (() -> Void)?
     var elapsed: TimeInterval { Double(player.time.intValue) / 1_000 }
     var duration: TimeInterval { Double(player.media?.length.intValue ?? 0) / 1_000 }
-    var hasLocalVideo: Bool { player.hasVideoOut }
-    #if DEBUG
-    var diagnosticReadBytes: Int { Int(player.media?.statistics.readBytes ?? 0) }
-    #endif
 
     override init() {
         super.init()

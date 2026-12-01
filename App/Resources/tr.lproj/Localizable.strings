@@ -36,9 +36,7 @@
 "Playback failed" = "Oynatma başarısız";
 "Play" = "Oynat";
 "Pause" = "Duraklat";
-"Choose playback destination" = "Oynatma hedefini seç";
 "VLC playback" = "VLC oynatma";
-"Native HLS playback" = "Yerel HLS oynatma";
 "Close the player and try again. Check your connection, provider access, and stream format." = "Oynatıcıyı kapatıp yeniden deneyin. Bağlantınızı, sağlayıcı erişimini ve yayın biçimini kontrol edin.";
 "Live TV" = "Canlı TV";
 "Movies" = "Filmler";
@@ -62,34 +60,8 @@
 "Loading episodes…" = "Bölümler yükleniyor…";
 "No episodes available" = "Bölüm bulunamadı";
 "Your provider hasn't supplied playable episodes for this series." = "Sağlayıcınız bu dizi için oynatılabilir bölüm sağlamadı.";
-"Playback checks" = "Oynatma kontrolleri";
-"Playback controls" = "Oynatma kontrolleri";
-"Play native HLS sample" = "Yerel HLS örneğini oynat";
-"Play sample with VLC" = "Örneği VLC ile oynat";
-"BipBop · Apple HLS sample" = "BipBop · Apple HLS örneği";
-"Both controls use the same public HTTPS HLS sample from Apple." = "İki kontrol de Apple'ın aynı herkese açık HTTPS HLS örneğini kullanır.";
-"Current signals" = "Geçerli sinyaller";
-"CarPlay connected" = "CarPlay bağlı";
-"Vehicle video capability" = "Araç video desteği";
-"Native external playback" = "Yerel harici oynatma";
-"VLC local video output" = "VLC yerel video çıkışı";
-"Audio port types" = "Ses bağlantı türleri";
-"No active playback" = "Etkin oynatma yok";
-"Yes" = "Evet";
-"No" = "Hayır";
-"The native HLS control diagnoses routing on supported hardware. It doesn't establish general IPTV format support. External playback status alone doesn't prove picture and sound." = "Yerel HLS kontrolü, desteklenen donanımda yönlendirmeyi sınar. Genel IPTV biçim desteğini kanıtlamaz. Harici oynatma durumu tek başına görüntü ve sesi kanıtlamaz.";
-"VLC-to-CarPlay video is unproven. Phone video, an audio route, AirPlay audio, and screen mirroring do not establish receiver video delivery. Confirm picture and sound on supported physical hardware." = "VLC'den CarPlay'e video aktarımı henüz kanıtlanmadı. Telefonda video, ses yönlendirmesi, AirPlay sesi ve ekran yansıtma, alıcıya video aktarımını kanıtlamaz. Desteklenen fiziksel donanımda görüntü ve sesi doğrulayın.";
-"Video needs a compatible vehicle and the system's permission while parked. Ordinary CarPlay support, including in a Honda, doesn't establish video support." = "Video için uyumlu bir araç ve park halindeyken sistem izni gerekir. Honda dahil normal CarPlay desteği video desteğini kanıtlamaz.";
-"CarPlay developer information" = "CarPlay geliştirici bilgileri";
 "Open-source licenses" = "Açık kaynak lisansları";
-"Video isn't supported in this session." = "Bu oturumda video desteklenmiyor.";
-"Add or reload a playlist on your iPhone." = "iPhone'unuzda liste ekleyin veya yeniden yükleyin.";
-"Routing control · Apple HTTPS HLS" = "Yönlendirme kontrolü · Apple HTTPS HLS";
 "Native playback · format support varies" = "Yerel oynatma · biçim desteği değişir";
-"VLC receiver probe · unproven" = "VLC alıcı denemesi · kanıtlanmadı";
-"Physical picture and sound verification required" = "Fiziksel görüntü ve ses doğrulaması gerekli";
-"Previous channels" = "Önceki kanallar";
-"More channels" = "Diğer kanallar";
 "Your TV.\nA calmer place." = "Televizyonunuz.\nDaha sade bir deneyim.";
 "Live channels, movies, and series. Your library, beautifully within reach." = "Canlı kanallar, filmler ve diziler. Aradığınız her şey elinizin altında.";
 "Set up in a moment" = "Hemen başlayın";
@@ -119,7 +91,6 @@
 "Ready when you are." = "İstediğiniz an, hazır.";
 "Show more" = "Daha fazla göster";
 "Connection" = "Bağlantı";
-"Help and playback checks" = "Yardım ve oynatma kontrolleri";
 "Connection saved" = "Bağlantı kaydedildi";
 "Xtream account · stored on this iPhone" = "Xtream hesabı · bu iPhone’da kayıtlı";
 "M3U playlist · stored on this iPhone" = "M3U listesi · bu iPhone’da kayıtlı";
@@ -127,131 +98,9 @@
 "Your current connection stays saved until a new one connects successfully." = "Yeni bağlantı başarıyla kurulana kadar mevcut bağlantınız korunur.";
 "Choose an episode to watch" = "İzlemek için bölüm seçin";
 
-/* On-iPhone CarPlay preparation */
-"Video preparation was interrupted. Open Harbor on iPhone and try again." = "Video hazırlığı kesintiye uğradı. iPhone üzerinde Harbor'u açıp yeniden deneyin.";
-"Connect iPhone and receiver to a reachable local network, then try again." = "iPhone'u ve alıcıyı erişilebilir bir yerel ağa bağlayıp yeniden deneyin.";
-"Convert to H.264 on iPhone" = "iPhone üzerinde H.264'e dönüştür";
 "Converted playback seeks within the prepared portion of the stream." = "Dönüştürülmüş oynatmada yayının hazırlanan bölümü içinde ileri veya geri gidilebilir.";
-"Delivery address for next stream" = "Sonraki yayın için dağıtım adresi";
 "Native playback could not open this stream. Try an on-iPhone playback mode or another stream." = "Yerel oynatıcı bu yayını açamadı. iPhone üzerinde hazırlama modunu veya başka bir yayını deneyin.";
-"Native · prefer provider HLS" = "Yerel · sağlayıcının HLS yayınına öncelik ver";
-"Playback mode" = "Oynatma modu";
-"Playing video prepared on iPhone" = "iPhone üzerinde hazırlanan video oynatılıyor";
-"Playlist requests" = "Oynatma listesi istekleri";
 "Prepared on iPhone" = "iPhone üzerinde hazırlandı";
-"Prepared segments" = "Hazırlanan parçalar";
-"Preparing video on iPhone…" = "Video iPhone üzerinde hazırlanıyor…";
-"Repackage on iPhone" = "iPhone üzerinde yeniden paketle";
-"Repackage preserves codecs. Convert prepares H.264 video and AAC audio on iPhone." = "Yeniden paketleme kodekleri korur. Dönüştürme, iPhone üzerinde H.264 video ve AAC ses hazırlar.";
-"Segment requests" = "Parça istekleri";
-"This video needs conversion. Choose Convert to H.264, then select it again." = "Bu videonun dönüştürülmesi gerekiyor. H.264'e dönüştür seçeneğini seçip videoyu yeniden açın.";
-"Unable to package this stream. Try Convert to H.264 or another stream." = "Bu yayın paketlenemedi. H.264'e dönüştür seçeneğini veya başka bir yayını deneyin.";
-"Unable to prepare video on iPhone. Try another playback mode." = "Video iPhone üzerinde hazırlanamadı. Başka bir oynatma modu deneyin.";
-"Video preparation timed out. Try another playback mode or stream." = "Video hazırlığı zaman aşımına uğradı. Başka bir oynatma modu veya yayın deneyin.";
-"Video prepared. Connecting to receiver…" = "Video hazır. Alıcıya bağlanılıyor…";
-"Video was prepared, but native playback failed. Check receiver connectivity or try Convert to H.264." = "Video hazırlandı ancak yerel oynatma başarısız oldu. Alıcı bağlantısını kontrol edin veya H.264'e dönüştürmeyi deneyin.";
-"Video was prepared, but the receiver is not loading it. Check the delivery address and local network." = "Video hazırlandı ancak alıcı yüklemiyor. Dağıtım adresini ve yerel ağı kontrol edin.";
-"iPhone conversion failed. Try Repackage or Native mode." = "iPhone üzerinde dönüştürme başarısız oldu. Yeniden paketleme veya Yerel modu deneyin.";
-"No stream data arrived. Check that this title plays on iPhone, then try again." = "Yayın verisi alınamadı. Bu içeriğin iPhone'da oynatıldığını kontrol edip tekrar deneyin.";
-"Source returned HTTP %d. Try this title on iPhone." = "Kaynak HTTP %d hatası döndürdü. Bu içeriği iPhone'da deneyin.";
-"Stream preparation failed. Try this title on iPhone or another playback mode." = "Yayın hazırlanamadı. Bu içeriği iPhone'da veya başka bir oynatma modunda deneyin.";
-"Resolving stream address on iPhone…" = "Yayın adresi iPhone'da çözümleniyor…";
-"The stream address could not be resolved. Check your connection or try another title." = "Yayın adresi çözümlenemedi. Bağlantınızı kontrol edin veya başka bir içerik deneyin.";
-
-"Opening native stream…" = "Yerel yayın açılıyor…";
-
-"Playing directly with native playback" = "Yayın doğrudan yerel oynatıcıyla oynatılıyor";
-
-"Audio converted to AAC. Original video preserved." = "Ses AAC biçimine dönüştürüldü. Orijinal video korundu.";
-
-"Playing original video and audio" = "Orijinal video ve ses oynatılıyor";
-
-"The source stopped supplying stream data. Try again." = "Kaynak yayın verisi göndermeyi durdurdu. Tekrar deneyin.";
-
-"Auto · choose compatible playback" = "Otomatik · uyumlu oynatmayı seç";
-
-"Convert audio only · preserve video" = "Yalnızca sesi dönüştür · videoyu koru";
-
-"Active preparation" = "Etkin hazırlama yöntemi";
-
-"Startup timing" = "Başlangıç zamanlaması";
-
-"Timing status" = "Zamanlama durumu";
-
-"Elapsed startup" = "Geçen başlangıç süresi";
-
-"Paused time" = "Duraklatılan süre";
-
-"Attempts" = "Denemeler";
-
-"Waiting for" = "Beklenen aşama";
-
-"Preparation" = "Hazırlama yöntemi";
-
-"Earlier attempts" = "Önceki denemeler";
-
-"Attempt elapsed" = "Deneme süresi";
-
-"Timings can overlap and include pauses. Player and network signals do not confirm visible picture or sound." = "Zamanlamalar örtüşebilir ve duraklamaları içerebilir. Oynatıcı ve ağ sinyalleri, görünür görüntüyü veya duyulur sesi doğrulamaz.";
-
-"Play a title to measure startup." = "Başlangıç süresini ölçmek için bir içerik oynatın.";
-
-"%.2f s" = "%.2f sn";
-
-"Timing in progress" = "Zamanlama sürüyor";
-
-"Playback signals observed" = "Oynatma sinyalleri gözlendi";
-
-"Previous stream cleanup" = "Önceki yayının kapatılması";
-
-"Source opening / preparation" = "Kaynağı açma / hazırlama";
-
-"Waiting for keyframe" = "Anahtar kare bekleme";
-
-"Preparing first chunk" = "İlk parçanın hazırlanması";
-
-"Filling startup buffer" = "Başlangıç arabelleğinin dolması";
-
-"Player loading" = "Oynatıcının yüklenmesi";
-
-"Waiting for segment request" = "Parça isteğini bekleme";
-
-"Sending segment response" = "Parça yanıtının gönderilmesi";
-
-"Playback clock advance" = "Oynatma saatinin ilerlemesi";
-
-"Source address recovery" = "Kaynak adresinin yeniden çözümlenmesi";
-
-"Local delivery listener" = "Yerel yayın sunucusu";
-
-"Source open request" = "Kaynak açma isteği";
-
-"Input data observed" = "Giriş verisi gözlendi";
-
-"First prepared stream bytes" = "İlk hazırlanan yayın verisi";
-
-"Video track discovery" = "Video izinin bulunması";
-
-"First independent video frame" = "İlk bağımsız video karesi";
-
-"First video chunk" = "İlk video parçası";
-
-"Startup buffer" = "Başlangıç arabelleği";
-
-"Native player handoff" = "Yerel oynatıcıya aktarım";
-
-"Player ready" = "Oynatıcı hazır";
-
-"Player reports playing" = "Oynatıcı oynatma bildiriyor";
-
-"First playlist request" = "İlk oynatma listesi isteği";
-
-"First segment request" = "İlk parça isteği";
-
-"First segment response" = "İlk parça yanıtı";
-"External playback signal" = "Harici oynatma sinyali";
-"Backend preparation check" = "Arka uç hazırlama kontrolü";
-"Playback ended" = "Oynatma sona erdi";
 
 /* iPhone onboarding */
 "Get started" = "Başla";
@@ -267,12 +116,6 @@
 "Your provider details stay in this iPhone’s Keychain." = "Sağlayıcı bilgilerin bu iPhone’un Anahtar Zinciri’nde kalır.";
 "Make Harbor yours." = "Harbor’ı kişiselleştir.";
 "A little about you. Both answers are optional." = "Biraz seni tanıyalım. İki yanıt da isteğe bağlı.";
-"What do you drive?" = "Hangi arabayı kullanıyorsun?";
-"Car brand" = "Araba markası";
-"Choose your car brand" = "Araba markanı seç";
-"Other brand" = "Diğer marka";
-"I don’t use a car" = "Araba kullanmıyorum";
-"Saved only on this iPhone. This won’t change your CarPlay settings or vehicle compatibility." = "Yalnızca bu iPhone’da saklanır. CarPlay ayarlarını veya araç uyumluluğunu değiştirmez.";
 "What’s your favourite?" = "En çok ne izlersin?";
 "A bit of everything" = "Her şeyden biraz";
 "A preference for future personalisation. All library sections remain available." = "Gelecekteki kişiselleştirme için bir tercih. Tüm bölümler kullanılabilir kalır.";
@@ -307,7 +150,6 @@
 "Reading your channels" = "Kanalların okunuyor";
 "Organising your library" = "Kitaplığın düzenleniyor";
 "Saving securely" = "Güvenle kaydediliyor";
-"Harbor" = "Harbor";
 "Harbor Pro" = "Harbor Pro";
 "M3U" = "M3U";
 "Xtream" = "Xtream";

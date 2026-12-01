@@ -1,8 +1,10 @@
 # iOS refactoring progress
 
-Updated: 30 November 2026. The provider remains the source of truth. Each phase must be validated before starting the next.
+Updated: 1 December 2026. The provider remains the source of truth. Each phase must be validated before starting the next.
 
 ## Current status
+
+The owner requested a simple iPhone/iPad IPTV player on 1 December 2026. CarPlay and its video experiments are removed; [current removal scope and validation](PLAYER-SIMPLIFICATION.md) supersede historical CarPlay acceptance below. Phases 1–5 remain the browsing/cache baseline.
 
 Phases 1–5 are complete and validated. The owner requested Phase 5 continuation on 30 November 2026. Phase 6 (performance and final regression) has not started.
 
@@ -13,7 +15,7 @@ Phases 1–5 are complete and validated. The owner requested Phase 5 continuatio
 | 3. Shared category navigation and state | Complete | One reusable searchable selector for Live TV, Movies and Series; scoped selection/query/row bookmarks; restart recovery and cancellable category search. Phase 4 subsequently refines the selector's presentation. |
 | 4. Native browsing layouts | Complete | Live TV list; all Movie/Series categories in a lazy vertical list; horizontal previews capped at 20; complete-category grids in 100-item pages; 2:3 posters; bounded artwork reuse; removed playlist-name row; circular category control with X dismissal and scroll-to-category selection. Prominent system-blue styling replaces the faint outline and has passed Light/Dark verification. |
 | 5. Premium details and artwork | Complete | Shared provider-artwork details, safe supplied metadata, original-source playback, ordered paged episodes, six-hour encrypted movie details, shared series-info snapshots and bounded account-scoped artwork reuse. |
-| 6. Performance and final regression | Not started | Comparable device measurements, large-provider stress tests, slow/offline/failure recovery, cache limits and isolation, cancellation, playback/CarPlay regressions, and final iPhone/iPad Light/Dark, rotation, accessibility and localization checks. |
+| 6. Performance and final regression | Not started | Comparable device measurements, large-provider stress tests, slow/offline/failure recovery, cache limits and isolation, cancellation, iPhone/iPad playback regressions, and final iPhone/iPad Light/Dark, rotation, accessibility and localization checks. |
 
 ## Phase 5 acceptance
 

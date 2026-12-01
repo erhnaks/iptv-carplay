@@ -18,6 +18,8 @@ if ! xcrun simctl list devices booted | rg -q "$simulator_id"; then
 fi
 # Simulator apps must be ad-hoc signed for Keychain access. Do not disable code signing.
 mkdir -p "$build_root/CorePackage/Sources/HarborCore" "$build_root/CorePackage/Tests/HarborCoreTests"
+# Do not compile sources removed since a previous validation run.
+rm -f "$build_root/CorePackage/Sources/HarborCore/"*.swift "$build_root/CorePackage/Tests/HarborCoreTests/"*.swift
 cp Scripts/CoreTests.Package.swift "$build_root/CorePackage/Package.swift"
 cp App/Core/*.swift "$build_root/CorePackage/Sources/HarborCore/"
 cp Tests/CoreTests/*.swift "$build_root/CorePackage/Tests/HarborCoreTests/"
@@ -36,6 +38,7 @@ xcodebuild -project Harbor.xcodeproj -scheme Harbor -configuration Debug \
     -derivedDataPath "$build_root/DerivedData" \
     -clonedSourcePackagesDirPath "$build_root/SourcePackages" \
     -resultBundlePath "$build_root/Tests-$test_stamp.xcresult" \
+    -only-testing:HarborUITests/HarborUITests/testIPTVPlaybackControlsAndLicenses \
     -only-testing:HarborUITests/HarborUITests/testM3UImportCategoriesAndPersistence \
     -only-testing:HarborUITests/HarborUITests/testXtreamLoginCategoriesAndPersistence \
     -only-testing:HarborUITests/HarborUITests/testDetectedXtreamChoiceAndOriginalM3U \

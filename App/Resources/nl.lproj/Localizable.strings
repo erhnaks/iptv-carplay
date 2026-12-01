@@ -13,12 +13,6 @@
 "Your provider details stay in this iPhone’s Keychain." = "Je providergegevens blijven in de sleutelhanger van deze iPhone.";
 "Make Harbor yours." = "Maak Harbor van jou.";
 "A little about you. Both answers are optional." = "Iets over jou. Beide antwoorden zijn optioneel.";
-"What do you drive?" = "In welke auto rijd je?";
-"Car brand" = "Automerk";
-"Choose your car brand" = "Kies je automerk";
-"Other brand" = "Ander merk";
-"I don’t use a car" = "Ik gebruik geen auto";
-"Saved only on this iPhone. This won’t change your CarPlay settings or vehicle compatibility." = "Alleen op deze iPhone bewaard. Dit wijzigt je CarPlay-instellingen of voertuigcompatibiliteit niet.";
 "What’s your favourite?" = "Wat kijk je het liefst?";
 "A bit of everything" = "Van alles wat";
 "A preference for future personalisation. All library sections remain available." = "Een voorkeur voor toekomstige personalisatie. Alle onderdelen blijven beschikbaar.";
@@ -84,7 +78,6 @@
 "Your provider reports that this account is disabled or inactive." = "Je provider meldt dat dit account is uitgeschakeld of inactief.";
 "The provider returned an unsupported response. Check the server address and try again." = "De provider gaf een niet-ondersteund antwoord. Controleer het serveradres en probeer opnieuw.";
 "The saved connection couldn't be read or updated on this device." = "De opgeslagen verbinding kon niet worden gelezen of bijgewerkt op dit apparaat.";
-"Harbor" = "Harbor";
 "Harbor Pro" = "Harbor Pro";
 "M3U" = "M3U";
 "Xtream" = "Xtream";
@@ -112,7 +105,6 @@
 "Refresh playlist" = "Afspeellijst vernieuwen";
 "Your current connection stays saved until a new one connects successfully." = "Je huidige verbinding blijft bewaard totdat een nieuwe verbinding werkt.";
 "Loading playlist…" = "Afspeellijst laden…";
-"Playback checks" = "Afspeelcontroles";
 "Remove playlist" = "Afspeellijst verwijderen";
 "Remove this saved connection?" = "Deze opgeslagen verbinding verwijderen?";
 
@@ -154,3 +146,5 @@
 "Details couldn't be refreshed. Your saved information is still available." = "Details konden niet worden vernieuwd. Je opgeslagen informatie blijft beschikbaar.";
 "More episodes couldn't be loaded. Try again." = "Meer afleveringen konden niet worden geladen. Probeer opnieuw.";
 "Refresh details" = "Details vernieuwen";
+
+"Open-source licenses" = "Opensourcelicenties";

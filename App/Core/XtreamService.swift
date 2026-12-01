@@ -103,10 +103,7 @@ struct XtreamService: Sendable {
         var result = try Self.catalog(streams: streams.rows, categories: categories.rows, connection: connection,
                                       kind: kind, output: Self.liveOutput(connection: connection, auth: auth),
                                       warnings: streams.warnings + categories.warnings,
-                                      carPlayHLS: Self.advertisesHLS(connection: connection, auth: auth),
-                                      declaredHLS: Self.declaredOutputs(connection: connection, auth: auth).first {
-                                          XtreamURLBuilder.normalizeExtension($0) == "m3u8"
-                                      }, streamOrders: streams.orders, categoryOrders: categories.orders,
+                                      streamOrders: streams.orders, categoryOrders: categories.orders,
                                       streamKeys: streams.sourceKeys, categoryKeys: categories.sourceKeys)
         result.complete = result.complete && streams.complete && categories.complete
         result.authenticatedAccount = Self.authenticatedAccount(auth)
@@ -165,13 +162,8 @@ struct XtreamService: Sendable {
         declaredOutputs(connection: connection, auth: auth).first { ProviderFields.scalar($0) != nil }
     }
 
-    static func advertisesHLS(connection: PlaylistConnection, auth: [String: Any]) -> Bool {
-        declaredOutputs(connection: connection, auth: auth).contains { XtreamURLBuilder.normalizeExtension($0) == "m3u8" }
-    }
-
     static func catalog(streams: [[String: Any]], categories: [[String: Any]], connection: PlaylistConnection,
-                        kind: ContentKind, output: String?, warnings: Int = 0, carPlayHLS: Bool = false,
-                        declaredHLS: String? = nil, streamOrders: [Int]? = nil, categoryOrders: [Int]? = nil,
+                        kind: ContentKind, output: String?, warnings: Int = 0, streamOrders: [Int]? = nil, categoryOrders: [Int]? = nil,
                         streamKeys: [String]? = nil, categoryKeys: [String]? = nil) throws -> PlaylistImport {
         var issues = warnings, complete = true
         var provider: [LibraryCategory] = [], names: [String: String] = [:]
@@ -206,12 +198,9 @@ struct XtreamService: Sendable {
                 let rawCategories = ProviderFields.categoryIDs(row)
                 let categoryIDs = rawCategories.map(CategoryOrganizer.providerID)
                 let ext = ProviderFields.value(row, "container_extension", "containerExtension")
-                var url = source.url, carPlayURL: URL?
+                var url = source.url
                 if kind != .series, source.raw == nil, let rawID {
                     url = try? XtreamURLBuilder.stream(connection, kind: kind, id: rawID, extension: ext ?? (kind == .live ? output : nil))
-                    if kind == .live, carPlayHLS {
-                        carPlayURL = try? XtreamURLBuilder.stream(connection, kind: .live, id: rawID, extension: declaredHLS ?? "m3u8")
-                    }
                 }
                 if kind == .series { url = nil }
                 if kind != .series && url == nil { issues += 1 }
@@ -219,7 +208,6 @@ struct XtreamService: Sendable {
                 channels.append(Channel(id: order, name: name ?? "", group: group, url: url, kind: kind,
                     categoryID: categoryIDs.first, seriesID: kind == .series ? rawID : nil,
                     artworkURL: ProviderFields.value(row, "stream_icon", "cover", "cover_big", "poster", "image").flatMap { URL(string: $0) }.flatMap(httpArtworkURL),
-                    carPlayURL: carPlayURL,
                     provider: ProviderRecord(id: rawID, categoryIDs: rawCategories, container: ext,
                                              originalURL: source.raw, order: order, sourceKey: streamKeys?[position], metadata: ProviderFields.metadata(row)),
                     categoryIDs: categoryIDs))

@@ -9,17 +9,14 @@ struct Channel: Identifiable, Equatable, Codable, Sendable {
     let categoryID: String?
     let seriesID: String?
     let artworkURL: URL?
-    /// An explicitly advertised provider HLS alternative, never guessed from a suffix.
-    let carPlayURL: URL?
     let provider: ProviderRecord?
     let categoryIDs: [String]
 
     init(id: Int, name: String, group: String?, url: URL?, kind: ContentKind = .live,
-         categoryID: String? = nil, seriesID: String? = nil, artworkURL: URL? = nil, carPlayURL: URL? = nil,
+         categoryID: String? = nil, seriesID: String? = nil, artworkURL: URL? = nil,
          provider: ProviderRecord? = nil, categoryIDs: [String]? = nil) {
         self.id = id; self.name = name; self.group = group; self.url = url
         self.kind = kind; self.categoryID = categoryID; self.seriesID = seriesID; self.artworkURL = artworkURL
-        self.carPlayURL = carPlayURL
         self.provider = provider
         self.categoryIDs = categoryIDs ?? categoryID.map { [$0] } ?? []
     }

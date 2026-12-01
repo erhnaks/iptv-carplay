@@ -3,25 +3,37 @@ import UIKit
 
 final class HarborUITests: XCTestCase {
     @MainActor
-    func testNativeSampleThenVLCSampleReachPlaying() {
-        let app = XCUIApplication()
-        app.launchEnvironment["HARBOR_SUBSCRIPTIONS_TEST_STATE"] = "active"
-        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]
-        app.launch()
-        for sample in ["nativeSample", "vlcSample"] {
-            app.buttons["diagnostics"].tap()
-            app.buttons[sample].tap()
-            let state = app.staticTexts["playbackState"]
-            XCTAssertTrue(state.waitForExistence(timeout: 10))
-            let playing = NSPredicate(format: "label == %@", "Playing")
-            expectation(for: playing, evaluatedWith: state)
-            waitForExpectations(timeout: 45)
-            let shot = XCTAttachment(screenshot: app.screenshot())
-            shot.name = sample
-            shot.lifetime = .keepAlways
-            add(shot)
-            app.buttons["closePlayer"].tap()
-        }
+    func testIPTVPlaybackControlsAndLicenses() {
+        continueAfterFailure = false
+        let app = cleanApp()
+        openSetup(app, url: "http://127.0.0.1:18761/playlist.m3u")
+        app.buttons["connectPlaylist"].tap()
+        finishImport(app)
+        let channel = app.buttons["channel-0"]
+        XCTAssertTrue(channel.waitForExistence(timeout: 20))
+        channel.tap()
+        let state = app.staticTexts["playbackState"]
+        XCTAssertTrue(state.waitForExistence(timeout: 10))
+        expectation(for: NSPredicate(format: "label == %@", "Playing"), evaluatedWith: state)
+        waitForExpectations(timeout: 45)
+        app.buttons["Pause"].tap()
+        expectation(for: NSPredicate(format: "label == %@", "Paused"), evaluatedWith: state)
+        waitForExpectations(timeout: 10)
+        app.buttons["Play"].tap()
+        expectation(for: NSPredicate(format: "label == %@", "Playing"), evaluatedWith: state)
+        waitForExpectations(timeout: 15)
+        capture(app, "simpleIPTVPlayer")
+        app.buttons["closePlayer"].tap()
+        XCTAssertTrue(channel.waitForExistence(timeout: 5))
+        tab("Settings", in: app).tap()
+        let licenses = app.buttons["licenses"]
+        for _ in 0..<4 where !licenses.exists { app.swipeUp() }
+        XCTAssertTrue(licenses.waitForExistence(timeout: 5))
+        licenses.tap()
+        XCTAssertTrue(app.navigationBars["Open-source licenses"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "VLCKit")).firstMatch.exists)
+        capture(app, "simpleIPTVLicenses")
+        app.buttons["Done"].tap()
     }
 
     @MainActor

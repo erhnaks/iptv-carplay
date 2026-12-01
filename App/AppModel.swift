@@ -131,9 +131,6 @@ final class AppModel: ObservableObject {
     }
 
     func removeConnection() {
-        #if DEBUG
-        DebugBridgeSource.clear()
-        #endif
         do { try store.remove() }
         catch { errorMessage = String(localized: "The saved connection couldn't be read or updated on this device."); return }
         cancelImport()

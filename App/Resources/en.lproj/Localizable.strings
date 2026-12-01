@@ -36,9 +36,7 @@
 "Playback failed" = "Playback failed";
 "Play" = "Play";
 "Pause" = "Pause";
-"Choose playback destination" = "Choose playback destination";
 "VLC playback" = "VLC playback";
-"Native HLS playback" = "Native HLS playback";
 "Close the player and try again. Check your connection, provider access, and stream format." = "Close the player and try again. Check your connection, provider access, and stream format.";
 "Live TV" = "Live TV";
 "Movies" = "Movies";
@@ -62,34 +60,8 @@
 "Loading episodes…" = "Loading episodes…";
 "No episodes available" = "No episodes available";
 "Your provider hasn't supplied playable episodes for this series." = "Your provider hasn't supplied playable episodes for this series.";
-"Playback checks" = "Playback checks";
-"Playback controls" = "Playback controls";
-"Play native HLS sample" = "Play native HLS sample";
-"Play sample with VLC" = "Play sample with VLC";
-"BipBop · Apple HLS sample" = "BipBop · Apple HLS sample";
-"Both controls use the same public HTTPS HLS sample from Apple." = "Both controls use the same public HTTPS HLS sample from Apple.";
-"Current signals" = "Current signals";
-"CarPlay connected" = "CarPlay connected";
-"Vehicle video capability" = "Vehicle video capability";
-"Native external playback" = "Native external playback";
-"VLC local video output" = "VLC local video output";
-"Audio port types" = "Audio port types";
-"No active playback" = "No active playback";
-"Yes" = "Yes";
-"No" = "No";
-"The native HLS control diagnoses routing on supported hardware. It doesn't establish general IPTV format support. External playback status alone doesn't prove picture and sound." = "The native HLS control diagnoses routing on supported hardware. It doesn't establish general IPTV format support. External playback status alone doesn't prove picture and sound.";
-"VLC-to-CarPlay video is unproven. Phone video, an audio route, AirPlay audio, and screen mirroring do not establish receiver video delivery. Confirm picture and sound on supported physical hardware." = "VLC-to-CarPlay video is unproven. Phone video, an audio route, AirPlay audio, and screen mirroring do not establish receiver video delivery. Confirm picture and sound on supported physical hardware.";
-"Video needs a compatible vehicle and the system's permission while parked. Ordinary CarPlay support, including in a Honda, doesn't establish video support." = "Video needs a compatible vehicle and the system's permission while parked. Ordinary CarPlay support, including in a Honda, doesn't establish video support.";
-"CarPlay developer information" = "CarPlay developer information";
 "Open-source licenses" = "Open-source licenses";
-"Video isn't supported in this session." = "Video isn't supported in this session.";
-"Add or reload a playlist on your iPhone." = "Add or reload a playlist on your iPhone.";
-"Routing control · Apple HTTPS HLS" = "Routing control · Apple HTTPS HLS";
 "Native playback · format support varies" = "Native playback · format support varies";
-"VLC receiver probe · unproven" = "VLC receiver probe · unproven";
-"Physical picture and sound verification required" = "Physical picture and sound verification required";
-"Previous channels" = "Previous channels";
-"More channels" = "More channels";
 "Your TV.\nA calmer place." = "Your TV.\nA calmer place.";
 "Live channels, movies, and series. Your library, beautifully within reach." = "Live channels, movies, and series. Your library, beautifully within reach.";
 "Set up in a moment" = "Set up in a moment";
@@ -119,7 +91,6 @@
 "Ready when you are." = "Ready when you are.";
 "Show more" = "Show more";
 "Connection" = "Connection";
-"Help and playback checks" = "Help and playback checks";
 "Connection saved" = "Connection saved";
 "Xtream account · stored on this iPhone" = "Xtream account · stored on this iPhone";
 "M3U playlist · stored on this iPhone" = "M3U playlist · stored on this iPhone";
@@ -127,131 +98,9 @@
 "Your current connection stays saved until a new one connects successfully." = "Your current connection stays saved until a new one connects successfully.";
 "Choose an episode to watch" = "Choose an episode to watch";
 
-/* On-iPhone CarPlay preparation */
-"Video preparation was interrupted. Open Harbor on iPhone and try again." = "Video preparation was interrupted. Open Harbor on iPhone and try again.";
-"Connect iPhone and receiver to a reachable local network, then try again." = "Connect iPhone and receiver to a reachable local network, then try again.";
-"Convert to H.264 on iPhone" = "Convert to H.264 on iPhone";
 "Converted playback seeks within the prepared portion of the stream." = "Converted playback seeks within the prepared portion of the stream.";
-"Delivery address for next stream" = "Delivery address for next stream";
 "Native playback could not open this stream. Try an on-iPhone playback mode or another stream." = "Native playback could not open this stream. Try an on-iPhone playback mode or another stream.";
-"Native · prefer provider HLS" = "Native · prefer provider HLS";
-"Playback mode" = "Playback mode";
-"Playing video prepared on iPhone" = "Playing video prepared on iPhone";
-"Playlist requests" = "Playlist requests";
 "Prepared on iPhone" = "Prepared on iPhone";
-"Prepared segments" = "Prepared segments";
-"Preparing video on iPhone…" = "Preparing video on iPhone…";
-"Repackage on iPhone" = "Repackage on iPhone";
-"Repackage preserves codecs. Convert prepares H.264 video and AAC audio on iPhone." = "Repackage preserves codecs. Convert prepares H.264 video and AAC audio on iPhone.";
-"Segment requests" = "Segment requests";
-"This video needs conversion. Choose Convert to H.264, then select it again." = "This video needs conversion. Choose Convert to H.264, then select it again.";
-"Unable to package this stream. Try Convert to H.264 or another stream." = "Unable to package this stream. Try Convert to H.264 or another stream.";
-"Unable to prepare video on iPhone. Try another playback mode." = "Unable to prepare video on iPhone. Try another playback mode.";
-"Video preparation timed out. Try another playback mode or stream." = "Video preparation timed out. Try another playback mode or stream.";
-"Video prepared. Connecting to receiver…" = "Video prepared. Connecting to receiver…";
-"Video was prepared, but native playback failed. Check receiver connectivity or try Convert to H.264." = "Video was prepared, but native playback failed. Check receiver connectivity or try Convert to H.264.";
-"Video was prepared, but the receiver is not loading it. Check the delivery address and local network." = "Video was prepared, but the receiver is not loading it. Check the delivery address and local network.";
-"iPhone conversion failed. Try Repackage or Native mode." = "iPhone conversion failed. Try Repackage or Native mode.";
-"No stream data arrived. Check that this title plays on iPhone, then try again." = "No stream data arrived. Check that this title plays on iPhone, then try again.";
-"Source returned HTTP %d. Try this title on iPhone." = "Source returned HTTP %d. Try this title on iPhone.";
-"Stream preparation failed. Try this title on iPhone or another playback mode." = "Stream preparation failed. Try this title on iPhone or another playback mode.";
-"Resolving stream address on iPhone…" = "Resolving stream address on iPhone…";
-"The stream address could not be resolved. Check your connection or try another title." = "The stream address could not be resolved. Check your connection or try another title.";
-
-"Opening native stream…" = "Opening native stream…";
-
-"Playing directly with native playback" = "Playing directly with native playback";
-
-"Audio converted to AAC. Original video preserved." = "Audio converted to AAC. Original video preserved.";
-
-"Playing original video and audio" = "Playing original video and audio";
-
-"The source stopped supplying stream data. Try again." = "The source stopped supplying stream data. Try again.";
-
-"Auto · choose compatible playback" = "Auto · choose compatible playback";
-
-"Convert audio only · preserve video" = "Convert audio only · preserve video";
-
-"Active preparation" = "Active preparation";
-
-"Startup timing" = "Startup timing";
-
-"Timing status" = "Timing status";
-
-"Elapsed startup" = "Elapsed startup";
-
-"Paused time" = "Paused time";
-
-"Attempts" = "Attempts";
-
-"Waiting for" = "Waiting for";
-
-"Preparation" = "Preparation";
-
-"Earlier attempts" = "Earlier attempts";
-
-"Attempt elapsed" = "Attempt elapsed";
-
-"Timings can overlap and include pauses. Player and network signals do not confirm visible picture or sound." = "Timings can overlap and include pauses. Player and network signals do not confirm visible picture or sound.";
-
-"Play a title to measure startup." = "Play a title to measure startup.";
-
-"%.2f s" = "%.2f s";
-
-"Timing in progress" = "Timing in progress";
-
-"Playback signals observed" = "Playback signals observed";
-
-"Previous stream cleanup" = "Previous stream cleanup";
-
-"Source opening / preparation" = "Source opening / preparation";
-
-"Waiting for keyframe" = "Waiting for keyframe";
-
-"Preparing first chunk" = "Preparing first chunk";
-
-"Filling startup buffer" = "Filling startup buffer";
-
-"Player loading" = "Player loading";
-
-"Waiting for segment request" = "Waiting for segment request";
-
-"Sending segment response" = "Sending segment response";
-
-"Playback clock advance" = "Playback clock advance";
-
-"Source address recovery" = "Source address recovery";
-
-"Local delivery listener" = "Local delivery listener";
-
-"Source open request" = "Source open request";
-
-"Input data observed" = "Input data observed";
-
-"First prepared stream bytes" = "First prepared stream bytes";
-
-"Video track discovery" = "Video track discovery";
-
-"First independent video frame" = "First independent video frame";
-
-"First video chunk" = "First video chunk";
-
-"Startup buffer" = "Startup buffer";
-
-"Native player handoff" = "Native player handoff";
-
-"Player ready" = "Player ready";
-
-"Player reports playing" = "Player reports playing";
-
-"First playlist request" = "First playlist request";
-
-"First segment request" = "First segment request";
-
-"First segment response" = "First segment response";
-"External playback signal" = "External playback signal";
-"Backend preparation check" = "Backend preparation check";
-"Playback ended" = "Playback ended";
 
 /* iPhone onboarding */
 "Get started" = "Get started";
@@ -267,12 +116,6 @@
 "Your provider details stay in this iPhone’s Keychain." = "Your provider details stay in this iPhone’s Keychain.";
 "Make Harbor yours." = "Make Harbor yours.";
 "A little about you. Both answers are optional." = "A little about you. Both answers are optional.";
-"What do you drive?" = "What do you drive?";
-"Car brand" = "Car brand";
-"Choose your car brand" = "Choose your car brand";
-"Other brand" = "Other brand";
-"I don’t use a car" = "I don’t use a car";
-"Saved only on this iPhone. This won’t change your CarPlay settings or vehicle compatibility." = "Saved only on this iPhone. This won’t change your CarPlay settings or vehicle compatibility.";
 "What’s your favourite?" = "What’s your favourite?";
 "A bit of everything" = "A bit of everything";
 "A preference for future personalisation. All library sections remain available." = "A preference for future personalisation. All library sections remain available.";
@@ -307,7 +150,6 @@
 "Reading your channels" = "Reading your channels";
 "Organising your library" = "Organising your library";
 "Saving securely" = "Saving securely";
-"Harbor" = "Harbor";
 "Harbor Pro" = "Harbor Pro";
 "M3U" = "M3U";
 "Xtream" = "Xtream";

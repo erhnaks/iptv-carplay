@@ -1,5 +1,4 @@
-import AVKit
-import UIKit
+import Foundation
 
 enum PlaybackState {
     case idle, opening, playing, paused, ended, failed
@@ -15,7 +14,7 @@ enum PlaybackState {
     }
 }
 
-/// The phone decoder is replaceable; this interface makes no claim about receiver delivery.
+/// Playback controls shared by the player and media commands.
 @MainActor
 protocol PlaybackEngine: AnyObject {
     var state: PlaybackState { get }
@@ -26,11 +25,6 @@ protocol PlaybackEngine: AnyObject {
     func resume()
     func pause()
     func stop()
-}
-
-enum DiagnosticSample {
-    // Current control published on Apple's HTTP Live Streaming examples page.
-    static let url = URL(string: "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_adv_example_hevc/master.m3u8")!
 }
 
 // Development diagnostics intentionally omit URLs, titles, credentials, and metadata.

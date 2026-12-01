@@ -13,12 +13,6 @@
 "Your provider details stay in this iPhone’s Keychain." = "Dane dostawcy pozostają w pęku kluczy tego iPhone’a.";
 "Make Harbor yours." = "Dostosuj Harbor.";
 "A little about you. Both answers are optional." = "Coś o Tobie. Obie odpowiedzi są opcjonalne.";
-"What do you drive?" = "Jakim autem jeździsz?";
-"Car brand" = "Marka samochodu";
-"Choose your car brand" = "Wybierz markę samochodu";
-"Other brand" = "Inna marka";
-"I don’t use a car" = "Nie korzystam z samochodu";
-"Saved only on this iPhone. This won’t change your CarPlay settings or vehicle compatibility." = "Zapisane tylko na tym iPhonie. Nie zmienia ustawień CarPlay ani zgodności pojazdu.";
 "What’s your favourite?" = "Co lubisz oglądać?";
 "A bit of everything" = "Po trochu wszystkiego";
 "A preference for future personalisation. All library sections remain available." = "Preferencja do przyszłej personalizacji. Wszystkie sekcje pozostają dostępne.";
@@ -84,7 +78,6 @@
 "Your provider reports that this account is disabled or inactive." = "Dostawca informuje, że konto jest wyłączone lub nieaktywne.";
 "The provider returned an unsupported response. Check the server address and try again." = "Dostawca zwrócił nieobsługiwaną odpowiedź. Sprawdź adres serwera i spróbuj ponownie.";
 "The saved connection couldn't be read or updated on this device." = "Nie udało się odczytać lub zaktualizować zapisanego połączenia na tym urządzeniu.";
-"Harbor" = "Harbor";
 "Harbor Pro" = "Harbor Pro";
 "M3U" = "M3U";
 "Xtream" = "Xtream";
@@ -112,7 +105,6 @@
 "Refresh playlist" = "Odśwież playlistę";
 "Your current connection stays saved until a new one connects successfully." = "Obecne połączenie pozostaje zapisane do czasu pomyślnego nawiązania nowego.";
 "Loading playlist…" = "Wczytywanie playlisty…";
-"Playback checks" = "Testy odtwarzania";
 "Remove playlist" = "Usuń playlistę";
 "Remove this saved connection?" = "Usunąć zapisane połączenie?";
 
@@ -154,3 +146,5 @@
 "Details couldn't be refreshed. Your saved information is still available." = "Nie udało się odświeżyć szczegółów. Zapisane informacje są nadal dostępne.";
 "More episodes couldn't be loaded. Try again." = "Nie udało się wczytać kolejnych odcinków. Spróbuj ponownie.";
 "Refresh details" = "Odśwież szczegóły";
+
+"Open-source licenses" = "Licencje open source";

@@ -13,12 +13,6 @@
 "Your provider details stay in this iPhone’s Keychain." = "I dati del fornitore restano nel portachiavi di questo iPhone.";
 "Make Harbor yours." = "Personalizza Harbor.";
 "A little about you. Both answers are optional." = "Qualcosa su di te. Entrambe le risposte sono facoltative.";
-"What do you drive?" = "Che auto guidi?";
-"Car brand" = "Marca dell’auto";
-"Choose your car brand" = "Scegli la marca dell’auto";
-"Other brand" = "Altra marca";
-"I don’t use a car" = "Non uso un’auto";
-"Saved only on this iPhone. This won’t change your CarPlay settings or vehicle compatibility." = "Salvato solo su questo iPhone. Non modifica le impostazioni CarPlay né la compatibilità del veicolo.";
 "What’s your favourite?" = "Cosa preferisci guardare?";
 "A bit of everything" = "Un po’ di tutto";
 "A preference for future personalisation. All library sections remain available." = "Una preferenza per la personalizzazione futura. Tutte le sezioni restano disponibili.";
@@ -84,7 +78,6 @@
 "Your provider reports that this account is disabled or inactive." = "Il fornitore segnala che l’account è disabilitato o inattivo.";
 "The provider returned an unsupported response. Check the server address and try again." = "Il fornitore ha restituito una risposta non supportata. Verifica l’indirizzo del server e riprova.";
 "The saved connection couldn't be read or updated on this device." = "Impossibile leggere o aggiornare la connessione salvata sul dispositivo.";
-"Harbor" = "Harbor";
 "Harbor Pro" = "Harbor Pro";
 "M3U" = "M3U";
 "Xtream" = "Xtream";
@@ -112,7 +105,6 @@
 "Refresh playlist" = "Aggiorna playlist";
 "Your current connection stays saved until a new one connects successfully." = "La connessione attuale resta salvata finché una nuova non si connette.";
 "Loading playlist…" = "Caricamento playlist…";
-"Playback checks" = "Test di riproduzione";
 "Remove playlist" = "Rimuovi playlist";
 "Remove this saved connection?" = "Rimuovere la connessione salvata?";
 
@@ -154,3 +146,5 @@
 "Details couldn't be refreshed. Your saved information is still available." = "Impossibile aggiornare i dettagli. Le informazioni salvate sono ancora disponibili.";
 "More episodes couldn't be loaded. Try again." = "Impossibile caricare altri episodi. Riprova.";
 "Refresh details" = "Aggiorna dettagli";
+
+"Open-source licenses" = "Licenze open source";

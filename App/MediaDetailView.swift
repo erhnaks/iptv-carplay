@@ -33,7 +33,7 @@ struct MediaDetailView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     if let target = playTarget, let url = target.channel.url {
                         Button {
-                            model.playback.play(url: url, title: target.title, using: .vlc)
+                            model.playback.play(url: url, title: target.title)
                         } label: {
                             Label("Play", systemImage: "play.fill").font(.headline)
                                 .frame(maxWidth: .infinity, minHeight: 44)
@@ -146,7 +146,7 @@ struct MediaDetailView: View {
             }
             DetailEpisodeRow(episode: episode, connection: state.connection) {
                 guard let url = episode.channel.url else { return }
-                model.playback.play(url: url, title: episode.metadata.title ?? String(localized: "Untitled item"), using: .vlc)
+                model.playback.play(url: url, title: episode.metadata.title ?? String(localized: "Untitled item"))
             }
             .padding(.horizontal, 20)
         }

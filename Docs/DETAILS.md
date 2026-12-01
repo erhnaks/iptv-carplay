@@ -1,5 +1,7 @@
 # Movie and series details — Phase 5
 
+Historical acceptance record. CarPlay scope was subsequently removed on 1 December 2026; see [current player simplification](PLAYER-SIMPLIFICATION.md). Earlier build/configuration results below describe their original checkpoints.
+
 Continuation requested by the owner on 30 November 2026 after reading the completed Phase 1–4 handoff. This document records the code audit and implementation plan before production changes.
 
 ## Audit and reference

@@ -56,7 +56,7 @@ struct LibraryView: View {
     @ObservedObject var model: AppModel
     @State private var tab = LibraryTab.live
     @State private var adding = false
-    @State private var diagnostics = false
+    @State private var licenses = false
     @AppStorage("settings.appearance") private var appearance = AppAppearance.system
     @Environment(\.scenePhase) private var phase
 
@@ -72,7 +72,7 @@ struct LibraryView: View {
                         Tab(item.title, systemImage: item.symbol, value: item) {
                             NavigationStack {
                                 if item == .settings {
-                                    SettingsView(model: model, adding: $adding, diagnostics: $diagnostics)
+                                    SettingsView(model: model, adding: $adding, licenses: $licenses)
                                 } else if item == tab, let kind = item.kind {
                                     if kind == .live { LibraryBrowser(model: model, kind: kind) }
                                     else { PosterLibraryView(model: model, kind: kind) }
@@ -90,7 +90,7 @@ struct LibraryView: View {
         .tint(HarborStyle.accent)
         .preferredColorScheme(appearance.colorScheme)
         .sheet(isPresented: $adding) { AddPlaylistView(model: model) }
-        .sheet(isPresented: $diagnostics) { DiagnosticsView(playback: model.playback) }
+        .sheet(isPresented: $licenses) { LicensesView() }
         .alert("Couldn't continue", isPresented: Binding(get: { model.errorMessage != nil && !adding && !model.needsPlaylistSetup }, set: { if !$0 && !adding { model.errorMessage = nil } })) {
             Button("OK", role: .cancel) { model.errorMessage = nil }
         } message: { Text(verbatim: model.errorMessage ?? "") }
@@ -168,7 +168,7 @@ private struct LibraryBrowser: View {
                         } else {
                             Button {
                                 guard let url = channel.url else { return }
-                                model.playback.play(url: url, title: channel.displayTitle, using: .vlc)
+                                model.playback.play(url: url, title: channel.displayTitle)
                             } label: { LibraryRow(channel: channel, connection: loadedConnection) }
                                 .buttonStyle(.plain).disabled(channel.url == nil)
                                 .accessibilityIdentifier("channel-\(channel.id)")
@@ -409,7 +409,7 @@ private struct ChannelArtwork: View {
 private struct SettingsView: View {
     @ObservedObject var model: AppModel
     @Binding var adding: Bool
-    @Binding var diagnostics: Bool
+    @Binding var licenses: Bool
     @State private var removing = false
     @State private var upgrade = false
     @AppStorage("settings.appearance") private var appearance = AppAppearance.system
@@ -455,8 +455,8 @@ private struct SettingsView: View {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 } label: { Label("App language", systemImage: "globe") }
                     .accessibilityIdentifier("appLanguageSetting")
-                Button("Playback checks", systemImage: "slider.horizontal.3") { diagnostics = true }
-                    .accessibilityIdentifier("diagnostics")
+                Button("Open-source licenses", systemImage: "doc.text") { licenses = true }
+                    .accessibilityIdentifier("licenses")
             } header: { Text("General") }
             footer: { Text("Change the app language in iPhone Settings.") }
 

@@ -52,16 +52,14 @@ final class ProviderIntegrityTests: XCTestCase {
         let c = try connection()
         let auth: [String: Any] = ["user_info": ["allowed_output_formats": ["M3U8", "TS"]]]
         XCTAssertEqual(XtreamService.liveOutput(connection: c, auth: auth), "M3U8")
-        XCTAssertTrue(XtreamService.advertisesHLS(connection: c, auth: auth))
         let pasted = try XtreamURLBuilder.connection(server: "https://example.com/get.php?username=fixture&password=fixture&output=TS", username: "", password: "")
         XCTAssertEqual(pasted.xtream?.output, "TS")
         XCTAssertEqual(XtreamService.liveOutput(connection: pasted, auth: auth), "TS")
         let explicit = try XtreamURLBuilder.connection(server: "https://example.com/get.php?output=MPEG-TS", username: "fixture", password: "fixture")
         XCTAssertEqual(XtreamService.liveOutput(connection: explicit, auth: auth), "MPEG-TS")
         let result = try XtreamService.catalog(streams: [["stream_id": "7"]], categories: [], connection: c, kind: .live,
-                                              output: "TS", carPlayHLS: true, declaredHLS: "M3U8")
+                                              output: "TS")
         XCTAssertEqual(result.channels[0].url?.lastPathComponent, "7.TS")
-        XCTAssertEqual(result.channels[0].carPlayURL?.lastPathComponent, "7.M3U8")
     }
 
     func testEveryDuplicateStreamRecordSurvivesInSourceOrder() throws {

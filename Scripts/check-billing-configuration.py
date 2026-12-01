@@ -9,9 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / 'App/Subscriptions/RevenueCatConfiguration.swift'
 VARIANTS = {
     'Debug': (['-D', 'DEBUG'], 'test'),
-    'CarPlay': (['-D', 'DEBUG', '-D', 'HARBOR_CARPLAY'], 'apple'),
     'Release': ([], 'apple'),
-    'CarPlayRelease': (['-D', 'HARBOR_CARPLAY'], 'apple'),
 }
 with tempfile.TemporaryDirectory(prefix='eazy-billing-flags-') as directory:
     root = Path(directory)
